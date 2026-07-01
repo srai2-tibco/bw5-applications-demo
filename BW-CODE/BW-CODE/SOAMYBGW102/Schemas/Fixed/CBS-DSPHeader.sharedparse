@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>CBS-DSPHeader</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>312</LineLength>
+        <OffsetString>RFK(0,16)
+Comserv(16,24)
+MsgType(24,28)
+SocketHeaderFiller(28,44)
+HeaderLength(44,48)
+MessageLength(48,54)
+VersionNumber(54,58)
+HeaderFormatID(58,62)
+DataFormatID(62,72)
+SourceID(72,82)
+DestinationID(82,92)
+RoutingNumber(92,98)
+MessageStatus(98,106)
+BankIDNumber(106,117)
+Node(117,119)
+ExchangeID(119,139)
+ScenarioNumber(139,155)
+TransactionCode(155,159)
+RetrievalReferenceNumber(159,181)
+AcquirerReferenceNumber(181,193)
+TransmissionNumber(193,197)
+NumberOfRecordsToBeLoaded(197,201)
+NumberOfErrorsToBeLoaded(201,205)
+UserID(205,215)
+TerminalID(215,225)
+SupervisorID(225,235)
+MoreRecordIndicator(235,236)
+CutOffIndicator(236,237)
+UserData(237,257)
+SystemData(257,293)
+TransactionType(293,295)
+ReconciliationMessageFormat(295,296)
+ReconciliationNumber(296,312)</OffsetString>
+        <DataFormat>
+            <xsd:element name="DSPHeader">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="RFK" type="xsd:string"/>
+                        <xsd:element name="Comserv" type="xsd:string"/>
+                        <xsd:element name="MsgType" type="xsd:string"/>
+                        <xsd:element name="SocketHeaderFiller" type="xsd:string"/>
+                        <xsd:element name="HeaderLength" type="xsd:string"/>
+                        <xsd:element name="MessageLength" type="xsd:string"/>
+                        <xsd:element name="VersionNumber" type="xsd:string"/>
+                        <xsd:element name="HeaderFormatID" type="xsd:string"/>
+                        <xsd:element name="DataFormatID" type="xsd:string"/>
+                        <xsd:element name="SourceID" type="xsd:string"/>
+                        <xsd:element name="DestinationID" type="xsd:string"/>
+                        <xsd:element name="RoutingNumber" type="xsd:string"/>
+                        <xsd:element name="MessageStatus" type="xsd:string"/>
+                        <xsd:element name="BankIDNumber" type="xsd:string"/>
+                        <xsd:element name="Node" type="xsd:string"/>
+                        <xsd:element name="ExchangeID" type="xsd:string"/>
+                        <xsd:element name="ScenarioNumber" type="xsd:string"/>
+                        <xsd:element name="TransactionCode" type="xsd:string"/>
+                        <xsd:element name="RetrievalReferenceNumber" type="xsd:string"/>
+                        <xsd:element name="AcquirerReferenceNumber" type="xsd:string"/>
+                        <xsd:element name="TransmissionNumber" type="xsd:string"/>
+                        <xsd:element name="NumberOfRecordsToBeLoaded" type="xsd:string"/>
+                        <xsd:element name="NumberOfErrorsToBeLoaded" type="xsd:string"/>
+                        <xsd:element name="UserID" type="xsd:string"/>
+                        <xsd:element name="TerminalID" type="xsd:string"/>
+                        <xsd:element name="SupervisorID" type="xsd:string"/>
+                        <xsd:element name="MoreRecordIndicator" type="xsd:string"/>
+                        <xsd:element name="CutOffIndicator" type="xsd:string"/>
+                        <xsd:element name="UserData" type="xsd:string"/>
+                        <xsd:element name="SystemData" type="xsd:string"/>
+                        <xsd:element name="TransactionType" type="xsd:string"/>
+                        <xsd:element name="ReconciliationMessageFormat" type="xsd:string"/>
+                        <xsd:element name="ReconciliationNumber" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

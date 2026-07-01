@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:sibs="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat"
+	 targetNamespace="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xsd:annotation>
+		<xsd:documentation>Internal base schema for SOA message format aggregate, should not be used for any mapping or content use.</xsd:documentation>
+	</xsd:annotation>
+	<xsd:element name="MULHeader">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="LineID1" type="xsd:string"/>
+				<xsd:element name="Owner" type="xsd:string"/>
+				<xsd:element name="Sender" type="xsd:string"/>
+				<xsd:element name="CRLF1" type="xsd:string"/>
+				<xsd:element name="LineID2" type="xsd:string"/>
+				<xsd:element name="Receiver" type="xsd:string"/>
+				<xsd:element name="CRLF2" type="xsd:string"/>
+				<xsd:element name="LineID3" type="xsd:string"/>
+				<xsd:element name="RFK" type="xsd:string"/>
+				<xsd:element name="TRN" type="xsd:string"/>
+				<xsd:element name="CRLF3" type="xsd:string"/>
+				<xsd:element name="LineID4" type="xsd:string"/>
+				<xsd:element name="InternalMessageType" type="xsd:string"/>
+				<xsd:element name="NetworkMessageType" type="xsd:string"/>
+				<xsd:element name="CRLF4" type="xsd:string"/>
+				<xsd:element name="LineID5" type="xsd:string"/>
+				<xsd:element name="TerminalID" type="xsd:string"/>
+				<xsd:element name="Reserved" type="xsd:string"/>
+				<xsd:element name="CRLF5" type="xsd:string"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="DSPHeader">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="RFK" type="xsd:string"/>
+				<xsd:element name="Comserv" type="xsd:string"/>
+				<xsd:element name="MsgType" type="xsd:string"/>
+				<xsd:element name="SocketHeaderFiller" type="xsd:string"/>
+				<xsd:element name="HeaderLength" type="xsd:string"/>
+				<xsd:element name="MessageLength" type="xsd:string"/>
+				<xsd:element name="VersionNumber" type="xsd:string"/>
+				<xsd:element name="HeaderFormatID" type="xsd:string"/>
+				<xsd:element name="DataFormatID" type="xsd:string"/>
+				<xsd:element name="SourceID" type="xsd:string"/>
+				<xsd:element name="DestinationID" type="xsd:string"/>
+				<xsd:element name="RoutingNumber" type="xsd:string"/>
+				<xsd:element name="MessageStatus" type="xsd:string"/>
+				<xsd:element name="BankIDNumber" type="xsd:string"/>
+				<xsd:element name="Node" type="xsd:string"/>
+				<xsd:element name="ExchangeID" type="xsd:string"/>
+				<xsd:element name="ScenarioNumber" type="xsd:string"/>
+				<xsd:element name="TransactionCode" type="xsd:string"/>
+				<xsd:element name="RetrievalReferenceNumber" type="xsd:string"/>
+				<xsd:element name="AcquirerReferenceNumber" type="xsd:string"/>
+				<xsd:element name="TransmissionNumber" type="xsd:string"/>
+				<xsd:element name="NumberOfRecordsToBeLoaded" type="xsd:string"/>
+				<xsd:element name="NumberOfErrorsToBeLoaded" type="xsd:string"/>
+				<xsd:element name="UserID" type="xsd:string"/>
+				<xsd:element name="TerminalID" type="xsd:string"/>
+				<xsd:element name="SupervisorID" type="xsd:string"/>
+				<xsd:element name="MoreRecordIndicator" type="xsd:string"/>
+				<xsd:element name="CutOffIndicator" type="xsd:string"/>
+				<xsd:element name="UserData" type="xsd:string"/>
+				<xsd:element name="SystemData" type="xsd:string"/>
+				<xsd:element name="TransactionType" type="xsd:string"/>
+				<xsd:element name="ReconciliationMessageFormat" type="xsd:string"/>
+				<xsd:element name="ReconciliationNumber" type="xsd:string"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="ApplicationHeader">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="ResponseResultCode" type="xsd:string"/>
+				<xsd:element name="SourceID" type="xsd:string"/>
+				<xsd:element name="DestinationID" type="xsd:string"/>
+				<xsd:element name="ReturnDataQueueName" type="xsd:string"/>
+				<xsd:element name="ReturnDataQueueLibraryName" type="xsd:string"/>
+				<xsd:element name="TerminalID" type="xsd:string"/>
+				<xsd:element name="BankNumber" type="xsd:string"/>
+				<xsd:element name="BranchNumber" type="xsd:string"/>
+				<xsd:element name="Teller-UserID" type="xsd:string"/>
+				<xsd:element name="LocalReviewSupervisorID" type="xsd:string"/>
+				<xsd:element name="LocalOverride-TransmitSupervisorID" type="xsd:string"/>
+				<xsd:element name="HostOverrideSupervisorID" type="xsd:string"/>
+				<xsd:element name="TransactionCode" type="xsd:string"/>
+				<xsd:element name="ActionCode" type="xsd:string"/>
+				<xsd:element name="TransactionMode" type="xsd:string"/>
+				<xsd:element name="RequestorReferenceNumber" type="xsd:string"/>
+				<xsd:element name="ServerReferenceNumber" type="xsd:string"/>
+				<xsd:element name="ReconciliationKey" type="xsd:string"/>
+				<xsd:element name="NoOfRecordsToRetrieve" type="xsd:string"/>
+				<xsd:element name="MoreRecordsIndicator" type="xsd:string"/>
+				<xsd:element name="SearchMethod" type="xsd:string"/>
+				<xsd:element name="SearchKey" type="xsd:string"/>
+				<xsd:element name="ResponseCode1" type="xsd:string"/>
+				<xsd:element name="ResponseDescription1" type="xsd:string"/>
+				<xsd:element name="ResponseCode2" type="xsd:string"/>
+				<xsd:element name="ResponseDescription2" type="xsd:string"/>
+				<xsd:element name="ResponseCode3" type="xsd:string"/>
+				<xsd:element name="ResponseDescription3" type="xsd:string"/>
+				<xsd:element name="ResponseCode4" type="xsd:string"/>
+				<xsd:element name="ResponseDescription4" type="xsd:string"/>
+				<xsd:element name="ResponseCode5" type="xsd:string"/>
+				<xsd:element name="ResponseDescription5" type="xsd:string"/>
+				<xsd:element name="DateInFromClient" type="xsd:string"/>
+				<xsd:element name="TimeInFromClient" type="xsd:string"/>
+				<xsd:element name="TransactionType" type="xsd:string"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="MintHeader">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="RFK" type="xsd:string"/>
+				<xsd:element name="MsgSender" type="xsd:string"/>
+				<xsd:element name="MsgType" type="xsd:string"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="ApplicationData" type="xsd:string"/>
+	<xsd:element name="SIBSFormat">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="sibs:MULHeader" minOccurs="0"/>
+				<xsd:element ref="sibs:DSPHeader" minOccurs="0"/>
+				<xsd:element ref="sibs:ApplicationHeader" minOccurs="0"/>
+				<xsd:element ref="sibs:ApplicationData" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="IPMFormat">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="sibs:MULHeader" minOccurs="0"/>
+				<xsd:element ref="sibs:MintHeader" minOccurs="0"/>
+				<xsd:element ref="sibs:CommonHeader" minOccurs="0"/>
+				<xsd:element ref="sibs:IPMHeader" minOccurs="0"/>
+				<xsd:element ref="sibs:IPMData" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="MesageFormat">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="sibs:SIBSFormat" minOccurs="0"/>
+				<xsd:element ref="sibs:IPMFormat" minOccurs="0"/>
+				<xsd:element ref="sibs:anyElement" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="SVRNAM" type="xsd:string"/>
+	<xsd:element name="SID" type="xsd:string"/>
+	<xsd:element name="RCNKEY" type="xsd:string"/>
+	<xsd:element name="BusinessDate" type="xsd:string"/>
+	<xsd:element name="DSPNumber" type="xsd:string"/>
+	<xsd:element name="FILLER" type="xsd:string"/>
+	<xsd:element name="CommonHeader">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="sibs:SVRNAM"/>
+				<xsd:element ref="sibs:SID"/>
+				<xsd:element ref="sibs:RCNKEY"/>
+				<xsd:element ref="sibs:BusinessDate"/>
+				<xsd:element ref="sibs:DSPNumber"/>
+				<xsd:element ref="sibs:FILLER"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="IPM-REPLY-CODE" type="xsd:string"/>
+	<xsd:element name="IPM-TRANS-CODE" type="xsd:string"/>
+	<xsd:element name="IPM-USER-GROUP" type="xsd:string"/>
+	<xsd:element name="IPM-USER-NUM" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-DEPT-CD-OF-POSTING" type="xsd:string"/>
+	<xsd:element name="IPM-USER-LVL" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-ID" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-FI" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-FI-NO" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-RSC" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-BR" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-PFIT-CTRE-GRP" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-PFIT-CTRE" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-BUS-SECT" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-ACCT-OFFR" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-DEPT" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-COY-CD" type="xsd:string"/>
+	<xsd:element name="IPM-BA-USER-ID" type="xsd:string"/>
+	<xsd:element name="IPM-TERM-BUS-SEGMENT" type="xsd:string"/>
+	<xsd:element name="IPM-FILLER" type="xsd:string"/>
+	<xsd:element name="IPM-SV-SUCC-MSG" type="xsd:string"/>
+	<xsd:element name="IPM-RECORD-TYPE" type="xsd:string"/>
+	<xsd:element name="IPMHeader">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="sibs:IPM-REPLY-CODE"/>
+				<xsd:element ref="sibs:IPM-TRANS-CODE"/>
+				<xsd:element ref="sibs:IPM-USER-GROUP"/>
+				<xsd:element ref="sibs:IPM-USER-NUM"/>
+				<xsd:element ref="sibs:IPM-TERM-DEPT-CD-OF-POSTING"/>
+				<xsd:element ref="sibs:IPM-USER-LVL"/>
+				<xsd:element ref="sibs:IPM-TERM-ID"/>
+				<xsd:element ref="sibs:IPM-TERM-FI"/>
+				<xsd:element ref="sibs:IPM-TERM-FI-NO"/>
+				<xsd:element ref="sibs:IPM-TERM-RSC"/>
+				<xsd:element ref="sibs:IPM-TERM-BR"/>
+				<xsd:element ref="sibs:IPM-TERM-PFIT-CTRE-GRP"/>
+				<xsd:element ref="sibs:IPM-TERM-PFIT-CTRE"/>
+				<xsd:element ref="sibs:IPM-TERM-BUS-SECT"/>
+				<xsd:element ref="sibs:IPM-TERM-ACCT-OFFR"/>
+				<xsd:element ref="sibs:IPM-TERM-DEPT"/>
+				<xsd:element ref="sibs:IPM-TERM-COY-CD"/>
+				<xsd:element ref="sibs:IPM-BA-USER-ID"/>
+				<xsd:element ref="sibs:IPM-TERM-BUS-SEGMENT"/>
+				<xsd:element ref="sibs:IPM-FILLER"/>
+				<xsd:element ref="sibs:IPM-SV-SUCC-MSG"/>
+				<xsd:element ref="sibs:IPM-RECORD-TYPE"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="IPMData" type="xsd:string"/>
+	<xsd:element name="anyElement">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:any namespace="#any" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+			<xsd:anyAttribute namespace="##any" processContents="lax"/>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

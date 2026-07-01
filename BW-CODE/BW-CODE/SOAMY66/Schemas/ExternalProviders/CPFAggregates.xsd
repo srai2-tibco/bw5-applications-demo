@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:CPF-aggregates="http://schemas.ocbc.com/soa/emf/CPF/aggregates"
+	 xmlns:CPF-elements="http://schemas.ocbc.com/soa/emf/CPF/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/CPF/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These complex/simple aggregate comprises of content belonging to CPF Elements related messages sets, should not be used for any mapping or content use. Unless approved by SCC team</documentation>
+	</annotation>
+	<import namespace="http://schemas.ocbc.com/soa/emf/CPF/elements" schemaLocation="../ExternalProviders/CPFElements.xsd"/>
+
+	<!-- New schema Added By: Gopalsamy Venkatesh Babu (26 Oct 2007) for Secure Lending Project -->
+	<element name="PaymentDueDetail">
+		<complexType>
+			<sequence>
+				<element ref="CPF-elements:CPF1stPymtDueDate" minOccurs="0"/>
+				<element ref="CPF-elements:CPFNextPymtDueDate" minOccurs="0"/>
+				<element ref="CPF-elements:CPFNextPymtDueDays" minOccurs="0"/>
+				<element ref="CPF-elements:CPFNextSchDueDate" minOccurs="0"/>
+				<element ref="CPF-elements:CPFApportionAmt" minOccurs="0"/>
+
+				<!-- Added by Omair for ECPS 4th Apirl 2010 -->
+				<element ref="CPF-elements:CPFLastMaintananceDate" minOccurs="0"/>
+				<element ref="CPF-elements:CPFLastPaymentDate" minOccurs="0"/>
+				<element ref="CPF-elements:CPFMTDPayment" minOccurs="0"/>
+				<element ref="CPF-elements:CPFYTDPayment" minOccurs="0"/>
+				<element ref="CPF-elements:CPFLTDPayment" minOccurs="0"/>
+				<element ref="CPF-elements:CPFYTDPaidByCustomer" minOccurs="0"/>
+				<element ref="CPF-elements:CPFLTDPaidByCustomer" minOccurs="0"/>
+				<element ref="CPF-elements:CPFMTDPaidByCustomer" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CPFPayment">
+		<complexType>
+			<sequence>
+				<element ref="CPF-elements:CPFPaymentFrequency" minOccurs="0"/>
+				<element ref="CPF-elements:CPFPaymentFreqCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CPFAmountApprovalDetail">
+		<complexType>
+			<sequence>
+				<element ref="CPF-elements:CPFTotalApprovedAmt" minOccurs="0"/>
+				<element ref="CPF-elements:CPFMthlyExpectedAmt" minOccurs="0"/>
+				<element ref="CPF-elements:MthlyCPFMaximumAmt" minOccurs="0"/>
+				<element ref="CPF-elements:CPFInitialLumpSum" minOccurs="0"/>
+				<element ref="CPF-elements:CPFLegalFees" minOccurs="0"/>
+				<element ref="CPF-elements:CPFInterest" minOccurs="0"/>
+				<element ref="CPF-elements:CPFInterestAsATDate6" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CPFUtilization">
+		<complexType>
+			<sequence>
+				<element ref="CPF-elements:CPFUtilisation" minOccurs="0"/>
+				<element ref="CPF-elements:CPFUtilAsAtDt6" minOccurs="0"/>
+				<element ref="CPF-elements:PrevCPFUtilAsAtDt6" minOccurs="0"/>
+				<element ref="CPF-elements:CPFUtilAfterAsAtDt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CPFFiller">
+		<complexType>
+			<sequence>
+				<element ref="CPF-elements:FillerForInd" minOccurs="0"/>
+				<element ref="CPF-elements:FillerForDate6" minOccurs="0"/>
+				<element ref="CPF-elements:FillerForAmount" minOccurs="0"/>
+				<element ref="CPF-elements:FillerForRate" minOccurs="0"/>
+				<element ref="CPF-elements:FillerForCode" minOccurs="0"/>
+				<element ref="CPF-elements:FillerForTextS" minOccurs="0"/>
+				<element ref="CPF-elements:FillerForTextM" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

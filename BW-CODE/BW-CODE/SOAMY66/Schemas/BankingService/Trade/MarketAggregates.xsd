@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:market-aggregates="http://schemas.ocbc.com/soa/emf/market/aggregates"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:market-elements="http://schemas.ocbc.com/soa/emf/market/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/market/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>This complex/simple aggregate is used in messages related to Maket based message set. It is generally used in the request/response messages</documentation>
+	</annotation>
+	<import namespace="http://schemas.ocbc.com/soa/emf/market/elements " schemaLocation="MarketElements.xsd"/>
+
+	<!-- Added By: Foong Fook Won (09 Nov 2009) For Bloomberg -->
+	<element name="submitGetDataRequest" type="market-aggregates:SubmitGetDataRequest"/>
+	<element name="submitGetDataResponse" type="market-aggregates:SubmitGetDataResponse"/>
+	<element name="retrieveGetDataRequest" type="market-aggregates:RetrieveGetDataRequest"/>
+	<element name="retrieveGetDataResponse" type="market-aggregates:RetrieveGetDataResponse"/>
+	<complexType name="SubmitGetDataRequest">
+		<sequence>
+			<element name="headers" type="market-aggregates:GetDataHeaders"/>
+			<element name="fields" type="market-aggregates:Fields"/>
+			<element name="instruments" type="market-aggregates:Instruments"/>
+		</sequence>
+	</complexType>
+	<complexType name="SubmitGetDataResponse">
+		<complexContent>
+			<extension base="market-aggregates:PerSecurityResponse">
+				<sequence>
+					<element ref="market-elements:responseId"/>
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+	<complexType name="RetrieveGetDataRequest">
+		<sequence>
+			<element ref="market-elements:responseId"/>
+			<element ref="market-elements:responseDate" minOccurs="0"/>
+		</sequence>
+	</complexType>
+	<complexType name="RetrieveGetDataResponse">
+		<complexContent>
+			<extension base="market-aggregates:PerSecurityResponse">
+				<sequence>
+					<element ref="market-elements:responseId"/>
+					<element name="headers" type="market-aggregates:GetDataHeaders" minOccurs="0"/>
+					<element name="fields" type="market-aggregates:Fields" minOccurs="0"/>
+					<element ref="market-elements:timestarted" minOccurs="0"/>
+					<element name="instrumentDatas" type="market-aggregates:InstrumentDatas" minOccurs="0"/>
+					<element ref="market-elements:timefinished" minOccurs="0"/>
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+	<complexType name="GetDataHeaders">
+		<all>
+			<element ref="market-elements:closingvalues" minOccurs="0"/>
+			<element ref="market-elements:dateformat" minOccurs="0"/>
+			<element ref="market-elements:derived" minOccurs="0"/>
+			<element ref="market-elements:diffflag" minOccurs="0"/>
+			<element ref="market-elements:hist_crncy" minOccurs="0"/>
+			<element ref="market-elements:historical" minOccurs="0"/>
+			<element ref="market-elements:programflag" minOccurs="0"/>
+			<element ref="market-elements:rundate" minOccurs="0"/>
+			<element ref="market-elements:secid" minOccurs="0"/>
+			<element ref="market-elements:secmaster" minOccurs="0"/>
+			<element ref="market-elements:sn" minOccurs="0"/>
+			<element ref="market-elements:specialchar" minOccurs="0"/>
+			<element ref="market-elements:time" minOccurs="0"/>
+			<element ref="market-elements:login" minOccurs="0"/>
+			<element ref="market-elements:usernumber" minOccurs="0"/>
+			<element ref="market-elements:version" minOccurs="0"/>
+			<element ref="market-elements:ws" minOccurs="0"/>
+			<element ref="market-elements:yellowkey" minOccurs="0"/>
+			<element ref="market-elements:quotecomposite" minOccurs="0"/>
+			<element ref="market-elements:exclusive_pricing_src" minOccurs="0"/>
+			<element ref="market-elements:estimates" minOccurs="0"/>
+		</all>
+	</complexType>
+
+	<!-- Fields -->
+	<complexType name="Fields">
+		<sequence>
+			<element ref="market-elements:field" maxOccurs="unbounded"/>
+		</sequence>
+	</complexType>
+
+	<!-- Instruments -->
+	<complexType name="Instruments">
+		<sequence>
+			<element name="instrument" type="market-aggregates:Instrument" minOccurs="0" maxOccurs="unbounded"/>
+			<element name="macro" type="market-aggregates:Macro" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+	</complexType>
+	<complexType name="Instrument">
+		<sequence>
+			<element ref="market-elements:id"/>
+			<element ref="market-elements:yellowkey" minOccurs="0"/>
+			<element name="type" type="market-elements:InstrumentType" minOccurs="0"/>
+			<element name="overrides" type="market-aggregates:Overrides" minOccurs="0"/>
+		</sequence>
+	</complexType>
+	<complexType name="Overrides">
+		<sequence>
+			<element name="override" type="market-aggregates:Override" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+	</complexType>
+	<complexType name="Override">
+		<sequence>
+			<element ref="market-elements:field"/>
+			<element ref="market-elements:value"/>
+		</sequence>
+	</complexType>
+	<complexType name="Macro">
+		<sequence>
+			<element name="primaryQualifier" type="market-aggregates:PrimaryQualifier"/>
+			<element name="secondaryQualifier" type="market-aggregates:SecondaryQualifier" minOccurs="0" maxOccurs="7"/>
+		</sequence>
+	</complexType>
+	<complexType name="PrimaryQualifier">
+		<sequence>
+			<element name="primaryQualifierType" type="market-elements:MacroType"/>
+			<element ref="market-elements:primaryQualifierValue"/>
+		</sequence>
+	</complexType>
+	<complexType name="SecondaryQualifier">
+		<sequence>
+			<element name="secondaryQualifierType" type="market-elements:SecondaryQualifierType"/>
+			<element name="secondaryQualifierOperator" type="market-elements:SecondaryQualifierOperator"/>
+			<element ref="market-elements:secondaryQualifierValue"/>
+		</sequence>
+	</complexType>
+
+	<!-- InstrumentDatas -->
+	<complexType name="InstrumentDatas">
+		<sequence>
+			<element name="instrumentData" type="market-aggregates:InstrumentData" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+	</complexType>
+	<complexType name="InstrumentData">
+		<annotation>
+			<documentation>
+				The data for an instrument
+			</documentation>
+		</annotation>
+		<sequence>
+			<element name="code" type="xsd:string"/>
+			<element name="instrument" type="market-aggregates:Instrument" minOccurs="0"/>
+			<element name="macro" type="market-aggregates:Macro" minOccurs="0"/>
+			<element name="data" type="market-aggregates:Data" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+	</complexType>
+	<complexType name="Data">
+		<sequence>
+			<element name="bulkarray" type="market-aggregates:BulkArray" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+		<attribute name="value" type="xsd:string"/>
+		<attribute name="isArray" type="xsd:boolean"/>
+		<attribute name="rows" type="xsd:int"/>
+	</complexType>
+	<complexType name="BulkArray">
+		<sequence>
+			<element name="data" type="market-aggregates:BulkArrayEntry" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+		<attribute name="columns" type="xsd:int"/>
+	</complexType>
+	<complexType name="BulkArrayEntry">
+		<attribute name="value" type="xsd:string"/>
+		<attribute name="type" type="market-elements:FieldType"/>
+	</complexType>
+	<complexType name="PerSecurityResponse">
+		<sequence>
+			<element name="statusCode" type="market-aggregates:ResponseStatus"/>
+			<element ref="market-elements:requestId"/>
+		</sequence>
+	</complexType>
+	<complexType name="ResponseStatus">
+		<sequence>
+			<element name="code" type="xsd:int"/>
+			<element ref="market-elements:description"/>
+		</sequence>
+	</complexType>
+</schema>

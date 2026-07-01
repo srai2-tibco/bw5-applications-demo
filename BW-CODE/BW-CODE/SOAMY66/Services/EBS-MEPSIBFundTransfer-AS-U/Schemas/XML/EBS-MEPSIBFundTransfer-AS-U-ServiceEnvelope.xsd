@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-header="http://schemas.ocbc.com/soa/emf/common/header"
+	 xmlns:emf-body="http://schemas.ocbc.com/soa/emf/common/body"
+	 xmlns:emf-envelope="http://schemas.ocbc.com/soa/emf/common/envelope/"
+	 xmlns:EBS-MEPSIBFundTransfer-AS-U="http://schemas.ocbc.com/soa/emf/service/EBS-MEPSIBFundTransfer-AS-U"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/common/envelope/"
+	 elementFormDefault="unqualified"
+	 attributeFormDefault="unqualified">
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/header" schemaLocation="../../../../Schemas/Internal/CommonHeader.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="../../../../Schemas/Internal/CommonBody.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-MEPSIBFundTransfer-AS-U" schemaLocation="EBS-MEPSIBFundTransfer-AS-U.xsd"/>
+	<attributeGroup name="encodingStyle">
+		<attribute ref="emf-envelope:encodingStyle"/>
+	</attributeGroup>
+
+	<!-- Envelope, header and body -->
+	<element name="ServiceEnvelope" type="emf-envelope:ServiceEnvelope"/>
+	<complexType name="ServiceEnvelope">
+		<sequence>
+			<element ref="emf-envelope:ServiceHeader" minOccurs="0"/>
+			<element ref="emf-envelope:ServiceBody"/>
+			<any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+		<anyAttribute namespace="##other" processContents="lax"/>
+	</complexType>
+	<element name="ServiceHeader" type="emf-envelope:ServiceHeader"/>
+	<complexType name="ServiceHeader">
+		<sequence>
+			<element ref="emf-header:CommonDetail"/>
+			<choice>
+				<element ref="emf-header:ClientDetail"/>
+				<element ref="emf-header:ProviderDetail"/>
+			</choice>
+			<element ref="emf-header:SecurityDetail" minOccurs="0"/>
+		</sequence>
+	</complexType>
+	<element name="ServiceBody" type="emf-envelope:ServiceBody"/>
+	<complexType name="ServiceBody">
+		<choice>
+			<element ref="EBS-MEPSIBFundTransfer-AS-U:RqDetail"/>
+			<element ref="EBS-MEPSIBFundTransfer-AS-U:RsDetail"/>
+			<element ref="emf-body:Error"/>
+		</choice>
+		<anyAttribute namespace="##any" processContents="lax"/>
+	</complexType>
+	<element name="CommonDetail" type="emf-envelope:CommonDetail"/>
+	<complexType name="CommonDetail">
+		<sequence>
+			<any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+		<anyAttribute namespace="##any" processContents="lax"/>
+	</complexType>
+
+	<!-- Global Attributes.  The following attributes are intended to be usable via qualified attribute names on any complex type referencing them.  -->
+	<attribute name="mustUnderstand">
+		<simpleType>
+			<restriction base="xs:boolean">
+				<pattern value="0|1"/>
+			</restriction>
+		</simpleType>
+	</attribute>
+	<attribute name="actor" type="xs:anyURI"/>
+	<simpleType name="encodingStyle">
+		<annotation>
+			<documentation>'encodingStyle' indicates any canonicalization conventions followed in the contents of the containing element.  For example, the value 'http://schemas.xmlsoap.org/soap/encoding/' indicates the pattern described in SOAP specification</documentation>
+		</annotation>
+		<list itemType="xs:anyURI"/>
+	</simpleType>
+	<attribute name="encodingStyle" type="emf-envelope:encodingStyle"/>
+</schema>

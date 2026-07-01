@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:creditcard-elements="http://schemas.ocbc.com/soa/emf/creditcard/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/creditcard/elements"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These elements comprises of content belonging to CreditCard aggregates. </documentation>
+	</annotation>
+
+	<!-- End of Requested Elements By: SIBS-1 Project Team(HCL) 28th April  2011-->
+	<element name="AmountDue" type="xsd:decimal"/>
+	<element name="Amount" type="xsd:decimal"/>
+	<element name="MinimumPayment" type="xsd:decimal"/>
+	<element name="CreditLimit" type="xsd:decimal"/>
+	<element name="AvailableCredit" type="xsd:decimal"/>
+	<element name="TransactionAmount" type="xsd:decimal"/>
+	<element name="AccountType" type="xsd:string"/>
+	<element name="DebtorReference" type="xsd:string"/>
+	<element name="ActionCode" type="xsd:string"/>
+	<element name="CustomerIdentificationNumber" type="xsd:string"/>
+	<element name="FrontEndTraceNumber" type="xsd:integer"/>
+	<element name="OptInOrOutForHardcopyFlag" type="xsd:string"/>
+	<element name="TransactionStatus" type="xsd:string"/>
+	<element name="NightModeFlag" type="xsd:string"/>
+	<element name="DueDate" type="xsd:date"/>
+	<element name="Status" type="xsd:string"/>
+	<element name="ServerMessage" type="xsd:string"/>
+	<element name="AvailableBonusPoint" type="xsd:integer"/>
+	<element name="AvailableBonusPointSign" type="xsd:integer"/>
+	<element name="ExpiryDate" type="xsd:date"/>
+	<element name="ExcessExpiryDate" type="xsd:date"/>
+	<element name="TransactionDate" type="xsd:date"/>
+	<element name="TransactionTime" type="xsd:time"/>
+	<element name="CreditCardAccountId" type="xsd:string"/>
+	<element name="AvailableBalance" type="xsd:decimal"/>
+	<element name="ProductCode" type="xsd:string"/>
+	<element name="SearchKey" type="xsd:string"/>
+	<element name="CreditCardType" type="xsd:string"/>
+	<element name="ForeignCurrencyAmount" type="xsd:decimal"/>
+	<element name="CurrencyCode" type="xsd:string"/>
+	<element name="PostingDate" type="xsd:date"/>
+	<element name="CreditCardCompany" type="xsd:string"/>
+	<element name="CreditCardNumber" type="xsd:string"/>
+	<element name="CreditCardJoinedYear" type="xsd:integer"/>
+	<element name="CreditCardAccountNumber" type="xsd:string"/>
+	<element name="NoOfCreditCardAccounts" type="xsd:integer"/>
+	<element name="ProductType" type="xsd:string"/>
+	<element name="TransactionDescription" type="xsd:string"/>
+	<element name="CreditCardIndicator" type="xsd:string"/>
+	<element name="CreditCardIssueNumber" type="xsd:string"/>
+	<element name="AccountName" type="xsd:string"/>
+	<element name="CreditCardIssuerCode" type="xsd:integer"/>
+	<element name="AvailableExcessPoint" type="xsd:integer"/>
+
+	<!-- Following elements created by Ramesh J while SICS_Make_CreditCardPointRedemp service	design -->
+	<element name="PromotionalCode" type="xsd:string"/>
+	<element name="QuantityClaimed" type="xsd:integer"/>
+	<element name="BonusToUse" type="xsd:integer"/>
+	<element name="CurrentDeductBonus" type="xsd:integer"/>
+	<element name="ExcessDeductBonus" type="xsd:integer"/>
+	<element name="BonusUsed" type="xsd:integer"/>
+	<element name="ExtendedBonusUsed" type="xsd:integer"/>
+	<element name="ExtendedBonusAvailable" type="xsd:integer"/>
+	<element name="RedeemDate" type="xsd:date"/>
+	<element name="PasswordOverride" type="xsd:string"/>
+	<element name="PointsUsed" type="xsd:integer"/>
+	<element name="PaymentAmount" type="xsd:decimal"/>
+	<element name="AvailableEarnedPoint" type="xsd:integer"/>
+	<element name="EmbossedName" type="xsd:string"/>
+	<element name="PlanTypeCode" type="xsd:string"/>
+	<element name="PlanTypeDescription" type="xsd:string"/>
+	<element name="ApplicantName" type="xsd:string"/>
+	<element name="ApplicationDate" type="xsd:date"/>
+
+	<!-- Added By: Shirley Chin (14Jun2007) For PSMY PhaseII-->
+	<element name="CardAppliedDate" type="xsd:date"/>
+	<element name="CardTypeCode" type="xsd:string"/>
+	<element name="CardTypeDesc" type="xsd:string"/>
+	<element name="ApplicationTypeCode" type="xsd:string"/>
+	<element name="ApplicationTypeDesc" type="xsd:string"/>
+	<element name="ApplicationStatusCode" type="xsd:string"/>
+	<element name="ApplicationStatusDesc" type="xsd:string"/>
+	<element name="ProductDesc" type="xsd:string"/>
+	<element name="ProductAvailableIndicator" type="xsd:string"/>
+	<element name="PointRequired" type="xsd:integer"/>
+	<element name="PaymentAmtRequired" type="xsd:decimal"/>
+	<element name="PointRangeMin" type="xsd:integer"/>
+	<element name="PointRangeMax" type="xsd:integer"/>
+
+	<!-- Added for Redeem points detail service (27Jun2007) For PSMY PhaseII-->
+	<element name="PointsBalance" type="xsd:integer"/>
+
+	<!-- Requested By: Ramesh (04July2007) For MINT Migration Grp-II project-->
+	<element name="StatementDate" type="xsd:date"/>
+	<element name="LastStatementBalance" type="xsd:decimal"/>
+
+	<!-- Requested By: Ramesh (05July2007) For MINT Migration Grp-I project-->
+	<element name="DayOfDate" type="xsd:integer"/>
+	<element name="MonthOfDate" type="xsd:integer"/>
+	<element name="YearOfDate" type="xsd:integer"/>
+
+	<!-- Requested By: Tay Kok Ang (23July2007) For EzLink Project-->
+	<element name="ezLinkCardNumber" type="xsd:string"/>
+	<element name="MerchantReferenceNo" type="xsd:string"/>
+
+	<!-- Requested By: Suresh Baburao Labde (08Oct2007) For SecuredLending -->
+	<element name="CardProgram" type="xsd:string"/>
+	<element name="CardProgramDec" type="xsd:string"/>
+	<element name="CardCollectionMethod" type="xsd:string"/>
+	<element name="CardCollectionDate" type="xsd:date"/>
+	<element name="ServiceProgram" type="xsd:string"/>
+	<element name="ProcessingGroup" type="xsd:string"/>
+	<element name="AccAgreementStatus" type="xsd:string"/>
+	<element name="AccAgreementStatusDec" type="xsd:string"/>
+	<element name="AccAgreementId" type="xsd:string"/>
+	<element name="BlockCode" type="xsd:string"/>
+	<element name="MonitorCode" type="xsd:string"/>
+	<element name="AuthorisedBalance" type="xsd:decimal"/>
+	<element name="UncollectedAmount" type="xsd:decimal"/>
+	<element name="DisputedBalance" type="xsd:decimal"/>
+
+	<!-- Requested By: Suresh Baburao Labde (13Nov2007) For SecuredLending -->
+	<element name="OverLimitAmount" type="xsd:decimal"/>
+
+	<!-- Requested By: Salahuddin (13Nov2007) For SecuredLending -->
+	<element name="CardStopStatus" type="xsd:string"/>
+	<element name="CardStopDesc" type="xsd:string"/>
+
+	<!-- Requested By: Foong Fook Won (29 Mar 2010) For Telesales-->
+	<element name="AuthorizationCode" type="xsd:string"/>
+	<element name="SupplementaryName" type="xsd:string"/>
+	<element name="CombineLimit" type="xsd:integer"/>
+	<element name="FinancialCharges" type="xsd:decimal"/>
+	<element name="MonthlyInstallment" type="xsd:decimal"/>
+
+	<!-- Requested By: Omair Suleman (16 April 2010) For MAS Card-->
+	<element name="NextCardDetail" type="xsd:string"/>
+	<element name="CardIndicator" type="xsd:string"/>
+
+	<!-- Requested By: Foong Fook Won (12 Oct 2010) For Cards STP-->
+	<element name="CustomerNo" type="xsd:integer"/>
+	<element name="MemberSince" type="xsd:integer"/>
+	<element name="Sex" type="xsd:integer"/>
+	<element name="Dependants" type="xsd:integer"/>
+	<element name="OtherCreditCards" type="xsd:string"/>
+	<element name="MaidenName" type="xsd:string"/>
+	<element name="TypeOfEmployment" type="xsd:string"/>
+	<element name="EmployedSince" type="xsd:integer"/>
+	<element name="ResidenceIndicator" type="xsd:string"/>
+	<element name="IncomeCode" type="xsd:string"/>
+	<element name="ExtensionNo" type="xsd:integer"/>
+	<element name="AgreementStatusCode" type="xsd:integer"/>
+	<element name="CardStopCode" type="xsd:integer"/>
+
+	<!-- Requested By: Foong Fook Won (03 Nov 2010) For Cards STP-->
+	<element name="LineofCredit" type="xsd:double"/>
+	<element name="Decision" type="xsd:string"/>
+	<element name="Result" type="xsd:string"/>
+	<element name="TransactionDateTime" type="xsd:dateTime"/>
+
+	<!-- Start of Requested Elements By: SIBS-1 Project Team(HCL) 18th March 2011 -->
+	<element name="CreditCardNo" type="xsd:integer"/>
+	<element name="BalCarriedFwd" type="xsd:decimal"/>
+	<element name="DueDay" type="xsd:integer"/>
+	<element name="StatementLimit" type="xsd:integer"/>
+	<element name="LegalStatus" type="xsd:string"/>
+	<element name="LegalStatus1" type="xsd:string"/>
+	<element name="EffectiveInterestRate" type="xsd:decimal"/>
+	<element name="GuarantorPresent" type="xsd:string"/>
+	<element name="ApplicationOrigin" type="xsd:string"/>
+	<element name="MicroFicheReference" type="xsd:string"/>
+	<element name="BasicLinkType" type="xsd:string"/>
+	<element name="PrepaymentValidMonth" type="xsd:string"/>
+	<element name="LimitCheckFlag" type="xsd:string"/>
+	<element name="BalanceTransferFlag" type="xsd:integer"/>
+	<element name="BasicOrSuppHolder" type="xsd:string"/>
+
+	<!-- End of Requested Elements By: SIBS-1 Project Team(HCL) 18th March 2011 -->
+	<!-- Start of Requested Elements By: SIBS-1 Project Team(HCL) 28th April  2011-->
+	<element name="SuppressCard" type="xsd:string"/>
+	<element name="AffectSub" type="xsd:string"/>
+	<element name="StatementLimitApproved" type="xsd:integer"/>
+	<element name="OpenMerch" type="xsd:integer"/>
+	<element name="SourceCurrencyAmt" type="xsd:string"/>
+	<element name="StopFromDate" type="xsd:integer"/>
+	<element name="GrossMonthlyIncome" type="xsd:decimal"/>
+	<element name="Rejection" type="xsd:string"/>
+	<element name="Position" type="xsd:string"/>
+	<element name="CIFNumber" type="xsd:string"/>
+	<element name="MappingKey" type="xsd:string"/>
+	<element name="ImportantNotesIndicator" type="xsd:string"/>
+	<element name="AnnualIncome" type="xsd:string"/>
+	<element name="BatchNumber" type="xsd:integer"/>
+	<element name="BatchSequenceNumber" type="xsd:integer"/>
+	<element name="CardNumber" type="xsd:integer"/>
+	<element name="PlanID" type="xsd:string"/>
+	<element name="InstallmentAmount" type="xsd:decimal"/>
+	<element name="SubsequentInstallmentAmt" type="xsd:decimal"/>
+	<element name="OneTimeHandlingFee" type="xsd:decimal"/>
+	<element name="InterestFee" type="xsd:decimal"/>
+	<element name="OneTimeInterestFee" type="xsd:decimal"/>
+	<element name="CardName" type="xsd:string"/>
+	<element name="CardValidThrough" type="xsd:gYearMonth"/>
+	<element name="BillingAddressIndicator" type="xsd:string"/>
+	<element name="TransferType" type="xsd:string"/>
+	<element name="PostCode" type="xsd:string"/>
+	<element name="ProductID" type="xsd:string"/>
+</schema>

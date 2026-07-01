@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:DPElements="http://schemas.ocbc.com/soa/emf/DP/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/DP/elements"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These elements comprises of content belonging to DP Elements, should be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+	<xs:element name="Name" type="xs:string"/>
+	<xs:element name="TelephoneNumber" type="xs:string"/>
+	<xs:element name="TargetIDNo" type="xs:string"/>
+	<xs:element name="ProductCode">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="ROCS"/>
+				<xs:enumeration value="EINS"/>
+				<xs:enumeration value="PLIT"/>
+				<xs:enumeration value="CLIT"/>
+				<xs:enumeration value="ILIT"/>
+				<xs:enumeration value="EIS"/>
+				<xs:enumeration value=""/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TargetSelfEmployed" type="xs:string"/>
+	<xs:element name="Contractor" type="xs:string"/>
+	<xs:element name="FileReference" type="xs:string"/>
+	<xs:element name="RequestCriteria">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:DateOfRequest"/>
+					<xs:attribute ref="DPElements:Name"/>
+					<xs:attribute ref="DPElements:ID"/>
+					<xs:attribute ref="DPElements:FileReferenceNo"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Error">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:Description"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:attribute name="DateOfRequest" type="xs:string"/>
+	<xs:attribute name="Name" type="xs:string"/>
+	<xs:attribute name="ID" type="xs:string"/>
+	<xs:attribute name="FileReferenceNo" type="xs:string"/>
+	<xs:attribute name="Description" type="xs:string"/>
+	<xs:element name="ReportType" type="xs:string"/>
+	<xs:element name="DateOfRegistration" type="xs:string"/>
+	<xs:element name="CountryOfIncorporation" type="xs:string"/>
+	<xs:element name="BlockNumber" type="xs:string"/>
+	<xs:element name="LevelUnit" type="xs:string"/>
+	<xs:element name="Building" type="xs:string"/>
+	<xs:element name="PostalCode" type="xs:string"/>
+	<xs:element name="AddrChangeDate" type="xs:string"/>
+	<xs:element name="Status" type="xs:string"/>
+	<xs:element name="StatusDate" type="xs:string"/>
+	<xs:element name="FormerRegNo">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:Name"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AnnualGeneralMeetingDate" type="xs:string"/>
+	<xs:element name="AccountDate" type="xs:string"/>
+	<xs:element name="Compliance">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:AnnualDeclarationDate"/>
+					<xs:attribute ref="DPElements:AnnualGeneralMeetingDate"/>
+					<xs:attribute ref="DPElements:AnnualReturnDate"/>
+					<xs:attribute ref="DPElements:AccountDate"/>
+					<xs:attribute ref="DPElements:Audited"/>
+					<xs:attribute ref="DPElements:Qualified"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Category" type="xs:string"/>
+	<xs:element name="Amount" type="xs:decimal"/>
+	<xs:element name="Currency" type="xs:string"/>
+	<xs:element name="ChargeNo" type="xs:string"/>
+	<xs:element name="ChargeRegDate" type="xs:string"/>
+	<xs:element name="SatisfactionType" type="xs:string"/>
+	<xs:element name="ChargeeName" type="xs:string"/>
+	<xs:element name="AmountSecured" type="xs:string"/>
+	<xs:element name="SerialNo" type="xs:string"/>
+	<xs:element name="IDNo">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:Category"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AddressSource" type="xs:string"/>
+	<xs:element name="DateOfAppointment" type="xs:string"/>
+	<xs:element name="DateOfCessation" type="xs:string"/>
+	<xs:element name="AlternateDirectorID" type="xs:string"/>
+	<xs:element name="StartDate" type="xs:string"/>
+	<xs:element name="EndDate" type="xs:string"/>
+	<xs:element name="SharesAlloted" type="xs:integer"/>
+	<xs:element name="Liquidator">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:FirmName"/>
+					<xs:attribute ref="DPElements:FirmNo"/>
+					<xs:attribute ref="DPElements:FirmType"/>
+					<xs:attribute ref="DPElements:Name"/>
+					<xs:attribute ref="DPElements:IDNo"/>
+					<xs:attribute ref="DPElements:BlockNumber"/>
+					<xs:attribute ref="DPElements:LevelUnit"/>
+					<xs:attribute ref="DPElements:Building"/>
+					<xs:attribute ref="DPElements:PostalCode"/>
+					<xs:attribute ref="DPElements:DateOfAppointment"/>
+					<xs:attribute ref="DPElements:Position"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Activity">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:ChangeDate"/>
+					<xs:attribute ref="DPElements:SSIC"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Address">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:ChangeDate"/>
+					<xs:attribute ref="DPElements:BlockNumber"/>
+					<xs:attribute ref="DPElements:LevelUnit"/>
+					<xs:attribute ref="DPElements:Building"/>
+					<xs:attribute ref="DPElements:PostalCode"/>
+					<xs:attribute ref="DPElements:Address1"/>
+					<xs:attribute ref="DPElements:Address2"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Capital">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:ChangeDate"/>
+					<xs:attribute ref="DPElements:Type"/>
+					<xs:attribute ref="DPElements:Change"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Shareholder">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:IDNo"/>
+					<xs:attribute ref="DPElements:Name"/>
+					<xs:attribute ref="DPElements:ChangeDate"/>
+					<xs:attribute ref="DPElements:Change"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ReportDate" type="xs:string"/>
+	<xs:element name="KeyFinancialInfo">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:FinancialYear"/>
+					<xs:attribute ref="DPElements:SalesTurnover"/>
+					<xs:attribute ref="DPElements:Qualified"/>
+					<xs:attribute ref="DPElements:Audited"/>
+					<xs:attribute ref="DPElements:NoOfEmployees"/>
+					<xs:attribute ref="DPElements:CommercialPropertiesOwned"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AmountInfo">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:No"/>
+					<xs:attribute ref="DPElements:Amount"/>
+					<xs:attribute ref="DPElements:Currency"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PartyDetails">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:PartyType"/>
+					<xs:attribute ref="DPElements:Name"/>
+					<xs:attribute ref="DPElements:ID"/>
+					<xs:attribute ref="DPElements:Firm"/>
+					<xs:attribute ref="DPElements:Address"/>
+					<xs:attribute name="Solicitor" type="xs:string"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Info">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:LastUpdate"/>
+					<xs:attribute ref="DPElements:Company"/>
+					<xs:attribute ref="DPElements:ShareHoldings"/>
+					<xs:attribute ref="DPElements:CompanyType"/>
+					<xs:attribute ref="DPElements:Status"/>
+					<xs:attribute ref="DPElements:SerialNo"/>
+					<xs:attribute ref="DPElements:Award"/>
+					<xs:attribute ref="DPElements:Ranking"/>
+					<xs:attribute ref="DPElements:Year"/>
+					<xs:attribute ref="DPElements:Total"/>
+					<xs:attribute ref="DPElements:Jan"/>
+					<xs:attribute ref="DPElements:Feb"/>
+					<xs:attribute ref="DPElements:Mar"/>
+					<xs:attribute ref="DPElements:April"/>
+					<xs:attribute ref="DPElements:May"/>
+					<xs:attribute ref="DPElements:Jun"/>
+					<xs:attribute ref="DPElements:Jul"/>
+					<xs:attribute ref="DPElements:Aug"/>
+					<xs:attribute ref="DPElements:Sep"/>
+					<xs:attribute ref="DPElements:Oct"/>
+					<xs:attribute ref="DPElements:Nov"/>
+					<xs:attribute ref="DPElements:Dec"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:attribute name="SSIC" type="xs:string"/>
+	<xs:attribute name="Alt" type="xs:string"/>
+	<xs:element name="Auditor">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:FirmName"/>
+					<xs:attribute ref="DPElements:FirmNo"/>
+					<xs:attribute ref="DPElements:Name"/>
+					<xs:attribute ref="DPElements:IDNo"/>
+					<xs:attribute ref="DPElements:BlockNumber"/>
+					<xs:attribute ref="DPElements:LevelUnit"/>
+					<xs:attribute ref="DPElements:Building"/>
+					<xs:attribute ref="DPElements:PostalCode"/>
+					<xs:attribute ref="DPElements:DateOfAppointment"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:attribute name="CompanyCategory">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="LC"/>
+				<xs:enumeration value="FC"/>
+				<xs:enumeration value="BI"/>
+				<xs:enumeration value="LL"/>
+				<xs:enumeration value=""/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="OrderNumber" type="xs:integer"/>
+	<xs:attribute name="ProductCode">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="EINS"/>
+				<xs:enumeration value="ROCS"/>
+				<xs:enumeration value="PLIT"/>
+				<xs:enumeration value="ILIT"/>
+				<xs:enumeration value="CLIT"/>
+				<xs:enumeration value="EIS"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="Status" type="xs:string"/>
+	<xs:attribute name="Position" type="xs:string"/>
+	<xs:attribute name="FirmType" type="xs:string"/>
+	<xs:attribute name="ResultCode" type="xs:string"/>
+	<xs:attribute name="FirmName" type="xs:string"/>
+	<xs:attribute name="FirmNo" type="xs:string"/>
+	<xs:attribute name="IDNo" type="xs:string"/>
+	<xs:attribute name="BlockNumber" type="xs:string"/>
+	<xs:attribute name="LevelUnit" type="xs:string"/>
+	<xs:attribute name="Building" type="xs:string"/>
+	<xs:attribute name="PostalCode" type="xs:string"/>
+	<xs:attribute name="EffectiveDate" type="xs:string"/>
+	<xs:attribute name="AnnualGeneralMeetingDate" type="xs:string"/>
+	<xs:attribute name="AnnualReturnDate" type="xs:string"/>
+	<xs:attribute name="AccountDate" type="xs:string"/>
+	<xs:attribute name="Audited" type="xs:string"/>
+	<xs:attribute name="Qualified" type="xs:string"/>
+	<xs:attribute name="Category" type="xs:string"/>
+	<xs:attribute name="Type" type="xs:string"/>
+	<xs:attribute name="DateOfAppointment" type="xs:string"/>
+	<xs:attribute name="ShareGrp" type="xs:string"/>
+	<xs:attribute name="ChangeDate" type="xs:string"/>
+	<xs:attribute name="Address1" type="xs:string"/>
+	<xs:attribute name="Address2" type="xs:string"/>
+	<xs:attribute name="Change" type="xs:string"/>
+	<xs:attribute name="FinancialYear" type="xs:string"/>
+	<xs:attribute name="SalesTurnover" type="xs:string"/>
+	<xs:attribute name="NoOfEmployees" type="xs:integer"/>
+	<xs:attribute name="CommercialPropertiesOwned" type="xs:string"/>
+	<xs:attribute name="Total" type="xs:integer"/>
+	<xs:attribute name="Court" type="xs:string"/>
+	<xs:attribute name="CaseNo" type="xs:string"/>
+	<xs:attribute name="Year" type="xs:integer"/>
+	<xs:attribute name="FillingDate" type="xs:string"/>
+	<xs:attribute name="CaseStatus" type="xs:string"/>
+	<xs:attribute name="Cause" type="xs:string"/>
+	<xs:attribute name="DocumentRemarks" type="xs:string"/>
+	<xs:attribute name="DocumentRemarksDate" type="xs:string"/>
+	<xs:attribute name="HearingResult" type="xs:string"/>
+	<xs:attribute name="HearingDate" type="xs:string"/>
+	<xs:attribute name="DPDbUpdatedDate" type="xs:string"/>
+	<xs:attribute name="Occurrence" type="xs:string"/>
+	<xs:attribute name="DateOfOccurrence" type="xs:string"/>
+	<xs:attribute name="No" type="xs:string"/>
+	<xs:attribute name="Amount" type="xs:string"/>
+	<xs:attribute name="Currency" type="xs:string"/>
+	<xs:attribute name="PartyType" type="xs:string"/>
+	<xs:attribute name="Firm" type="xs:string"/>
+	<xs:attribute name="LastUpdate" type="xs:string"/>
+	<xs:attribute name="Company" type="xs:string"/>
+	<xs:attribute name="ShareHoldings" type="xs:string"/>
+	<xs:attribute name="CompanyType" type="xs:string"/>
+	<xs:attribute name="SerialNo" type="xs:integer"/>
+	<xs:attribute name="Award" type="xs:string"/>
+	<xs:attribute name="Ranking" type="xs:string"/>
+	<xs:attribute name="Jan" type="xs:integer"/>
+	<xs:attribute name="Feb" type="xs:integer"/>
+	<xs:attribute name="Mar" type="xs:integer"/>
+	<xs:attribute name="April" type="xs:integer"/>
+	<xs:attribute name="May" type="xs:integer"/>
+	<xs:attribute name="Jun" type="xs:integer"/>
+	<xs:attribute name="Jul" type="xs:integer"/>
+	<xs:attribute name="Aug" type="xs:integer"/>
+	<xs:attribute name="Sep" type="xs:integer"/>
+	<xs:attribute name="Oct" type="xs:integer"/>
+	<xs:attribute name="Nov" type="xs:integer"/>
+	<xs:attribute name="Dec" type="xs:integer"/>
+	<xs:element name="RenewalDate" type="xs:string"/>
+	<xs:element name="ExpiryDate" type="xs:string"/>
+	<xs:element name="TypeOfCompany" type="xs:string"/>
+	<xs:element name="BranchNo" type="xs:string"/>
+	<xs:element name="EntryDate" type="xs:string"/>
+	<xs:element name="Amalgamate">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:ID"/>
+					<xs:attribute ref="DPElements:Name"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ReferenceNo" type="xs:string"/>
+	<xs:element name="ResultCode" type="xs:string"/>
+	<xs:element name="CompanyName" type="xs:string"/>
+	<xs:element name="FormerName">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:EffectiveDate"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RegistrationNo" type="xs:string"/>
+	<xs:element name="CompanyCategory">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="A"/>
+				<xs:enumeration value="T"/>
+				<xs:enumeration value="N"/>
+				<xs:enumeration value="O"/>
+				<xs:enumeration value=""/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="PrincipalActivity1" type="xs:string"/>
+	<xs:element name="PrincipalActivity2" type="xs:string"/>
+	<xs:element name="PaidUpOrderAmount" type="xs:string"/>
+	<xs:element name="DateOfROC" type="xs:date"/>
+	<xs:element name="TotalOfficers" type="xs:string"/>
+	<xs:element name="TotalShareholders" type="xs:string"/>
+	<xs:element name="OfficerID" type="xs:string"/>
+	<xs:element name="OfficerName" type="xs:string"/>
+	<xs:element name="Position1" type="xs:string"/>
+	<xs:element name="AppointmentDate1" type="xs:string"/>
+	<xs:element name="Position2" type="xs:string"/>
+	<xs:element name="AppointmentDate2" type="xs:string"/>
+	<xs:element name="ShareholderID" type="xs:string"/>
+	<xs:element name="ShareholderName" type="xs:string"/>
+	<xs:element name="Shareholdings" type="xs:string"/>
+	<xs:element name="NoOfSuits" type="xs:string"/>
+	<xs:element name="SuitNo" type="xs:string"/>
+	<xs:element name="Date" type="xs:string"/>
+	<xs:element name="Occurrence" type="xs:string"/>
+	<xs:element name="DateOfOccurrence" type="xs:string"/>
+	<xs:element name="Cause" type="xs:string"/>
+	<xs:element name="NoOfPlaintiffs" type="xs:string"/>
+	<xs:element name="Plaintiff" type="xs:string"/>
+	<xs:element name="Solicitor" type="xs:string"/>
+	<xs:element name="NoOfDefendants" type="xs:string"/>
+	<xs:element name="Defendant" type="xs:string"/>
+	<xs:element name="SatisfiedDate" type="xs:string"/>
+	<xs:element name="Nationality" type="xs:string"/>
+	<xs:element name="WithdrawalDate" type="xs:string"/>
+	<xs:element name="CommencementDate" type="xs:string"/>
+	<xs:element name="CessationDate" type="xs:string"/>
+	<xs:element name="Position" type="xs:string"/>
+	<xs:element name="Type">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:ShareGrp"/>
+					<xs:attribute ref="DPElements:ChangeDate"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ValuePerShare" type="xs:decimal"/>
+	<xs:element name="NameChangeDate" type="xs:string"/>
+	<xs:element name="AnnualDeclarationDate" type="xs:string"/>
+	<xs:element name="Constitution">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:ChangeDate"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Activity1">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:SSIC"/>
+					<xs:attribute ref="DPElements:Alt"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Activity2">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:SSIC"/>
+					<xs:attribute ref="DPElements:Alt"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AllMoniesOwing" type="xs:string"/>
+	<xs:element name="AnnualReturnDate" type="xs:string"/>
+	<xs:element name="NameMismatched" type="xs:string"/>
+	<xs:element name="PartyType" type="xs:string"/>
+	<xs:element name="NameInfo">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:Name"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AddressInfo">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:Address"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:attribute name="Address" type="xs:string"/>
+	<xs:attribute name="AnnualDeclarationDate" type="xs:string"/>
+	<xs:element name="DeptName" type="xs:string"/>
+	<xs:element name="CurrentBusinessInfo">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:SerialNo"/>
+					<xs:attribute ref="DPElements:Name"/>
+					<xs:attribute ref="DPElements:Position"/>
+					<xs:attribute ref="DPElements:DateOfAppointment"/>
+					<xs:attribute name="NoOfShares" type="xs:string"/>
+					<xs:attribute name="SharePercent" type="xs:string"/>
+					<xs:attribute name="Profit" type="xs:string"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PreviousBusinessInfo">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute ref="DPElements:SerialNo"/>
+					<xs:attribute ref="DPElements:Name"/>
+					<xs:attribute ref="DPElements:Status"/>
+					<xs:attribute ref="DPElements:Position"/>
+					<xs:attribute ref="DPElements:DateOfAppointment"/>
+					<xs:attribute ref="DPElements:LastUpdate"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CompStatus">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute name="CompanyStatus" type="xs:string"/>
+					<xs:attribute name="CompanyStatusDate" type="xs:string"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

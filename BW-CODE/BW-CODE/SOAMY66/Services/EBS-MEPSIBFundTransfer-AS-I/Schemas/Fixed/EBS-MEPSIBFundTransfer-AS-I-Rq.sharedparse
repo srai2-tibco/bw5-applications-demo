@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-MEPSIBFundTransfer-AS-I-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>184</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubType(50,52)
+FrontEndTraceNumber(52,54)
+SequenceNumber(54,82)
+CIFKey(82,101)
+TransactionAmount(101,111)
+FromAccountNumber(111,130)
+SizeOfdata(130,134)
+TransactionDate(134,142)
+ToAccountNumber(142,172)
+ProcessingCode(172,178)
+BeneficiaryBankInstituteID(178,184)</OffsetString>
+        <DataFormat>
+            <xsd:element name="FixedRqDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionSubType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FromAccountNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SizeOfdata" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ToAccountNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ProcessingCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BeneficiaryBankInstituteID" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

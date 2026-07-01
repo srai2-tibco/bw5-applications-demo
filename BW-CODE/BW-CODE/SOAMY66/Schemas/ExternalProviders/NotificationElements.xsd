@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:notification-elements="http://schemas.ocbc.com/soa/emf/notification/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/notification/elements"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These elements comprises of content belonging to Notification related messages sets, should be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+	<xs:element name="MessageID" type="xs:string"/>
+	<xs:element name="SourceID" type="xs:string"/>
+	<xs:element name="TargetID" type="xs:string"/>
+	<xs:element name="Version" type="xs:string"/>
+	<xs:element name="DateTimeStamp" type="xs:string"/>
+	<xs:element name="ObjectStore" type="xs:string"/>
+	<xs:element name="CaseID" type="xs:string"/>
+	<xs:element name="ExternalRefNo" type="xs:string"/>
+	<xs:element name="CountryID" type="xs:string"/>
+	<xs:element name="CustomerNo" type="xs:string"/>
+	<xs:element name="AccountNo" type="xs:string"/>
+	<xs:element name="WFIStatus" type="xs:string"/>
+	<xs:element name="Remark" type="xs:string"/>
+	<xs:element name="DocumentID" type="xs:string"/>
+	<xs:element name="DocumentDesc" type="xs:string"/>
+	<xs:element name="ResponseCode" type="xs:string"/>
+	<xs:element name="ResponseType" type="xs:string"/>
+	<xs:element name="ResponseMsg" type="xs:string"/>
+	<xs:element name="AISRefNo" type="xs:string"/>
+
+	<!-- Requested By: Salahuddin (28 Feb 2008) For Project WFI_SVS -->
+	<xs:element name="BankCode" type="xs:string"/>
+
+	<!-- Requested By: Salahuddin For Project WFI_INB - Create Case ID service -->
+	<xs:element name="UserID" type="xs:string"/>
+	<xs:element name="HostName" type="xs:string"/>
+	<xs:element name="WFClass" type="xs:string"/>
+	<xs:element name="PropName" type="xs:string"/>
+	<xs:element name="PropType" type="xs:string"/>
+	<xs:element name="PropValue" type="xs:string"/>
+	<xs:element name="CreateCase" type="xs:string"/>
+</xs:schema>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>DataFormat-RsRepeat</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>27</LineLength>
+        <OffsetString>CardNumber(0,19)
+CardStatus(19,23)
+CardType(23,27)</OffsetString>
+        <DataFormat>
+            <xsd:element name="CardDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="CardNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardStatus" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardType" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

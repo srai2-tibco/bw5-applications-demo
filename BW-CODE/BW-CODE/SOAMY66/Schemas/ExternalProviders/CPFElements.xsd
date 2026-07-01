@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:CPF-elements="http://schemas.ocbc.com/soa/emf/CPF/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/CPF/elements"
+	 version="1.0.01"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These elements comprises of content belonging to CPF Elements related messages sets, should not be used for any mapping or content use. Unless approved by SCC team</documentation>
+	</annotation>
+
+	<!-- New schema Added By: Gopalsamy Venkatesh Babu (26 Oct 2007) for Secure Lending Project -->
+	<!-- New schema added ttp. 27 June 2006. CPF was non existent and is a different service -->
+	<element name="CPFARPSNumber" type="xsd:integer"/>
+	<element name="CPFTotalApprovedAmt" type="xsd:decimal"/>
+	<element name="CPFMthlyExpectedAmt" type="xsd:decimal"/>
+	<element name="MthlyCPFMaximumAmt" type="xsd:decimal"/>
+	<element name="CPFLegalFees" type="xsd:decimal"/>
+	<element name="CPFInitialLumpSum" type="xsd:decimal"/>
+	<element name="CPFHeaderLastMaintDt" type="xsd:date"/>
+
+	<!-- Modified By: Shirley Chin (06 Dec 2007) change from integer to string type -->
+	<element name="NonSIBSSegment" type="xsd:string"/>
+	<element name="NonSIBSAmount" type="xsd:decimal"/>
+
+	<!-- Modified By: Shirley Chin (06 Dec 2007) change from integer to string type -->
+	<element name="NonSIBSAccountDesc" type="xsd:string"/>
+	<element name="CPFInterest" type="xsd:decimal"/>
+	<element name="CPFInterestAsATDate6" type="xsd:date"/>
+	<element name="CPFUtilisation" type="xsd:decimal"/>
+	<element name="CPFUtilAsAtDt6" type="xsd:date"/>
+	<element name="PrevCPFUtilAsAtDt6" type="xsd:date"/>
+
+	<!-- Modified By: Shirley Chin (06 Dec 2007) change from date to decimal type -->
+	<element name="CPFUtilAfterAsAtDt" type="xsd:decimal"/>
+
+	<!-- Modified By: Shirley Chin (06 Dec 2007) change from integer to string type -->
+	<element name="FillerForInd" type="xsd:string"/>
+	<element name="FillerForDate6" type="xsd:date"/>
+	<element name="FillerForAmount" type="xsd:decimal"/>
+	<element name="FillerForRate" type="xsd:decimal"/>
+	<element name="FillerForCode" type="xsd:string"/>
+	<element name="FillerForTextS" type="xsd:string"/>
+	<element name="FillerForTextM" type="xsd:string"/>
+	<element name="LNAccountNumber" type="xsd:integer"/>
+	<element name="CPFAccountType" type="xsd:string"/>
+	<element name="CPFPaymentFrequency" type="xsd:integer"/>
+	<element name="CPFPaymentFreqCode" type="xsd:string"/>
+	<element name="CPFApportionAmt" type="xsd:decimal"/>
+	<element name="CPF1stPymtDueDate" type="xsd:date"/>
+	<element name="CPFNextPymtDueDate" type="xsd:date"/>
+	<element name="CPFNextPymtDueDays" type="xsd:integer"/>
+	<element name="CPFNextSchDueDate" type="xsd:date"/>
+	<element name="CPFPriorityCode" type="xsd:integer"/>
+	<element name="ARPSHDBRef" type="xsd:integer"/>
+	<element name="CPFNo" type="xsd:string"/>
+	<element name="CPFMTDPayment" type="xsd:decimal"/>
+	<element name="CPFMTDCashPayment" type="xsd:decimal"/>
+	<element name="CPFLimit" type="xsd:decimal"/>
+	<element name="CPFNewPaymentAmount" type="xsd:decimal"/>
+	<element name="CPFShortFallPaidByCustomer" type="xsd:decimal"/>
+	<element name="CPFOSBalance" type="xsd:decimal"/>
+	<element name="CPFShortFall" type="xsd:decimal"/>
+	<element name="CPFYTDPayment" type="xsd:decimal"/>
+	<element name="CPFLTDPayment" type="xsd:decimal"/>
+	<element name="CPFYTDPaidByCustomer" type="xsd:decimal"/>
+	<element name="CPFLTDPaidByCustomer" type="xsd:decimal"/>
+	<element name="CPFLumpSumPayment" type="xsd:decimal"/>
+	<element name="CPFLastPaymentDate" type="xsd:date"/>
+	<element name="CPFExpiryDate" type="xsd:date"/>
+	<element name="CPFLastMaintananceDate" type="xsd:date"/>
+	<element name="FXCRate" type="xsd:decimal"/>
+	<element name="FXCReferenceNumber" type="xsd:string"/>
+	<element name="SGDCPFPaymentAmount" type="xsd:decimal"/>
+	<element name="CPFAppResNo" type="xsd:string"/>
+	<element name="CPFMTDPaidByCustomer" type="xsd:decimal"/>
+</schema>

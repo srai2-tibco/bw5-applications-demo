@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>DataFormat-RsRepeat</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>46</LineLength>
+        <OffsetString>AccessCode(0,20)
+ChannelId(20,22)
+ServiceName(22,30)
+CardType1(30,34)
+ATMCardStatus(34,38)
+LastTransactionDate(38,46)</OffsetString>
+        <DataFormat>
+            <xsd:element name="CardInformation">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="AccessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ChannelId" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardType1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ATMCardStatus" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LastTransactionDate" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

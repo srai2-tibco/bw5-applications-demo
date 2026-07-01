@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx="http://www.tibco.com/schemas/MapperValidation/Schema.xsd" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://www.tibco.com/pe/DeployedVarsType" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns1="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:ns4="http://schemas.ocbc.com/soa/emf/common/header" xmlns:ns3="http://www.tibco.com/pe/EngineTypes" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns12="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:ns22="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns32="http://schemas.ocbc.com/soa/emf/common/body">
+    <xsd:import namespace="http://www.tibco.com/schemas/MapperValidation/Schema.xsd" schemaLocation="/ValidationErrors.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <pd:name>Services/Common/Processes/RequestValidation.process</pd:name>
+    <pd:description>Vadiation the Input Request against the mandatory fields required to
+proceed further in the flow.
+1. Composite Service Validation would be against the fields needed
+ as per the Business Requirement.
+2. For Simple Services it would be against the fields needed to invoke
+ the Atomic Service.</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx3:ServiceEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>100</pd:startX>
+    <pd:startY>75</pd:startY>
+    <pd:returnBindings/>
+    <pd:endName>End</pd:endName>
+    <pd:endX>368</pd:endX>
+    <pd:endY>74</pd:endY>
+    <pd:errorSchemas>
+        <Error ref="ns22:ErrorBody"/>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1290165044921</pd:targetNamespace>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:fintranx-aggregates="http://schemas.ocbc.com/soa/emf/fintranx/aggregates"
+	 xmlns:fintranx-elements="http://schemas.ocbc.com/soa/emf/fintranx/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/fintranx/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These complex/simple aggregate comprises of content belonging to FinTranx Elements related messages sets, should be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+<xs:import namespace="http://schemas.ocbc.com/soa/emf/fintranx/elements"  schemaLocation="FinTranxElements.xsd"/> 
+	<xs:element name="GetBillOrgListBillOrgInfoDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:BillingOrgCode" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:BillingOrgName" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:BillPaymentType" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:BillingOrgAcctNo" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:TranxCode" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:Commission" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:ServiceCharge" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:BillParam" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="GetBillingOrgListDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:SOARefNo"/>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage"/>
+				<xs:sequence minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="fintranx-aggregates:GetBillOrgListBillOrgInfoDetail"/>
+				</xs:sequence>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AddDeletePayeeReqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:TransSeqNo"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:LoginID"/>
+				<xs:element ref="fintranx-elements:BillRefNo"/>
+				<xs:element ref="fintranx-elements:Reference2" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:BillingOrgCode"/>
+				<xs:element ref="fintranx-elements:ModeIndicator"/>
+				<xs:element ref="fintranx-elements:NickName" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:Email" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AddDeletePayeeResDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:SOARefNo"/>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="GetCustPayeeListBillOrgInfoDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:BillingOrgCode"/>
+				<xs:element ref="fintranx-elements:BillingOrgName"/>
+				<xs:element ref="fintranx-elements:BillRefNo"/>
+				<xs:element ref="fintranx-elements:Reference2" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:TranxCode" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:TranxParam" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:Email" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:Bname"/>
+				<xs:element ref="fintranx-elements:ServiceCharge"/>
+				<xs:element ref="fintranx-elements:Commission"/>
+				<xs:element ref="fintranx-elements:NickName"/>
+				<xs:element ref="fintranx-elements:BillingOrgShortName"/>
+				<xs:element ref="fintranx-elements:BillingOrgAcctNo"/>
+				<xs:element ref="fintranx-elements:RegisteredDate"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="GetCustPayeeListDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:LoginID"/>
+				<xs:sequence minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="fintranx-aggregates:GetCustPayeeListBillOrgInfoDetail"/>
+				</xs:sequence>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ImmediateBillPaymentCCReqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:TransSeqNo"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:FromAcctType"/>
+				<xs:element ref="fintranx-elements:TranxType"/>
+				<xs:element ref="fintranx-elements:WorkstationID"/>
+				<xs:element ref="fintranx-elements:Filler"/>
+				<xs:element ref="fintranx-elements:TellerID"/>
+				<xs:element ref="fintranx-elements:TranxDate"/>
+				<xs:element ref="fintranx-elements:JournalSeqNo"/>
+				<xs:element ref="fintranx-elements:FromAcctNo"/>
+				<xs:element ref="fintranx-elements:Amount"/>
+				<xs:element ref="fintranx-elements:ServiceCharge"/>
+				<xs:element ref="fintranx-elements:Commission"/>
+				<xs:element ref="fintranx-elements:TelekomIndicator" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:BillRefNo"/>
+				<xs:element ref="fintranx-elements:CurrencyCode"/>
+				<xs:element ref="fintranx-elements:ChannelType"/>
+				<xs:element ref="fintranx-elements:LoginID"/>
+				<xs:element ref="fintranx-elements:Reference2" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:BillingOrgCode"/>
+				<xs:element ref="fintranx-elements:PSRefNo"/>
+				<xs:element ref="fintranx-elements:FieldPresence1"/>
+				<xs:element ref="fintranx-elements:FieldPresence2"/>
+				<xs:element ref="fintranx-elements:ToAcctNo"/>
+				<xs:element ref="fintranx-elements:TranxCode"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ImmediateBillPaymentCCResDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:SOARefNo"/>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ImmediateBillPaymentOwnCCReqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:TransSeqNo"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:FromAcctType"/>
+				<xs:element ref="fintranx-elements:TranxType"/>
+				<xs:element ref="fintranx-elements:WorkstationID"/>
+				<xs:element ref="fintranx-elements:Filler"/>
+				<xs:element ref="fintranx-elements:TellerID"/>
+				<xs:element ref="fintranx-elements:TranxDate"/>
+				<xs:element ref="fintranx-elements:JournalSeqNo"/>
+				<xs:element ref="fintranx-elements:FromAcctNo"/>
+				<xs:element ref="fintranx-elements:Amount"/>
+				<xs:element ref="fintranx-elements:ServiceCharge"/>
+				<xs:element ref="fintranx-elements:Commission"/>
+				<xs:element ref="fintranx-elements:BillRefNo"/>
+				<xs:element ref="fintranx-elements:CurrencyCode"/>
+				<xs:element ref="fintranx-elements:ChannelType"/>
+				<xs:element ref="fintranx-elements:LoginID"/>
+				<xs:element ref="fintranx-elements:Reference2" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:ToCreditCardNo"/>
+				<xs:element ref="fintranx-elements:PSRefNo"/>
+				<xs:element ref="fintranx-elements:FieldPresence1"/>
+				<xs:element ref="fintranx-elements:FieldPresence2"/>
+				<xs:element ref="fintranx-elements:TranxCode"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="UpdateCreditLimitDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:SOARefNo"/>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ViewAvailableDailyLimitDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:AvailLimit"/>
+				<xs:element ref="fintranx-elements:DailyLimit"/>
+				<xs:element ref="fintranx-elements:UsedLimit"/>
+				<xs:element ref="fintranx-elements:Version"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ImmediateBillPaymentOwnCCResDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:SOARefNo"/>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ImmediateBillPaymentOwnLoanReqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:TransSeqNo"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:FromAcctType"/>
+				<xs:element ref="fintranx-elements:TranxType"/>
+				<xs:element ref="fintranx-elements:WorkstationID"/>
+				<xs:element ref="fintranx-elements:Filler"/>
+				<xs:element ref="fintranx-elements:TellerID"/>
+				<xs:element ref="fintranx-elements:TranxDate"/>
+				<xs:element ref="fintranx-elements:JournalSeqNo"/>
+				<xs:element ref="fintranx-elements:FromAcctNo"/>
+				<xs:element ref="fintranx-elements:Amount"/>
+				<xs:element ref="fintranx-elements:ToAcctNoInt"/>
+				<xs:element ref="fintranx-elements:CurrencyCode"/>
+				<xs:element ref="fintranx-elements:ChannelType"/>
+				<xs:element ref="fintranx-elements:LoginID"/>
+				<xs:element ref="fintranx-elements:Reference2" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:PSRefNo"/>
+				<xs:element ref="fintranx-elements:FieldPresence1"/>
+				<xs:element ref="fintranx-elements:FieldPresence2"/>
+				<xs:element ref="fintranx-elements:TranxCode"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ImmediateBillPaymentOwnLoanResDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:SOARefNo"/>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="FundsTransferReqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:TransSeqNo"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:FromAcctType"/>
+				<xs:element ref="fintranx-elements:TranxType"/>
+				<xs:element ref="fintranx-elements:WorkstationID"/>
+				<xs:element ref="fintranx-elements:Filler"/>
+				<xs:element ref="fintranx-elements:TellerID"/>
+				<xs:element ref="fintranx-elements:TranxDate"/>
+				<xs:element ref="fintranx-elements:JournalSeqNo"/>
+				<xs:element ref="fintranx-elements:FromAcctNo"/>
+				<xs:element ref="fintranx-elements:Amount"/>
+				<xs:element ref="fintranx-elements:ToAcctNoInt"/>
+				<xs:element ref="fintranx-elements:CurrencyCode"/>
+				<xs:element ref="fintranx-elements:ChannelType"/>
+				<xs:element ref="fintranx-elements:LoginID"/>
+				<xs:element ref="fintranx-elements:PSRefNo"/>
+				<xs:element ref="fintranx-elements:FieldPresence1"/>
+				<xs:element ref="fintranx-elements:FieldPresence2"/>
+				<xs:element ref="fintranx-elements:TranxCode"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="FundsTransferResDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:SOARefNo"/>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="IBGMakeTransferReqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:TransSeqNo"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:FromAcctType"/>
+				<xs:element ref="fintranx-elements:TranxType"/>
+				<xs:element ref="fintranx-elements:WorkstationID"/>
+				<xs:element ref="fintranx-elements:Filler"/>
+				<xs:element ref="fintranx-elements:TellerID"/>
+				<xs:element ref="fintranx-elements:TranxDate"/>
+				<xs:element ref="fintranx-elements:JournalSeqNo"/>
+				<xs:element ref="fintranx-elements:FromAcctNo"/>
+				<xs:element ref="fintranx-elements:Amount"/>
+				<xs:element ref="fintranx-elements:PSTranxRefNo"/>
+				<xs:element ref="fintranx-elements:CurrencyCode"/>
+				<xs:element ref="fintranx-elements:ToAcctNo"/>
+				<xs:element ref="fintranx-elements:ChannelType"/>
+				<xs:element ref="fintranx-elements:LoginID"/>
+				<xs:element ref="fintranx-elements:Reference2"/>
+				<xs:element ref="fintranx-elements:PaymentType"/>
+				<xs:element ref="fintranx-elements:BeneficiaryName"/>
+				<xs:element ref="fintranx-elements:BeneficiaryIDType"/>
+				<xs:element ref="fintranx-elements:BeneficiaryIDNo"/>
+				<xs:element ref="fintranx-elements:FieldPresence1"/>
+				<xs:element ref="fintranx-elements:FieldPresence2"/>
+				<xs:element ref="fintranx-elements:BeneficiaryBankCode"/>
+				<xs:element ref="fintranx-elements:TranxCode"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="IBGMakeTransferResDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:SOARefNo"/>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage"/>
+				<xs:element ref="fintranx-elements:AvailBalance"/>
+				<xs:element ref="fintranx-elements:LedgerBalance"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AddDeleteBeneficiaryReqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:TransSeqNo"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:LoginID"/>
+				<xs:element ref="fintranx-elements:BeneficiaryBankCode"/>
+				<xs:element ref="fintranx-elements:BeneficiaryBankFinInstitute"/>
+				<xs:element ref="fintranx-elements:BeneficiaryAcctNo"/>
+				<xs:element ref="fintranx-elements:PaymentType"/>
+				<xs:element ref="fintranx-elements:BeneficiaryName"/>
+				<xs:element ref="fintranx-elements:BeneficiaryIDType"/>
+				<xs:element ref="fintranx-elements:BeneficiaryIDNo"/>
+				<xs:element ref="fintranx-elements:BeneficiaryNickname"/>
+				<xs:element ref="fintranx-elements:ModeIndicator"/>
+				<xs:element ref="fintranx-elements:BeneficiaryEmail"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RetBeneficiaryListBenefInfoDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:BeneficiaryBankCode"/>
+				<xs:element ref="fintranx-elements:BeneficiaryBankFinInstitute"/>
+				<xs:element ref="fintranx-elements:BeneficiaryAcctNo"/>
+				<xs:element ref="fintranx-elements:PaymentType"/>
+				<xs:element ref="fintranx-elements:BeneficiaryName"/>
+				<xs:element ref="fintranx-elements:BeneficiaryIDType"/>
+				<xs:element ref="fintranx-elements:BeneficiaryIDNo"/>
+				<xs:element ref="fintranx-elements:BeneficiaryNickname"/>
+				<xs:element ref="fintranx-elements:Email"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RetrieveBeneficiaryListDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:LoginID"/>
+				<xs:sequence minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="fintranx-aggregates:RetBeneficiaryListBenefInfoDetail"/>
+				</xs:sequence>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AddDelete3rdPartyFavBenReqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:TransSeqNo"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:BeneficiaryAcctNoInt"/>
+				<xs:element ref="fintranx-elements:BeneficiaryNickname"/>
+				<xs:element ref="fintranx-elements:BeneficiaryName"/>
+				<xs:element ref="fintranx-elements:ModeIndicator"/>
+				<xs:element ref="fintranx-elements:LoginID"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Get3rdPartyFavBenList">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:BeneficiaryNickname"/>
+				<xs:element ref="fintranx-elements:BeneficiaryName"/>
+				<xs:element ref="fintranx-elements:BeneficiaryAcctNoInt"/>
+				<xs:element ref="fintranx-elements:RegisteredDate"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Get3rdPartyFavBenListResDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-aggregates:Get3rdPartyFavBenList" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RejectedIBGTransResDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage"/>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:IBGPSRefNo"/>
+				<xs:element ref="fintranx-elements:Reason"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="TransactionReferenceDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:WorkstationID" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:TellerID" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:FieldPresence1" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:FieldPresence2" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:Filler" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:JournalSeqNo" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:ChannelType" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:TranxType" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:TranxCode" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:TranxDate" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="StopChequeDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:CIFNoString" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:LoginID" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:FromAcctType" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:FromChequeNumber" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:ToChequeNumber" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="TransactionRsDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:SOARefNo" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:Status"/>
+				<xs:element ref="fintranx-elements:ServerMessage" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ChequeStatusEnquiryDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fintranx-elements:CIFNoString"/>
+				<xs:element ref="fintranx-elements:LoginID"/>
+				<xs:element ref="fintranx-elements:FromAcctType"/>
+				<xs:element ref="fintranx-elements:ChequeNumber"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

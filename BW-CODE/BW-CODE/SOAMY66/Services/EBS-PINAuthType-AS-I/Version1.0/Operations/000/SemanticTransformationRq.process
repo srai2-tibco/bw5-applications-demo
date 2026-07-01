@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:emf9="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:emf8="http://schemas.ocbc.com/soa/emf/trade/elements" xmlns:emf7="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:as197="http://schemas.ocbc.com/soa/emf/service/EBS-PINAuthType-AS-I" xmlns:emf6="http://schemas.ocbc.com/soa/emf/service/retrieve" xmlns:emf5="http://schemas.ocbc.com/soa/emf/common/header" xmlns:emf51="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:emf4="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:emf52="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:emf3="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:was197="http://schemas.ocbc.com/soa/WSDL/service/EBS-PINAuthType-AS-I" xmlns:emf2="http://schemas.ocbc.com/soa/emf/common/body" xmlns:emf50="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:emf11="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" xmlns:emf55="http://schemas.ocbc.com/soa/emf/fintranx/elements" xmlns:emf1="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:emf12="http://schemas.ocbc.com/soa/emf/common/gateway" xmlns:emf56="http://schemas.ocbc.com/soa/emf/accountEnquiry/elements" xmlns:emf53="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:emf10="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:emf54="http://schemas.ocbc.com/soa/emf/accountEnquiry/aggregates" xmlns:emf59="http://schemas.ocbc.com/soa/fx/elements" xmlns:emf15="http://schemas.ocbc.com/soa/emf/xfer/elments" xmlns:emf57="http://schemas.ocbc.com/soa/emf/common/elementslist" xmlns:emf13="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:emf58="http://schemas.ocbc.com/soa/emf/creditcard/elements" xmlns:emf14="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:leaf1="http://www.tibco.com/schemas/ICC_ELF/Configurations/Shared/Schemas/Custom/Exception Logging/ExceptionSchema.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:jdbc="http://schemas.ocbc.com/soa/emf/jdbc/envelope" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:mdas197="http://www.tibco.com/schemas/OCBC_SIBS_AtomicServices/Services/EBS-PINAuthType-AS-I/Schemas/XML/MQData.xsd" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl" xmlns:ws1="http://schemas.ocbc.com/soa/webservice/service/retrieve" xmlns:env="http://schemas.xmlsoap.org/soap/envelope" xmlns:SOAUtilities="java://SOAUtilities" xmlns:tib3="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:tib4="http://www.tibco.com/pe/DeployedVarsType" xmlns:tib1="http://www.tibco.com/bw/xslt/custom-functions" xmlns:tib2="http://www.tibco.com/pe/EngineTypes" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:sp2="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/EBS-ApplicationHeader.sharedparse" xmlns:sp1="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-DSPHeader.sharedparse" xmlns:sp4="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-ApplicationHeader.sharedparse" xmlns:sp3="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/SIBS-DSPHeader-CN.sharedparse" xmlns:sp6="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-ApplicationHeader-LN.sharedparse" xmlns:sp5="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/EBS-DSPHeader.sharedparse" xmlns:tib7="http://www.tibco.com/xmlns/ae2xsd/2002/05/ae/MQAESchema" xmlns:tib5="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:tib6="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-PINAuthType-AS-I" schemaLocation="/Services/EBS-PINAuthType-AS-I/Schemas/XML/EBS-PINAuthType-AS-I.xsd"/>
+    <pd:name>Services/EBS-PINAuthType-AS-I/Version1.0/Operations/000/SemanticTransformationRq.process</pd:name>
+    <pd:description>Converts the EMF XML message to backend specific message format
+The current process is for AS400 Delimited text</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType ref="emf1:ServiceBody"/>
+    <pd:startX>139</pd:startX>
+    <pd:startY>95</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <FixedRqBody>
+                <xsl:value-of select="$Render-Data/Text"/>
+            </FixedRqBody>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRqBody" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>332</pd:endX>
+    <pd:endY>95</pd:endY>
+    <pd:errorSchemas>
+        <Error ref="emf4:ErrorBody"/>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1283461589323</pd:targetNamespace>
+    <pd:activity name="Render Data">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>234</pd:x>
+        <pd:y>96</pd:y>
+        <config>
+            <ParseSharedConfig>/Services/EBS-PINAuthType-AS-I/Schemas/Fixed/EBS-PINAuthType-AS-I-DataFormat-Rq.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:coercions>
+            <pd:coercion xpath="$Start/emf1:ServiceBody/*" element="as197:RqDetail" cardinality=""/>
+        </pd:coercions>
+        <pd:inputBindings>
+            <Rows>
+                <RqDetail>
+                    <MessageTypeID>
+                        <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/EBS-PINAuthType-AS-I/MessageID"/>
+                    </MessageTypeID>
+                    <BitMap>
+                        <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/EBS-PINAuthType-AS-I/BitMap"/>
+                    </BitMap>
+                    <AccessCode>
+                        <xsl:value-of select="$Start/emf1:ServiceBody/as197:RqDetail/emf9:AccessCode"/>
+                    </AccessCode>
+                    <TransactionCode>
+                        <xsl:value-of select="$Start/emf1:ServiceBody/as197:RqDetail/emf9:TransactionCode"/>
+                    </TransactionCode>
+                    <TransactionSubtype>
+                        <xsl:value-of select="$Start/emf1:ServiceBody/as197:RqDetail/emf3:TransactionSubType"/>
+                    </TransactionSubtype>
+                    <AdditionalTraceData>
+                        <xsl:value-of select="$Start/emf1:ServiceBody/as197:RqDetail/emf3:AdditionalTraceData"/>
+                    </AdditionalTraceData>
+                    <SequenceNumber>
+                        <xsl:value-of select="$Start/emf1:ServiceBody/as197:RqDetail/as197:SequenceNumber"/>
+                    </SequenceNumber>
+                    <CIFNo>
+                        <xsl:value-of select="SOAUtilities:number2fix($Start/emf1:ServiceBody/as197:RqDetail/emf3:CIFNo, 19, 0)"/>
+                    </CIFNo>
+                    <SizeData>
+                        <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/EBS-PINAuthType-AS-I/SizeData"/>
+                    </SizeData>
+                    <FUID>
+                        <xsl:value-of select="$Start/emf1:ServiceBody/as197:RqDetail/as197:FUID"/>
+                    </FUID>
+                    <RequestRunningIDIDType>
+                        <xsl:value-of select="$Start/emf1:ServiceBody/as197:RqDetail/as197:RequestRunningID/emf3:IDType"/>
+                    </RequestRunningIDIDType>
+                    <EncodingParameter>
+                        <xsl:value-of select="$Start/emf1:ServiceBody/as197:RqDetail/as197:EncodingParameter"/>
+                    </EncodingParameter>
+                    <PinBlock>
+                        <xsl:value-of select="$Start/emf1:ServiceBody/as197:RqDetail/as197:PinBlock"/>
+                    </PinBlock>
+                    <RandomNumber>
+                        <xsl:value-of select="$Start/emf1:ServiceBody/as197:RqDetail/as197:RandomNumber"/>
+                    </RandomNumber>
+                    <CreditCardNumber>
+                        <xsl:value-of select="$Start/emf1:ServiceBody/as197:RqDetail/emf58:CreditCardNumber"/>
+                    </CreditCardNumber>
+                </RqDetail>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Generate Error">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>236</pd:x>
+        <pd:y>214</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <tib6:ActivityInput>
+                <message>
+                    <xsl:value-of select="$_error/tib2:ErrorReport/Msg"/>
+                </message>
+                <xsl:if test="$_error/tib2:ErrorReport/MsgCode">
+                    <messageCode>
+                        <xsl:value-of select="$_error/tib2:ErrorReport/MsgCode"/>
+                    </messageCode>
+                </xsl:if>
+                <data>
+                    <emf4:ErrorBody>
+                        <emf4:BWProcessContext>
+                            <emf4:TrackingID>
+                                <xsl:value-of select="$_processContext/tib2:ProcessContext/TrackingInfo[1]"/>
+                            </emf4:TrackingID>
+                            <emf4:ProcessStack>
+                                <xsl:value-of select="$_error/tib2:ErrorReport/StackTrace"/>
+                            </emf4:ProcessStack>
+                        </emf4:BWProcessContext>
+                        <emf4:Timestamp>
+                            <xsl:value-of select="current-dateTime()"/>
+                        </emf4:Timestamp>
+                        <emf4:TraceLevel>
+                            <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                        </emf4:TraceLevel>
+                        <emf2:ErrorDetail>
+                            <emf2:ErrorType>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                            </emf2:ErrorType>
+                            <emf2:ErrorCode>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                            </emf2:ErrorCode>
+                            <emf2:ErrorStatus>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                            </emf2:ErrorStatus>
+                            <emf2:ErrorDescription>
+                                <xsl:value-of select="&quot;General Error&quot;"/>
+                            </emf2:ErrorDescription>
+                        </emf2:ErrorDetail>
+                        <emf4:ProcessPayload>
+                            <xsl:value-of select="'Services/EBS-PINAuthType-AS-I/Version1.0/Operations/000/SemanticTransformationRq-SOA'"/>
+                        </emf4:ProcessPayload>
+                        <xsl:if test="$Start/emf1:ServiceBody/*[1]">
+                            <emf4:RequestPayload>
+                                <xsl:value-of select="$Start/emf1:ServiceBody/*[1]"/>
+                            </emf4:RequestPayload>
+                        </xsl:if>
+                        <emf4:LogDataInPersistantStore>
+                            <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/LogDataInPersistantStore"/>
+                        </emf4:LogDataInPersistantStore>
+                    </emf4:ErrorBody>
+                </data>
+            </tib6:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Render Data</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Render Data</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render Data</pd:from>
+        <pd:to>Generate Error</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-6750208</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

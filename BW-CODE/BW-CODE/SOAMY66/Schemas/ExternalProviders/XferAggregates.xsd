@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:xfer-elements="http://schemas.ocbc.com/soa/emf/xfer/elments"
+	 xmlns:xfer-aggregates="http://schemas.ocbc.com/soa/emf/xfer/aggregates"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/xfer/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These complex/simple aggregate comprises of content belonging to Xfer Elements related messages sets, should be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/xfer/elments" schemaLocation="../ExternalProviders/XferElements.xsd"/>
+	<xs:element name="AccountSchemaAggregate">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="xfer-elements:Accountnumber" minOccurs="0"/>
+				<xs:element ref="xfer-elements:Sharedlimitindicator" minOccurs="0"/>
+				<xs:element ref="xfer-elements:Liquidityindicator" minOccurs="0"/>
+				<xs:element ref="xfer-elements:AvailableBalance" minOccurs="0"/>
+				<xs:element ref="xfer-elements:LedgerBalance" minOccurs="0"/>
+				<xs:element ref="xfer-elements:Passbookbalance" minOccurs="0"/>
+				<xs:element ref="xfer-elements:Earmarkamount" minOccurs="0"/>
+				<xs:element ref="xfer-elements:Non-expiryHold" minOccurs="0"/>
+				<xs:element ref="xfer-elements:ExpiryHold" minOccurs="0"/>
+				<xs:element ref="xfer-elements:DrawingLimit" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ErrorSchemaAggregate">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="xfer-elements:ApplicationID" minOccurs="0"/>
+				<xs:element ref="xfer-elements:Responsecode" minOccurs="0"/>
+				<xs:element ref="xfer-elements:TellerID" minOccurs="0"/>
+				<xs:element ref="xfer-elements:Severreferencenumber" minOccurs="0"/>
+				<xs:element ref="xfer-elements:Errorcode" minOccurs="0"/>
+				<xs:element ref="xfer-elements:RejectionReason" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

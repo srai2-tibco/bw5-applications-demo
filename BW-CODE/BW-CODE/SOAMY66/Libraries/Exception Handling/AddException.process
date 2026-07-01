@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://www.tibco.com/projectware/generalexceptionhandler" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:pfx2="http://www.tibco.com/schemas/CC_TIB_CCELF/Schemas/Custom/Exception Logging/ExceptionSchema.xsd" xmlns:ns="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:pfx3="http://www.tibco.com/schemas/CC_MDSI_ELF/Configurations/Shared/Schemas/Custom/Exception Logging/ExceptionSchema.xsd" xmlns:pfx4="http://www.tibco.com/schemas/ICC_ELF/Configurations/Shared/Schemas/Custom/Exception Logging/ExceptionSchema.xsd" xmlns:pfx5="http://www.tibco.com/pe/DeployedVarsType" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns0="www.tibco.com/plugin/Sleep">
+    <xsd:import namespace="http://www.tibco.com/projectware/generalexceptionhandler" schemaLocation="/Shared Resources/Schema Definitions/Custom/ExceptionHandler/ExceptionRequest.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/schemas/ICC_ELF/Configurations/Shared/Schemas/Custom/Exception Logging/ExceptionSchema.xsd" schemaLocation="/Configurations/Shared/Schemas/Custom/Exception Logging/ExceptionSchema.xsd"/>
+    <pd:name>Libraries/Exception Handling/AddException.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType ref="pfx4:ExceptionCollection"/>
+    <pd:startX>43</pd:startX>
+    <pd:startY>182</pd:startY>
+    <pd:returnBindings/>
+    <pd:endName>End</pd:endName>
+    <pd:endX>591</pd:endX>
+    <pd:endY>189</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1250679938515</pd:targetNamespace>
+    <pd:group name="AddException">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>131</pd:x>
+        <pd:y>62</pd:y>
+        <pd:width>361</pd:width>
+        <pd:height>232</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>errorLoop</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+            <pd:indexSlot>RetryCount</pd:indexSlot>
+            <pd:errorCondition>$RetryCount = $_globalVariables/pfx5:GlobalVariables/ICC_ELF/ErrorRetry/NumberOfRetries</pd:errorCondition>
+            <pd:suspendAfterErrorRetry>true</pd:suspendAfterErrorRetry>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>Sleep</pd:to>
+            <pd:xpathDescription>Otherwise</pd:xpathDescription>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>xpath</pd:conditionType>
+            <pd:xpath>$RetryCount &gt; 1</pd:xpath>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>JMS Queue Sender</pd:to>
+            <pd:xpathDescription>Success</pd:xpathDescription>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>otherwise</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>JMS Queue Sender</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Sleep</pd:from>
+            <pd:to>JMS Queue Sender</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="JMS Queue Sender">
+            <pd:type>com.tibco.plugin.jms.JMSQueueSendActivity</pd:type>
+            <pd:resourceType>ae.activities.JMSQueueSendActivity</pd:resourceType>
+            <pd:x>301</pd:x>
+            <pd:y>125</pd:y>
+            <config>
+                <PermittedMessageType>XML Text</PermittedMessageType>
+                <SessionAttributes>
+                    <transacted>false</transacted>
+                    <acknowledgeMode>1</acknowledgeMode>
+                    <maxSessions>1</maxSessions>
+                    <destination>%%ICC_ELF/JMS/QUEUES/AddExceptionQueue%%</destination>
+                </SessionAttributes>
+                <ConfigurableHeaders>
+                    <JMSDeliveryMode>%%EMSVariables/DeliveryMode%%</JMSDeliveryMode>
+                    <JMSExpiration>%%EMSVariables/JMSExpiration%%</JMSExpiration>
+                    <JMSPriority>%%EMSVariables/JMSPriority%%</JMSPriority>
+                </ConfigurableHeaders>
+                <ConnectionReference>/Configurations/Shared/JMS/ELF JMS Connection.sharedjmscon</ConnectionReference>
+                <InDataxsdString ref="pfx4:ExceptionCollection"/>
+            </config>
+            <pd:inputBindings>
+                <ns:ActivityInput>
+                    <JMSExpiration>
+                        <xsl:value-of select="$_globalVariables/pfx5:GlobalVariables/EMSVariables/JMSExpiration"/>
+                    </JMSExpiration>
+                    <JMSPriority>
+                        <xsl:value-of select="$_globalVariables/pfx5:GlobalVariables/EMSVariables/JMSPriority"/>
+                    </JMSPriority>
+                    <JMSDeliveryMode>
+                        <xsl:value-of select="$_globalVariables/pfx5:GlobalVariables/EMSVariables/DeliveryMode"/>
+                    </JMSDeliveryMode>
+                    <Body>
+                        <xsl:copy-of select="$Start/pfx4:ExceptionCollection"/>
+                    </Body>
+                </ns:ActivityInput>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Sleep">
+            <pd:type>com.tibco.plugin.timer.SleepActivity</pd:type>
+            <pd:resourceType>ae.activities.sleep</pd:resourceType>
+            <pd:x>298</pd:x>
+            <pd:y>231</pd:y>
+            <config/>
+            <pd:inputBindings>
+                <ns0:SleepInputSchema>
+                    <IntervalInMillisec>
+                        <xsl:value-of select="$_globalVariables/pfx5:GlobalVariables/ICC_ELF/ErrorRetry/ErrorRetryDelayInMilliSecs"/>
+                    </IntervalInMillisec>
+                </ns0:SleepInputSchema>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:transition>
+        <pd:from>AddException</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>AddException</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

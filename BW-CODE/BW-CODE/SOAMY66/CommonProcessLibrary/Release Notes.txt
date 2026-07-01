@@ -1,0 +1,10 @@
+Version: CommonLibrary_2.8.4.1.projlib
+-----------------------------------------------------
+Functional Implementation:
+1. This version is to reduce the impact of Audit EMS slowness, slowness is identified  by threshold value configured on notify wait activity timeout. Process will wait for notification with in certain millseconds and sets the EMS engine state flag
+2. Number to fix format bug is also fixed in this version.
+
+Add the following in the new version.
+           SOAUtilitiesFunctionsUpg
+           EMSPoller
+            

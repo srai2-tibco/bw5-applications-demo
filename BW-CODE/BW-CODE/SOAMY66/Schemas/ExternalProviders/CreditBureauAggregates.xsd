@@ -1,0 +1,848 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- New schema Added By: Gopalsamy Venkatesh Babu  (06 Nov 2007) for Secure Lending Project -->
+<!-- Modified By: Gopalsamy Venkatesh Babu  (12 Nov 2007) for Secure Lending Project -->
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:creditbureau-aggregates="http://schemas.ocbc.com/soa/emf/creditbureau/aggregates"
+	 xmlns:creditbureau-elements="http://schemas.ocbc.com/soa/emf/creditbureau/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/creditbureau/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These complex/simple aggregate comprises of content belonging to CreditBureau Elements related messages sets, should not be used for any mapping or content use. Unless approved by SCC team</documentation>
+	</annotation>
+	<import namespace="http://schemas.ocbc.com/soa/emf/creditbureau/elements" schemaLocation="CreditBureauElements.xsd"/>
+	<element name="Header">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:UserId" minOccurs="0"/>
+				<element ref="creditbureau-elements:VersionNo"/>
+				<element ref="creditbureau-elements:Rfk" minOccurs="0"/>
+				<element ref="creditbureau-elements:Srn" minOccurs="0"/>
+				<element ref="creditbureau-elements:TransactionMode" minOccurs="0"/>
+				<element ref="creditbureau-elements:TotItems" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Cid">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:Cid1" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cid2" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Cnam">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:Cnm1" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cnm2" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cnm3" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cnm4" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cnmu" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Cnams">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Cnam" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Cadr">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:Cadf" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cadt" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cad1" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cad2" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cad3" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cad4" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cad4t" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cad5" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cad6" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cad7" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cad8" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cad9" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cadu" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Cadrs">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Cadr" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Ccnt">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:Ccn1" minOccurs="0"/>
+				<element ref="creditbureau-elements:Ccn2" minOccurs="0"/>
+				<element ref="creditbureau-elements:Ccn3" minOccurs="0"/>
+				<element ref="creditbureau-elements:Ccn4" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Ccnts">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Ccnt" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Consumer">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Cid" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Cnams" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cdob"/>
+				<element ref="creditbureau-elements:Cgnd" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cnat" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Cadrs" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cocc" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cemp" minOccurs="0"/>
+				<element ref="creditbureau-elements:Cmar" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Ccnts" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Applicant">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:Ctyp" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Consumer" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Applicants">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Applicant" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Enquiry">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:EnquiryType" minOccurs="0"/>
+				<element ref="creditbureau-elements:EnquiryReference" minOccurs="0"/>
+				<element ref="creditbureau-elements:RetentionPeriod"/>
+				<element ref="creditbureau-elements:ProductType" minOccurs="0"/>
+				<element ref="creditbureau-elements:AccountType" minOccurs="0"/>
+				<element ref="creditbureau-elements:Amount"/>
+				<element ref="creditbureau-elements:Currency" minOccurs="0"/>
+				<element ref="creditbureau-elements:NoOfApplicants"/>
+				<element ref="creditbureau-aggregates:Applicants" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Enquiries">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Enquiry" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Message">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Header" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Enquiries" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ResponseHeader">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:UserId" minOccurs="0"/>
+				<element ref="creditbureau-elements:VersionNo"/>
+				<element ref="creditbureau-elements:Rfk" minOccurs="0"/>
+				<element ref="creditbureau-elements:Srn" minOccurs="0"/>
+				<element ref="creditbureau-elements:TransactionMode" minOccurs="0"/>
+				<element ref="creditbureau-elements:TotItems"/>
+				<element ref="creditbureau-elements:ErrItems"/>
+				<element ref="creditbureau-elements:InfItems"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PrimaryId">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:PriIdType" minOccurs="0"/>
+				<element ref="creditbureau-elements:PriIdCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PrimaryName">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:PriSurname" minOccurs="0"/>
+				<element ref="creditbureau-elements:PriForeNames" minOccurs="0"/>
+				<element ref="creditbureau-elements:PriFirstName" minOccurs="0"/>
+				<element ref="creditbureau-elements:PriSecondName" minOccurs="0"/>
+				<element ref="creditbureau-elements:PriUnformatted" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RspAddress">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:AdrTypeCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrFormatCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrNumber" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrStorey" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrBuilding" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrUnit" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrStreet" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrStreetType" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrPobox" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrPostCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrCity" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrCountry" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrUnformatted" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrString" minOccurs="0"/>
+				<element ref="creditbureau-elements:AdrLoadDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Addresses">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:RspAddress" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AdditionalId">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:AidIdTypeCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:AidIdCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:AidIdLoadDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AdditionalIds">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:AdditionalId" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AnmFormatted">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:AnmFirstName" minOccurs="0"/>
+				<element ref="creditbureau-elements:AnmSecondName" minOccurs="0"/>
+				<element ref="creditbureau-elements:AnmSurname" minOccurs="0"/>
+				<element ref="creditbureau-elements:AnmForeNames" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AdditionalName">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:AnmFormatted" minOccurs="0"/>
+				<element ref="creditbureau-elements:AnmUnformatted" minOccurs="0"/>
+				<element ref="creditbureau-elements:AnmLoadDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AdditionalNames">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:AdditionalName" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Contact">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:ConNumTypeCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:ConIdd" minOccurs="0"/>
+				<element ref="creditbureau-elements:ConPfx" minOccurs="0"/>
+				<element ref="creditbureau-elements:ConNumber" minOccurs="0"/>
+				<element ref="creditbureau-elements:ConLoadDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Contacts">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Contact" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Occupation">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:OccOccupation" minOccurs="0"/>
+				<element ref="creditbureau-elements:OccEmployer" minOccurs="0"/>
+				<element ref="creditbureau-elements:OccLoadDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Occupations">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Occupation" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Account">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:AccProductType" minOccurs="0"/>
+				<element ref="creditbureau-elements:AccBankName" minOccurs="0"/>
+				<element ref="creditbureau-elements:AccTypeCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:AccOpenedDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:AccClosedDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:AccOverdueBalance"/>
+				<element ref="creditbureau-elements:AccStatusSummary" minOccurs="0"/>
+				<element ref="creditbureau-elements:AccCashAdvanceSummary" minOccurs="0"/>
+				<element ref="creditbureau-elements:AccFullPaymentSummary" minOccurs="0"/>
+				<element ref="creditbureau-elements:AccLoadDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:Count12Cycle" minOccurs="0"/>
+				<element ref="creditbureau-elements:Count6Cycle" minOccurs="0"/>
+				<element ref="creditbureau-elements:Sum12Cycle" minOccurs="0"/>
+				<element ref="creditbureau-elements:Sum6Cycle" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Accounts">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Account" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PreviousEnquiry">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:IpiAccountType" minOccurs="0"/>
+				<element ref="creditbureau-elements:IpiEnquiryType" minOccurs="0"/>
+				<element ref="creditbureau-elements:IpiProductType" minOccurs="0"/>
+				<element ref="creditbureau-elements:IpiLoadDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PreviousEnquiries">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:PreviousEnquiry" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BadDebt">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:BdProductType" minOccurs="0"/>
+				<element ref="creditbureau-elements:BdBankName" minOccurs="0"/>
+				<element ref="creditbureau-elements:BdLoadDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:BdLbal"/>
+				<element ref="creditbureau-elements:BdAmount"/>
+				<element ref="creditbureau-elements:BdSts" minOccurs="0"/>
+				<element ref="creditbureau-elements:BdSettleDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BadDebts">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:BadDebt" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BankruptcyRecord">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:BrNumber" minOccurs="0"/>
+				<element ref="creditbureau-elements:BrOrderDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:BrPetitionDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:BrOrigOrderDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:BrOrderNature" minOccurs="0"/>
+				<element ref="creditbureau-elements:BrGazDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BankruptcyRecords">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:BankruptcyRecord" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="IpnTexts">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:IpnText" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="IpnText">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:IpnLineNumber"/>
+				<element ref="creditbureau-elements:IpnLine" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PublicNotice">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:IpnTypeCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:IpnLoadDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:IpnPublication" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:IpnTexts" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PublicNotices">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:PublicNotice" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="NarTexts">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:NarText" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="NarText">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:NarLineNumber"/>
+				<element ref="creditbureau-elements:NarLine" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Narrative">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:NarTypeCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:NarLoadDate" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:NarTexts" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Narratives">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Narrative" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ScHeader">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:ScHeaderText" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ScDiagramVariables">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:ScDiagramFileName" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ScVariable">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:ScVarName" minOccurs="0"/>
+				<element ref="creditbureau-elements:ScVarValue" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ScVariables">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:ScVariable" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ScExplanationofVariable">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:ScExpofVarName" minOccurs="0"/>
+				<element ref="creditbureau-elements:ScExpofVarValue" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ScExplanationofVariables">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:ScExplanationofVariable" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ScKeyFactor">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:ScKeyFactorName" minOccurs="0"/>
+				<element ref="creditbureau-elements:ScKeyFactorValue" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ScKeyFactors">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:ScKeyFactor" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ScExplanationofKeyFactor">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:ScExpofKeyFactorName" minOccurs="0"/>
+				<element ref="creditbureau-elements:ScExpofKeyFactorValue" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ScExplanationofKeyFactors">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:ScExplanationofKeyFactor" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Score">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:ScHeader" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:ScDiagramVariables" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:ScVariables" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:ScExplanationofVariables" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:ScKeyFactors" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:ScExplanationofKeyFactors" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Summary">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:AccountCount"/>
+				<element ref="creditbureau-elements:EnquiryCount"/>
+				<element ref="creditbureau-elements:BadDebtCount"/>
+				<element ref="creditbureau-elements:BankruptcyCount"/>
+				<element ref="creditbureau-elements:NoticeCount"/>
+				<element ref="creditbureau-elements:DebtMgmtFlag" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SumFac">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:SumFac1" minOccurs="0"/>
+				<element ref="creditbureau-elements:SumFac2"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SumFacs">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:SumFac" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SumMlb">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:Bank" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SumMlbs">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:SumMlb" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SumPreviousEnquiry3">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:Sum3Pt1" minOccurs="0"/>
+				<element ref="creditbureau-elements:Sum3Pt2"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SumPreviousEnquiries3">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:SumPreviousEnquiry3" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SumPreviousEnquiry6">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:Sum6Pt1" minOccurs="0"/>
+				<element ref="creditbureau-elements:Sum6Pt2"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SumPreviousEnquiries6">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:SumPreviousEnquiry6" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!--	<element name="LwPlaintiffNameArray">
+			<complexType>
+				<sequence>
+					<element ref="creditbureau-elements:LwPlaintiffName" minOccurs="0" maxOccurs="unbounded"/>
+				</sequence>
+			</complexType>
+	</element> -->
+	<element name="LwPlaintiffNames">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:LwPlaintiffName" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LitigationWrits">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:LwLoadDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:LwCaseSeq"/>
+				<element ref="creditbureau-elements:LwDefendantName" minOccurs="0"/>
+				<element ref="creditbureau-elements:LwCourtCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:LwCaseNumber"/>
+				<element ref="creditbureau-elements:LwFileDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:LwNatureofClaim" minOccurs="0"/>
+				<element ref="creditbureau-elements:LwStatus" minOccurs="0"/>
+				<element ref="creditbureau-elements:LwStatusDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:LwClaimCurr1" minOccurs="0"/>
+				<element ref="creditbureau-elements:LwClaimAmt1"/>
+				<element ref="creditbureau-aggregates:LwPlaintiffNames" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BpPlaintiffNames">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:BpPlaintiffName" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BankruptcyPetition">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:BpLoadDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:BpCaseSeq"/>
+				<element ref="creditbureau-elements:BpDefendantName" minOccurs="0"/>
+				<element ref="creditbureau-elements:BpCourtCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:BpCaseNumber"/>
+				<element ref="creditbureau-elements:BpFileDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:BpNatureofClaim" minOccurs="0"/>
+				<element ref="creditbureau-elements:BpStatus" minOccurs="0"/>
+				<element ref="creditbureau-elements:BpStatusDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:BpClaimCurr1" minOccurs="0"/>
+				<element ref="creditbureau-elements:BpClaimAmt1"/>
+				<element ref="creditbureau-aggregates:BpPlaintiffNames" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LisMsg">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:LisMsgTxt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LitigationWritsArray">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:LitigationWrits" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LisReportArray">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:LisReport" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LisReport">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:SubjectIdType" minOccurs="0"/>
+				<element ref="creditbureau-elements:SubjectIdNo" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:LitigationWritsArray" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:BankruptcyPetitions" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:LisMsg" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LisDisclaimerText">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:LisDisclaimerTextLine" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LisDisclaimer">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:LisDisclaimerText" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LisReports">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:WritCount"/>
+				<element ref="creditbureau-elements:BankruptcyPetitionCount"/>
+				<element ref="creditbureau-aggregates:LisReportArray" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:LisDisclaimer" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ConsumerOut">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:ConsumerSeq"/>
+				<element ref="creditbureau-elements:ApplicantType" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:PrimaryId" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:PrimaryName" minOccurs="0"/>
+				<element ref="creditbureau-elements:MaritalCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:DateOfBirth" minOccurs="0"/>
+				<element ref="creditbureau-elements:GenderCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:NationalityCode" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Addresses" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:AdditionalIds" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:AdditionalNames" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Contacts" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Occupations" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Accounts" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:PreviousEnquiries" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:BadDebts" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:PublicNotices" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:BankruptcyRecords" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Score" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Narratives" minOccurs="0"/>
+				<element ref="creditbureau-elements:NoAdverse" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Summary" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:LisReports" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:SumFacs" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:SumMlbs" minOccurs="0"/>
+				<element ref="creditbureau-elements:Pres" minOccurs="0"/>
+				<element ref="creditbureau-elements:SumAcc" minOccurs="0"/>
+				<element ref="creditbureau-elements:SumCcc" minOccurs="0"/>
+
+				<!-- Added By: Gopalsamy Venkatesh Babu  (21 Feb 2008) for Secure Lending Project -->
+				<element ref="creditbureau-elements:vDervNoOfAllEnquiries6" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervCCWorstStatusL6" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervTimes30dpd6" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervOpenCCCount" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervNTotalCount3" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervTotalNoOfCCCashAdvanceZero" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervCBStatusFlag" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervNoOfAllNAEnquiries6" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervTimes30dpd12" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervFullPaymentL123M" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervCashAdvanceL123M" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervAccountOpenMonthCount" minOccurs="0"/>
+				<element ref="creditbureau-elements:vDervWorstStatusL1M" minOccurs="0"/>
+
+				<!--End-->
+				<element ref="creditbureau-aggregates:SumPreviousEnquiries3" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:SumPreviousEnquiries6" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ConsumerOuts">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:ConsumerOut" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RspReport">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:EnquiryNumber"/>
+				<element ref="creditbureau-elements:RspEnquiryRef" minOccurs="0"/>
+				<element ref="creditbureau-elements:B2bEnquiryNumber" minOccurs="0"/>
+				<element ref="creditbureau-elements:CBSReportDate" minOccurs="0"/>
+				<element ref="creditbureau-elements:EnquiryType" minOccurs="0"/>
+				<element ref="creditbureau-elements:AccountType" minOccurs="0"/>
+				<element ref="creditbureau-elements:ProductType" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:ConsumerOuts" minOccurs="0"/>
+				<element ref="creditbureau-elements:Disclaimer" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RspReports">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:RspReport" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Item">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:RspEnquiryRef" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:RspReports" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Items">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Item" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ResponseMessage">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:ResponseHeader" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Items" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Error">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-elements:ErrCode" minOccurs="0"/>
+				<element ref="creditbureau-elements:RspMsg" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Errors">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:Error" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ErrMessage">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:ResponseHeader" minOccurs="0"/>
+				<element ref="creditbureau-aggregates:Errors" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BankruptcyPetitions">
+		<complexType>
+			<sequence>
+				<element ref="creditbureau-aggregates:BankruptcyPetition" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource>
+    <name>NotifyPublisher</name>
+    <resourceType>ae.shared.notifySharedConfig</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <xsdString/>
+    </config>
+</BWSharedResource>

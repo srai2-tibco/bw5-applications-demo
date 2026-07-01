@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx7="http://schemas.ocbc.com/soa/emf/common/body-Extended" xmlns:pfx9="http://schemas.ocbc.com/soa/emf/common/auditlog-Extended" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="##targetNamespace" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body-Extended" schemaLocation="/Schemas/Internal//Schemas/Internal/CommonBody-Extended.xsd"/>
+    <pd:name>Services/CommonEx/Processes/SemanticTransformationRsNone-SIBS.process</pd:name>
+    <pd:description>Converts the EMF XML message to backend specific message format
+The current process is for AS400 Delimited text</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="FixedRs">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRs" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+                    <xsd:element name="AdditionalInformation" minOccurs="0">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="Element1" type="xsd:anyType" minOccurs="0"/>
+                            </xsd:sequence>
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>110</pd:startX>
+    <pd:startY>78</pd:startY>
+    <pd:returnBindings>
+        <pfx7:RsDetail/>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType ref="pfx7:RsDetail"/>
+    <pd:endX>314</pd:endX>
+    <pd:endY>80</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="pfx9:ErrorBody" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1282506056032</pd:targetNamespace>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

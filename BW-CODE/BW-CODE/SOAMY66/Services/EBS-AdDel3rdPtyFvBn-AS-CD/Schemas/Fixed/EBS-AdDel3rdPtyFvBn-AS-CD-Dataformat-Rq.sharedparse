@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-AdDel3rdPtyFvBn-AS-CD-Dataformat-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>235</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+Bitmap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubType(50,52)
+FrontEndTraceNumber(52,54)
+SequenceNumber(54,82)
+CIFKey(82,101)
+SizeOfdata(101,105)
+BeneficiaryAccountNumber(105,135)
+BeneficiaryNickName(135,185)
+BeneficiaryName(185,225)
+BeneficiaryLimitCode(225,235)</OffsetString>
+        <DataFormat>
+            <xsd:element name="RqDetail">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Bitmap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionSubType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SizeOfdata" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BeneficiaryAccountNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BeneficiaryNickName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BeneficiaryName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BeneficiaryLimitCode" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

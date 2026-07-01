@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-body="http://schemas.ocbc.com/soa/emf/common/body-Extended"
+	 xmlns:emf-header="http://schemas.ocbc.com/soa/emf/common/header-Extended"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:emf-auditlog="http://schemas.ocbc.com/soa/emf/common/auditlog"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/common/body-Extended"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>Extended Internal base schema for SOA common body, should be used for any mapping or content use.  
+Extended to support SIBS-1
+</documentation>
+	</annotation>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/header-Extended" schemaLocation="CommonHeader-Extended.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="../BaseService/CustomerProfile/CommonElements.xsd"/>
+	<element name="ErrorType" type="xsd:string"/>
+	<element name="ErrorCode" type="xsd:string"/>
+	<element name="ErrorStatus" type="xsd:string"/>
+	<element name="ErrorDescription" type="xsd:string"/>
+	<element name="ErrorActor" type="xsd:string"/>
+	<element name="ProviderErrorCode" type="xsd:string"/>
+	<element name="ProviderErrorDetail" type="xsd:string"/>
+	<element name="ErrorDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-body:ErrorType"/>
+				<element ref="emf-body:ErrorCode"/>
+				<element ref="emf-body:ErrorStatus"/>
+				<element ref="emf-body:ErrorDescription" minOccurs="0"/>
+				<element ref="emf-body:ErrorActor" minOccurs="0"/>
+				<element ref="emf-body:ProviderError" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="emf-body:AdditionalStatus" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Error">
+		<complexType>
+			<sequence>
+				<element ref="emf-body:ErrorDetail" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="emf-body:BWProcessContext" minOccurs="0"/>
+				<element ref="emf-body:Timestamp" minOccurs="0"/>
+				<element ref="emf-body:TraceLevel" minOccurs="0"/>
+				<element ref="emf-body:ProcessPayload" minOccurs="0"/>
+				<element ref="emf-body:RequestPayload" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<complexType name="RqDetail">
+		<sequence>
+			<any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+		<anyAttribute namespace="##any" processContents="lax"/>
+	</complexType>
+	<complexType name="RsDetail">
+		<sequence>
+			<any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+		<anyAttribute namespace="##any" processContents="lax"/>
+	</complexType>
+	<element name="CompositeRsDetail">
+		<complexType>
+			<sequence>
+				<any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="emf-body:Error" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RqDetail" type="emf-body:RqDetail"/>
+	<element name="RsDetail" type="emf-body:RsDetail"/>
+	<complexType name="ServiceCursorDetail">
+		<sequence>
+			<any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+		<anyAttribute namespace="##any" processContents="lax"/>
+	</complexType>
+	<element name="ServiceCursorDetail" type="emf-body:ServiceCursorDetail"/>
+	<element name="CursorDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:Cursor" minOccurs="0"/>
+				<element ref="emf-elements:MoreRecordIndicator" minOccurs="0"/>
+				<element ref="emf-elements:TransactionReferenceNo" minOccurs="0"/>
+				<element name="NoOfRecordsToRetrieve" type="xsd:integer" minOccurs="0"/>
+				<element ref="emf-body:ServiceCursorDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ProviderError">
+		<complexType>
+			<sequence>
+				<element ref="emf-body:ProviderErrorCode" minOccurs="0"/>
+				<element ref="emf-body:ProviderErrorDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="NoneElement" type="xsd:string"/>
+	<element name="NoneAggregate">
+		<complexType>
+			<sequence>
+				<element ref="emf-body:NoneElement"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BWProcessContext">
+		<complexType>
+			<sequence>
+				<element name="TrackingID" type="xsd:string"/>
+				<element name="ProcessStack" type="xsd:string"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TraceLevel" type="xsd:string"/>
+	<element name="Timestamp" type="xsd:dateTime"/>
+	<element name="ProcessPayload" type="xsd:string"/>
+	<element name="RequestPayload" type="xsd:string"/>
+	<element name="Payload" type="xsd:string"/>
+	<element name="AdditionalStatus">
+		<complexType>
+			<sequence>
+				<element ref="emf-body:Identifier" minOccurs="0"/>
+				<element ref="emf-body:StatusCode" minOccurs="0"/>
+				<element ref="emf-body:ServerStatusCode" minOccurs="0"/>
+				<element ref="emf-body:Severity" minOccurs="0"/>
+				<element ref="emf-body:StatusDesc" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="StatusCode" type="xsd:string"/>
+	<element name="ServerStatusCode" type="xsd:string"/>
+	<element name="Severity" type="xsd:string"/>
+	<element name="StatusDesc" type="xsd:string"/>
+	<element name="Identifier" type="xsd:string"/>
+</schema>

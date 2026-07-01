@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:trade-elements="http://schemas.ocbc.com/soa/emf/trade/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/trade/elements"
+	 version="1.1.03"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<element name="Action" type="xsd:string"/>
+	<element name="AmountOfLine" type="xsd:integer"/>
+	<element name="AmountofLine" type="xsd:decimal"/>
+	<element name="ApprovedTenor" type="xsd:integer"/>
+	<element name="CBSID" type="xsd:string"/>
+	<element name="CLSID" type="xsd:integer"/>
+	<element name="CommissionAmountFrom" type="xsd:decimal"/>
+	<element name="CommissionAmountFromCurrency" type="xsd:string"/>
+	<element name="CommissionAmountTo" type="xsd:decimal"/>
+	<element name="CommissionAmountToCurrency" type="xsd:string"/>
+	<element name="CommissionMaximumAmount" type="xsd:decimal"/>
+	<element name="CommissionMaximumAmountCurrency" type="xsd:string"/>
+	<element name="CommissionMinimumAmount" type="xsd:integer"/>
+	<element name="CommissionMinimumAmountCurrency" type="xsd:string"/>
+	<element name="CommissionMinimumDuration" type="xsd:integer"/>
+	<element name="CommissionMinimumPeriod" type="xsd:string"/>
+	<element name="CommissionPeriodFrom" type="xsd:integer"/>
+	<element name="CommissionPeriodTo" type="xsd:integer"/>
+	<element name="CommissionRate" type="xsd:integer"/>
+	<element name="CommissionTierDetail" type="xsd:string"/>
+	<element name="CommissionTierType" type="xsd:string"/>
+	<element name="CommissionType" type="xsd:string"/>
+	<element name="CreditRating" type="xsd:string"/>
+	<element name="Currency" type="xsd:string"/>
+	<element name="Description" type="xsd:string"/>
+	<element name="ExpiryDate" type="xsd:integer"/>
+	<element name="FacilityCurrency" type="xsd:string"/>
+	<element name="FacilityID" type="xsd:string"/>
+	<element name="InterestMode" type="xsd:string"/>
+	<element name="InterestRate" type="xsd:decimal"/>
+	<element name="InterestRateSpreadDetail" type="xsd:string"/>
+	<element name="InterestSpread" type="xsd:decimal"/>
+	<element name="InterestType" type="xsd:string"/>
+	<element name="LoanTypes" type="xsd:string"/>
+	<element name="NormalInterestBaseRateType" type="xsd:string"/>
+	<element name="NormalInterestFrom" type="xsd:decimal"/>
+	<element name="NormalInterestFromCurrency" type="xsd:string"/>
+	<element name="NormalInterestFromTenor" type="xsd:integer"/>
+	<element name="NormalInterestRateType" type="xsd:string"/>
+	<element name="NormalInterestTo" type="xsd:decimal"/>
+	<element name="NormalInterestToCurrency" type="xsd:string"/>
+	<element name="NormalInterestToTenor" type="xsd:integer"/>
+	<element name="NormalInterestType" type="xsd:string"/>
+	<element name="OmnibusIndicator" type="xsd:string"/>
+	<element name="ProductCode" type="xsd:string"/>
+	<element name="ProductDescription" type="xsd:string"/>
+	<element name="ProductInstruction" type="xsd:string"/>
+	<element name="ProductInterestTierDetail" type="xsd:string"/>
+	<element name="ProductLinkDetail" type="xsd:string"/>
+	<element name="RelatedFacilityID" type="xsd:string"/>
+	<element name="RevolvingIndicator" type="xsd:string"/>
+	<element name="StandingInstruction" type="xsd:string"/>
+	<element name="TDEID" type="xsd:string"/>
+	<element name="Tier" type="xsd:string"/>
+	<element name="TradeAccountNo" type="xsd:string"/>
+	<element name="TradeExceptions" type="xsd:string"/>
+	<element name="TotalOutstanding" type="xsd:decimal"/>
+	<element name="NoOfOverdueItems" type="xsd:integer"/>
+	<element name="TotalOverdueAmount" type="xsd:decimal"/>
+	<element name="TradeAccountType" type="xsd:string"/>
+	<element name="TypeOfCurrency" type="xsd:string"/>
+	<element name="ErrorDescription" type="xsd:string"/>
+	<element name="CreditLineIndicator" type="xsd:string"/>
+	<element name="TradeFacilityID" type="xsd:string"/>
+	<element name="TradeReferenceNo" type="xsd:string"/>
+	<element name="ParentTradeAccountNo" type="xsd:string"/>
+	<element name="ParentTDEID" type="xsd:string"/>
+</schema>

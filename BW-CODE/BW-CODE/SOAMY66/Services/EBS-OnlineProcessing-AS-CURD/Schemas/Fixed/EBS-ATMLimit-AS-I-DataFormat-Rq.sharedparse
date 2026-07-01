@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-ATMLimit-AS-I-DataFormat-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>138</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubtype(50,52)
+FrontEndTraceNo(52,54)
+SequenceNumber(54,82)
+CIFKey(82,101)
+SizeOfData(101,105)
+ATMCardNumber(105,125)
+ICNo(125,137)
+LimitTypeIndicator(137,138)</OffsetString>
+        <DataFormat>
+            <xsd:element name="RqDetail">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionSubType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SizeOfData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ATMCardNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ICNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitTypeIndicator" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

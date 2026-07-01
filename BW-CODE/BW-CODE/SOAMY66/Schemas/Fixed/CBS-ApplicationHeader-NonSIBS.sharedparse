@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>CBS-ApplicationHeader-NonSIBS</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>281</LineLength>
+        <OffsetString>TransactionStatus(0,2)
+ErrorRespCode(2,7)
+ErrorRespDesc(7,57)
+SourceID(57,67)
+DestinationID(67,77)
+ReturnDataQueue(77,87)
+ReturnDataQueueLib(87,97)
+TransactionCode(97,101)
+ProcessCode(101,107)
+TerminalID(107,117)
+TellerID(117,127)
+ReviewLocSupID(127,137)
+LocOvrTransSupID(137,147)
+HostSupervisorID(147,157)
+RetrievalRefNo(157,179)
+TransactionDate(179,187)
+TransactionTime(187,193)
+BankNumber(193,195)
+BranchNumber(195,198)
+MnemonicCode(198,201)
+RemarkField1(201,221)
+RemarkField2(221,241)
+RemarkField3(241,261)
+RemarkField4(261,281)</OffsetString>
+        <DataFormat>
+            <xsd:element name="ApplicationHeader">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="TransactionStatus" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ErrorRespCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ErrorRespDesc" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SourceID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DestinationID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ReturnDataQueue" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ReturnDataQueueLib" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ProcessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TerminalID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TellerID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ReviewLocSupID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LocOvrTransSupID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="HostSupervisorID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RetrievalRefNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BankNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BranchNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MnemonicCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RemarkField1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RemarkField2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RemarkField3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RemarkField4" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

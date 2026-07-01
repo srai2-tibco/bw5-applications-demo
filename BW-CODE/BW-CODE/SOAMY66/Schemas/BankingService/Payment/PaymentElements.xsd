@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:payment-elements="http://schemas.ocbc.com/soa/emf/payment/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/payment/elements"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation xml:lang="en">These elements comprises of content belonging to Payments  related messages sets, should be used for any mapping or content use. Unless approved by SCC team
+
+		</xs:documentation>
+	</xs:annotation>
+	<xs:element name="TransactionType" type="xs:string"/>
+	<xs:element name="BankRefNo" type="xs:string"/>
+	<xs:element name="ClientRefNo" type="xs:string"/>
+	<xs:element name="CustRefNo" type="xs:string"/>
+	<xs:element name="ValueDate" type="xs:date"/>
+	<xs:element name="TransferAmt" type="xs:decimal"/>
+	<xs:element name="TransferCurrency" type="xs:string"/>
+	<xs:element name="AccountCurrency" type="xs:string"/>
+	<xs:element name="AccountNo" type="xs:string"/>
+	<xs:element name="AccountName" type="xs:string"/>
+	<xs:element name="ExchangeRateType" type="xs:string"/>
+	<xs:element name="ExchangeRate" type="xs:decimal"/>
+	<xs:element name="DealerCode" type="xs:string"/>
+	<xs:element name="DealerName" type="xs:string"/>
+	<xs:element name="DealRefNo" type="xs:string"/>
+	<xs:element name="PaymentDetails" type="xs:string"/>
+	<xs:element name="StatusCode" type="xs:string"/>
+	<xs:element name="Remarks" type="xs:string"/>
+	<xs:element name="RemitCurrency" type="xs:string"/>
+	<xs:element name="RemitAmt" type="xs:decimal"/>
+	<xs:element name="ModeOfContract" type="xs:string"/>
+	<xs:element name="FxRate" type="xs:decimal"/>
+	<xs:element name="ContractNo" type="xs:string"/>
+	<xs:element name="ContractBuyCurrency" type="xs:string"/>
+	<xs:element name="BuyAmt" type="xs:decimal"/>
+	<xs:element name="OrderingCust" type="xs:string"/>
+	<xs:element name="SwiftCode" type="xs:string"/>
+	<xs:element name="Name" type="xs:string"/>
+	<xs:element name="CountryCode" type="xs:string"/>
+	<xs:element name="CityCode" type="xs:string"/>
+	<xs:element name="Address" type="xs:string"/>
+	<xs:element name="ClearingSys" type="xs:string"/>
+	<xs:element name="BenfAccountInstr" type="xs:string"/>
+	<xs:element name="BeneficiaryInstructions" type="xs:string"/>
+	<xs:element name="IntermediaryInstructions" type="xs:string"/>
+	<xs:element name="DetailsOfCharge" type="xs:string"/>
+	<xs:element name="PreAdviceIndicator" type="xs:string"/>
+	<xs:element name="NetCharges" type="xs:string"/>
+	<xs:element name="DeliveryMode" type="xs:string"/>
+	<xs:element name="PayableCountry" type="xs:string"/>
+	<xs:element name="TelephoneNo" type="xs:string"/>
+	<xs:element name="FaxNo" type="xs:string"/>
+	<xs:element name="Email" type="xs:string"/>
+	<xs:element name="InvoiceDeliveryMode" type="xs:string"/>
+	<xs:element name="InstructionCode" type="xs:string"/>
+	<xs:element name="OCBCMemo" type="xs:string"/>
+
+	<!-- For Payment domian added by Rahul for BISMDS inquiry-->
+	<xs:element name="AccountType" type="xs:string"/>
+	<xs:element name="CurrencyType" type="xs:string"/>
+	<xs:element name="DebitCreditIndicator" type="xs:string"/>
+	<xs:element name="Amount" type="xs:decimal"/>
+	<xs:element name="MT" type="xs:string"/>
+	<xs:element name="AvailableBalance" type="xs:decimal"/>
+	<xs:element name="LedgerBalance" type="xs:decimal"/>
+	<xs:element name="ExpHoldAmount" type="xs:decimal"/>
+	<xs:element name="NonExpHoldAmount" type="xs:decimal"/>
+	<xs:element name="FixedHold" type="xs:decimal"/>
+	<xs:element name="ODLimit" type="xs:decimal"/>
+	<xs:element name="PassbookBalance" type="xs:decimal"/>
+	<xs:element name="ODUtilisation" type="xs:decimal"/>
+	<xs:element name="ODCommitment" type="xs:decimal"/>
+	<xs:element name="CreditIntAmount" type="xs:decimal"/>
+	<xs:element name="DebitIntAmount" type="xs:decimal"/>
+	<xs:element name="CreditIntRate" type="xs:decimal"/>
+	<xs:element name="DebitIntRate" type="xs:decimal"/>
+	<xs:element name="AverageBalance" type="xs:decimal"/>
+	<xs:element name="ExpHold2Amount" type="xs:decimal"/>
+	<xs:element name="TootAmount" type="xs:decimal"/>
+	<xs:element name="JointAccountName1" type="xs:string"/>
+	<xs:element name="JointAccountName2" type="xs:string"/>
+	<xs:element name="JointAccountName3" type="xs:string"/>
+	<xs:element name="AccountOpeningDate" type="xs:date"/>
+	<xs:element name="Branch" type="xs:string"/>
+	<xs:element name="ErrorDescription" type="xs:string"/>
+	<xs:element name="OverrideCode" type="xs:string"/>
+	<xs:element name="Commission" type="xs:string"/>
+	<xs:element name="CommissionFlag" type="xs:string"/>
+	<xs:element name="ODCode" type="xs:string"/>
+	<xs:element name="AccountDept" type="xs:string"/>
+	<xs:element name="ReturnCode" type="xs:string"/>
+	<xs:element name="ODIndicator" type="xs:string"/>
+	<xs:element name="AccountStatus" type="xs:string"/>
+	<xs:element name="CustomerStatus" type="xs:string"/>
+	<xs:element name="OverrideIndicator" type="xs:string"/>
+	<xs:element name="AccountOfficer" type="xs:string"/>
+	<xs:element name="SpecialInstStatus" type="xs:string"/>
+	<xs:element name="StaffIndicator" type="xs:string"/>
+	<xs:element name="NBFCount" type="xs:string"/>
+	<xs:element name="ExcessTimes" type="xs:integer"/>
+	<xs:element name="ChqReturnTimes" type="xs:integer"/>
+	<xs:element name="DepartmentReturnTimes" type="xs:integer"/>
+	<xs:element name="SchemaType" type="xs:string"/>
+	<xs:element name="BillIndicator" type="xs:string"/>
+	<xs:element name="BalanceType" type="xs:string"/>
+	<xs:element name="Value" type="xs:decimal"/>
+	<xs:element name="CodeType" type="xs:string"/>
+	<xs:element name="CodeValue" type="xs:string"/>
+
+	<!-- For Payment domain added by Sumit for RBK_Update_BISMDS Service-->
+	<xs:element name="HostSystem" type="xs:string"/>
+	<xs:element name="PostDate" type="xs:date"/>
+	<xs:element name="OurReference" type="xs:string"/>
+	<xs:element name="TheirReference" type="xs:string"/>
+	<xs:element name="TransactionCode" type="xs:string"/>
+	<xs:element name="TransactionSubType" type="xs:string"/>
+	<xs:element name="ProgramID" type="xs:string"/>
+	<xs:element name="ReasonCode" type="xs:string"/>
+	<xs:element name="TotalChargeAmount" type="xs:decimal"/>
+	<xs:element name="CommissionAmount" type="xs:decimal"/>
+	<xs:element name="PostageAmount" type="xs:decimal"/>
+	<xs:element name="AgentFees" type="xs:decimal"/>
+	<xs:element name="CableCharges" type="xs:decimal"/>
+	<xs:element name="ServiceCharges" type="xs:decimal"/>
+	<xs:element name="ProductType" type="xs:string"/>
+	<xs:element name="DefaultUser" type="xs:string"/>
+	<xs:element name="OverrideUser" type="xs:string"/>
+	<xs:element name="ApprovalDate" type="xs:date"/>
+	<xs:element name="ApprovalTime" type="xs:string"/>
+	<xs:element name="Bank" type="xs:string"/>
+	<xs:element name="Department" type="xs:string"/>
+	<xs:element name="TransactionNarration" type="xs:string"/>
+	<xs:element name="ChargesNarration" type="xs:string"/>
+	<xs:element name="PrintAdviceIndicator" type="xs:string"/>
+	<xs:element name="EarmarkReferenceNumber" type="xs:string"/>
+	<xs:element name="TransactionSeqNumber" type="xs:string"/>
+	<xs:element name="ReversalIndicator" type="xs:string"/>
+	<xs:element name="SwiftMessage" type="xs:string"/>
+	<xs:element name="ReturnCodeDescription" type="xs:string"/>
+
+	<!-- For Payment domian added by naveen for WFI-->
+	<xs:element name="MessageReferenceID" type="xs:string"/>
+	<xs:element name="RemittingAmount" type="xs:decimal"/>
+	<xs:element name="CurrencyCode" type="xs:string"/>
+	<xs:element name="DebtingAccountNumber" type="xs:string"/>
+	<xs:element name="TTIndicator" type="xs:string"/>
+	<xs:element name="Status" type="xs:string"/>
+	<xs:element name="ServerMessage" type="xs:string"/>
+	<xs:element name="ReferenceNumber" type="xs:string"/>
+	<xs:element name="ActionType" type="xs:string"/>
+
+	<!-- Requested By: Vikas (27July2007) For NPS-->
+	<xs:element name="OverrideExchangeRate" type="xs:string"/>
+	<xs:element name="OverrideExchangeConversion" type="xs:string"/>
+
+	<!-- Requested By: Ramesh Jonnalagadda (02Oct2007) For MINT-MAS757 services -->
+	<xs:element name="GroupCode" type="xs:string"/>
+	<xs:element name="GroupName" type="xs:string"/>
+
+	<!-- Requested By: Ramesh Jonnalagadda (23 Jan 2008) For UT services (Finatiq .to Boleh) -->
+	<xs:element name="PriceDate" type="xs:dateTime"/>
+	<xs:element name="TransactionDate" type="xs:dateTime"/>
+	<xs:element name="StartDateTime" type="xs:dateTime"/>
+	<xs:element name="EndDateTime" type="xs:dateTime"/>
+	<xs:element name="OrderDate" type="xs:dateTime"/>
+
+	<!-- Requested By: Salahuddin (25 April 2008) For WebFITAS China -->
+	<xs:element name="CHQDay1" type="xs:decimal"/>
+	<xs:element name="CHQDay2" type="xs:decimal"/>
+	<xs:element name="LimitAmt" type="xs:decimal"/>
+	<xs:element name="AccJTNo" type="xs:string"/>
+	<xs:element name="System" type="xs:string"/>
+	<xs:element name="FromSystem" type="xs:string"/>
+	<xs:element name="ToSystem" type="xs:string"/>
+	<xs:element name="RLTime" type="xs:string"/>
+	<xs:element name="RLDate" type="xs:string"/>
+	<xs:element name="Reason" type="xs:string"/>
+	<xs:element name="RLCode" type="xs:string"/>
+	<xs:element name="InSuffFlag" type="xs:string"/>
+	<xs:element name="SubSystem" type="xs:string"/>
+	<xs:element name="OriginalReasonCode" type="xs:string"/>
+	<xs:element name="FromAccType" type="xs:string"/>
+	<xs:element name="ToAccType" type="xs:string"/>
+	<xs:element name="BulkFlag" type="xs:string"/>
+	<xs:element name="ToACFIID" type="xs:string"/>
+	<xs:element name="ToACNo" type="xs:string"/>
+	<xs:element name="ToACName" type="xs:string"/>
+	<xs:element name="FromACFIID" type="xs:string"/>
+	<xs:element name="FromACNo" type="xs:string"/>
+	<xs:element name="FromAccName" type="xs:string"/>
+	<xs:element name="TADCSReasonCode" type="xs:string"/>
+	<xs:element name="SequenceNumber" type="xs:integer"/>
+	<xs:element name="PU" type="xs:string"/>
+	<xs:element name="Filler1" type="xs:string"/>
+	<xs:element name="SenderName" type="xs:string"/>
+	<xs:element name="SenderCountryCode" type="xs:string"/>
+	<xs:element name="MEPSIndicator" type="xs:string"/>
+	<xs:element name="AWBIndicator" type="xs:string"/>
+	<xs:element name="FXMMIndicator" type="xs:string"/>
+	<xs:element name="RMAGTCharge" type="xs:decimal"/>
+	<xs:element name="RMNetBaseAmount" type="xs:decimal"/>
+	<xs:element name="RMRateType" type="xs:decimal"/>
+	<xs:element name="RMRate" type="xs:string"/>
+	<xs:element name="RMAccountEquivalent" type="xs:decimal"/>
+	<xs:element name="RMCharge" type="xs:decimal"/>
+	<xs:element name="RMNetAmount" type="xs:decimal"/>
+	<xs:element name="Filler2" type="xs:string"/>
+	<xs:element name="Filler6" type="xs:string"/>
+	<xs:element name="Filler5" type="xs:string"/>
+	<xs:element name="Timestamp" type="xs:string"/>
+	<xs:element name="Datetimestamp" type="xs:string"/>
+	<xs:element name="GLFlag" type="xs:string"/>
+	<xs:element name="SETTBranch" type="xs:string"/>
+	<xs:element name="SETTAccount" type="xs:string"/>
+	<xs:element name="NotRACCReference" type="xs:string"/>
+	<xs:element name="NotRACCSerialNumber" type="xs:integer"/>
+	<xs:element name="Method" type="xs:string"/>
+	<xs:element name="DocRef" type="xs:string"/>
+	<xs:element name="SoDATA" type="xs:string"/>
+	<xs:element name="Filler4" type="xs:string"/>
+	<xs:element name="MQIndicator" type="xs:string"/>
+	<xs:element name="MDDCNarration" type="xs:string"/>
+	<xs:element name="MDDCTransactionFeeUSD" type="xs:decimal"/>
+	<xs:element name="MDDCTransactionFeeACT" type="xs:decimal"/>
+	<xs:element name="MDDCAgentFeeUSD" type="xs:decimal"/>
+	<xs:element name="MDDCAgentFeeACT" type="xs:decimal"/>
+	<xs:element name="MDDCServiceUSD" type="xs:decimal"/>
+	<xs:element name="MDDCServiceACT" type="xs:decimal"/>
+	<xs:element name="MDDCPostageUSD" type="xs:decimal"/>
+	<xs:element name="MDDCPostageACT" type="xs:decimal"/>
+	<xs:element name="MDDCCommissionUSD" type="xs:decimal"/>
+	<xs:element name="MDDCCommissionAcccount" type="xs:decimal"/>
+	<xs:element name="MDDCRemittedAmtUSD" type="xs:decimal"/>
+	<xs:element name="MDDCRemittedAmtACT" type="xs:decimal"/>
+	<xs:element name="MDDCCurrency" type="xs:string"/>
+	<xs:element name="MDDCAccType" type="xs:string"/>
+	<xs:element name="DRCRCode" type="xs:string"/>
+	<xs:element name="DrCrNumber" type="xs:integer"/>
+	<xs:element name="ChangeDate" type="xs:integer"/>
+	<xs:element name="ChangeTime" type="xs:integer"/>
+	<xs:element name="ChangeUserID" type="xs:string"/>
+	<xs:element name="ApprovedDate" type="xs:integer"/>
+	<xs:element name="ApprovedTime" type="xs:integer"/>
+	<xs:element name="ApprovedUserID" type="xs:integer"/>
+	<xs:element name="ProcessedIndicator" type="xs:string"/>
+	<xs:element name="Filler3" type="xs:string"/>
+	<xs:element name="TransDesc1" type="xs:string"/>
+	<xs:element name="TransDesc2" type="xs:string"/>
+	<xs:element name="LoanCustomerAccount" type="xs:string"/>
+	<xs:element name="CustomerACUAccount" type="xs:string"/>
+	<xs:element name="DestinationServer" type="xs:string"/>
+	<xs:element name="SubType" type="xs:integer"/>
+	<xs:element name="SystemID" type="xs:string"/>
+	<xs:element name="RMValueDate" type="xs:integer"/>
+
+	<!-- Requested By: Salahuddin (28 April 2008) For WebFITAS China -->
+	<xs:element name="MDDCData" type="xs:string"/>
+	<xs:element name="MDDCSystemSpecData" type="xs:string"/>
+	<xs:element name="NotRACCCurrency" type="xs:string"/>
+	<xs:element name="RMDetail" type="xs:string"/>
+	<xs:element name="SenderTID" type="xs:string"/>
+
+	<!-- Requested By: Vidhya Sagar Pagadala (03 Sept 2008) For CNAPS -->
+	<xs:element name="RemittanceGroup" type="xs:string"/>
+	<xs:element name="Check" type="xs:string"/>
+	<xs:element name="FromAgentCode" type="xs:string"/>
+	<xs:element name="ControlUnitId" type="xs:string"/>
+	<xs:element name="RebidRequest" type="xs:integer"/>
+	<xs:element name="UserInformation" type="xs:string"/>
+	<xs:element name="ForwardedItem" type="xs:string"/>
+	<xs:element name="Correction" type="xs:string"/>
+	<xs:element name="TrainingMode" type="xs:string"/>
+	<xs:element name="UserType" type="xs:string"/>
+	<xs:element name="RedBand" type="xs:integer"/>
+	<xs:element name="OriginalSeqNo" type="xs:integer"/>
+	<xs:element name="BOPCode" type="xs:integer"/>
+	<xs:element name="SystemTRXRef" type="xs:string"/>
+	<xs:element name="GLSourceId" type="xs:string"/>
+	<xs:element name="GLReconNo" type="xs:integer"/>
+	<xs:element name="MatchReversal" type="xs:string"/>
+	<xs:element name="LocalSupervisorId" type="xs:string"/>
+	<xs:element name="Buffer" type="xs:string"/>
+	<xs:element name="ApplicantCIF" type="xs:integer"/>
+	<xs:element name="ApplicantId" type="xs:string"/>
+	<xs:element name="PayeeId" type="xs:string"/>
+	<xs:element name="ApplicantAddress" type="xs:string"/>
+	<xs:element name="Contact" type="xs:string"/>
+	<xs:element name="SourceFundDetails" type="xs:string"/>
+	<xs:element name="ShareIssueHouse" type="xs:string"/>
+	<xs:element name="PaymentMode" type="xs:string"/>
+	<xs:element name="PaymentModeDetails" type="xs:string"/>
+	<xs:element name="StampDuty" type="xs:decimal"/>
+	<xs:element name="CVCCHG" type="xs:decimal"/>
+	<xs:element name="OtherCharges" type="xs:decimal"/>
+	<xs:element name="OtherChgRef" type="xs:integer"/>
+	<xs:element name="CheckAmount" type="xs:decimal"/>
+	<xs:element name="CashAmount" type="xs:decimal"/>
+	<xs:element name="OtherATM" type="xs:decimal"/>
+	<xs:element name="BuyingQuantity" type="xs:integer"/>
+	<xs:element name="PayAtBranch" type="xs:integer"/>
+	<xs:element name="HashTotal" type="xs:integer"/>
+	<xs:element name="RateType" type="xs:string"/>
+	<xs:element name="FRGAMT" type="xs:decimal"/>
+	<xs:element name="BaseAMT" type="xs:decimal"/>
+	<xs:element name="Rate" type="xs:decimal"/>
+	<xs:element name="DRAccount" type="xs:string"/>
+	<xs:element name="DRAccountType" type="xs:string"/>
+	<xs:element name="DRAmount" type="xs:decimal"/>
+	<xs:element name="CRAccount" type="xs:string"/>
+	<xs:element name="CRAccountType" type="xs:string"/>
+	<xs:element name="CRAmount" type="xs:decimal"/>
+	<xs:element name="FXContractNo" type="xs:string"/>
+	<xs:element name="DealerNo" type="xs:string"/>
+	<xs:element name="TCIssuer" type="xs:string"/>
+	<xs:element name="TCSTRCHQNo" type="xs:string"/>
+	<xs:element name="TCQTY" type="xs:integer"/>
+	<xs:element name="BaseAmount" type="xs:decimal"/>
+	<xs:element name="NewRateType" type="xs:string"/>
+	<xs:element name="NewFRGAmount" type="xs:decimal"/>
+	<xs:element name="NewRate" type="xs:decimal"/>
+	<xs:element name="NewBaseAmount" type="xs:decimal"/>
+	<xs:element name="BuyingCostRate" type="xs:decimal"/>
+	<xs:element name="SellingCostRate" type="xs:decimal"/>
+	<xs:element name="ExcludeFXCommision" type="xs:string"/>
+	<xs:element name="BeneBankId" type="xs:string"/>
+	<xs:element name="BeneAddress" type="xs:string"/>
+	<xs:element name="ReversalReasonCode" type="xs:string"/>
+	<xs:element name="Denomination" type="xs:decimal"/>
+	<xs:element name="DenoQty" type="xs:integer"/>
+	<xs:element name="RemettancePin" type="xs:string"/>
+	<xs:element name="LetterOfRequest" type="xs:integer"/>
+	<xs:element name="RequestLetterPin" type="xs:string"/>
+	<xs:element name="RequestDate" type="xs:integer"/>
+	<xs:element name="IssueDate" type="xs:integer"/>
+	<xs:element name="RemettanceAmount" type="xs:decimal"/>
+	<xs:element name="ReceiveBranch" type="xs:integer"/>
+	<xs:element name="PaymentDate" type="xs:integer"/>
+	<xs:element name="InventoryType" type="xs:string"/>
+	<xs:element name="ApplctId" type="xs:string"/>
+	<xs:element name="Id-Type-Country" type="xs:string"/>
+	<xs:element name="AgentBRTY" type="xs:string"/>
+	<xs:element name="AccountPin" type="xs:string"/>
+	<xs:element name="PriorityLevel" type="xs:string"/>
+	<xs:element name="ErrorNumber" type="xs:integer"/>
+	<xs:element name="LastPersonAccount" type="xs:string"/>
+	<xs:element name="BeneOpenAcBranchCode" type="xs:integer"/>
+	<xs:element name="RemitPersonOpenAcBranchCode" type="xs:integer"/>
+
+	<!-- Requested By: Mehmet Balkan (22 Sept 2008) For CNAPS -->
+	<xs:element name="ToAgentCode" type="xs:string"/>
+	<xs:element name="PayeeIdCode" type="xs:string"/>
+	<xs:element name="PayeeIdCountry" type="xs:string"/>
+
+	<!-- Added By: Omair Suleman(26 Aug 2010) For AR SG -->
+	<xs:element name="NextContributionAmount" type="xs:decimal"/>
+	<xs:element name="ToAmount" type="xs:decimal"/>
+	<xs:element name="FromAmount" type="xs:decimal"/>
+	<xs:element name="OtherAmount" type="xs:integer"/>
+	<xs:element name="DirectIndirectQuote" type="xs:string"/>
+	<xs:element name="RepostActive" type="xs:string"/>
+	<xs:element name="NightModeFlag" type="xs:integer"/>
+	<xs:element name="TransactionSource" type="xs:string"/>
+	<xs:element name="PostingTime" type="xs:string"/>
+	<xs:element name="PenaltyAmount" type="xs:decimal"/>
+	<xs:element name="HoldReferenceNumber" type="xs:integer"/>
+	<xs:element name="SupervisorOverrideSequence" type="xs:integer"/>
+	<!-- Start of Requested Elements By: SIBS-1 Project Team(HCL) 18th March 2010 -->
+	<xs:element name="SingleField" type="xs:integer"/>
+	<!-- End of Requested Elements By: SIBS-1 Project Team(HCL) 18th March 2010 -->
+</xs:schema>

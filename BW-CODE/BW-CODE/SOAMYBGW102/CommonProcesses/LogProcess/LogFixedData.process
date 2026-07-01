@@ -1,0 +1,783 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/header" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/body">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/XML/AuditLog.xsd"/>
+    <pd:name>CommonProcesses/LogProcess/LogFixedData.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx:LogEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>32</pd:startX>
+    <pd:startY>178</pd:startY>
+    <pd:returnBindings/>
+    <pd:endName>End</pd:endName>
+    <pd:endX>650</pd:endX>
+    <pd:endY>176</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1310030217925</pd:targetNamespace>
+    <pd:activity name="ParseRqDSPHeader">
+        <pd:type>com.tibco.plugin.parse.ParseActivity</pd:type>
+        <pd:resourceType>ae.activities.ParseActivity</pd:resourceType>
+        <pd:x>140</pd:x>
+        <pd:y>63</pd:y>
+        <config>
+            <InputType>String</InputType>
+            <Encoding>ASCII</Encoding>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-DSPHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Input>
+                <text>
+                    <xsl:value-of select="substring($Start/root/pfx:LogEnvelope/pfx:LogDetail/pfx:Payload, 222, 312)"/>
+                </text>
+                <noOfRecords>
+                    <xsl:value-of select="1"/>
+                </noOfRecords>
+            </Input>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ParseRqAppHeader">
+        <pd:type>com.tibco.plugin.parse.ParseActivity</pd:type>
+        <pd:resourceType>ae.activities.ParseActivity</pd:resourceType>
+        <pd:x>405</pd:x>
+        <pd:y>65</pd:y>
+        <config>
+            <InputType>String</InputType>
+            <Encoding>ASCII</Encoding>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-ApplicationHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Input>
+                <text>
+                    <xsl:value-of select="substring($Start/root/pfx:LogEnvelope/pfx:LogDetail/pfx:Payload, 534, 379)"/>
+                </text>
+                <noOfRecords>
+                    <xsl:value-of select="1"/>
+                </noOfRecords>
+            </Input>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogAppHeaderData">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>532</pd:x>
+        <pd:y>66</pd:y>
+        <config>
+            <processName>/CommonProcesses/LogProcess/LogFixedElements.process</processName>
+        </config>
+        <pd:inputBindings>
+            <group>
+                <root>
+                    <Name>
+                        <xsl:value-of select="'Application Header Value'"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="'Application Header Value'"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ResponseResultCode)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ResponseResultCode"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/SourceID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/SourceID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/DestinationID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/DestinationID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ReturnDataQueueName)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ReturnDataQueueName"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ReturnDataQueueLibraryName)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ReturnDataQueueLibraryName"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/TerminalID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/TerminalID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/BankNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/BankNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/BranchNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/BranchNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/Teller-UserID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/Teller-UserID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/LocalReviewSupervisorID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/LocalReviewSupervisorID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/LocalOverride-TransmitSupervisorID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/LocalOverride-TransmitSupervisorID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/HostOverrideSupervisorID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/HostOverrideSupervisorID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/TransactionCode)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/TransactionCode"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ActionCode)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ActionCode"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/TransactionMode)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/TransactionMode"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/RequestorReferenceNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/RequestorReferenceNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ServerReferenceNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ServerReferenceNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ReconciliationKey)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ReconciliationKey"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/NoOfRecordsToRetrieve)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/NoOfRecordsToRetrieve"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/MoreRecordsIndicator)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/MoreRecordsIndicator"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/SearchMethod)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/SearchMethod"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/SearchKey)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/SearchKey"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ResponseCode1)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ResponseCode1"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ResponseDescription1)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ResponseDescription1"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ResponseCode2)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ResponseCode2"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ResponseDescription2)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ResponseDescription2"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ResponseCode3)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ResponseCode3"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ResponseDescription3)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ResponseDescription3"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ResponseCode4)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ResponseCode4"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ResponseDescription4)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ResponseDescription4"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ResponseCode5)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ResponseCode5"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/ResponseDescription5)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/ResponseDescription5"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/DateInFromClient)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/DateInFromClient"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/TimeInFromClient)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/TimeInFromClient"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqAppHeader/Output/Rows/ApplicationHeader/TransactionType)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqAppHeader/Output/Rows/ApplicationHeader[1]/TransactionType"/>
+                    </Value>
+                </root>
+            </group>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogData">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>535</pd:x>
+        <pd:y>176</pd:y>
+        <config>
+            <processName>/CommonProcesses/LogProcess/LogFixedElements.process</processName>
+        </config>
+        <pd:inputBindings>
+            <group>
+                <root>
+                    <Name>
+                        <xsl:value-of select="'Actual Data'"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="substring($Start/root/pfx:LogEnvelope/pfx:LogDetail/pfx:Payload, 913)"/>
+                    </Value>
+                </root>
+            </group>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogMULHeader">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>137</pd:x>
+        <pd:y>179</pd:y>
+        <config>
+            <processName>/CommonProcesses/LogProcess/LogFixedElements.process</processName>
+        </config>
+        <pd:inputBindings>
+            <group>
+                <root>
+                    <Name>
+                        <xsl:value-of select="'Message Type'"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$Start/root/pfx:LogEnvelope/pfx:LogDetail/pfx:NatureOfMessage"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="'Service Name'"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$Start/root/pfx:LogEnvelope/pfx:LogHeader/ns:ServiceName"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="'Service Version'"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$Start/root/pfx:LogEnvelope/pfx:LogHeader/ns:ServiceVersion"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="'Opeartion Code'"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$Start/root/pfx:LogEnvelope/pfx:LogHeader/ns:OperationCode"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="'Opeartion Version'"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$Start/root/pfx:LogEnvelope/pfx:LogHeader/ns:OperationVersion"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="'MUL HeaderValue'"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="substring($Start/root/pfx:LogEnvelope/pfx:LogDetail/pfx:Payload, 1, 221)"/>
+                    </Value>
+                </root>
+            </group>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogDSPHeaderData">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>275</pd:x>
+        <pd:y>63</pd:y>
+        <config>
+            <processName>/CommonProcesses/LogProcess/LogFixedElements.process</processName>
+        </config>
+        <pd:inputBindings>
+            <group>
+                <root>
+                    <Name>
+                        <xsl:value-of select="'DSP Header Value'"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="'DSP Header Value'"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/ReconciliationNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/ReconciliationNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/ReconciliationMessageFormat)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/ReconciliationMessageFormat"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/TransactionType)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/TransactionType"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/SystemData)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/SystemData"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/UserData)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/UserData"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/CutOffIndicator)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/CutOffIndicator"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/MoreRecordIndicator)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/MoreRecordIndicator"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/SupervisorID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/SupervisorID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/TerminalID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/TerminalID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/UserID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/UserID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/NumberOfErrorsToBeLoaded)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/NumberOfErrorsToBeLoaded"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/NumberOfRecordsToBeLoaded)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/NumberOfRecordsToBeLoaded"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/TransmissionNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/TransmissionNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/AcquirerReferenceNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/AcquirerReferenceNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/RetrievalReferenceNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/RetrievalReferenceNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/TransactionCode)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/TransactionCode"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/ScenarioNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/ScenarioNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/ExchangeID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/ExchangeID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/Node)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/Node"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/BankIDNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/BankIDNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/MessageStatus)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/MessageStatus"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/RoutingNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/RoutingNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/DestinationID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/DestinationID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/SourceID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/SourceID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/DataFormatID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/DataFormatID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/HeaderFormatID)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/HeaderFormatID"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/VersionNumber)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/VersionNumber"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/MessageLength)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/MessageLength"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/HeaderLength)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/HeaderLength"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/SocketHeaderFiller)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/SocketHeaderFiller"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/MsgType)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/MsgType"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/Comserv)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/Comserv"/>
+                    </Value>
+                </root>
+                <root>
+                    <Name>
+                        <xsl:value-of select="name($ParseRqDSPHeader/Output/Rows/DSPHeader/RFK)"/>
+                    </Name>
+                    <Value>
+                        <xsl:value-of select="$ParseRqDSPHeader/Output/Rows/DSPHeader[1]/RFK"/>
+                    </Value>
+                </root>
+            </group>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>LogMULHeader</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogMULHeader</pd:from>
+        <pd:to>ParseRqDSPHeader</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ParseRqDSPHeader</pd:from>
+        <pd:to>LogDSPHeaderData</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ParseRqAppHeader</pd:from>
+        <pd:to>LogAppHeaderData</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogDSPHeaderData</pd:from>
+        <pd:to>ParseRqAppHeader</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogAppHeaderData</pd:from>
+        <pd:to>LogData</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogData</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

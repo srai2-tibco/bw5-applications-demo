@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<serviceResource xmlns:wsdl="http://schemas.ocbc.com/soa/WSDL/service/EBS-OnlineProcessing-AS-CURD">
+    <ns0:import xmlns:ns0="http://schemas.xmlsoap.org/wsdl/" namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-OnlineProcessing-AS-CURD" location="/Services/EBS-OnlineProcessing-AS-CURD/WSDL/EBS-OnlineProcessing-AS-CURD-Abstract.wsdl"/>
+    <config>
+        <class>com.tibco.bw.service.serviceAgent.ServiceServiceAgent</class>
+        <name>EBS-OnlineProcessing-AS-CURD</name>
+        <resourceType>service.definition</resourceType>
+        <implType>bw</implType>
+        <groups>
+            <row isDefault="true" groupName="Default"/>
+        </groups>
+        <serviceChange>Mon Aug 01 17:57:04 SGT 2016</serviceChange>
+        <wsdl namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-OnlineProcessing-AS-CURD" embedWsdlComponents="true" embedSchemaComponents="false" embedJndiProperties="false"/>
+        <interfaceImpl>
+            <tab>
+                <tabName>PortType</tabName>
+                <tabType>bw</tabType>
+                <config>
+                    <wsdlDetail location="/Services/EBS-OnlineProcessing-AS-CURD/WSDL/EBS-OnlineProcessing-AS-CURD-Abstract.wsdl" portType="PortType" ns="http://schemas.ocbc.com/soa/WSDL/service/EBS-OnlineProcessing-AS-CURD"/>
+                    <detail>
+                        <tab>
+                            <tabName>service.definition.impl.tab.label</tabName>
+                            <tabType>impl</tabType>
+                            <config>
+                                <operations>
+                                    <row opName="InquiryATMLimit" opImpl="/Services/EBS-OnlineProcessing-AS-CURD/Processes/InquiryATMLimitMainRequestResponse.process"/>
+                                    <row opName="UpdateATMLimit" opImpl="/Services/EBS-OnlineProcessing-AS-CURD/Processes/UpdateATMLimitMainRequestResponse.process"/>
+                                </operations>
+                            </config>
+                        </tab>
+                        <tab>
+                            <tabName>service.definition.ep.tab.label</tabName>
+                            <tabType>ep</tabType>
+                            <config>
+                                <epBindings>
+                                    <row epName="MainRequestResponse_JMS" epType="soap">
+                                        <config>
+                                            <epDetail>
+                                                <tab>
+                                                    <tabName>soap.service.transport.ui.transport.tab.label</tabName>
+                                                    <tabType>transport</tabType>
+                                                    <config>
+                                                        <sharedChannel>/Channels/EMS/EMSConnection.sharedjmscon</sharedChannel>
+                                                        <transport>
+                                                            <config>
+                                                                <JMSTo>%%EMSVariables/EMSQueuePrefix%%.%%CommonVariables/CountryCode%%.%%CommonVariables/Env%%.%%EBS-OnlineProcessing-AS-CURD/EMSQueueSuffix%%</JMSTo>
+                                                                <JMSDestinationType>queue</JMSDestinationType>
+                                                                <JMSMessageType>Text</JMSMessageType>
+                                                                <SoapJmsW3cFlag>false</SoapJmsW3cFlag>
+                                                                <targetService/>
+                                                                <useIncomingDeliveryMode>false</useIncomingDeliveryMode>
+                                                                <JMSDeliveryMode>2</JMSDeliveryMode>
+                                                                <JMSAcknowledgementMode>1</JMSAcknowledgementMode>
+                                                                <ApplicationProperties/>
+                                                                <ApplicationPropertiesOutMessage/>
+                                                                <JMSMaxSessions/>
+                                                                <operations>
+                                                                    <operation name="InquiryATMLimit">
+                                                                        <general>
+                                                                            <config>
+                                                                                <JMSDurable>false</JMSDurable>
+                                                                                <JMSDurableName/>
+                                                                            </config>
+                                                                        </general>
+                                                                    </operation>
+                                                                    <operation name="UpdateATMLimit">
+                                                                        <general>
+                                                                            <config>
+                                                                                <JMSDurable>false</JMSDurable>
+                                                                                <JMSDurableName/>
+                                                                            </config>
+                                                                        </general>
+                                                                    </operation>
+                                                                </operations>
+                                                            </config>
+                                                        </transport>
+                                                    </config>
+                                                </tab>
+                                                <tab>
+                                                    <tabName>soap.service.transport.ui.details.tab.label</tabName>
+                                                    <tabType>details</tabType>
+                                                    <config>
+                                                        <operationStyle>document</operationStyle>
+                                                        <soapVersion>SOAP 1.2</soapVersion>
+                                                        <soap>
+                                                            <operation name="InquiryATMLimit">
+                                                                <general>
+                                                                    <config>
+                                                                        <soapAction>/Services/EBS-OnlineProcessing-AS-CURD/Processes/MainRequestResponse_JMS/EBS-ATMLimit-AS-I</soapAction>
+                                                                        <operationStyle/>
+                                                                        <soapUse>literal</soapUse>
+                                                                        <inputNamespace/>
+                                                                        <outputNamespace/>
+                                                                        <faultNamespace/>
+                                                                        <portAddressPrefix/>
+                                                                    </config>
+                                                                </general>
+                                                            </operation>
+                                                            <operation name="UpdateATMLimit">
+                                                                <general>
+                                                                    <config>
+                                                                        <soapAction>/Services/EBS-OnlineProcessing-AS-CURD/Processes/MainRequestResponse_JMS/EBS-ATMLimit-AS-U</soapAction>
+                                                                        <operationStyle/>
+                                                                        <soapUse>literal</soapUse>
+                                                                        <inputNamespace/>
+                                                                        <outputNamespace/>
+                                                                        <faultNamespace/>
+                                                                        <portAddressPrefix/>
+                                                                    </config>
+                                                                </general>
+                                                            </operation>
+                                                        </soap>
+                                                    </config>
+                                                </tab>
+                                            </epDetail>
+                                        </config>
+                                    </row>
+                                    <row epName="MainRequestResponse_HTTP" epType="soap">
+                                        <config>
+                                            <epDetail>
+                                                <tab>
+                                                    <tabName>soap.service.transport.ui.transport.tab.label</tabName>
+                                                    <tabType>transport</tabType>
+                                                    <config>
+                                                        <sharedChannel>/Channels/HTTP/HTTP Connection.sharedhttp</sharedChannel>
+                                                        <transport>
+                                                            <config>
+                                                                <useBasicAuthentication>false</useBasicAuthentication>
+                                                                <httpURI>/Services/EBS-OnlineProcessing-AS-CURD_HTTP</httpURI>
+                                                            </config>
+                                                        </transport>
+                                                    </config>
+                                                </tab>
+                                                <tab>
+                                                    <tabName>soap.service.transport.ui.details.tab.label</tabName>
+                                                    <tabType>details</tabType>
+                                                    <config>
+                                                        <operationStyle>document</operationStyle>
+                                                        <soapVersion>SOAP 1.2</soapVersion>
+                                                        <soap>
+                                                            <operation name="InquiryATMLimit">
+                                                                <general>
+                                                                    <config>
+                                                                        <soapAction>/Services/EBS-OnlineProcessing-AS-CURD/Processes/MainRequestResponse_HTTP/EBS-ATMLimit-AS-I</soapAction>
+                                                                        <operationStyle/>
+                                                                        <soapUse>literal</soapUse>
+                                                                        <inputNamespace/>
+                                                                        <outputNamespace/>
+                                                                        <faultNamespace/>
+                                                                        <portAddressPrefix/>
+                                                                    </config>
+                                                                </general>
+                                                            </operation>
+                                                            <operation name="UpdateATMLimit">
+                                                                <general>
+                                                                    <config>
+                                                                        <soapAction>/Services/EBS-OnlineProcessing-AS-CURD/Processes/MainRequestResponse_HTTP/EBS-ATMLimit-AS-U</soapAction>
+                                                                        <operationStyle/>
+                                                                        <soapUse>literal</soapUse>
+                                                                        <inputNamespace/>
+                                                                        <outputNamespace/>
+                                                                        <faultNamespace/>
+                                                                        <portAddressPrefix/>
+                                                                    </config>
+                                                                </general>
+                                                            </operation>
+                                                        </soap>
+                                                    </config>
+                                                </tab>
+                                            </epDetail>
+                                        </config>
+                                    </row>
+                                </epBindings>
+                            </config>
+                        </tab>
+                    </detail>
+                </config>
+            </tab>
+        </interfaceImpl>
+    </config>
+</serviceResource>

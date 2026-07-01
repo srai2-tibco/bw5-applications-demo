@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:trade-elements="http://schemas.ocbc.com/soa/emf/trade/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/trade/elements"
+	 version="1.1.03"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These element is used in messages related to Trade message set. It is generally used in the request/response messages</documentation>
+	</annotation>
+	<element name="Action" type="xsd:string"/>
+	<element name="AmountOfLine" type="xsd:integer"/>
+	<element name="AmountofLine" type="xsd:decimal"/>
+	<element name="ApprovedTenor" type="xsd:integer"/>
+	<element name="CBSID" type="xsd:string"/>
+	<element name="CLSID" type="xsd:integer"/>
+	<element name="CommissionAmountFrom" type="xsd:decimal"/>
+	<element name="CommissionAmountFromCurrency" type="xsd:string"/>
+	<element name="CommissionAmountTo" type="xsd:decimal"/>
+	<element name="CommissionAmountToCurrency" type="xsd:string"/>
+	<element name="CommissionMaximumAmount" type="xsd:decimal"/>
+	<element name="CommissionMaximumAmountCurrency" type="xsd:string"/>
+	<element name="CommissionMinimumAmount" type="xsd:decimal"/>
+	<element name="CommissionMinimumAmountCurrency" type="xsd:string"/>
+	<element name="CommissionMinimumDuration" type="xsd:integer"/>
+	<element name="CommissionMinimumPeriod" type="xsd:string"/>
+	<element name="CommissionPeriodFrom" type="xsd:integer"/>
+	<element name="CommissionPeriodTo" type="xsd:integer"/>
+	<element name="CommissionRate" type="xsd:decimal"/>
+	<element name="CommissionTierDetail" type="xsd:string"/>
+	<element name="CommissionTierType" type="xsd:string"/>
+	<element name="CommissionType" type="xsd:string"/>
+	<element name="CreditRating" type="xsd:string"/>
+	<element name="Currency" type="xsd:string"/>
+	<element name="Description" type="xsd:string"/>
+
+	<!-- Modified by Shirley Chin (21 Jun 2007) PSMY Phase II - Change Integer to String -->
+	<element name="ExpiryDate" type="xsd:string"/>
+	<element name="FacilityCurrency" type="xsd:string"/>
+	<element name="FacilityID" type="xsd:string"/>
+	<element name="InterestMode" type="xsd:string"/>
+	<element name="InterestRate" type="xsd:decimal"/>
+	<element name="InterestRateSpreadDetail" type="xsd:string"/>
+	<element name="InterestSpread" type="xsd:decimal"/>
+	<element name="InterestType" type="xsd:string"/>
+	<element name="LoanTypes" type="xsd:string"/>
+	<element name="NormalInterestBaseRateType" type="xsd:string"/>
+	<element name="NormalInterestFrom" type="xsd:decimal"/>
+	<element name="NormalInterestFromCurrency" type="xsd:string"/>
+	<element name="NormalInterestFromTenor" type="xsd:integer"/>
+	<element name="NormalInterestRateType" type="xsd:string"/>
+	<element name="NormalInterestTo" type="xsd:decimal"/>
+	<element name="NormalInterestToCurrency" type="xsd:string"/>
+	<element name="NormalInterestToTenor" type="xsd:integer"/>
+	<element name="NormalInterestType" type="xsd:string"/>
+	<element name="OmnibusIndicator" type="xsd:string"/>
+	<element name="ProductCode" type="xsd:string"/>
+	<element name="ProductDescription" type="xsd:string"/>
+	<element name="ProductInstruction" type="xsd:string"/>
+	<element name="ProductInterestTierDetail" type="xsd:string"/>
+	<element name="ProductLinkDetail" type="xsd:string"/>
+	<element name="RelatedFacilityID" type="xsd:string"/>
+	<element name="RevolvingIndicator" type="xsd:string"/>
+	<element name="StandingInstruction" type="xsd:string"/>
+	<element name="TDEID" type="xsd:string"/>
+	<element name="Tier" type="xsd:string"/>
+	<element name="TradeAccountNo" type="xsd:string"/>
+	<element name="TradeExceptions" type="xsd:string"/>
+	<element name="TotalOutstanding" type="xsd:decimal"/>
+	<element name="NoOfOverdueItems" type="xsd:integer"/>
+	<element name="TotalOverdueAmount" type="xsd:decimal"/>
+	<element name="TradeAccountType" type="xsd:string"/>
+	<element name="TypeOfCurrency" type="xsd:string"/>
+	<element name="ErrorDescription" type="xsd:string"/>
+	<element name="CreditLineIndicator" type="xsd:string"/>
+	<element name="TradeFacilityID" type="xsd:string"/>
+	<element name="TradeReferenceNo" type="xsd:string"/>
+	<element name="ParentTradeAccountNo" type="xsd:string"/>
+	<element name="ParentTDEID" type="xsd:string"/>
+
+	<!-- Modified by Akila (23 July 2007)  MINT Migration UnitTrust Services -->
+	<element name="UOM" type="xsd:string"/>
+
+	<!-- Requested By: Vidhya Sagar Pagadala (27 Aug 2008) For INB China -->
+	<element name="TDAccountNumber" type="xsd:string"/>
+	<element name="CostCenter" type="xsd:string"/>
+	<element name="DatePlaced" type="xsd:date"/>
+	<element name="LostPassbookSerialNo" type="xsd:string"/>
+	<element name="PassbookSerialNo" type="xsd:string"/>
+	<element name="NoticePlaceDate" type="xsd:date"/>
+	<element name="NoticeDate" type="xsd:date"/>
+	<element name="TransferAccountNo" type="xsd:string"/>
+	<element name="TransferAccountType" type="xsd:string"/>
+	<element name="RedemptionDate" type="xsd:date"/>
+	<element name="NextDepDueDate" type="xsd:date"/>
+	<element name="LineNo" type="xsd:string"/>
+	<element name="AmountLimit" type="xsd:decimal"/>
+	<element name="CreationDate" type="xsd:date"/>
+	<element name="SecureFlagIndicator" type="xsd:string"/>
+	<element name="OverdraftAccountNo" type="xsd:string"/>
+	<element name="RiskSharingFlag" type="xsd:string"/>
+	<element name="RiskSharingParty" type="xsd:string"/>
+	<element name="RiskSharingPercent" type="xsd:integer"/>
+	<element name="BlockIndicator" type="xsd:string"/>
+	<element name="Category" type="xsd:string"/>
+	<element name="ProfitCentre" type="xsd:string"/>
+	<element name="SecuredByCashIndicator" type="xsd:string"/>
+	<element name="ElectronicChannelIndicator" type="xsd:string"/>
+	<element name="ReferTxnIndicator" type="xsd:string"/>
+	<element name="ReferODIndicator" type="xsd:string"/>
+	<element name="UpdateLineLimitIndicator" type="xsd:string"/>
+	<element name="CurrenyLimit" type="xsd:string"/>
+	<element name="City" type="xsd:string"/>
+	<element name="Country" type="xsd:string"/>
+	<element name="MASFlagIndicator" type="xsd:string"/>
+	<element name="CustomerSWIFTName" type="xsd:string"/>
+	<element name="MASCaptial" type="xsd:string"/>
+	<element name="OverDueTransaction" type="xsd:string"/>
+	<element name="MTRA" type="xsd:string"/>
+	<element name="GSTRegisteredIndicator" type="xsd:string"/>
+	<element name="GSTResidentIndicator" type="xsd:string"/>
+	<element name="GroupAccountNumber" type="xsd:string"/>
+	<element name="GroupName" type="xsd:string"/>
+	<element name="ChargesAlign" type="xsd:string"/>
+	<element name="InterestSuspense" type="xsd:string"/>
+	<element name="SuspenseDate" type="xsd:date"/>
+	<element name="Remarks" type="xsd:string"/>
+	<element name="AccountStrategyCode" type="xsd:string"/>
+	<element name="AccountStrategyDesc" type="xsd:string"/>
+	<element name="FinancialReceivedIndicator" type="xsd:string"/>
+	<element name="FaxIndemnityIndicator" type="xsd:string"/>
+	<element name="EmailIndemnityIndicator" type="xsd:string"/>
+	<element name="AccountManagerCode" type="xsd:string"/>
+	<element name="AccountManagerName" type="xsd:string"/>
+	<element name="SICC" type="xsd:string"/>
+	<element name="ProgramTypeIndicator" type="xsd:string"/>
+	<element name="TEXT1" type="xsd:string"/>
+	<element name="ParentLine" type="xsd:string"/>
+	<element name="ExpiryOnDate" type="xsd:string"/>
+	<element name="CurrencyLimit" type="xsd:string"/>
+
+	<!-- Modified by Omair Suleman (13 May 2010)  eFPX Project MY -->
+	<element name="SerialNumber" type="xsd:integer"/>
+	<element name="SellerOrderNumber" type="xsd:string"/>
+	<element name="SellerID" type="xsd:string"/>
+	<element name="SellerDescription" type="xsd:string"/>
+	<element name="SellerBankBranchCode" type="xsd:string"/>
+	<element name="SellerBankAccountNumber" type="xsd:string"/>
+	<element name="SellerIBAN" type="xsd:string"/>
+	<element name="BuyerBankID" type="xsd:string"/>
+	<element name="BuyerBankBranchCode" type="xsd:string"/>
+	<element name="BuyerAccountNumber" type="xsd:string"/>
+	<element name="BuyerName" type="xsd:string"/>
+	<element name="BuyerID" type="xsd:string"/>
+	<element name="MakerName" type="xsd:string"/>
+	<element name="BuyerIBAN" type="xsd:string"/>
+	<element name="ChargeType" type="xsd:string"/>
+	<element name="TransactionAmount" type="xsd:decimal"/>
+	<element name="SettlementCurrency" type="xsd:string"/>
+	<element name="SettlementAmount" type="xsd:decimal"/>
+	<element name="DebitAuthorizationCode" type="xsd:string"/>
+	<element name="DebitAuthorizationNumber" type="xsd:string"/>
+	<element name="CreditAuthorizationCode" type="xsd:string"/>
+	<element name="CreditAuthorizationNumber" type="xsd:string"/>
+	<element name="MessageType" type="xsd:string"/>
+	<element name="MessageToken" type="xsd:string"/>
+	<element name="Token" type="xsd:string"/>
+	<element name="TransactionId" type="xsd:string"/>
+	<element name="ExchangeId" type="xsd:string"/>
+	<element name="OrderNo" type="xsd:integer"/>
+	<element name="TransactionDate" type="xsd:date"/>
+
+	<!-- Modified by Foong Fook Won (03 August 2010)  China Wealth Management Project -->
+	<element name="ISOCode" type="xsd:integer"/>
+
+	<!-- Modified by Salahuddin  (27 August 2010)  ECPS Project -->
+	<element name="TotalOutstandingAmount" type="xsd:decimal"/>
+	<element name="TotalBookAmount" type="xsd:decimal"/>
+
+	<!-- Modified by Foong Fook Won (06 December 2010)  China Wealth Management Project  Phase 2-->
+	<element name="Initiator" type="xsd:string"/>
+	<element name="FormNumber" type="xsd:string"/>
+	<element name="CounterPartyCode" type="xsd:string"/>
+	<element name="LastUpdated" type="xsd:dateTime"/>
+	<element name="AveragePrice" type="xsd:decimal"/>
+	<element name="AveragePriceDate" type="xsd:dateTime"/>
+	<element name="IndicativeMarketValue" type="xsd:decimal"/>
+	<element name="LatestPrice" type="xsd:decimal"/>
+	<element name="LatestPriceDate" type="xsd:dateTime"/>
+	<element name="ExecutedPrice" type="xsd:decimal"/>
+	<element name="OrderNumber" type="xsd:string"/>
+
+	<!-- Start of Requested Elements By: SIBS-1 Project Team(HCL) 18th March 2010 -->
+<element name="FacilityLimit" type="xsd:decimal"/>
+<element name="FacilityUtilised" type="xsd:decimal"/>
+<element name="FacilityHeld" type="xsd:decimal"/>
+	<!-- End of Requested Elements By: SIBS-1 Project Team(HCL) 18th March 2010 -->
+</schema>

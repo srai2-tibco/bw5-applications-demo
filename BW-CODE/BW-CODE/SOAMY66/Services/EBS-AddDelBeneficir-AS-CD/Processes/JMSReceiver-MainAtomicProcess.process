@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx6="http://xmlns.example.com/1294926621669" xmlns:pfx7="http://schemas.ocbc.com/soa/WSDL/service/CBS-FDDetails-AS-I" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/ws/CRUs-GetFDSummary-U" xmlns:ns="http://schemas.ocbc.com/soa/webservice/service/CRUs-GetFDSummary-U" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/ws/PSMY-UnitTrustFundList-I" xmlns:pfx4="http://schemas.ocbc.com/soa/emf/ws/CRUs-GetFDSummary-I" xmlns:pfx5="http://schemas.ocbc.com/soa/WSDL/service/PSMY-EBSInquiryCustATMList-I" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://schemas.ocbc.com/soa/emf/service/CRUs-GetFDSummary-U" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/header" xmlns:ns4="http://schemas.ocbc.com/soa/emf/service/EBS_ActivateDormantAccount_U" xmlns:ns3="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns6="http://www.tibco.com/pe/EngineTypes" xmlns:ns5="http://schemas.ocbc.com/soa/emf/trade/elements" xmlns:ns8="http://schemas.ocbc.com/soa/webservice/service/CRUs-GetFDSummary-I" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns7="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns13="http://schemas.ocbc.com/soa/emf/xfer/elments" xmlns:ns9="http://schemas.ocbc.com/soa/emf/service/CRUs-GetFDSummary-I" xmlns:ns12="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns11="http://schemas.ocbc.com/soa/emf/service/PSMY-EBSInquiryCustATMList-I" xmlns:ns10="http://schemas.ocbc.com/soa/webservice/service/PSMY-EBSInquiryCustATMList-I" xmlns:ns17="http://schemas.ocbc.com/soa/webservice/service/retrieve" xmlns:ns16="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:ns15="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:ns14="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:ns19="http://schemas.ocbc.com/soa/emf/service/RetrieveCustomerATMList_AtomicServices" xmlns:ns18="http://schemas.ocbc.com/soa/emf/service/retrieve" xmlns:ns20="http://schemas.ocbc.com/soa/webservice/service/RetrieveCustomerATMList_AtomicServices" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns22="http://schemas.ocbc.com/soa/emf/common/body" xmlns:ns21="http://www.tibco.com/namespaces/tnt/plugins/jms">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/webservice/service/CRUs-GetFDSummary-U" schemaLocation="/Services/CRUs-GetFDSummary-U/Schemas/XML/CRUs-GetFDSummary-U-ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CRUs-GetFDSummary-U" schemaLocation="/Services/CRUs-GetFDSummary-U/Schemas/XML/CRUs-GetFDSummary-U.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CRUs-GetFDSummary-I" schemaLocation="/Services/RetrieveCustomerATMList_AtomicServices/Schemas/XML/CRUs-GetFDSummary-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/PSMY-EBSInquiryCustATMList-I" schemaLocation="/Services/RetrieveCustomerATMList_AtomicServices/Schemas/XML/PSMY-EBSInquiryCustATMList-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/retrieve" schemaLocation="/Services/RetrieveCustomerATMList_AtomicServices/Schemas/XML/retrieve.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/webservice/service/RetrieveCustomerATMList_AtomicServices" schemaLocation="/Services/SM5016/Schemas/XML/RetrieveCustomerATMList_AtomicServices_serviceenvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/RetrieveCustomerATMList_AtomicServices" schemaLocation="/Services/SM5016/Schemas/XML/RetrieveCustomerATMList_AtomicServices.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <wsdl:import namespace="http://schemas.ocbc.com/soa/emf/ws/PSMY-UnitTrustFundList-I" location="/Services/PSMY-UnitTrustFundList-I/WSDL/Abstract/PSMY-UnitTrustFundList-I.wsdl"/>
+    <wsdl:import namespace="http://schemas.ocbc.com/soa/emf/ws/CRUs-GetFDSummary-U" location="/Services/CRUs-GetFDSummary-U/WSDL/Abstract/CRUs-GetFDSummary-U.wsdl"/>
+    <wsdl:import namespace="http://schemas.ocbc.com/soa/emf/ws/CRUs-GetFDSummary-I" location="/Services/CRUs-GetFDSummary-I/WSDL/Abstract/CRUs-GetFDSummary-I.wsdl"/>
+    <wsdl:import namespace="http://xmlns.example.com/1294926621669" location="/Services/RetrieveCustomerATMList_AtomicServices/WSDL/Abstract/RetrieveCustomerATMList_AtomicServices.wsdl"/>
+    <wsdl:import namespace="http://schemas.ocbc.com/soa/WSDL/service/CBS-FDDetails-AS-I" location="/Services/SM5016/WSDL/CBS-FDDetails-AS-I.wsdl"/>
+    <pd:name>Services/EBS-AddDelBeneficir-AS-CD/Processes/JMSReceiver-MainAtomicProcess.process</pd:name>
+    <pd:startName>JMS Queue Receiver</pd:startName>
+    <pd:startX>0</pd:startX>
+    <pd:startY>0</pd:startY>
+    <pd:returnCoercions>
+        <pd:coercion xpath="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/*" element="ns19:Rsdetail_AS" cardinality=""/>
+    </pd:returnCoercions>
+    <pd:returnBindings>
+        <pfx6:OutputMessage>
+            <output>
+                <ns20:ServiceEnvelope>
+                    <xsl:copy-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                    <ns20:ServiceBody>
+                        <xsl:for-each select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/ns19:Rsdetail_AS">
+                            <ns19:Rsdetail_AS>
+                                <ns13:MessageType>
+                                    <xsl:value-of select="ns13:MessageType"/>
+                                </ns13:MessageType>
+                                <ns14:AFTDebitstatus>
+                                    <xsl:value-of select="ns14:AFTDebitstatus"/>
+                                </ns14:AFTDebitstatus>
+                                <xsl:if test="ns3:TranchNumber">
+                                    <ns3:TranchNumber>
+                                        <xsl:value-of select="ns3:TranchNumber"/>
+                                    </ns3:TranchNumber>
+                                </xsl:if>
+                                <xsl:if test="ns15:SequenceNumber">
+                                    <ns15:SequenceNumber>
+                                        <xsl:value-of select="ns15:SequenceNumber"/>
+                                    </ns15:SequenceNumber>
+                                </xsl:if>
+                                <ns3:TransactionTime>
+                                    <xsl:value-of select="ns3:TransactionTime"/>
+                                </ns3:TransactionTime>
+                                <xsl:if test="ns3:LastTransactionDate">
+                                    <ns3:LastTransactionDate>
+                                        <xsl:value-of select="ns3:LastTransactionDate"/>
+                                    </ns3:LastTransactionDate>
+                                </xsl:if>
+                                <xsl:if test="ns13:Responsecode">
+                                    <ns13:Responsecode>
+                                        <xsl:value-of select="ns13:Responsecode"/>
+                                    </ns13:Responsecode>
+                                </xsl:if>
+                                <xsl:if test="ns16:SoDATA">
+                                    <ns16:SoDATA>
+                                        <xsl:value-of select="ns16:SoDATA"/>
+                                    </ns16:SoDATA>
+                                </xsl:if>
+                                <xsl:if test="ns3:NumberOfCards">
+                                    <ns3:NumberOfCards>
+                                        <xsl:value-of select="ns3:NumberOfCards"/>
+                                    </ns3:NumberOfCards>
+                                </xsl:if>
+                                <xsl:for-each select="ns19:Card_Details">
+                                    <ns19:Card_Details>
+                                        <xsl:if test="ns3:ATMCardNumber">
+                                            <ns3:ATMCardNumber>
+                                                <xsl:value-of select="ns3:ATMCardNumber"/>
+                                            </ns3:ATMCardNumber>
+                                        </xsl:if>
+                                        <xsl:if test="ns3:ATMCardStatus">
+                                            <ns3:ATMCardStatus>
+                                                <xsl:value-of select="ns3:ATMCardStatus"/>
+                                            </ns3:ATMCardStatus>
+                                        </xsl:if>
+                                        <xsl:if test="ns3:CardType">
+                                            <ns3:CardType>
+                                                <xsl:value-of select="ns3:CardType"/>
+                                            </ns3:CardType>
+                                        </xsl:if>
+                                    </ns19:Card_Details>
+                                </xsl:for-each>
+                                <xsl:for-each select="ns19:ApplicationHeader">
+                                    <ns19:ApplicationHeader>
+                                        <ns19:ResponseResultCode>
+                                            <xsl:value-of select="ns19:ResponseResultCode"/>
+                                        </ns19:ResponseResultCode>
+                                        <ns19:SourceID>
+                                            <xsl:value-of select="ns19:SourceID"/>
+                                        </ns19:SourceID>
+                                        <ns19:DestinationID>
+                                            <xsl:value-of select="ns19:DestinationID"/>
+                                        </ns19:DestinationID>
+                                        <ns19:ReturnDataQueueName>
+                                            <xsl:value-of select="ns19:ReturnDataQueueName"/>
+                                        </ns19:ReturnDataQueueName>
+                                        <ns19:ReturnDataQueueLibraryName>
+                                            <xsl:value-of select="ns19:ReturnDataQueueLibraryName"/>
+                                        </ns19:ReturnDataQueueLibraryName>
+                                        <ns19:TerminalID>
+                                            <xsl:value-of select="ns19:TerminalID"/>
+                                        </ns19:TerminalID>
+                                        <ns19:BankNumber>
+                                            <xsl:value-of select="ns19:BankNumber"/>
+                                        </ns19:BankNumber>
+                                        <ns19:BranchNumber>
+                                            <xsl:value-of select="ns19:BranchNumber"/>
+                                        </ns19:BranchNumber>
+                                        <ns19:Teller-UserID>
+                                            <xsl:value-of select="ns19:Teller-UserID"/>
+                                        </ns19:Teller-UserID>
+                                        <ns19:LocalReviewSupervisorID>
+                                            <xsl:value-of select="ns19:LocalReviewSupervisorID"/>
+                                        </ns19:LocalReviewSupervisorID>
+                                        <ns19:LocalOverride-TransmitSupervisorID>
+                                            <xsl:value-of select="ns19:LocalOverride-TransmitSupervisorID"/>
+                                        </ns19:LocalOverride-TransmitSupervisorID>
+                                        <ns19:HostOverrideSupervisorID>
+                                            <xsl:value-of select="ns19:HostOverrideSupervisorID"/>
+                                        </ns19:HostOverrideSupervisorID>
+                                        <ns19:TransactionCode>
+                                            <xsl:value-of select="ns19:TransactionCode"/>
+                                        </ns19:TransactionCode>
+                                        <ns19:ActionCode>
+                                            <xsl:value-of select="ns19:ActionCode"/>
+                                        </ns19:ActionCode>
+                                        <ns19:TransactionMode>
+                                            <xsl:value-of select="ns19:TransactionMode"/>
+                                        </ns19:TransactionMode>
+                                        <ns19:RequestorReferenceNumber>
+                                            <xsl:value-of select="ns19:RequestorReferenceNumber"/>
+                                        </ns19:RequestorReferenceNumber>
+                                        <ns19:ServerReferenceNumber>
+                                            <xsl:value-of select="ns19:ServerReferenceNumber"/>
+                                        </ns19:ServerReferenceNumber>
+                                        <ns19:ReconciliationKey>
+                                            <xsl:value-of select="ns19:ReconciliationKey"/>
+                                        </ns19:ReconciliationKey>
+                                        <ns19:NoOfRecordsToRetrieve>
+                                            <xsl:value-of select="ns19:NoOfRecordsToRetrieve"/>
+                                        </ns19:NoOfRecordsToRetrieve>
+                                        <ns19:MoreRecordsIndicator>
+                                            <xsl:value-of select="ns19:MoreRecordsIndicator"/>
+                                        </ns19:MoreRecordsIndicator>
+                                        <ns19:SearchMethod>
+                                            <xsl:value-of select="ns19:SearchMethod"/>
+                                        </ns19:SearchMethod>
+                                        <ns19:SearchKey>
+                                            <xsl:value-of select="ns19:SearchKey"/>
+                                        </ns19:SearchKey>
+                                        <ns19:ResponseCode1>
+                                            <xsl:value-of select="ns19:ResponseCode1"/>
+                                        </ns19:ResponseCode1>
+                                        <ns19:ResponseDescription1>
+                                            <xsl:value-of select="ns19:ResponseDescription1"/>
+                                        </ns19:ResponseDescription1>
+                                        <ns19:ResponseCode2>
+                                            <xsl:value-of select="ns19:ResponseCode2"/>
+                                        </ns19:ResponseCode2>
+                                        <ns19:ResponseDescription2>
+                                            <xsl:value-of select="ns19:ResponseDescription2"/>
+                                        </ns19:ResponseDescription2>
+                                        <ns19:ResponseCode3>
+                                            <xsl:value-of select="ns19:ResponseCode3"/>
+                                        </ns19:ResponseCode3>
+                                        <ns19:ResponseDescription3>
+                                            <xsl:value-of select="ns19:ResponseDescription3"/>
+                                        </ns19:ResponseDescription3>
+                                        <ns19:ResponseCode4>
+                                            <xsl:value-of select="ns19:ResponseCode4"/>
+                                        </ns19:ResponseCode4>
+                                        <ns19:ResponseDescription4>
+                                            <xsl:value-of select="ns19:ResponseDescription4"/>
+                                        </ns19:ResponseDescription4>
+                                        <ns19:ResponseCode5>
+                                            <xsl:value-of select="ns19:ResponseCode5"/>
+                                        </ns19:ResponseCode5>
+                                        <ns19:ResponseDescription5>
+                                            <xsl:value-of select="ns19:ResponseDescription5"/>
+                                        </ns19:ResponseDescription5>
+                                        <ns19:DateInFromClient>
+                                            <xsl:value-of select="ns19:DateInFromClient"/>
+                                        </ns19:DateInFromClient>
+                                        <ns19:TimeInFromClient>
+                                            <xsl:value-of select="ns19:TimeInFromClient"/>
+                                        </ns19:TimeInFromClient>
+                                        <ns19:TransactionType>
+                                            <xsl:value-of select="ns19:TransactionType"/>
+                                        </ns19:TransactionType>
+                                    </ns19:ApplicationHeader>
+                                </xsl:for-each>
+                            </ns19:Rsdetail_AS>
+                        </xsl:for-each>
+                        <ns22:Error>
+                            <xsl:copy-of select="$_error_Call-Process/root/ns12:ErrorBody/ns22:ErrorDetail"/>
+                        </ns22:Error>
+                    </ns20:ServiceBody>
+                </ns20:ServiceEnvelope>
+            </output>
+        </pfx6:OutputMessage>
+    </pd:returnBindings>
+    <pd:starter name="JMS Queue Receiver">
+        <pd:type>com.tibco.plugin.jms.JMSQueueEventSource</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueEventSource</pd:resourceType>
+        <pd:x>65</pd:x>
+        <pd:y>110</pd:y>
+        <config>
+            <PermittedMessageType>XML Text</PermittedMessageType>
+            <SessionAttributes>OCBC.SOA.CLIENT-INQ.MY.DEV.AtomicServices.SDB-BoxHistryInqsfi-AS-I11<destination>%%EMSVariables/EMSQueuePrefix%%.%%CommonVariables/CountryCode%%.%%CommonVariables/Env%%.%%StoredProcedure/EBS-AddDelBeneficir-AS-CD/StoredProcedureName%%</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>PERSISTENT</JMSDeliveryMode>
+                <JMSExpiration>0</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/Channels/EMS/EMSConnection.sharedjmscon</ConnectionReference>
+            <OutDataxsdString ref="pfx:ServiceEnvelope"/>
+        </config>
+        <pd:inputBindings/>
+    </pd:starter>
+    <pd:endName>End</pd:endName>
+    <pd:endX>756</pd:endX>
+    <pd:endY>113</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1282060019572</pd:targetNamespace>
+    <pd:activity name="HandleInvocationError">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>407</pd:x>
+        <pd:y>264</pd:y>
+        <config>
+            <processName>/Services/Common/ExceptionProcesses/HandleError.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ns12:ErrorBody>
+                    <ns12:BWProcessContext>
+                        <ns12:TrackingID>
+                            <xsl:value-of select="$_processContext/ns6:ProcessContext/TrackingInfo[1]"/>
+                        </ns12:TrackingID>
+                        <ns12:ProcessStack>
+                            <xsl:value-of select="$_error/ns6:ErrorReport/ProcessStack"/>
+                        </ns12:ProcessStack>
+                    </ns12:BWProcessContext>
+                    <ns12:Timestamp>
+                        <xsl:value-of select="current-dateTime()"/>
+                    </ns12:Timestamp>
+                    <ns12:TraceLevel>
+                        <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                    </ns12:TraceLevel>
+                    <ns22:ErrorDetail>
+                        <ns22:ErrorType>
+                            <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                        </ns22:ErrorType>
+                        <ns22:ErrorCode>
+                            <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                        </ns22:ErrorCode>
+                        <ns22:ErrorStatus>
+                            <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                        </ns22:ErrorStatus>
+                        <ns22:ErrorDescription>
+                            <xsl:value-of select="concat('General Error - ',$_error/ns6:ErrorReport/Msg)"/>
+                        </ns22:ErrorDescription>
+                    </ns22:ErrorDetail>
+                    <ns12:LogDataInPersistantStore>
+                        <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/LogDataInPersistantStore"/>
+                    </ns12:LogDataInPersistantStore>
+                </ns12:ErrorBody>
+                <xsl:copy-of select="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:group name="Group">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>154</pd:x>
+        <pd:y>23</pd:y>
+        <pd:width>501</pd:width>
+        <pd:height>166</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>simpleGroup</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>Log Receipt Of Request</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Log Response Generated</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Log Receipt Of Request</pd:from>
+            <pd:to>Call Process</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Call Process</pd:from>
+            <pd:to>Reply-to-JMS-Message-1</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Reply-to-JMS-Message-1</pd:from>
+            <pd:to>Log Response Generated</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="Call Process">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>331</pd:x>
+            <pd:y>110</pd:y>
+            <config>
+                <processName>/Services/EBS-AddDelBeneficir-AS-CD/Version1.0/Operations/000/BusinessOperation.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <pfx:ServiceEnvelope>
+                        <xsl:copy-of select="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                        <pfx:ServiceBody>
+                            <xsl:copy-of select="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceBody/*"/>
+                        </pfx:ServiceBody>
+                    </pfx:ServiceEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Log Receipt Of Request">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>234</pd:x>
+            <pd:y>115</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+                <spawn>true</spawn>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ns12:LogEnvelope>
+                        <ns12:LogHeader>
+                            <ns1:ServiceName>
+                                <xsl:value-of select="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName"/>
+                            </ns1:ServiceName>
+                            <ns1:ServiceVersion>
+                                <xsl:value-of select="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceVersion"/>
+                            </ns1:ServiceVersion>
+                            <ns1:OperationCode>
+                                <xsl:value-of select="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationCode"/>
+                            </ns1:OperationCode>
+                            <ns1:OperationVersion>
+                                <xsl:value-of select="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationVersion"/>
+                            </ns1:OperationVersion>
+                            <ns1:RqUuid>
+                                <xsl:value-of select="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:RqUuid"/>
+                            </ns1:RqUuid>
+                            <ns12:ClientID>
+                                <xsl:value-of select="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:ClientDetail/ns1:ID"/>
+                            </ns12:ClientID>
+                            <xsl:if test="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:CallingServiceName">
+                                <ns12:CallingServiceName>
+                                    <xsl:value-of select="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:CallingServiceName"/>
+                                </ns12:CallingServiceName>
+                            </xsl:if>
+                        </ns12:LogHeader>
+                        <ns12:LogDetail>
+                            <ns12:BWProcessContext>
+                                <ns12:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/TrackingInfo[1]"/>
+                                </ns12:TrackingID>
+                                <ns12:ProcessStack>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/EngineName"/>
+                                </ns12:ProcessStack>
+                            </ns12:BWProcessContext>
+                            <ns12:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns12:Timestamp>
+                            <ns12:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </ns12:TraceLevel>
+                            <ns12:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/MessageTypes/Request"/>
+                            </ns12:NatureOfMessage>
+                            <ns12:ProcessState>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/ProcessStatesForLogging/AS_ReceivedRequestFromBSService"/>
+                            </ns12:ProcessState>
+                            <ns12:Payload>
+                                <xsl:value-of select="tib:render-xml($JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope, false(), false())"/>
+                            </ns12:Payload>
+                            <ns12:LogDataInPersistantStore>
+                                <xsl:value-of select="if(substring($_globalVariables/ns7:GlobalVariables/*[local-name()=$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName]//TraceOptions/LogPersistenceIndicators, 1,1) = '1')&#xA;then &#xA;'1'&#xA;else&#xA;'0'"/>
+                            </ns12:LogDataInPersistantStore>
+                            <ns12:PayloadType>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                            </ns12:PayloadType>
+                        </ns12:LogDetail>
+                    </ns12:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Log Response Generated">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>574</pd:x>
+            <pd:y>124</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+                <spawn>true</spawn>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ns12:LogEnvelope>
+                        <ns12:LogHeader>
+                            <ns1:ServiceName>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName"/>
+                            </ns1:ServiceName>
+                            <ns1:ServiceVersion>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceVersion"/>
+                            </ns1:ServiceVersion>
+                            <ns1:OperationCode>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationCode"/>
+                            </ns1:OperationCode>
+                            <ns1:OperationVersion>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationVersion"/>
+                            </ns1:OperationVersion>
+                            <ns1:RqUuid>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:RqUuid"/>
+                            </ns1:RqUuid>
+                            <ns12:ClientID>
+                                <xsl:value-of select="$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:ClientDetail/ns1:ID"/>
+                            </ns12:ClientID>
+                            <ns12:CallingServiceName>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:CallingServiceName"/>
+                            </ns12:CallingServiceName>
+                        </ns12:LogHeader>
+                        <ns12:LogDetail>
+                            <ns12:BWProcessContext>
+                                <ns12:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/TrackingInfo[1]"/>
+                                </ns12:TrackingID>
+                                <ns12:ProcessStack>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/EngineName"/>
+                                </ns12:ProcessStack>
+                            </ns12:BWProcessContext>
+                            <ns12:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns12:Timestamp>
+                            <ns12:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </ns12:TraceLevel>
+                            <ns12:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/MessageTypes/Response"/>
+                            </ns12:NatureOfMessage>
+                            <ns12:ProcessState>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/ProcessStatesForLogging/AS_SentResponseToBSService"/>
+                            </ns12:ProcessState>
+                            <ns12:Payload>
+                                <xsl:value-of select="tib:render-xml($Call-Process/root/pfx:ServiceEnvelope, false(),false())"/>
+                            </ns12:Payload>
+                            <ns12:LogDataInPersistantStore>
+                                <xsl:value-of select="if(substring($_globalVariables/ns7:GlobalVariables/*[local-name()=$JMS-Queue-Receiver/ns21:ActivityOutput/Body/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName]//TraceOptions/LogPersistenceIndicators, 4,1) = '1')&#xA;then &#xA;'1'&#xA;else&#xA;'0'"/>
+                            </ns12:LogDataInPersistantStore>
+                            <ns12:PayloadType>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                            </ns12:PayloadType>
+                        </ns12:LogDetail>
+                    </ns12:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Reply-to-JMS-Message-1">
+            <pd:type>com.tibco.plugin.jms.JMSReplyActivity</pd:type>
+            <pd:resourceType>ae.activities.JMSReplyActivity</pd:resourceType>
+            <pd:x>451</pd:x>
+            <pd:y>113</pd:y>
+            <config>
+                <PermittedMessageType>XML Text</PermittedMessageType>
+                <SessionAttributes>
+                    <transacted>false</transacted>
+                    <acknowledgeMode>1</acknowledgeMode>
+                    <maxSessions>1</maxSessions>
+                </SessionAttributes>
+                <ConfigurableHeaders>
+                    <JMSDeliveryMode>PERSISTENT</JMSDeliveryMode>
+                    <JMSExpiration>0</JMSExpiration>
+                    <JMSPriority>4</JMSPriority>
+                    <EventSource>JMS Queue Receiver</EventSource>
+                </ConfigurableHeaders>
+                <InDataxsdString ref="pfx:ServiceEnvelope"/>
+            </config>
+            <pd:inputBindings>
+                <ns21:ActivityInput>
+                    <Body>
+                        <xsl:copy-of select="$Call-Process/root/pfx:ServiceEnvelope"/>
+                    </Body>
+                </ns21:ActivityInput>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:activity name="Reply to JMS Message">
+        <pd:type>com.tibco.plugin.jms.JMSReplyActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSReplyActivity</pd:resourceType>
+        <pd:x>758</pd:x>
+        <pd:y>265</pd:y>
+        <config>
+            <PermittedMessageType>XML Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>PERSISTENT</JMSDeliveryMode>
+                <JMSExpiration>0</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+                <EventSource>JMS Queue Receiver</EventSource>
+            </ConfigurableHeaders>
+            <InDataxsdString ref="pfx:ServiceEnvelope"/>
+        </config>
+        <pd:coercions>
+            <pd:coercion xpath="$HandleInvocationError/root/pfx:ServiceEnvelope/pfx:ServiceBody/*" element="ns12:ErrorBody"/>
+        </pd:coercions>
+        <pd:inputBindings>
+            <ns21:ActivityInput>
+                <Body>
+                    <xsl:copy-of select="$HandleInvocationError/root/pfx:ServiceEnvelope"/>
+                </Body>
+            </ns21:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>HandleInvocationError</pd:from>
+        <pd:to>Reply to JMS Message</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>HandleInvocationError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-52429</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Reply to JMS Message</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>JMS Queue Receiver</pd:from>
+        <pd:to>HandleInvocationError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>JMS Queue Receiver</pd:from>
+        <pd:to>Group</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

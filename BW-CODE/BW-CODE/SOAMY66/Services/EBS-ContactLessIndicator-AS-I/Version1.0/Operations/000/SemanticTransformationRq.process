@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:ns="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:pfx5="http://schemas.ocbc.com/soa/emf/common/body" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="##targetNamespace" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:ns4="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:ns3="http://schemas.ocbc.com/soa/emf/creditcard/elements" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns5="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:ns8="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:SOAUtilitiesUpg="java://SOAUtilitiesUpg" xmlns:ns13="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:ns9="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:ns12="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:ns17="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns16="http://www.tibco.com/pe/EngineTypes" xmlns:ns18="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:SOAUtilities="java://SOAUtilities" xmlns:ns24="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns22="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns21="http://schemas.ocbc.com/soa/emf/ipo/elements" xmlns:ns28="http://schemas.ocbc.com/soa/emf/service/EBS-ContactLessIndicator-AS-I" xmlns:ns26="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:ns25="http://schemas.ocbc.com/soa/emf/xfer/elments">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/XML/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-ContactLessIndicator-AS-I" schemaLocation="/Services/EBS-ContactLessIndicator-AS-I/Schemas/XML/EBS-ContactLessIndicator-AS-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/Internal/CommonBody.xsd"/>
+    <pd:name>Services/EBS-ContactLessIndicator-AS-I/Version1.0/Operations/000/SemanticTransformationRq.process</pd:name>
+    <pd:description>Converts the EMF XML message to backend specific message format
+The current process is for AS400 Delimited text</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="ServiceBody">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx5:RqDetail"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>82</pd:startX>
+    <pd:startY>77</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <FixedRqBody>
+                <xsl:value-of select="$RenderRequest/Text"/>
+            </FixedRqBody>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRqBody" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>338</pd:endX>
+    <pd:endY>77</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="ns22:ErrorBody" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1311048818839</pd:targetNamespace>
+    <pd:activity name="RenderRequest">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>217</pd:x>
+        <pd:y>75</pd:y>
+        <config>
+            <ParseSharedConfig>/Services/EBS-ContactLessIndicator-AS-I/Schemas/Fixed/EBS-ContactLessIndicator-AS-I-Rq.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:coercions>
+            <pd:coercion xpath="$Start/ServiceBody/pfx5:RqDetail/*" element="ns28:RqDetail" cardinality=""/>
+        </pd:coercions>
+        <pd:inputBindings>
+            <Rows>
+                <FixedRqDetails>
+                    <MessageTypeID>
+                        <xsl:value-of select="$Start/ServiceBody/pfx5:RqDetail/ns28:RqDetail/ns:MessageID"/>
+                    </MessageTypeID>
+                    <BitMap>
+                        <xsl:value-of select="$_globalVariables/ns17:GlobalVariables/EBS-ContactLessIndicator-AS-I/BitMap"/>
+                    </BitMap>
+                    <AccessCode>
+                        <xsl:value-of select="$Start/ServiceBody/pfx5:RqDetail/ns28:RqDetail/ns12:AccessCode"/>
+                    </AccessCode>
+                    <TransactionCode>
+                        <xsl:value-of select="$Start/ServiceBody/pfx5:RqDetail/ns28:RqDetail/ns12:TransactionCode"/>
+                    </TransactionCode>
+                    <TransactionSubType>
+                        <xsl:value-of select="$Start/ServiceBody/pfx5:RqDetail/ns28:RqDetail/ns:TransactionSubType"/>
+                    </TransactionSubType>
+                    <FrontEndTraceNumber>
+                        <xsl:value-of select="$_globalVariables/ns17:GlobalVariables/EBS-ContactLessIndicator-AS-I/FrontEndTraceNo"/>
+                    </FrontEndTraceNumber>
+                    <SequenceNumber>
+                        <xsl:value-of select="$Start/ServiceBody/pfx5:RqDetail/ns28:RqDetail/ns:TransactionSequenceNumber"/>
+                    </SequenceNumber>
+                    <CIFKey>
+                        <xsl:value-of select="SOAUtilitiesUpg:number2fix($Start/ServiceBody/pfx5:RqDetail/ns28:RqDetail/ns:CIFNo,19,0)"/>
+                    </CIFKey>
+                    <ChannelId>
+                        <xsl:value-of select="$Start/ServiceBody/pfx5:RqDetail/ns28:RqDetail/ns:ChannelId"/>
+                    </ChannelId>
+                    <SizeOfdata>
+                        <xsl:value-of select="$_globalVariables/ns17:GlobalVariables/EBS-ContactLessIndicator-AS-I/SizeOfData"/>
+                    </SizeOfdata>
+                    <CardNumber>
+                        <xsl:value-of select="$Start/ServiceBody/pfx5:RqDetail/ns28:RqDetail/ns12:CardNo"/>
+                    </CardNumber>
+                    <Filler>
+                        <xsl:value-of select="$Start/ServiceBody/pfx5:RqDetail/ns28:RqDetail/ns12:Filler"/>
+                    </Filler>
+                </FixedRqDetails>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="GenerateError">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>215</pd:x>
+        <pd:y>202</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <ns18:ActivityInput>
+                <data>
+                    <root>
+                        <xsl:choose xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+                            <xsl:when test="string-length($_error_RenderRequest)>0">
+                                <ns22:ErrorBody>
+                                    <ns22:BWProcessContext>
+                                        <ns22:TrackingID>
+                                            <xsl:value-of select="$_processContext/ns16:ProcessContext/TrackingInfo[1]"/>
+                                        </ns22:TrackingID>
+                                        <ns22:ProcessStack>
+                                            <xsl:value-of select="$_error/ns16:ErrorReport/ProcessStack"/>
+                                        </ns22:ProcessStack>
+                                    </ns22:BWProcessContext>
+                                    <ns22:Timestamp>
+                                        <xsl:value-of select="current-dateTime()"/>
+                                    </ns22:Timestamp>
+                                    <ns22:TraceLevel>
+                                        <xsl:value-of select="$_globalVariables/ns17:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                                    </ns22:TraceLevel>
+                                    <pfx5:ErrorDetail>
+                                        <pfx5:ErrorType>
+                                            <xsl:value-of select="$_globalVariables/ns17:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                        </pfx5:ErrorType>
+                                        <pfx5:ErrorCode>
+                                            <xsl:value-of select="$_globalVariables/ns17:GlobalVariables/AuditGlobalVariables/ErrorCodes/ProviderNotAvailable"/>
+                                        </pfx5:ErrorCode>
+                                        <pfx5:ErrorStatus>
+                                            <xsl:value-of select="$_globalVariables/ns17:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                        </pfx5:ErrorStatus>
+                                        <pfx5:ErrorDescription>
+                                            <xsl:value-of select="concat($_error_RenderRequest/BadDataFormatException/msg,&quot;  Stack trace is : &quot;, $_error/ns16:ErrorReport/StackTrace)"/>
+                                        </pfx5:ErrorDescription>
+                                    </pfx5:ErrorDetail>
+                                    <ns22:ProcessPayload>
+                                        <xsl:value-of select="tib:render-xml($Start/ServiceBody/pfx5:RqDetail)"/>
+                                    </ns22:ProcessPayload>
+                                    <ns22:LogDataInPersistantStore>
+                                        <xsl:value-of select="1"/>
+                                    </ns22:LogDataInPersistantStore>
+                                </ns22:ErrorBody>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <ns22:ErrorBody>
+                                    <ns22:BWProcessContext>
+                                        <ns22:TrackingID>
+                                            <xsl:value-of select="$_processContext/ns16:ProcessContext/TrackingInfo[1]"/>
+                                        </ns22:TrackingID>
+                                        <ns22:ProcessStack>
+                                            <xsl:value-of select="$_error/ns16:ErrorReport/ProcessStack"/>
+                                        </ns22:ProcessStack>
+                                    </ns22:BWProcessContext>
+                                    <ns22:Timestamp>
+                                        <xsl:value-of select="current-dateTime()"/>
+                                    </ns22:Timestamp>
+                                    <ns22:TraceLevel>
+                                        <xsl:value-of select="$_globalVariables/ns17:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                                    </ns22:TraceLevel>
+                                    <pfx5:ErrorDetail>
+                                        <pfx5:ErrorType>
+                                            <xsl:value-of select="$_globalVariables/ns17:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                        </pfx5:ErrorType>
+                                        <pfx5:ErrorCode>
+                                            <xsl:value-of select="$_globalVariables/ns17:GlobalVariables/AuditGlobalVariables/ErrorCodes/ProviderNotAvailable"/>
+                                        </pfx5:ErrorCode>
+                                        <pfx5:ErrorStatus>
+                                            <xsl:value-of select="$_globalVariables/ns17:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                        </pfx5:ErrorStatus>
+                                        <pfx5:ErrorDescription>
+                                            <xsl:value-of select="concat ($_error/ns16:ErrorReport/Msg, &quot;  Stack Trace is :&quot;, $_error/ns16:ErrorReport/StackTrace)"/>
+                                        </pfx5:ErrorDescription>
+                                    </pfx5:ErrorDetail>
+                                    <ns22:ProcessPayload>
+                                        <xsl:value-of select="tib:render-xml($Start/ServiceBody/pfx5:RqDetail)"/>
+                                    </ns22:ProcessPayload>
+                                    <ns22:LogDataInPersistantStore>
+                                        <xsl:value-of select="1"/>
+                                    </ns22:LogDataInPersistantStore>
+                                </ns22:ErrorBody>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </root>
+                </data>
+            </ns18:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>RenderRequest</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderRequest</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderRequest</pd:from>
+        <pd:to>GenerateError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-52480</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

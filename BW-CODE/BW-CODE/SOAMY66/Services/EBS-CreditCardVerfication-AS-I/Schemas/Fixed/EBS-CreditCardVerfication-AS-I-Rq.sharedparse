@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-CreditCardVerfication-AS-I-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>620</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubType(50,52)
+FrontEndTraceNumber(52,54)
+SequenceNumber(54,82)
+CIFKey(82,101)
+ChannelID(101,102)
+SizeOfdata(102,106)
+CardNumber(106,126)
+ExpiryDate(126,130)
+MotherMainden(130,162)
+DateofBirth(162,170)
+Filler(170,620)</OffsetString>
+        <DataFormat>
+            <xsd:element name="FixedRqDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionSubType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ChannelID" type="xsd:string"/>
+                        <xsd:element name="SizeOfdata" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ExpiryDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MotherMainden" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DateofBirth" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Filler" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

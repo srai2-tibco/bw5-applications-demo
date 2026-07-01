@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:as194="http://schemas.ocbc.com/soa/emf/service/EBS-GetRandomNo-AS-I" xmlns:emf9="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:emf8="http://schemas.ocbc.com/soa/emf/trade/elements" xmlns:emf7="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:emf6="http://schemas.ocbc.com/soa/emf/service/retrieve" xmlns:emf5="http://schemas.ocbc.com/soa/emf/common/header" xmlns:emf51="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:emf4="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:emf52="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:emf3="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:emf2="http://schemas.ocbc.com/soa/emf/common/body" xmlns:emf50="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:emf11="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" xmlns:emf55="http://schemas.ocbc.com/soa/emf/fintranx/elements" xmlns:emf1="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:emf12="http://schemas.ocbc.com/soa/emf/common/gateway" xmlns:emf56="http://schemas.ocbc.com/soa/emf/accountEnquiry/elements" xmlns:emf53="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:emf10="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:emf54="http://schemas.ocbc.com/soa/emf/accountEnquiry/aggregates" xmlns:was194="http://schemas.ocbc.com/soa/WSDL/service/EBS-GetRandomNo-AS-I" xmlns:emf59="http://schemas.ocbc.com/soa/fx/elements" xmlns:emf15="http://schemas.ocbc.com/soa/emf/xfer/elments" xmlns:emf57="http://schemas.ocbc.com/soa/emf/common/elementslist" xmlns:emf13="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:emf58="http://schemas.ocbc.com/soa/emf/creditcard/elements" xmlns:emf14="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:leaf1="http://www.tibco.com/schemas/ICC_ELF/Configurations/Shared/Schemas/Custom/Exception Logging/ExceptionSchema.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:jdbc="http://schemas.ocbc.com/soa/emf/jdbc/envelope" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl" xmlns:ws1="http://schemas.ocbc.com/soa/webservice/service/retrieve" xmlns:mdas194="http://www.tibco.com/schemas/OCBC_SIBS_AtomicServices/Services/EBS-GetRandomNo-AS-I/Schemas/XML/MQData.xsd" xmlns:env="http://schemas.xmlsoap.org/soap/envelope" xmlns:tib3="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:tib4="http://www.tibco.com/pe/DeployedVarsType" xmlns:tib1="http://www.tibco.com/bw/xslt/custom-functions" xmlns:tib2="http://www.tibco.com/pe/EngineTypes" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:sp2="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/EBS-ApplicationHeader.sharedparse" xmlns:sp1="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-DSPHeader.sharedparse" xmlns:sp4="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-ApplicationHeader.sharedparse" xmlns:sp3="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/SIBS-DSPHeader-CN.sharedparse" xmlns:sp6="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-ApplicationHeader-LN.sharedparse" xmlns:sp5="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/EBS-DSPHeader.sharedparse" xmlns:tib7="http://www.tibco.com/xmlns/ae2xsd/2002/05/ae/MQAESchema" xmlns:tib5="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:tib6="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/EBS-DSPHeader.sharedparse" schemaLocation="/Schemas/Fixed/EBS-DSPHeader.sharedparse"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/EBS-ApplicationHeader.sharedparse" schemaLocation="/Schemas/Fixed/EBS-ApplicationHeader.sharedparse"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-DSPHeader.sharedparse" schemaLocation="/Schemas/Fixed/CBS-DSPHeader.sharedparse"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-ApplicationHeader.sharedparse" schemaLocation="/Schemas/Fixed/CBS-ApplicationHeader.sharedparse"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/SIBS-DSPHeader-CN.sharedparse" schemaLocation="/Schemas/Fixed/SIBS-DSPHeader-CN.sharedparse"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" schemaLocation="/Schemas/Internal/MessageFormatAggregate.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-ApplicationHeader-LN.sharedparse" schemaLocation="/Schemas/Fixed/CBS-ApplicationHeader-LN.sharedparse"/>
+    <pd:name>Services/EBS-ContactLessIndicator-AS-U/Version1.0/Operations/000/FormatHeadersRq.process</pd:name>
+    <pd:description>Converts the EMF XML message to backend specific message format
+The current process is for AS400 Delimited text</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="emf1:ServiceHeader"/>
+                    <xsd:element ref="emf11:ApplicationHeader" minOccurs="0"/>
+                    <xsd:element name="TransactionType" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="TransactionSubType" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>145</pd:startX>
+    <pd:startY>246</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <FixedRqHeader>
+                <xsl:value-of select="concat($FormatMULHeader/MULHeader, $RenderDSPHeader/Text, $RenderApplicationHeader/Text)"/>
+            </FixedRqHeader>
+            <FixedMULHeader>
+                <xsl:value-of select="$FormatMULHeader/MULHeader"/>
+            </FixedMULHeader>
+            <FixedDSPHeader>
+                <xsl:value-of select="$RenderDSPHeader/Text"/>
+            </FixedDSPHeader>
+            <FixedApplicationHeader>
+                <xsl:value-of select="$RenderApplicationHeader/Text"/>
+            </FixedApplicationHeader>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRqHeader" type="xsd:string"/>
+                    <xsd:element name="FixedMULHeader" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="FixedDSPHeader" type="xsd:string"/>
+                    <xsd:element name="FixedApplicationHeader" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>665</pd:endX>
+    <pd:endY>246</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1286950625351</pd:targetNamespace>
+    <pd:activity name="FormatMULHeader">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:description>MUL Header is left empty as DSP does not bother to read anything from it</pd:description>
+        <pd:x>158</pd:x>
+        <pd:y>82</pd:y>
+        <config>
+            <element>
+                <xsd:element name="MULHeader" type="xsd:string"/>
+            </element>
+        </config>
+        <pd:inputBindings>
+            <MULHeader>
+                <xsl:value-of select="&quot;                                                                                                                                                                                                                             &quot;"/>
+            </MULHeader>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="FormatDSPHeader">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>268</pd:x>
+        <pd:y>240</pd:y>
+        <config>
+            <element ref="sp3:Rows"/>
+        </config>
+        <pd:inputBindings>
+            <Rows>
+                <DSPHeader>
+                    <SocketHeaderFiller>
+                        <xsl:value-of select="tib1:right($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqUuid, 16)"/>
+                    </SocketHeaderFiller>
+                    <HeaderLength>
+                        <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/EBS-ContactLessIndicator-AS-U/DSPHeaderLength"/>
+                    </HeaderLength>
+                    <MessageLength>
+                        <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/EBS-ContactLessIndicator-AS-U/DSPMessagelength"/>
+                    </MessageLength>
+                    <VersionNumber>
+                        <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/EBS-ContactLessIndicator-AS-U/DSPVersionNumber"/>
+                    </VersionNumber>
+                    <HeaderFormatID>
+                        <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/EBS-ContactLessIndicator-AS-U/DSPHeaderFormatID"/>
+                    </HeaderFormatID>
+                    <DataFormatID>
+                        <xsl:value-of select="&quot;ISO8583&quot;"/>
+                    </DataFormatID>
+                    <xsl:choose>
+                        <xsl:when test="contains($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;) and (count(tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;))=3 or&#xA;count(tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;))=5)">
+                            <SourceID>
+                                <xsl:value-of select="tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;)[2]"/>
+                            </SourceID>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <SourceID>
+                                <xsl:value-of select="tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;)[1]"/>
+                            </SourceID>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <xsl:choose>
+                        <xsl:when test="contains($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;) and (count(tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;))=3 or&#xA;count(tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;))=5)">
+                            <DestinationID>
+                                <xsl:value-of select="tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;)[3]"/>
+                            </DestinationID>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <DestinationID>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/EBS-ContactLessIndicator-AS-U/DSPHeaderDestinationID"/>
+                            </DestinationID>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <RoutingNumber>
+                        <xsl:value-of select="tib1:pad(' ', 5)"/>
+                    </RoutingNumber>
+                    <MessageStatus>
+                        <xsl:value-of select="tib1:pad(' ', 8)"/>
+                    </MessageStatus>
+                    <BankIDNumber>
+                        <xsl:value-of select="tib1:pad-front(tib1:right($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:Organization, 2), 11, '0')"/>
+                    </BankIDNumber>
+                    <Node>
+                        <xsl:value-of select="tib1:pad(' ', 2)"/>
+                    </Node>
+                    <ExchangeID>
+                        <xsl:value-of select="tib1:pad(' ', 20)"/>
+                    </ExchangeID>
+                    <ScenarioNumber>
+                        <xsl:value-of select="tib1:pad(' ', 16)"/>
+                    </ScenarioNumber>
+                    <TransactionCode>
+                        <xsl:value-of select="$Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqNature/emf5:TransactionCode"/>
+                    </TransactionCode>
+                    <RetrievalReferenceNumber>
+                        <xsl:value-of select="tib1:pad(' ', 22)"/>
+                    </RetrievalReferenceNumber>
+                    <AcquirerReferenceNumber>
+                        <xsl:value-of select="tib1:pad(' ', 12)"/>
+                    </AcquirerReferenceNumber>
+                    <TransmissionNumber>
+                        <xsl:value-of select="&quot;0000&quot;"/>
+                    </TransmissionNumber>
+                    <NumberOfRecordsToBeLoaded>
+                        <xsl:value-of select="tib1:pad(' ', 4)"/>
+                    </NumberOfRecordsToBeLoaded>
+                    <NumberOfErrorsToBeLoaded>
+                        <xsl:value-of select="tib1:pad(' ', 4)"/>
+                    </NumberOfErrorsToBeLoaded>
+                    <UserID>
+                        <xsl:value-of select="$Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:UserDetail/emf5:UserId"/>
+                    </UserID>
+                    <TerminalID>
+                        <xsl:value-of select="tib1:pad-and-limit($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:Subsystem,10)"/>
+                    </TerminalID>
+                    <SupervisorID>
+                        <xsl:value-of select="tib1:pad(' ', 10)"/>
+                    </SupervisorID>
+                    <MoreRecordIndicator>
+                        <xsl:value-of select="tib1:pad(' ', 1)"/>
+                    </MoreRecordIndicator>
+                    <CutOffIndicator>
+                        <xsl:value-of select="tib1:pad(' ', 1)"/>
+                    </CutOffIndicator>
+                    <UserData>
+                        <xsl:value-of select="tib1:pad(' ', 20)"/>
+                    </UserData>
+                    <SystemData>
+                        <xsl:value-of select="tib1:pad(' ', 36)"/>
+                    </SystemData>
+                    <TransactionType>
+                        <xsl:value-of select="tib1:pad(' ', 2)"/>
+                    </TransactionType>
+                    <ReconciliationMessageFormat>
+                        <xsl:value-of select="tib1:pad(' ', 1)"/>
+                    </ReconciliationMessageFormat>
+                    <ReconciliationNumber>
+                        <xsl:value-of select="'0'"/>
+                    </ReconciliationNumber>
+                </DSPHeader>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="FormatApplicationHeader">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>153</pd:x>
+        <pd:y>408</pd:y>
+        <config>
+            <element ref="sp4:Rows"/>
+        </config>
+        <pd:inputBindings>
+            <Rows>
+                <ApplicationHeader>
+                    <ResponseResultCode>
+                        <xsl:value-of select="tib1:pad(' ', '2')"/>
+                    </ResponseResultCode>
+                    <xsl:choose>
+                        <xsl:when test="contains($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;) and (count(tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;))=3 or&#xA;count(tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;))=5)">
+                            <SourceID>
+                                <xsl:value-of select="if (count(tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;))=5)&#xA;then&#xA;tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;)[4]&#xA;else &#xA;tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;)[2]"/>
+                            </SourceID>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <SourceID>
+                                <xsl:value-of select="substring(tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;)[1], 1, 3)"/>
+                            </SourceID>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <xsl:choose>
+                        <xsl:when test="contains($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;) and (count(tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;))=3 or&#xA;count(tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;))=5)">
+                            <DestinationID>
+                                <xsl:value-of select="if (count(tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;))=5)&#xA;then&#xA;tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;)[5]&#xA;else &#xA;tib1:tokenize($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID, &quot;|&quot;)[3]"/>
+                            </DestinationID>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <DestinationID>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/EBS-ContactLessIndicator-AS-U/AppHeaderDestinationID"/>
+                            </DestinationID>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <ReturnDataQueueName>
+                        <xsl:value-of select="tib1:pad(' ', '10')"/>
+                    </ReturnDataQueueName>
+                    <ReturnDataQueueLibraryName>
+                        <xsl:value-of select="tib1:pad(' ', '10')"/>
+                    </ReturnDataQueueLibraryName>
+                    <TerminalID>
+                        <xsl:value-of select="$Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:Subsystem"/>
+                    </TerminalID>
+                    <BankNumber>
+                        <xsl:value-of select="tib1:right($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:Organization,2)"/>
+                    </BankNumber>
+                    <BranchNumber>
+                        <xsl:value-of select="tib1:right($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:Channel,3)"/>
+                    </BranchNumber>
+                    <xsl:choose>
+                        <xsl:when test="string-length($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:UserDetail/emf5:UserId)>0">
+                            <Teller-UserID>
+                                <xsl:value-of select="tib1:pad-and-limit($Start/root/emf1:ServiceHeader/emf5:ClientDetail/emf5:UserDetail/emf5:UserId, '10', ' ')"/>
+                            </Teller-UserID>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <Teller-UserID>
+                                <xsl:value-of select="tib1:pad(' ', '10')"/>
+                            </Teller-UserID>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <LocalReviewSupervisorID>
+                        <xsl:value-of select="tib1:pad(' ', '10')"/>
+                    </LocalReviewSupervisorID>
+                    <LocalOverride-TransmitSupervisorID>
+                        <xsl:value-of select="tib1:pad(' ', '10')"/>
+                    </LocalOverride-TransmitSupervisorID>
+                    <HostOverrideSupervisorID>
+                        <xsl:value-of select="tib1:pad(' ', '10')"/>
+                    </HostOverrideSupervisorID>
+                    <xsl:choose>
+                        <xsl:when test="exists($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqNature/emf5:TransactionCode)">
+                            <TransactionCode>
+                                <xsl:value-of select="$Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqNature/emf5:TransactionCode"/>
+                            </TransactionCode>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <TransactionCode>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/EBS-OnlineProcessing-AS-CURD/EBS-ATMLimit-AS-I/Op000-TransactionCode"/>
+                            </TransactionCode>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <ActionCode>
+                        <xsl:value-of select="if (tib1:trim($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqNature/emf5:RqStatus) = 'CREATE')&#xA;then 'A'&#xA;else if (tib1:trim($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqNature/emf5:RqStatus) = 'UPDATE')&#xA;then 'C'&#xA;else if (tib1:trim($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqNature/emf5:RqStatus) = 'DELETE')&#xA;then 'D'&#xA;else 'I'"/>
+                    </ActionCode>
+                    <TransactionMode>
+                        <xsl:value-of select="if (tib1:trim($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqNature/emf5:TransactionMode) = 'SEND')&#xA;then &quot;R&quot;&#xA;else if (tib1:trim($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqNature/emf5:TransactionMode) = 'RESEND')&#xA;then &quot;RS&quot;&#xA;else &quot;I&quot;"/>
+                    </TransactionMode>
+                    <RequestorReferenceNumber>
+                        <xsl:value-of select="&quot;&quot;"/>
+                    </RequestorReferenceNumber>
+                    <ServerReferenceNumber>
+                        <xsl:value-of select="tib1:pad-front($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqNature/emf5:TransactionRefNo, '9', '0')"/>
+                    </ServerReferenceNumber>
+                    <ReconciliationKey>
+                        <xsl:value-of select="&quot;&quot;"/>
+                    </ReconciliationKey>
+                    <NoOfRecordsToRetrieve>
+                        <xsl:value-of select="'999'"/>
+                    </NoOfRecordsToRetrieve>
+                    <MoreRecordsIndicator>
+                        <xsl:value-of select="if(exists($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RecordControl/emf5:ClientControl/emf5:Cursor) and string-length($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RecordControl/emf5:ClientControl/emf5:Cursor)>0)&#xA;then  'Y'&#xA;else &#xA;'N'"/>
+                    </MoreRecordsIndicator>
+                    <SearchMethod>
+                        <xsl:value-of select="if(exists($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RecordControl/emf5:ClientControl/emf5:Cursor))&#xA;then  'F'&#xA;else &#xA;''"/>
+                    </SearchMethod>
+                    <SearchKey>
+                        <xsl:value-of select="if (string-length($Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RecordControl/emf5:ClientControl/emf5:Cursor)>0) then $Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RecordControl/emf5:ClientControl/emf5:Cursor else ''"/>
+                    </SearchKey>
+                    <ResponseCode1>
+                        <xsl:value-of select="tib1:pad-and-limit('0', 3, '0')"/>
+                    </ResponseCode1>
+                    <ResponseDescription1>
+                        <xsl:value-of select="tib1:pad-and-limit(' ', 20)"/>
+                    </ResponseDescription1>
+                    <ResponseCode2>
+                        <xsl:value-of select="tib1:pad-and-limit('0', 3, '0')"/>
+                    </ResponseCode2>
+                    <ResponseDescription2>
+                        <xsl:value-of select="tib1:pad-and-limit(' ', 20)"/>
+                    </ResponseDescription2>
+                    <ResponseCode3>
+                        <xsl:value-of select="tib1:pad-and-limit('0', 3, '0')"/>
+                    </ResponseCode3>
+                    <ResponseDescription3>
+                        <xsl:value-of select="tib1:pad-and-limit(' ', 20)"/>
+                    </ResponseDescription3>
+                    <ResponseCode4>
+                        <xsl:value-of select="tib1:pad-and-limit('0', 3, '0')"/>
+                    </ResponseCode4>
+                    <ResponseDescription4>
+                        <xsl:value-of select="tib1:pad-and-limit(' ', 20)"/>
+                    </ResponseDescription4>
+                    <ResponseCode5>
+                        <xsl:value-of select="tib1:pad-and-limit('0', 3, '0')"/>
+                    </ResponseCode5>
+                    <ResponseDescription5>
+                        <xsl:value-of select="tib1:pad-and-limit(' ', 20)"/>
+                    </ResponseDescription5>
+                    <DateInFromClient>
+                        <xsl:value-of select="string(tib1:format-dateTime('ddMMyyyy',$Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqDateTime))"/>
+                    </DateInFromClient>
+                    <TimeInFromClient>
+                        <xsl:value-of select="string(tib1:format-dateTime('HHmmss', $Start/root/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqDateTime))"/>
+                    </TimeInFromClient>
+                    <TransactionType>
+                        <xsl:value-of select="concat($Start/root/TransactionType,$Start/root/TransactionSubType)"/>
+                    </TransactionType>
+                </ApplicationHeader>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Null">
+        <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+        <pd:resourceType>ae.activities.null</pd:resourceType>
+        <pd:x>517</pd:x>
+        <pd:y>243</pd:y>
+        <config/>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="RenderDSPHeader">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>401</pd:x>
+        <pd:y>244</pd:y>
+        <config>
+            <ParseSharedConfig>/Schemas/Fixed/SIBS-DSPHeader-CN.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Rows>
+                <xsl:for-each select="$FormatDSPHeader/Rows/DSPHeader">
+                    <DSPHeader>
+                        <SocketHeaderFiller>
+                            <xsl:value-of select="SocketHeaderFiller"/>
+                        </SocketHeaderFiller>
+                        <HeaderLength>
+                            <xsl:value-of select="HeaderLength"/>
+                        </HeaderLength>
+                        <MessageLength>
+                            <xsl:value-of select="MessageLength"/>
+                        </MessageLength>
+                        <VersionNumber>
+                            <xsl:value-of select="VersionNumber"/>
+                        </VersionNumber>
+                        <HeaderFormatID>
+                            <xsl:value-of select="HeaderFormatID"/>
+                        </HeaderFormatID>
+                        <DataFormatID>
+                            <xsl:value-of select="DataFormatID"/>
+                        </DataFormatID>
+                        <SourceID>
+                            <xsl:value-of select="SourceID"/>
+                        </SourceID>
+                        <DestinationID>
+                            <xsl:value-of select="DestinationID"/>
+                        </DestinationID>
+                        <RoutingNumber>
+                            <xsl:value-of select="RoutingNumber"/>
+                        </RoutingNumber>
+                        <MessageStatus>
+                            <xsl:value-of select="MessageStatus"/>
+                        </MessageStatus>
+                        <BankIDNumber>
+                            <xsl:value-of select="BankIDNumber"/>
+                        </BankIDNumber>
+                        <Node>
+                            <xsl:value-of select="Node"/>
+                        </Node>
+                        <ExchangeID>
+                            <xsl:value-of select="ExchangeID"/>
+                        </ExchangeID>
+                        <ScenarioNumber>
+                            <xsl:value-of select="ScenarioNumber"/>
+                        </ScenarioNumber>
+                        <TransactionCode>
+                            <xsl:value-of select="TransactionCode"/>
+                        </TransactionCode>
+                        <RetrievalReferenceNumber>
+                            <xsl:value-of select="RetrievalReferenceNumber"/>
+                        </RetrievalReferenceNumber>
+                        <AcquirerReferenceNumber>
+                            <xsl:value-of select="AcquirerReferenceNumber"/>
+                        </AcquirerReferenceNumber>
+                        <TransmissionNumber>
+                            <xsl:value-of select="TransmissionNumber"/>
+                        </TransmissionNumber>
+                        <NumberOfRecordsToBeLoaded>
+                            <xsl:value-of select="NumberOfRecordsToBeLoaded"/>
+                        </NumberOfRecordsToBeLoaded>
+                        <NumberOfErrorsToBeLoaded>
+                            <xsl:value-of select="NumberOfErrorsToBeLoaded"/>
+                        </NumberOfErrorsToBeLoaded>
+                        <UserID>
+                            <xsl:value-of select="UserID"/>
+                        </UserID>
+                        <TerminalID>
+                            <xsl:value-of select="TerminalID"/>
+                        </TerminalID>
+                        <SupervisorID>
+                            <xsl:value-of select="SupervisorID"/>
+                        </SupervisorID>
+                        <MoreRecordIndicator>
+                            <xsl:value-of select="MoreRecordIndicator"/>
+                        </MoreRecordIndicator>
+                        <CutOffIndicator>
+                            <xsl:value-of select="CutOffIndicator"/>
+                        </CutOffIndicator>
+                        <UserData>
+                            <xsl:value-of select="UserData"/>
+                        </UserData>
+                        <SystemData>
+                            <xsl:value-of select="SystemData"/>
+                        </SystemData>
+                        <TransactionType>
+                            <xsl:value-of select="TransactionType"/>
+                        </TransactionType>
+                        <ReconciliationMessageFormat>
+                            <xsl:value-of select="ReconciliationMessageFormat"/>
+                        </ReconciliationMessageFormat>
+                        <ReconciliationNumber>
+                            <xsl:value-of select="ReconciliationNumber"/>
+                        </ReconciliationNumber>
+                    </DSPHeader>
+                </xsl:for-each>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="RenderApplicationHeader">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>516</pd:x>
+        <pd:y>404</pd:y>
+        <config>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-ApplicationHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Rows>
+                <xsl:copy-of select="$FormatApplicationHeader/Rows/ApplicationHeader"/>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>FormatApplicationHeader</pd:from>
+        <pd:to>RenderApplicationHeader</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>FormatDSPHeader</pd:from>
+        <pd:to>RenderDSPHeader</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderDSPHeader</pd:from>
+        <pd:to>Null</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderApplicationHeader</pd:from>
+        <pd:to>Null</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>FormatMULHeader</pd:from>
+        <pd:to>Null</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>FormatApplicationHeader</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>FormatDSPHeader</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>FormatMULHeader</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Null</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

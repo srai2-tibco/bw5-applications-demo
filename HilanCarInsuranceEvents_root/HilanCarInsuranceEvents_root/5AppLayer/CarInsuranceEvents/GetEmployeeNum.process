@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://xmlns.example.com/1462872071179" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:pfx2="http://www.hadassah.org.il/TNS/HilanSchema.xsd" xmlns:ns="http://www.hadassah.org.il/TNS/SAPHRGetWorker.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <wsdl:import namespace="http://xmlns.example.com/1462872071179" location="/5AppLayer/SAPHRGWorkerIDServiceWSDL.wsdl"/>
+    <pd:name>5AppLayer/CarInsuranceEvents/GetEmployeeNum.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="Input">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="EmployeeID" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>166</pd:startX>
+    <pd:startY>104</pd:startY>
+    <pd:returnBindings>
+        <Output>
+            <EmployeeNumber>
+                <xsl:value-of select="tib:pad-front(&quot;42501&quot;, 9, '0')"/>
+            </EmployeeNumber>
+            <ReturnCode>
+                <xsl:value-of select="&quot;0&quot;"/>
+            </ReturnCode>
+        </Output>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="Output">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="EmployeeNumber" type="xsd:string"/>
+                    <xsd:element name="ReturnCode" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>466</pd:endX>
+    <pd:endY>104</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1530018047848</pd:targetNamespace>
+    <pd:activity name="GetEmployeeNumber">
+        <pd:type>com.tibco.plugin.soap.SOAPSendReceiveActivity</pd:type>
+        <pd:resourceType>ae.activities.SOAPSendReceiveUI</pd:resourceType>
+        <pd:x>314</pd:x>
+        <pd:y>57</pd:y>
+        <config>
+            <timeout>0</timeout>
+            <soapAttachmentStyle>SwA</soapAttachmentStyle>
+            <timeoutType>Seconds</timeoutType>
+            <service>pfx:SAPHRGWNumberServiceWSDL</service>
+            <servicePort>SAPHR</servicePort>
+            <operation>GetWorkerIDByID</operation>
+            <soapAction>/5AppLayer/InMediationProxy/SAPServices/SAPHRGWNumberServiceWSDL.serviceagent/SAPHR/GetWorkerIDByID</soapAction>
+            <endpointURL>http://Tibcoprd:9098/5AppLayer/InMediationProxy/SAPServices/SAPHRGWNumberServiceWSDL.serviceagent/SAPHR</endpointURL>
+            <authScheme>NONE</authScheme>
+        </config>
+        <pd:inputBindings>
+            <inputMessage>
+                <part1>
+                    <ns:RequestorID>
+                        <xsl:value-of select="1"/>
+                    </ns:RequestorID>
+                    <ns:GWRequest>
+                        <ns:ID>
+                            <xsl:value-of select="tib:pad-front($Start/Input/EmployeeID, 9, &quot;0&quot;)"/>
+                        </ns:ID>
+                        <ns:CompanyID>
+                            <xsl:value-of select="2434"/>
+                        </ns:CompanyID>
+                    </ns:GWRequest>
+                </part1>
+            </inputMessage>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>223</pd:x>
+        <pd:y>186</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Rethrow">
+        <pd:type>com.tibco.pe.core.RethrowActivity</pd:type>
+        <pd:resourceType>ae.activities.rethrow</pd:resourceType>
+        <pd:x>399</pd:x>
+        <pd:y>184</pd:y>
+        <config/>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>GetEmployeeNumber</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>Rethrow</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

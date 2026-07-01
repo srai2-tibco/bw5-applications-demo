@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-PaymentToBillingOrg-AS-C-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>547</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+Bitmap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubType(50,52)
+FrontEndTraceNo(52,54)
+SequenceNo(54,82)
+CIFKey(82,101)
+TransactionAmount(101,111)
+FromAcctNo-CreditCardNo(111,130)
+ToAccountNumber(130,149)
+SizeofData(149,153)
+BillerCode(153,163)
+BillerCodeName(163,193)
+BillReference1(193,223)
+BillReference1DynamicFlag(223,224)
+BillReference1Info(224,244)
+BillerShortName(244,274)
+RealTimeNotificationFlag(274,275)
+NBPSReferenceNumber(275,295)
+BillAccount(295,312)
+RFIRoutingNo(312,322)
+MISCFlag(322,323)
+CreditingTime(323,348)
+BillReference2(348,378)
+AccountType(378,379)
+Signature(379,479)
+SystemRef(479,529)
+PaymentType(529,531)
+CurrencyCode(531,535)
+PayeeCode(535,547)</OffsetString>
+        <DataFormat>
+            <xsd:element name="FixedRqDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Bitmap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionSubType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FromAcctNo-CreditCardNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ToAccountNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SizeofData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillerCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillerCodeName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillReference1 " type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillReference1DynamicFlag" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillReference1Info" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillerShortName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RealTimeNotificationFlag" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="NBPSReferenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillAccount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RFIRoutingNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MISCFlag" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CreditingTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillReference2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Signature" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SystemRef" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PaymentType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CurrencyCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PayeeCode" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

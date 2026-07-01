@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:Scoring-aggregates="http://schemas.ocbc.com/soa/emf/Scoring/aggregates"
+	 xmlns:Scoring-elements="http://schemas.ocbc.com/soa/emf/Scoring/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/Scoring/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These complex/simple aggregate comprises of content belonging to Scoring Elements related messages sets, should be used for any mapping or content use. Unless approved by SCC team</documentation>
+	</annotation>
+	<import namespace="http://schemas.ocbc.com/soa/emf/Scoring/elements"  schemaLocation="ScoringElements.xsd"/>
+
+	<!-- Requested By: Rince Samuel Kutty (28Nov2007) For ScoreWare -->
+	<element name="WorstCharacteristics">
+		<complexType>
+			<sequence>
+				<element ref="Scoring-elements:WorstCharId" minOccurs="0"/>
+				<element ref="Scoring-elements:WorstAdvActCd" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Characteristics">
+		<complexType>
+			<sequence>
+				<element ref="Scoring-elements:CharId" minOccurs="0"/>
+				<element ref="Scoring-elements:ScoreForValueExt" minOccurs="0"/>
+				<element ref="Scoring-elements:AdvActCd" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

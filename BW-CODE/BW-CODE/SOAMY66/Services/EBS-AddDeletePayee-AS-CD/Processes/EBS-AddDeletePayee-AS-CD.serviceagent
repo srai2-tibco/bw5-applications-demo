@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<serviceResource xmlns:wsdl="http://schemas.ocbc.com/soa/WSDL/service/EBS-AddDeletePayee-AS-CD">
+    <ns0:import xmlns:ns0="http://schemas.xmlsoap.org/wsdl/" namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-AddDeletePayee-AS-CD" location="/Services/EBS-AddDeletePayee-AS-CD/WSDL/EBS-AddDeletePayee-AS-CD-Abstract.wsdl"/>
+    <config>
+        <class>com.tibco.bw.service.serviceAgent.ServiceServiceAgent</class>
+        <name>EBS-AddDeletePayee-AS-CD</name>
+        <resourceType>service.definition</resourceType>
+        <implType>bw</implType>
+        <groups>
+            <row isDefault="true" groupName="Default"/>
+        </groups>
+        <serviceChange>Tue May 31 16:44:06 IST 2011</serviceChange>
+        <wsdl namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-AddDeletePayee-AS-CD" embedWsdlComponents="true" embedSchemaComponents="true" embedJndiProperties="false"/>
+        <interfaceImpl>
+            <tab>
+                <tabName>PortType</tabName>
+                <tabType>bw</tabType>
+                <config>
+                    <wsdlDetail location="/Services/EBS-AddDeletePayee-AS-CD/WSDL/EBS-AddDeletePayee-AS-CD-Abstract.wsdl" portType="PortType" ns="http://schemas.ocbc.com/soa/WSDL/service/EBS-AddDeletePayee-AS-CD"/>
+                    <detail>
+                        <tab>
+                            <tabName>service.definition.impl.tab.label</tabName>
+                            <tabType>impl</tabType>
+                            <config>
+                                <operations>
+                                    <row opName="AddDeletePayee" opImpl="/Services/EBS-AddDeletePayee-AS-CD/Processes/MainRequestResponse.process"/>
+                                </operations>
+                            </config>
+                        </tab>
+                        <tab>
+                            <tabName>service.definition.ep.tab.label</tabName>
+                            <tabType>ep</tabType>
+                            <config>
+                                <epBindings>
+                                    <row epName="AddDeletePayee_HTTP" epType="soap">
+                                        <config>
+                                            <epDetail>
+                                                <tab>
+                                                    <tabName>soap.service.transport.ui.transport.tab.label</tabName>
+                                                    <tabType>transport</tabType>
+                                                    <config>
+                                                        <sharedChannel>/Channels/HTTP/HTTP Connection.sharedhttp</sharedChannel>
+                                                        <transport>
+                                                            <config>
+                                                                <useBasicAuthentication>false</useBasicAuthentication>
+                                                                <httpURI>/Services/EBS-AddDeletePayee-AS-CD/Processes/MainRequestResponse_HTTP</httpURI>
+                                                            </config>
+                                                        </transport>
+                                                    </config>
+                                                </tab>
+                                                <tab>
+                                                    <tabName>soap.service.transport.ui.details.tab.label</tabName>
+                                                    <tabType>details</tabType>
+                                                    <config>
+                                                        <operationStyle>document</operationStyle>
+                                                        <soapVersion>SOAP 1.2</soapVersion>
+                                                        <soap>
+                                                            <operation name="AddDeletePayee">
+                                                                <general>
+                                                                    <config>
+                                                                        <soapAction>/Services/EBS-AddDeletePayee-AS-CD/Processes/MainRequestResponse_HTTP</soapAction>
+                                                                        <operationStyle>document</operationStyle>
+                                                                        <soapUse>literal</soapUse>
+                                                                        <inputNamespace/>
+                                                                        <outputNamespace/>
+                                                                        <faultNamespace/>
+                                                                        <portAddressPrefix/>
+                                                                    </config>
+                                                                </general>
+                                                            </operation>
+                                                        </soap>
+                                                    </config>
+                                                </tab>
+                                            </epDetail>
+                                        </config>
+                                    </row>
+                                </epBindings>
+                            </config>
+                        </tab>
+                    </detail>
+                </config>
+            </tab>
+        </interfaceImpl>
+    </config>
+</serviceResource>

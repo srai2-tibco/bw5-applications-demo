@@ -1,0 +1,1054 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:ns="http://www.tibco.com/pe/DeployedVarsType" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:pfx4="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:pfx5="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns0="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://schemas.ocbc.com/soa/emf/common/header" xmlns:ns1="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:ns4="http://schemas.ocbc.com/soa/emf/common/body" xmlns:ns3="http://www.tibco.com/schemas/OCBC_SIBS_Atomic_Services/Services/EBS-BillPayment-AS-U/Schemas/Xml/Schema.xsd" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns6="http://schemas.ocbc.com/soa/emf/trade/elements" xmlns:ns5="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:ns7="http://schemas.ocbc.com/soa/fx/elements" xmlns:ns13="http://schemas.ocbc.com/soa/emf/xfer/elments" xmlns:ns17="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:ns16="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:ns15="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:ns14="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:ns18="http://schemas.ocbc.com/soa/emf/service/retrieve" xmlns:ns20="http://schemas.ocbc.com/soa/emf/common/gateway" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns21="http://www.tibco.com/pe/EngineTypes" xmlns:ns26="http://schemas.ocbc.com/soa/emf/service/EBS-BillPayment-AS-U" xmlns:pfx15="http://schemas.ocbc.com/soa/emf/jdbc/envelope">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/jdbc/envelope" schemaLocation="/Schemas/XML/JDBCElements.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/header" schemaLocation="/Schemas/Internal/CommonHeader.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/retrieve" schemaLocation="/Services/RetrieveCustomerATMList_AtomicServices/Schemas/XML/retrieve.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/gateway" schemaLocation="/Schemas/Internal/CommonGateway.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/schemas/OCBC_SIBS_Atomic_Services/Services/EBS-BillPayment-AS-U/Schemas/Xml/Schema.xsd" schemaLocation="/Services/EBS-BillPayment-AS-U/Schemas/XML/MQData.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-BillPayment-AS-U" schemaLocation="/Services/EBS-BillPayment-AS-U/Schemas/XML/EBS-BillPayment-AS-U.xsd"/>
+    <pd:name>Services/EBS-BillPayment-AS-U/Version1.0/Operations/000/ExecuteOperation.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx3:ServiceEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>49</pd:startX>
+    <pd:startY>146</pd:startY>
+    <pd:returnCoercions>
+        <pd:coercion xpath="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/*" element="ns26:RsDetail" cardinality=""/>
+    </pd:returnCoercions>
+    <pd:returnBindings>
+        <root>
+            <pfx3:ServiceEnvelope>
+                <xsl:copy-of select="$FormatHeaders-Rs/root/pfx3:ServiceHeader"/>
+                <pfx3:ServiceBody>
+                    <ns26:RsDetail>
+                        <ns13:MessageType>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns13:MessageType"/>
+                        </ns13:MessageType>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:AccountNumber">
+                            <ns17:AccountNumber>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:AccountNumber"/>
+                            </ns17:AccountNumber>
+                        </xsl:if>
+                        <ns15:ProcessingCode>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:ProcessingCode"/>
+                        </ns15:ProcessingCode>
+                        <ns15:TransactionAmount>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:TransactionAmount"/>
+                        </ns15:TransactionAmount>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:SettlementAmount">
+                            <ns15:SettlementAmount>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:SettlementAmount"/>
+                            </ns15:SettlementAmount>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:Amount">
+                            <ns15:Amount>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:Amount"/>
+                            </ns15:Amount>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:TransactionDateTime">
+                            <ns17:TransactionDateTime>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:TransactionDateTime"/>
+                            </ns17:TransactionDateTime>
+                        </xsl:if>
+                        <ns26:ConversionRateSettlement>
+                            <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ConversionRateSettlement/ns16:Rate">
+                                <ns16:Rate>
+                                    <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ConversionRateSettlement/ns16:Rate"/>
+                                </ns16:Rate>
+                            </xsl:if>
+                        </ns26:ConversionRateSettlement>
+                        <ns26:ConversionRateCardholderBilling>
+                            <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ConversionRateCardholderBilling/ns17:Billing">
+                                <ns17:Billing>
+                                    <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ConversionRateCardholderBilling/ns17:Billing"/>
+                                </ns17:Billing>
+                            </xsl:if>
+                        </ns26:ConversionRateCardholderBilling>
+                        <ns17:TraceNumber>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:TraceNumber"/>
+                        </ns17:TraceNumber>
+                        <ns15:TransactionTime>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:TransactionTime"/>
+                        </ns15:TransactionTime>
+                        <ns15:TransactionDate>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:TransactionDate"/>
+                        </ns15:TransactionDate>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:ExpiryDateOfNotice">
+                            <ns15:ExpiryDateOfNotice>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:ExpiryDateOfNotice"/>
+                            </ns15:ExpiryDateOfNotice>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:SettlementDate">
+                            <ns15:SettlementDate>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:SettlementDate"/>
+                            </ns15:SettlementDate>
+                        </xsl:if>
+                        <ns17:ConversionDate>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:ConversionDate"/>
+                        </ns17:ConversionDate>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:MerchantsType">
+                            <ns17:MerchantsType>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:MerchantsType"/>
+                            </ns17:MerchantsType>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:CountryCode">
+                            <ns15:CountryCode>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:CountryCode"/>
+                            </ns15:CountryCode>
+                        </xsl:if>
+                        <ns26:ExtendedPANCountryCode>
+                            <ns15:CountryCode>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ExtendedPANCountryCode/ns15:CountryCode"/>
+                            </ns15:CountryCode>
+                        </ns26:ExtendedPANCountryCode>
+                        <ns26:ForwardingInstitutionID1>
+                            <ns17:InstitutionID>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ForwardingInstitutionID1/ns17:InstitutionID"/>
+                            </ns17:InstitutionID>
+                        </ns26:ForwardingInstitutionID1>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:EntryModeCode">
+                            <ns17:EntryModeCode>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:EntryModeCode"/>
+                            </ns17:EntryModeCode>
+                        </xsl:if>
+                        <ns26:POSConditionCode1>
+                            <ns17:ConditionCode>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:POSConditionCode1/ns17:ConditionCode"/>
+                            </ns17:ConditionCode>
+                        </ns26:POSConditionCode1>
+                        <ns26:POSConditionCode2>
+                            <ns17:ConditionCode>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:POSConditionCode2/ns17:ConditionCode"/>
+                            </ns17:ConditionCode>
+                        </ns26:POSConditionCode2>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:TransactionFeeAmount">
+                            <ns15:TransactionFeeAmount>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:TransactionFeeAmount"/>
+                            </ns15:TransactionFeeAmount>
+                        </xsl:if>
+                        <ns26:AcquirerInstIdentification>
+                            <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:AcquirerInstIdentification/ns17:InstitutionID">
+                                <ns17:InstitutionID>
+                                    <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:AcquirerInstIdentification/ns17:InstitutionID"/>
+                                </ns17:InstitutionID>
+                            </xsl:if>
+                        </ns26:AcquirerInstIdentification>
+                        <ns26:ForwardingInstitutionID2>
+                            <ns17:InstitutionID>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ForwardingInstitutionID2/ns17:InstitutionID"/>
+                            </ns17:InstitutionID>
+                        </ns26:ForwardingInstitutionID2>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:Track2Data">
+                            <ns17:Track2Data>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:Track2Data"/>
+                            </ns17:Track2Data>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:ReferenceNumber">
+                            <ns16:ReferenceNumber>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:ReferenceNumber"/>
+                            </ns16:ReferenceNumber>
+                        </xsl:if>
+                        <ns17:AuthorizationIDResponse>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:AuthorizationIDResponse"/>
+                        </ns17:AuthorizationIDResponse>
+                        <ns17:ResponseCode>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:ResponseCode"/>
+                        </ns17:ResponseCode>
+                        <ns17:TerminalID>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:TerminalID"/>
+                        </ns17:TerminalID>
+                        <ns26:TerminalOwner>
+                            <ns5:CurrentOwnerName>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:TerminalOwner/ns5:CurrentOwnerName"/>
+                            </ns5:CurrentOwnerName>
+                        </ns26:TerminalOwner>
+                        <ns15:BankNumber>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:BankNumber"/>
+                        </ns15:BankNumber>
+                        <ns15:BranchCode>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:BranchCode"/>
+                        </ns15:BranchCode>
+                        <ns13:Type>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns13:Type"/>
+                        </ns13:Type>
+                        <ns15:TerminalLocation>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:TerminalLocation"/>
+                        </ns15:TerminalLocation>
+                        <ns6:City>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns6:City"/>
+                        </ns6:City>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:AdditionalResponseData">
+                            <ns17:AdditionalResponseData>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:AdditionalResponseData"/>
+                            </ns17:AdditionalResponseData>
+                        </xsl:if>
+                        <ns13:AccountName1>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns13:AccountName1"/>
+                        </ns13:AccountName1>
+                        <ns13:AccountName2>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns13:AccountName2"/>
+                        </ns13:AccountName2>
+                        <ns17:Transaction>
+                            <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:Transaction"/>
+                        </ns17:Transaction>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:Settlement">
+                            <ns17:Settlement>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:Settlement"/>
+                            </ns17:Settlement>
+                        </xsl:if>
+                        <ns26:CurrencyCodeBilling>
+                            <ns17:Billing>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:CurrencyCodeBilling/ns17:Billing"/>
+                            </ns17:Billing>
+                        </ns26:CurrencyCodeBilling>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:PIN">
+                            <ns15:PIN>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:PIN"/>
+                            </ns15:PIN>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:SecurityControlInfo">
+                            <ns17:SecurityControlInfo>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:SecurityControlInfo"/>
+                            </ns17:SecurityControlInfo>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:AvailableBalance">
+                            <ns26:AvailableBalance>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:AvailableBalance"/>
+                            </ns26:AvailableBalance>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:LedgerBalance">
+                            <ns26:LedgerBalance>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:LedgerBalance"/>
+                            </ns26:LedgerBalance>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ReservedISOE55">
+                            <ns26:ReservedISOE55>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ReservedISOE55"/>
+                            </ns26:ReservedISOE55>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ReservedISOE56">
+                            <ns26:ReservedISOE56>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ReservedISOE56"/>
+                            </ns26:ReservedISOE56>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:PaymentServiceFields">
+                            <ns17:PaymentServiceFields>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:PaymentServiceFields"/>
+                            </ns17:PaymentServiceFields>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:OverrideIndicator">
+                            <ns16:OverrideIndicator>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:OverrideIndicator"/>
+                            </ns16:OverrideIndicator>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:ControlUnitId">
+                            <ns16:ControlUnitId>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:ControlUnitId"/>
+                            </ns16:ControlUnitId>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:ReceivingInstCtyCode">
+                            <ns17:ReceivingInstCtyCode>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:ReceivingInstCtyCode"/>
+                            </ns17:ReceivingInstCtyCode>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:OriginalDataElements">
+                            <ns17:OriginalDataElements>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:OriginalDataElements"/>
+                            </ns17:OriginalDataElements>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:ReceivingInstID">
+                            <ns17:ReceivingInstID>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:ReceivingInstID"/>
+                            </ns17:ReceivingInstID>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:FromAccountNo">
+                            <ns15:FromAccountNo>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:FromAccountNo"/>
+                            </ns15:FromAccountNo>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:FromAccType">
+                            <ns16:FromAccType>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:FromAccType"/>
+                            </ns16:FromAccType>
+                        </xsl:if>
+                        <ns26:FromAccountCurrency>
+                            <ns16:AccountCurrency>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:FromAccountCurrency/ns16:AccountCurrency"/>
+                            </ns16:AccountCurrency>
+                        </ns26:FromAccountCurrency>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:ToAccountNo">
+                            <ns15:ToAccountNo>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:ToAccountNo"/>
+                            </ns15:ToAccountNo>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:ToAccType">
+                            <ns16:ToAccType>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:ToAccType"/>
+                            </ns16:ToAccType>
+                        </xsl:if>
+                        <ns26:ToAccountCurrency>
+                            <ns16:AccountCurrency>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ToAccountCurrency/ns16:AccountCurrency"/>
+                            </ns16:AccountCurrency>
+                        </ns26:ToAccountCurrency>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:ReservedISOE105">
+                            <ns17:ReservedISOE105>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:ReservedISOE105"/>
+                            </ns17:ReservedISOE105>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:AdditionalTraceData">
+                            <ns17:AdditionalTraceData>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:AdditionalTraceData"/>
+                            </ns17:AdditionalTraceData>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:SettlementServiceData">
+                            <ns17:SettlementServiceData>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:SettlementServiceData"/>
+                            </ns17:SettlementServiceData>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:PaymentMode">
+                            <ns16:PaymentMode>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:PaymentMode"/>
+                            </ns16:PaymentMode>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:PayeeCode">
+                            <ns17:PayeeCode>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns17:PayeeCode"/>
+                            </ns17:PayeeCode>
+                        </xsl:if>
+                        <ns26:ReferenceNumber1>
+                            <ns16:ReferenceNumber>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ReferenceNumber1/ns16:ReferenceNumber"/>
+                            </ns16:ReferenceNumber>
+                        </ns26:ReferenceNumber1>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns7:ChequeNumber">
+                            <ns7:ChequeNumber>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns7:ChequeNumber"/>
+                            </ns7:ChequeNumber>
+                        </xsl:if>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:BankCode">
+                            <ns15:BankCode>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:BankCode"/>
+                            </ns15:BankCode>
+                        </xsl:if>
+                        <ns26:BankerOrder>
+                            <ns6:OrderNumber>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:BankerOrder/ns6:OrderNumber"/>
+                            </ns6:OrderNumber>
+                        </ns26:BankerOrder>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:FirstDepositDate">
+                            <ns15:FirstDepositDate>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns15:FirstDepositDate"/>
+                            </ns15:FirstDepositDate>
+                        </xsl:if>
+                        <ns26:Ref2>
+                            <ns15:TransactionReference>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:Ref2/ns15:TransactionReference"/>
+                            </ns15:TransactionReference>
+                        </ns26:Ref2>
+                        <ns26:Ref3>
+                            <ns15:TransactionReference>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:Ref3/ns15:TransactionReference"/>
+                            </ns15:TransactionReference>
+                        </ns26:Ref3>
+                        <ns26:Ref4>
+                            <ns15:TransactionReference>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:Ref4/ns15:TransactionReference"/>
+                            </ns15:TransactionReference>
+                        </ns26:Ref4>
+                        <ns26:PayeeType>
+                            <ns13:Type>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:PayeeType/ns13:Type"/>
+                            </ns13:Type>
+                        </ns26:PayeeType>
+                        <ns26:ReferenceNumber2>
+                            <ns16:ReferenceNumber>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:ReferenceNumber2/ns16:ReferenceNumber"/>
+                            </ns16:ReferenceNumber>
+                        </ns26:ReferenceNumber2>
+                        <xsl:if test="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:TransactionType">
+                            <ns16:TransactionType>
+                                <xsl:value-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns16:TransactionType"/>
+                            </ns16:TransactionType>
+                        </xsl:if>
+                        <xsl:copy-of select="$SemanticTransformation-Rs/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RsDetail/ns26:OverrideDetails"/>
+                        <ns26:ApplicationHeader>
+                            <xsl:if test="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseCode1">
+                                <ns26:ResponseCode1>
+                                    <xsl:value-of select="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseCode1"/>
+                                </ns26:ResponseCode1>
+                            </xsl:if>
+                            <xsl:if test="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseDescription1">
+                                <ns26:ResponseDescription1>
+                                    <xsl:value-of select="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseDescription1"/>
+                                </ns26:ResponseDescription1>
+                            </xsl:if>
+                            <xsl:if test="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseCode2">
+                                <ns26:ResponseCode2>
+                                    <xsl:value-of select="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseCode2"/>
+                                </ns26:ResponseCode2>
+                            </xsl:if>
+                            <xsl:if test="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseDescription2">
+                                <ns26:ResponseDescription2>
+                                    <xsl:value-of select="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseDescription2"/>
+                                </ns26:ResponseDescription2>
+                            </xsl:if>
+                            <xsl:if test="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseCode3">
+                                <ns26:ResponseCode3>
+                                    <xsl:value-of select="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseCode3"/>
+                                </ns26:ResponseCode3>
+                            </xsl:if>
+                            <xsl:if test="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseDescription3">
+                                <ns26:ResponseDescription3>
+                                    <xsl:value-of select="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseDescription3"/>
+                                </ns26:ResponseDescription3>
+                            </xsl:if>
+                            <xsl:if test="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseCode4">
+                                <ns26:ResponseCode4>
+                                    <xsl:value-of select="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseCode4"/>
+                                </ns26:ResponseCode4>
+                            </xsl:if>
+                            <xsl:if test="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseDescription4">
+                                <ns26:ResponseDescription4>
+                                    <xsl:value-of select="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseDescription4"/>
+                                </ns26:ResponseDescription4>
+                            </xsl:if>
+                            <xsl:if test="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseCode5">
+                                <ns26:ResponseCode5>
+                                    <xsl:value-of select="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseCode5"/>
+                                </ns26:ResponseCode5>
+                            </xsl:if>
+                            <xsl:if test="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseDescription5">
+                                <ns26:ResponseDescription5>
+                                    <xsl:value-of select="$FormatHeaders-Rs/root/ns0:ApplicationHeader/ns0:ResponseDescription5"/>
+                                </ns26:ResponseDescription5>
+                            </xsl:if>
+                        </ns26:ApplicationHeader>
+                    </ns26:RsDetail>
+                </pfx3:ServiceBody>
+            </pfx3:ServiceEnvelope>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx3:ServiceEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>860</pd:endX>
+    <pd:endY>146</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="pfx5:ErrorBody"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1281915431840</pd:targetNamespace>
+    <pd:group name="Group">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>119</pd:x>
+        <pd:y>17</pd:y>
+        <pd:width>678</pd:width>
+        <pd:height>252</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>simpleGroup</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>FormatHeaders-Rq</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>FormatHeaders-Rs</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>FormatHeaders-Rq</pd:from>
+            <pd:to>SemanticTransformation-Rq</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>SemanticTransformation-Rs</pd:from>
+            <pd:to>FormatHeaders-Rs</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Null</pd:from>
+            <pd:to>SemanticTransformation-Rs</pd:to>
+            <pd:xpathDescription>Sucess</pd:xpathDescription>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>otherwise</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Null</pd:from>
+            <pd:to>HandleProviderErrors</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-3407872</pd:lineColor>
+            <pd:conditionType>xpath</pd:conditionType>
+            <pd:xpath>false()
+{--substring($RequestResponse, 534, 2) !='AA'--}</pd:xpath>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>HandleProviderErrors</pd:from>
+            <pd:to>GenerateProviderError</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>SemanticTransformation-Rq</pd:from>
+            <pd:to>LogProcess</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>RequestResponse</pd:from>
+            <pd:to>LogProcess-1</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>LogProcess</pd:from>
+            <pd:to>RequestResponse</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>LogProcess-1</pd:from>
+            <pd:to>Null</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="SemanticTransformation-Rq">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>195</pd:x>
+            <pd:y>207</pd:y>
+            <config>
+                <processName>/Services/EBS-BillPayment-AS-U/Version1.0/Operations/000/SemanticTransformationRq.process</processName>
+            </config>
+            <pd:inputBindings>
+                <pfx3:ServiceEnvelope>
+                    <pfx3:ServiceBody>
+                        <xsl:copy-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RqDetail"/>
+                    </pfx3:ServiceBody>
+                </pfx3:ServiceEnvelope>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="SemanticTransformation-Rs">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>697</pd:x>
+            <pd:y>78</pd:y>
+            <config>
+                <processName>/Services/EBS-BillPayment-AS-U/Version1.0/Operations/000/SemanticTransformationRs.process</processName>
+            </config>
+            <pd:inputBindings>
+                <pfx3:ServiceEnvelope>
+                    <pfx3:ServiceBody>
+                        <ns3:MQResponse>
+                            <xsl:value-of select="$RequestResponse/FixedRs"/>
+                        </ns3:MQResponse>
+                    </pfx3:ServiceBody>
+                </pfx3:ServiceEnvelope>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="FormatHeaders-Rq">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>192</pd:x>
+            <pd:y>80</pd:y>
+            <config>
+                <processName>/Services/EBS-BillPayment-AS-U/Version1.0/Operations/000/FormatHeadersRq-SIBS.process</processName>
+            </config>
+            <pd:coercions>
+                <pd:coercion xpath="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceBody/*" element="ns26:RqDetail"/>
+            </pd:coercions>
+            <pd:inputBindings>
+                <root>
+                    <xsl:copy-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader"/>
+                    <ns0:ApplicationHeader>
+                        <ns0:ResponseResultCode>
+                            <xsl:value-of select="''"/>
+                        </ns0:ResponseResultCode>
+                        <ns0:SourceID>
+                            <xsl:value-of select="''"/>
+                        </ns0:SourceID>
+                        <ns0:DestinationID>
+                            <xsl:value-of select="''"/>
+                        </ns0:DestinationID>
+                        <ns0:ReturnDataQueueName>
+                            <xsl:value-of select="''"/>
+                        </ns0:ReturnDataQueueName>
+                        <ns0:ReturnDataQueueLibraryName>
+                            <xsl:value-of select="''"/>
+                        </ns0:ReturnDataQueueLibraryName>
+                        <ns0:TerminalID>
+                            <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RqDetail[1]/ns17:TerminalID"/>
+                        </ns0:TerminalID>
+                        <ns0:BankNumber>
+                            <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RqDetail[1]/ns15:BankNumber"/>
+                        </ns0:BankNumber>
+                        <ns0:BranchNumber>
+                            <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RqDetail[1]/ns15:BranchCode"/>
+                        </ns0:BranchNumber>
+                        <ns0:Teller-UserID>
+                            <xsl:value-of select="''"/>
+                        </ns0:Teller-UserID>
+                        <ns0:LocalReviewSupervisorID>
+                            <xsl:value-of select="''"/>
+                        </ns0:LocalReviewSupervisorID>
+                        <ns0:LocalOverride-TransmitSupervisorID>
+                            <xsl:value-of select="''"/>
+                        </ns0:LocalOverride-TransmitSupervisorID>
+                        <ns0:HostOverrideSupervisorID>
+                            <xsl:value-of select="''"/>
+                        </ns0:HostOverrideSupervisorID>
+                        <ns0:TransactionCode>
+                            <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RqDetail[1]/ns13:MessageType"/>
+                        </ns0:TransactionCode>
+                        <ns0:ActionCode>
+                            <xsl:value-of select="''"/>
+                        </ns0:ActionCode>
+                        <ns0:TransactionMode>
+                            <xsl:value-of select="''"/>
+                        </ns0:TransactionMode>
+                        <ns0:RequestorReferenceNumber>
+                            <xsl:value-of select="''"/>
+                        </ns0:RequestorReferenceNumber>
+                        <ns0:ServerReferenceNumber>
+                            <xsl:value-of select="''"/>
+                        </ns0:ServerReferenceNumber>
+                        <ns0:ReconciliationKey>
+                            <xsl:value-of select="''"/>
+                        </ns0:ReconciliationKey>
+                        <ns0:NoOfRecordsToRetrieve>
+                            <xsl:value-of select="''"/>
+                        </ns0:NoOfRecordsToRetrieve>
+                        <ns0:MoreRecordsIndicator>
+                            <xsl:value-of select="''"/>
+                        </ns0:MoreRecordsIndicator>
+                        <ns0:SearchMethod>
+                            <xsl:value-of select="''"/>
+                        </ns0:SearchMethod>
+                        <ns0:SearchKey>
+                            <xsl:value-of select="''"/>
+                        </ns0:SearchKey>
+                        <ns0:ResponseCode1>
+                            <xsl:value-of select="''"/>
+                        </ns0:ResponseCode1>
+                        <ns0:ResponseDescription1>
+                            <xsl:value-of select="''"/>
+                        </ns0:ResponseDescription1>
+                        <ns0:ResponseCode2>
+                            <xsl:value-of select="''"/>
+                        </ns0:ResponseCode2>
+                        <ns0:ResponseDescription2>
+                            <xsl:value-of select="''"/>
+                        </ns0:ResponseDescription2>
+                        <ns0:ResponseCode3>
+                            <xsl:value-of select="''"/>
+                        </ns0:ResponseCode3>
+                        <ns0:ResponseDescription3>
+                            <xsl:value-of select="''"/>
+                        </ns0:ResponseDescription3>
+                        <ns0:ResponseCode4>
+                            <xsl:value-of select="''"/>
+                        </ns0:ResponseCode4>
+                        <ns0:ResponseDescription4>
+                            <xsl:value-of select="''"/>
+                        </ns0:ResponseDescription4>
+                        <ns0:ResponseCode5>
+                            <xsl:value-of select="''"/>
+                        </ns0:ResponseCode5>
+                        <ns0:ResponseDescription5>
+                            <xsl:value-of select="''"/>
+                        </ns0:ResponseDescription5>
+                        <ns0:DateInFromClient>
+                            <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RqDetail[1]/ns15:TransactionDate"/>
+                        </ns0:DateInFromClient>
+                        <ns0:TimeInFromClient>
+                            <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RqDetail[1]/ns15:TransactionTime"/>
+                        </ns0:TimeInFromClient>
+                        <ns0:TransactionType>
+                            <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RqDetail[1]/ns15:ProcessingCode"/>
+                        </ns0:TransactionType>
+                    </ns0:ApplicationHeader>
+                    <MessageType>
+                        <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceBody/ns26:RqDetail[1]/ns13:MessageType"/>
+                    </MessageType>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="FormatHeaders-Rs">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>692</pd:x>
+            <pd:y>214</pd:y>
+            <config>
+                <processName>/Services/EBS-BillPayment-AS-U/Version1.0/Operations/000/FormatHeadersRs-SOA.process</processName>
+            </config>
+            <pd:inputBindings>
+                <Headers>
+                    <MULHeader>
+                        <xsl:value-of select="substring($RequestResponse, 1, 221)"/>
+                    </MULHeader>
+                    <DSPHeader>
+                        <xsl:value-of select="substring($RequestResponse[1], 222,312)"/>
+                    </DSPHeader>
+                    <ApplicationHeader>
+                        <xsl:value-of select="substring($RequestResponse[1], 534, 379)"/>
+                    </ApplicationHeader>
+                    <xsl:copy-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader"/>
+                </Headers>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="RequestResponse">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>309</pd:x>
+            <pd:y>75</pd:y>
+            <config>
+                <processName>/MQRequestResponseServices/EBS_ReqRes_INQ/Call_MQ_RequestResponse_INQ.process</processName>
+            </config>
+            <pd:inputBindings>
+                <FixedRq>
+                    <xsl:value-of select="concat($FormatHeaders-Rq/root/FixedRqHeader,$SemanticTransformation-Rq/root/FixedRqBody)"/>
+                </FixedRq>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="HandleProviderErrors">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>535</pd:x>
+            <pd:y>213</pd:y>
+            <config>
+                <processName>/Services/Common/ExceptionProcesses/HandleProviderErrors.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <FixedRsData>
+                        <xsl:value-of select="$RequestResponse/FixedRs"/>
+                    </FixedRsData>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Null">
+            <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+            <pd:resourceType>ae.activities.null</pd:resourceType>
+            <pd:x>535</pd:x>
+            <pd:y>74</pd:y>
+            <config/>
+            <pd:inputBindings/>
+        </pd:activity>
+        <pd:activity name="GenerateProviderError">
+            <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+            <pd:resourceType>ae.activities.throw</pd:resourceType>
+            <pd:x>605</pd:x>
+            <pd:y>141</pd:y>
+            <config>
+                <faultName>Error</faultName>
+            </config>
+            <pd:inputBindings>
+                <pfx4:ActivityInput>
+                    <data>
+                        <root>
+                            <xsl:copy-of select="$HandleProviderErrors/root/pfx5:ErrorBody"/>
+                        </root>
+                    </data>
+                </pfx4:ActivityInput>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="LogProcess">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>320</pd:x>
+            <pd:y>210</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <pfx5:LogEnvelope>
+                        <pfx5:LogHeader>
+                            <ns2:ServiceName>
+                                <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:ServiceName"/>
+                            </ns2:ServiceName>
+                            <ns2:ServiceVersion>
+                                <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:ServiceVersion"/>
+                            </ns2:ServiceVersion>
+                            <ns2:OperationCode>
+                                <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:OperationCode"/>
+                            </ns2:OperationCode>
+                            <ns2:OperationVersion>
+                                <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:OperationVersion"/>
+                            </ns2:OperationVersion>
+                            <xsl:if test="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:RqUuid">
+                                <ns2:RqUuid>
+                                    <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:RqUuid"/>
+                                </ns2:RqUuid>
+                            </xsl:if>
+                            <xsl:if test="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:ClientDetail/ns2:ID">
+                                <pfx5:ClientID>
+                                    <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:ClientDetail/ns2:ID"/>
+                                </pfx5:ClientID>
+                            </xsl:if>
+                            <xsl:if test="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:CallingServiceName">
+                                <pfx5:CallingServiceName>
+                                    <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:CallingServiceName"/>
+                                </pfx5:CallingServiceName>
+                            </xsl:if>
+                        </pfx5:LogHeader>
+                        <pfx5:LogDetail>
+                            <pfx5:BWProcessContext>
+                                <pfx5:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns21:ProcessContext/TrackingInfo[1]"/>
+                                </pfx5:TrackingID>
+                                <pfx5:ProcessStack>
+                                    <xsl:value-of select="$_processContext/ns21:ProcessContext/EngineName"/>
+                                </pfx5:ProcessStack>
+                            </pfx5:BWProcessContext>
+                            <pfx5:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </pfx5:Timestamp>
+                            <pfx5:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </pfx5:TraceLevel>
+                            <pfx5:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/MessageTypes/Request"/>
+                            </pfx5:NatureOfMessage>
+                            <pfx5:ProcessState>
+                                <xsl:value-of select="$_globalVariables/ns:GlobalVariables/ProcessStatesForLogging/AS_SentRequestToBackEnd"/>
+                            </pfx5:ProcessState>
+                            <pfx5:Payload>
+                                <xsl:value-of select="concat($FormatHeaders-Rq/root/FixedRqHeader,$SemanticTransformation-Rq/root/FixedRqBody)"/>
+                            </pfx5:Payload>
+                            <pfx5:LogDataInPersistantStore>
+                                <xsl:value-of select="if(substring($_globalVariables/ns:GlobalVariables/*[local-name()=$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:ServiceName]/TraceOptions/LogPersistenceIndicators, 2,1) = '1')&#xA;then &#xA;'1'&#xA;else&#xA;'0'"/>
+                            </pfx5:LogDataInPersistantStore>
+                            <pfx5:PayloadType>
+                                <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/PayloadTypes/FIXED"/>
+                            </pfx5:PayloadType>
+                        </pfx5:LogDetail>
+                    </pfx5:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="LogProcess-1">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>436</pd:x>
+            <pd:y>74</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <pfx5:LogEnvelope>
+                        <pfx5:LogHeader>
+                            <ns2:ServiceName>
+                                <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:ServiceName"/>
+                            </ns2:ServiceName>
+                            <ns2:ServiceVersion>
+                                <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:ServiceVersion"/>
+                            </ns2:ServiceVersion>
+                            <ns2:OperationCode>
+                                <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:OperationCode"/>
+                            </ns2:OperationCode>
+                            <ns2:OperationVersion>
+                                <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:OperationVersion"/>
+                            </ns2:OperationVersion>
+                            <xsl:if test="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:RqUuid">
+                                <ns2:RqUuid>
+                                    <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:RqUuid"/>
+                                </ns2:RqUuid>
+                            </xsl:if>
+                            <xsl:if test="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:ClientDetail/ns2:ID">
+                                <pfx5:ClientID>
+                                    <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:ClientDetail/ns2:ID"/>
+                                </pfx5:ClientID>
+                            </xsl:if>
+                            <xsl:if test="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:CallingServiceName">
+                                <pfx5:CallingServiceName>
+                                    <xsl:value-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:CallingServiceName"/>
+                                </pfx5:CallingServiceName>
+                            </xsl:if>
+                        </pfx5:LogHeader>
+                        <pfx5:LogDetail>
+                            <pfx5:BWProcessContext>
+                                <pfx5:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns21:ProcessContext/TrackingInfo[1]"/>
+                                </pfx5:TrackingID>
+                                <pfx5:ProcessStack>
+                                    <xsl:value-of select="$_processContext/ns21:ProcessContext/EngineName"/>
+                                </pfx5:ProcessStack>
+                            </pfx5:BWProcessContext>
+                            <pfx5:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </pfx5:Timestamp>
+                            <pfx5:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </pfx5:TraceLevel>
+                            <pfx5:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/MessageTypes/Response"/>
+                            </pfx5:NatureOfMessage>
+                            <pfx5:ProcessState>
+                                <xsl:value-of select="$_globalVariables/ns:GlobalVariables/ProcessStatesForLogging/AS_ReceivedResponseFromBackEnd"/>
+                            </pfx5:ProcessState>
+                            <pfx5:Payload>
+                                <xsl:value-of select="$RequestResponse/FixedRs"/>
+                            </pfx5:Payload>
+                            <pfx5:LogDataInPersistantStore>
+                                <xsl:value-of select="if(substring($_globalVariables/ns:GlobalVariables/*[local-name()=$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/ns2:CommonDetail/ns2:ServiceName]/TraceOptions/LogPersistenceIndicators,3,1)='1')&#xA;then&#xA;'1'&#xA;else&#xA;'0'"/>
+                            </pfx5:LogDataInPersistantStore>
+                            <pfx5:PayloadType>
+                                <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/PayloadTypes/FIXED"/>
+                            </pfx5:PayloadType>
+                        </pfx5:LogDetail>
+                    </pfx5:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:activity name="Generate Error">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>463</pd:x>
+        <pd:y>349</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <pfx4:ActivityInput>
+                <data>
+                    <root>
+                        <xsl:choose>
+                            <xsl:when test="string-length($_error_RequestResponse/root/pfx5:ErrorBody)>0">
+                                <xsl:copy-of select="$_error_RequestResponse/root/pfx5:ErrorBody"/>
+                            </xsl:when>
+                            <xsl:when test="string-length($_error_FormatHeaders-Rs/pfx5:ErrorBody)>0">
+                                <xsl:copy-of select="$_error_FormatHeaders-Rs/pfx5:ErrorBody"/>
+                            </xsl:when>
+                            <xsl:when test="string-length($_error_SemanticTransformation-Rq/pfx5:ErrorBody)>0">
+                                <xsl:copy-of select="$_error_SemanticTransformation-Rq/pfx5:ErrorBody"/>
+                            </xsl:when>
+                            <xsl:when test="string-length($_error_SemanticTransformation-Rs/root/pfx5:ErrorBody)>0">
+                                <xsl:copy-of select="$_error_SemanticTransformation-Rs/root/pfx5:ErrorBody"/>
+                            </xsl:when>
+                            <xsl:when test="string-length($_error_FormatHeaders-Rq/root/pfx5:ErrorBody)>0">
+                                <xsl:copy-of select="$_error_FormatHeaders-Rq/root/pfx5:ErrorBody"/>
+                            </xsl:when>
+                            <xsl:when test="string-length($_error_GenerateProviderError/root/pfx5:ErrorBody)>0">
+                                <xsl:copy-of select="$_error_GenerateProviderError/root/pfx5:ErrorBody"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <pfx5:ErrorBody>
+                                    <pfx5:BWProcessContext>
+                                        <pfx5:TrackingID>
+                                            <xsl:value-of select="$_processContext/ns21:ProcessContext/TrackingInfo[1]"/>
+                                        </pfx5:TrackingID>
+                                        <pfx5:ProcessStack>
+                                            <xsl:value-of select="$_error/ns21:ErrorReport/ProcessStack"/>
+                                        </pfx5:ProcessStack>
+                                    </pfx5:BWProcessContext>
+                                    <pfx5:Timestamp>
+                                        <xsl:value-of select="current-dateTime()"/>
+                                    </pfx5:Timestamp>
+                                    <pfx5:TraceLevel>
+                                        <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                                    </pfx5:TraceLevel>
+                                    <ns4:ErrorDetail>
+                                        <ns4:ErrorType>
+                                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                        </ns4:ErrorType>
+                                        <ns4:ErrorCode>
+                                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/ErrorCodes/ServiceOrOperationNotAvailable"/>
+                                        </ns4:ErrorCode>
+                                        <ns4:ErrorStatus>
+                                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                        </ns4:ErrorStatus>
+                                        <ns4:ErrorDescription>
+                                            <xsl:value-of select="concat(&quot;General Error - &quot;,$_error/ns21:ErrorReport/Msg)"/>
+                                        </ns4:ErrorDescription>
+                                    </ns4:ErrorDetail>
+                                    <pfx5:ProcessPayload>
+                                        <xsl:value-of select="&quot;Error while executing the Execute Operation&quot;"/>
+                                    </pfx5:ProcessPayload>
+                                    <pfx5:RequestPayload>
+                                        <xsl:value-of select="$_error/ns21:ErrorReport/StackTrace"/>
+                                    </pfx5:RequestPayload>
+                                    <pfx5:LogDataInPersistantStore>
+                                        <xsl:value-of select="$_globalVariables/ns:GlobalVariables/LogDataInPersistantStore"/>
+                                    </pfx5:LogDataInPersistantStore>
+                                </pfx5:ErrorBody>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </root>
+                </data>
+            </pfx4:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Group</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>Generate Error</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65485</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

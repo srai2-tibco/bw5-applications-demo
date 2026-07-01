@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns="http://www.tibco.com/pe/DeployedVarsType" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://www.tibco.com/namespaces/tnt/plugins/file" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/body" xmlns:ns3="http://schemas.ocbc.com/soa/emf/common/header">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <pd:name>CommonProcesses/LogProcess/LogXMLData.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx:LogEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>132</pd:startX>
+    <pd:startY>78</pd:startY>
+    <pd:returnBindings/>
+    <pd:endName>End</pd:endName>
+    <pd:endX>431</pd:endX>
+    <pd:endY>81</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1310030519646</pd:targetNamespace>
+    <pd:activity name="LogData">
+        <pd:type>com.tibco.plugin.file.FileWriteActivity</pd:type>
+        <pd:resourceType>ae.activities.FileWriteActivity</pd:resourceType>
+        <pd:x>281</pd:x>
+        <pd:y>79</pd:y>
+        <config>
+            <encoding>text</encoding>
+            <compressFile>None</compressFile>
+            <append>true</append>
+        </config>
+        <pd:inputBindings>
+            <ns2:WriteActivityInputTextClass>
+                <fileName>
+                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/CommonVariables/CustomLogFile"/>
+                </fileName>
+                <xsl:choose>
+                    <xsl:when test="$Start/root/pfx:LogEnvelope/pfx:LogDetail/pfx:NatureOfMessage = 'REQUEST'">
+                        <textContent>
+                            <xsl:value-of select="concat('&#xD;&#xD;&#xA;&amp;Crlf;', 'Service Name - ', $Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:ServiceName, &quot;&#xD;&#xA;&quot;, 'Service Version - ', $Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:ServiceVersion, &quot;&#xD;&#xA;&quot;, &#xA;'Operation Code - ', $Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:OperationCode, &quot;&#xD;&#xA;&quot;, 'Operation Version - ', $Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:OperationVersion, &quot;&#xD;&#xA;&quot;, &#xA;'The Request XML data string is:',  &quot;&#xD;&#xA;&quot;, tib:render-xml($Start/root/pfx:LogEnvelope/pfx:LogDetail/pfx:Payload, false(), true()))"/>
+                        </textContent>
+                    </xsl:when>
+                    <xsl:when test="$Start/root/pfx:LogEnvelope/pfx:LogDetail/pfx:NatureOfMessage = 'RESPONSE'">
+                        <textContent>
+                            <xsl:value-of select="concat('&#xD;&#xA;&amp;Crlf;', 'Service Name - ', $Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:ServiceName, &quot;&#xA;&#xA;&quot;, $Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:ServiceVersion, &quot;&#xA;&#xA;&quot;, &#xA;$Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:OperationCode, &quot;&#xA;&#xA;&quot;, $Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:OperationVersion, &quot;&#xA;&#xA;&quot;, 'The Response  XML data string is:',&#xA; &quot;&#xA;&#xA;&quot;, tib:render-xml($Start/root/pfx:LogEnvelope/pfx:LogDetail/pfx:Payload, false(), true()))"/>
+                        </textContent>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <textContent>
+                            <xsl:value-of select="concat('&#xD;&amp;Crlf;', 'Service Name - ', $Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:ServiceName, &quot;&#xA;&#xA;&quot;, $Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:ServiceVersion, &quot;&#xA;&#xA;&quot;, &#xA;$Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:OperationCode, &quot;&#xA;&#xA;&quot;, $Start/root/pfx:LogEnvelope/pfx:LogHeader/ns3:OperationVersion, &quot;&#xA;&#xA;&quot;, 'The  XML data string is:',&#xA; &quot;&#xA;&#xA;&quot;, $Start/root/pfx:LogEnvelope/pfx:LogDetail/pfx:Payload)"/>
+                        </textContent>
+                    </xsl:otherwise>
+                </xsl:choose>
+                <addLineSeparator>
+                    <xsl:value-of select="1"/>
+                </addLineSeparator>
+            </ns2:WriteActivityInputTextClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>LogData</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogData</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

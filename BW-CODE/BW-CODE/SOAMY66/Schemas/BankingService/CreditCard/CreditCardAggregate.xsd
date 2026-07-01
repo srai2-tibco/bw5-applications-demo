@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:creditcard-aggregates="http://schemas.ocbc.com/soa/emf/creditcard/aggregates"
+	 xmlns:account-aggregates="http://schemas.ocbc.com/soa/emf/account/aggregates"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:emf-aggregates="http://schemas.ocbc.com/soa/emf/common/aggregates"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:creditcard-elements="http://schemas.ocbc.com/soa/emf/creditcard/elements"
+	 xmlns:facility-elements="http://schemas.ocbc.com/soa/emf/facility/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/creditcard/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>This aggregate is used in messages related to Credit based transaction.</xs:documentation>
+	</xs:annotation>
+<xs:import namespace="http://schemas.ocbc.com/soa/emf/account/aggregates"  schemaLocation="../Account/AccountAggregates.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/account/elements"  schemaLocation="../Account/AccountElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/aggregates"  schemaLocation="../../BaseService/CustomerProfile/CommonAggregates.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/elements"  schemaLocation="../../BaseService/CustomerProfile/CommonElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/creditcard/elements"  schemaLocation="CreditCardElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/facility/elements"  schemaLocation="../Facility/FacilityElements.xsd"/>
+	<xs:element name="CreditCardKey">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:CIFKey"/>
+				<xs:element ref="account-elements:AccountNo1"/>
+				<xs:element ref="creditcard-elements:CreditCardNumber"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="BalanceInquiryKey">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:CreditCardAccountNumber" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardNumber" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreditCardBalanceDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:AmountDue" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:MinimumPayment" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditLimit" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:AvailableCredit" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:DueDate" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreditCardInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-aggregates:CreditCardDetail" minOccurs="0" maxOccurs="10"/>
+				<xs:element ref="creditcard-elements:CreditCardAccountNumber"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreditCardDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:CreditCardCompany" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardNumber" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardIssueNumber" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardIssuerCode" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardAccountNumber" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:AccountName" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardType" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardIndicator" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:ProductCode" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditLimit" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardJoinedYear" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreditCardTransactionDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:CreditCardNumber" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CustomerIdentificationNumber" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardType" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:TransactionDescription" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:TransactionAmount" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:PostingDate" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:TransactionDate" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CurrencyCode" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:ForeignCurrencyAmount" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Requested By: Ramesh (05July2007) For MINT Migration Grp-I project. Modified the aggregate as expiry date in many cases may not have day field -->
+	<xs:element name="CreditCardPointDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:CreditCardNumber" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:AvailableEarnedPoint" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:AvailableBonusPoint" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:AvailableExcessPoint" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:PointsUsed" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:PointsBalance" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:PaymentAmount" minOccurs="0"/>
+				<xs:element name="ExpiryDate" type="creditcard-aggregates:DateBranchDetails" minOccurs="0"/>
+				<xs:element name="ExcessExpiryDate" type="creditcard-aggregates:DateBranchDetails" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Following Aggregate created by Ramesh J while SICS_Make_CreditCardPointRedemp service	design -->
+	<xs:element name="CreditCardBonusDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:BonusToUse" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CurrentDeductBonus" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:ExcessDeductBonus" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:BonusUsed" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:AvailableBonusPoint" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:ExtendedBonusUsed" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:ExtendedBonusAvailable" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Following Aggregate created by Manish S for CC redeem award points service design -->
+	<xs:element name="RedeemPointsDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:ProductCode"/>
+				<xs:element ref="creditcard-elements:QuantityClaimed"/>
+				<xs:element ref="creditcard-aggregates:CreditCardPointDetail" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="TransferFromCardDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-aggregates:CreditCardDetail"/>
+				<xs:element ref="creditcard-elements:Amount"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="BalanceTransferApplicationDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:PlanTypeCode" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:PlanTypeDescription" minOccurs="0"/>
+				<xs:element name="TransferToCreditCardNumber">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element ref="creditcard-elements:CreditCardNumber"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element ref="creditcard-elements:ApplicantName" minOccurs="0"/>
+				<xs:element ref="creditcard-aggregates:TransferFromCardDetail" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="emf-elements:DateOfBirth" minOccurs="0"/>
+				<xs:element ref="emf-elements:MobilePhoneNo" minOccurs="0"/>
+				<xs:element ref="emf-elements:OfficePhoneNo" minOccurs="0"/>
+				<xs:element ref="emf-elements:HomePhoneNo" minOccurs="0"/>
+				<xs:element ref="emf-elements:EmailAddress" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:ApplicationDate" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Added By: Shirley Chin (14Jun2007) For PSMY PhaseII-->
+	<xs:element name="CardApplicationDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:CardAppliedDate" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CardTypeCode" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CardTypeDesc" minOccurs="0"/>
+				<xs:element ref="emf-elements:CustomerName" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:ApplicationTypeCode" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:ApplicationTypeDesc" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:ApplicationStatusCode" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:ApplicationStatusDesc" minOccurs="0"/>
+				<xs:element ref="emf-elements:UpdateDate" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RedemAwardProductDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:ProductCode"/>
+				<xs:element ref="creditcard-elements:ProductDesc"/>
+				<xs:element ref="creditcard-elements:ProductAvailableIndicator"/>
+				<xs:element ref="creditcard-elements:PointRequired"/>
+				<xs:element ref="creditcard-elements:PaymentAmtRequired"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Requested By: Ramesh (04July2007) For MINT Migration Grp-II project-->
+	<xs:element name="StatementDuration">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:FromDate" minOccurs="0"/>
+				<xs:element ref="account-elements:ToDate" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Requested By: Ramesh (05July2007) For MINT Migration Grp-I project-->
+	<xs:complexType name="DateBranchDetails">
+		<xs:sequence>
+			<xs:element ref="creditcard-elements:DayOfDate" minOccurs="0"/>
+			<xs:element ref="creditcard-elements:MonthOfDate" minOccurs="0"/>
+			<xs:element ref="creditcard-elements:YearOfDate" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!--Added By : Omair Suleman(30 Sept 2009)  for e-statement -->
+	<xs:element name="CreditCardDetailInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:OptInOrOutForHardcopyFlag" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardNumber" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Requested By: Foong Fook Won (29 Mar 2010) For Telesales-->
+	<xs:element name="ThirdPartyDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="facility-elements:AccountNumber" minOccurs="0"/>
+				<xs:element ref="facility-elements:BankCode" minOccurs="0"/>
+				<xs:element ref="account-elements:AccountType" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

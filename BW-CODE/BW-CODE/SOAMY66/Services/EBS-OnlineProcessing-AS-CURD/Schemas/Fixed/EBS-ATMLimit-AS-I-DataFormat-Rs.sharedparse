@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-ATMLimit-AS-I-DataFormat-Rs</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>274</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+FrontEndTraceNo(24,26)
+SequenceNumber(26,54)
+CIFKey(54,73)
+TransactionTime(73,79)
+TransactionDate(79,83)
+ResponseCode(83,85)
+SizeOfData(85,89)
+ATMCardNumber(89,109)
+CurrentLimit(109,119)
+CurrentAmount(119,124)
+ServiceName01(124,134)
+ServiceAmount01(134,139)
+ServiceName02(139,149)
+ServiceAmount02(149,154)
+ServiceName03(154,164)
+ServiceAmount03(164,169)
+ServiceName04(169,179)
+ServiceAmount04(179,184)
+ServiceName05(184,194)
+ServiceAmount05(194,199)
+ServiceName06(199,209)
+ServiceAmount06(209,214)
+ServiceName07(214,224)
+ServiceAmount07(224,229)
+ServiceName08(229,239)
+ServiceAmount08(239,244)
+ServiceName09(244,254)
+ServiceAmount09(254,259)
+ServiceName10(259,269)
+ServiceAmount10(269,274)
+</OffsetString>
+        <DataFormat>
+            <xsd:element name="RsDetail">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ResponseCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SizeOfData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ATMCardNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CurrentLimit" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CurrentAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName01" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceAmount01" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName02" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceAmount02" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName03" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceAmount03" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName04" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceAmount04" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName05" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceAmount05" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName06" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceAmount06" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName07" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceAmount07" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName08" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceAmount08" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName09" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceAmount09" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName10" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceAmount10" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

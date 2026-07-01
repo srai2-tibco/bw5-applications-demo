@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:ENS-Notf-S="http://schemas.ocbc.com/soa/emf/service/ENS-Notf-S"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/service/ENS-Notf-S"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<element name="RqDetail">
+		<complexType>
+			<sequence>
+				<element ref="ENS-Notf-S:OG"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RsDetail">
+		<complexType>
+			<sequence>
+				<element ref="ENS-Notf-S:update_reply"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="update_reply">
+		<complexType>
+			<sequence>
+				<element ref="ENS-Notf-S:reply_record" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="reply_record">
+		<complexType>
+			<sequence>
+				<element ref="ENS-Notf-S:id"/>
+				<element ref="ENS-Notf-S:status"/>
+				<element ref="ENS-Notf-S:error_message"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="contact">
+		<complexType>
+			<simpleContent>
+				<extension base="xsd:string">
+					<attribute name="type" type="ENS-Notf-S:contacttypetype" use="required"/>
+					<attribute name="options" type="xsd:string"/>
+				</extension>
+			</simpleContent>
+		</complexType>
+	</element>
+	<element name="OG">
+		<complexType>
+			<sequence>
+				<element ref="ENS-Notf-S:message_push"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="message_push">
+		<complexType>
+			<sequence>
+				<element ref="ENS-Notf-S:title" minOccurs="0"/>
+				<element ref="ENS-Notf-S:sender" minOccurs="0"/>
+				<element ref="ENS-Notf-S:recipient" maxOccurs="unbounded"/>
+				<element ref="ENS-Notf-S:message"/>
+			</sequence>
+			<attribute name="id" type="xsd:string"/>
+			<attribute name="priority" type="ENS-Notf-S:message_pushprioritytype" default="normal"/>
+		</complexType>
+	</element>
+	<element name="recipient">
+		<complexType>
+			<sequence>
+				<element ref="ENS-Notf-S:user_id" minOccurs="0"/>
+				<element ref="ENS-Notf-S:name" minOccurs="0"/>
+				<element ref="ENS-Notf-S:contact" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="message">
+		<complexType>
+			<sequence>
+				<element ref="ENS-Notf-S:subject" minOccurs="0"/>
+				<element ref="ENS-Notf-S:body" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="body">
+		<complexType>
+			<simpleContent>
+				<extension base="xsd:string">
+					<attribute name="filename" type="xsd:string"/>
+					<attribute name="type" type="ENS-Notf-S:bodytypetype" default="text"/>
+				</extension>
+			</simpleContent>
+		</complexType>
+	</element>
+	<simpleType name="bodytypetype">
+		<restriction base="xsd:string">
+			<enumeration value="text"/>
+			<enumeration value="attachment"/>
+		</restriction>
+	</simpleType>
+	<element name="title" type="xsd:string"/>
+	<element name="id" type="xsd:string"/>
+	<element name="status" type="xsd:string"/>
+	<element name="error_message" type="xsd:string"/>
+	<element name="subject" type="xsd:string"/>
+	<element name="sender" type="xsd:string"/>
+	<element name="user_id" type="xsd:string"/>
+	<simpleType name="message_pushprioritytype">
+		<restriction base="xsd:string">
+			<enumeration value="very_low"/>
+			<enumeration value="low"/>
+			<enumeration value="normal"/>
+			<enumeration value="high"/>
+			<enumeration value="very_high"/>
+		</restriction>
+	</simpleType>
+	<element name="name" type="xsd:string"/>
+	<simpleType name="contacttypetype">
+		<restriction base="xsd:string">
+			<enumeration value="sms"/>
+			<enumeration value="email"/>
+			<enumeration value="fax"/>
+		</restriction>
+	</simpleType>
+</schema>

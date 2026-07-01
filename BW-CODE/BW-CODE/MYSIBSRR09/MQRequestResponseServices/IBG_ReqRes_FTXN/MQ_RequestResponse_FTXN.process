@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:pfx2="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns="www.tibco.com/plugin/Sleep" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:pfx4="http://schemas.ocbc.com/soa/emf/common/mqmessage" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:ns1="http://www.tibco.com/pe/EngineTypes" xmlns:ns4="http://schemas.tibco.com/bw/plugins/bwmq/5.0/bwmqExceptions" xmlns:ns3="http://schemas.ocbc.com/soa/emf/common/body" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns12="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/XML/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/mqmessage" schemaLocation="/Schemas/XML/MQMessage.xsd"/>
+    <pd:name>MQRequestResponseServices/IBG_ReqRes_FTXN/MQ_RequestResponse_FTXN.process</pd:name>
+    <pd:startName>JMS Queue Receiver</pd:startName>
+    <pd:startX>0</pd:startX>
+    <pd:startY>0</pd:startY>
+    <pd:returnBindings>
+        <FixedRs>
+            <xsl:value-of select="$WebSphere-MQ-Get-Activity/InteractionOutput/text"/>
+        </FixedRs>
+    </pd:returnBindings>
+    <pd:starter name="JMS Queue Receiver">
+        <pd:type>com.tibco.plugin.jms.JMSQueueEventSource</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueEventSource</pd:resourceType>
+        <pd:x>158</pd:x>
+        <pd:y>99</pd:y>
+        <config>
+            <PermittedMessageType>XML Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+                <destination>%%MQServices/EMSQueuePrefix%%.%%CommonVariables/CountryCode%%.%%CommonVariables/Env%%.%%MQServices/IBG_ReqRes_FTXN/EMSQueueSuffix%%</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>PERSISTENT</JMSDeliveryMode>
+                <JMSExpiration>0</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/Channels/EMS/EMSConnection.sharedjmscon</ConnectionReference>
+            <OutDataxsdString>
+                <xsd:element name="Body" type="xsd:string"/>
+            </OutDataxsdString>
+        </config>
+        <pd:inputBindings/>
+    </pd:starter>
+    <pd:endName>End</pd:endName>
+    <pd:endX>717</pd:endX>
+    <pd:endY>97</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="Error">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="pfx3:ErrorBody" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1443748805499</pd:targetNamespace>
+    <pd:activity name="WebSphere MQ Put Activity">
+        <pd:type>com.tibco.plugin.bwmq.MqPutActivity</pd:type>
+        <pd:resourceType>plugin.bwmq.MqPutActivity</pd:resourceType>
+        <pd:x>309</pd:x>
+        <pd:y>106</pd:y>
+        <config>
+            <version>7.05.00</version>
+            <contentType>Text</contentType>
+            <desttype>QUEUE</desttype>
+            <dynamic>false</dynamic>
+            <lastSegment>false</lastSegment>
+            <persistence>Persist as queue def</persistence>
+            <messagetype>MQMT_REQUEST</messagetype>
+            <expiration>%%MQServices/MQMsgExpiry%%</expiration>
+            <priority>%%MQServices/MQMsgPriority%%</priority>
+            <reportCoaOptions>None</reportCoaOptions>
+            <reportCodOptions>None</reportCodOptions>
+            <reportExceptionOptions>None</reportExceptionOptions>
+            <reportExpiryOptions>None</reportExpiryOptions>
+            <multiMessage>None</multiMessage>
+            <segmentedMaxSize>0</segmentedMaxSize>
+            <asyncPut>false</asyncPut>
+            <passContext>default</passContext>
+            <segmentation>None</segmentation>
+            <destination>%%MQServices/IBG_ReqRes_FTXN/RequestQueue%%</destination>
+            <reportpasscorrelationid>false</reportpasscorrelationid>
+            <failifquiesce>true</failifquiesce>
+            <gencorrid>true</gencorrid>
+            <connectionresource>/Channels/MQ/WebSphere MQ Connection.mqcon</connectionresource>
+            <replytodestination>%%MQServices/IBG_ReqRes_FTXN/ResponseQueue%%</replytodestination>
+        </config>
+        <pd:inputBindings>
+            <InteractionInput>
+                <mqproperties>
+                    <format>
+                        <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/MQServices/IBG_ReqRes_FTXN/MQMessageFormat"/>
+                    </format>
+                </mqproperties>
+                <text>
+                    <xsl:value-of select="$JMS-Queue-Receiver/ns2:ActivityOutput/Body/Body"/>
+                </text>
+            </InteractionInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="WebSphere MQ Get Activity">
+        <pd:type>com.tibco.plugin.bwmq.MqGetActivity</pd:type>
+        <pd:resourceType>plugin.bwmq.MqGetActivity</pd:resourceType>
+        <pd:x>450</pd:x>
+        <pd:y>107</pd:y>
+        <config>
+            <version>7.05.00</version>
+            <contentType>Binary</contentType>
+            <desttype>QUEUE</desttype>
+            <dynamic>false</dynamic>
+            <accesstype>MQOO_INPUT_SHARED</accesstype>
+            <threadpool>%%MQServices/Threads%%</threadpool>
+            <closeOptions>none</closeOptions>
+            <waitforever>false</waitforever>
+            <multiMessage>None</multiMessage>
+            <completeMessage>true</completeMessage>
+            <getOrdered>true</getOrdered>
+            <explicitSync>true</explicitSync>
+            <batchquantity>1</batchquantity>
+            <gmopropctl>PROPERTIES_AS_Q_DEF</gmopropctl>
+            <segmentation>None</segmentation>
+            <destination>%%MQServices/IBG_ReqRes_FTXN/ResponseQueue%%</destination>
+            <failifquiesce>true</failifquiesce>
+            <gettimeout>%%MQServices/MQRRHostTimeout%%</gettimeout>
+            <connectionresource>/Channels/MQ/WebSphere MQ Connection.mqcon</connectionresource>
+            <gmoConvert>false</gmoConvert>
+        </config>
+        <pd:inputBindings>
+            <InteractionInput>
+                <mqproperties>
+                    <xsl:if test="$WebSphere-MQ-Put-Activity/InteractionOutput/mqproperties/messageId">
+                        <correlationId>
+                            <xsl:value-of select="$WebSphere-MQ-Put-Activity/InteractionOutput/mqproperties/messageId"/>
+                        </correlationId>
+                    </xsl:if>
+                </mqproperties>
+            </InteractionInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>149</pd:x>
+        <pd:y>288</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Reply to JMS Message">
+        <pd:type>com.tibco.plugin.jms.JMSReplyActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSReplyActivity</pd:resourceType>
+        <pd:x>591</pd:x>
+        <pd:y>104</pd:y>
+        <config>
+            <PermittedMessageType>XML Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>%%MQServices/IBG_ReqRes_FTXN/EMSDeliveryMode%%</JMSDeliveryMode>
+                <JMSExpiration>%%MQServices/IBG_ReqRes_FTXN/EMSReplyExpiration%%</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+                <EventSource>JMS Queue Receiver</EventSource>
+            </ConfigurableHeaders>
+            <InDataxsdString ref="pfx4:MQResponseBody"/>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInput>
+                <Body>
+                    <pfx4:MQResponseBody>
+                        <pfx4:MQResponse>
+                            <xsl:value-of select="tib:base64-to-string($WebSphere-MQ-Get-Activity/InteractionOutput/bytes,$_globalVariables/pfx2:GlobalVariables/MQServices/IBG_ReqRes_FTXN/MQResponseEncoding)"/>
+                        </pfx4:MQResponse>
+                    </pfx4:MQResponseBody>
+                </Body>
+            </ns2:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch-MQExceptions">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>154</pd:x>
+        <pd:y>196</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <fault>localname=BwmqException namespace=http://schemas.tibco.com/bw/plugins/bwmq/5.0/bwmqExceptions</fault>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Reply-MQError">
+        <pd:type>com.tibco.plugin.jms.JMSReplyActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSReplyActivity</pd:resourceType>
+        <pd:x>311</pd:x>
+        <pd:y>197</pd:y>
+        <config>
+            <PermittedMessageType>XML Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>%%EMSVariables/DeliveryMode%%</JMSDeliveryMode>
+                <JMSExpiration>%%MQServices/JMSReplyExpiration%%</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+                <EventSource>JMS Queue Receiver</EventSource>
+            </ConfigurableHeaders>
+            <InDataxsdString ref="pfx4:MQResponseBody"/>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInput>
+                <Body>
+                    <pfx4:MQResponseBody>
+                        <pfx3:ErrorBody>
+                            <pfx3:BWProcessContext>
+                                <pfx3:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns1:ProcessContext/TrackingInfo[1]"/>
+                                </pfx3:TrackingID>
+                                <pfx3:ProcessStack>
+                                    <xsl:value-of select="$_error/ns1:ErrorReport/ProcessStack"/>
+                                </pfx3:ProcessStack>
+                            </pfx3:BWProcessContext>
+                            <pfx3:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </pfx3:Timestamp>
+                            <xsl:if test="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/TraceLevels/Error">
+                                <pfx3:TraceLevel>
+                                    <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                                </pfx3:TraceLevel>
+                            </xsl:if>
+                            <ns3:ErrorDetail>
+                                <ns3:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </ns3:ErrorType>
+                                <ns3:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/ErrorCodes/ProviderNotAvailable"/>
+                                </ns3:ErrorCode>
+                                <ns3:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </ns3:ErrorStatus>
+                                <ns3:ErrorDescription>
+                                    <xsl:value-of select="$Catch-MQExceptions/ns4:BwmqException/errorMessage"/>
+                                </ns3:ErrorDescription>
+                            </ns3:ErrorDetail>
+                            <pfx3:LogDataInPersistantStore>
+                                <xsl:value-of select="1"/>
+                            </pfx3:LogDataInPersistantStore>
+                        </pfx3:ErrorBody>
+                    </pfx4:MQResponseBody>
+                </Body>
+            </ns2:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="MQErrorLog">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>463</pd:x>
+        <pd:y>199</pd:y>
+        <config>
+            <role>User</role>
+        </config>
+        <pd:inputBindings>
+            <pfx:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat('Error: ',tib:render-xml($Catch-MQExceptions/ns4:BwmqException,true()),'.MQ Request Queue: ',$_globalVariables/pfx2:GlobalVariables/MQServices/IBG_ReqRes_FTXN/RequestQueue,', MQ Response Queue: ',$_globalVariables/pfx2:GlobalVariables/MQServices/IBG_ReqRes_FTXN/ResponseQueue )"/>
+                </message>
+            </pfx:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ErrorLog">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>466</pd:x>
+        <pd:y>290</pd:y>
+        <config>
+            <role>User</role>
+        </config>
+        <pd:inputBindings>
+            <pfx:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat('Error occured in MQ Request-Response service :-', string($_error))"/>
+                </message>
+            </pfx:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>JMS Queue Receiver</pd:from>
+        <pd:to>WebSphere MQ Put Activity</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>WebSphere MQ Get Activity</pd:from>
+        <pd:to>Reply to JMS Message</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>WebSphere MQ Put Activity</pd:from>
+        <pd:to>WebSphere MQ Get Activity</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>ErrorLog</pd:to>
+        <pd:xpathDescription/>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65485</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Reply to JMS Message</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch-MQExceptions</pd:from>
+        <pd:to>Reply-MQError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Reply-MQError</pd:from>
+        <pd:to>MQErrorLog</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-65485</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MQErrorLog</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ErrorLog</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-65485</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<serviceResource xmlns:wsdl="http://schemas.ocbc.com/soa/WSDL/service/EBS-CreditCardVerfication-AS-I">
+    <ns0:import xmlns:ns0="http://schemas.xmlsoap.org/wsdl/" namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-CreditCardVerfication-AS-I" location="/Services/EBS-CreditCardVerfication-AS-I/WSDL/EBS-CreditCardVerfication-AS-I.wsdl"/>
+    <config>
+        <class>com.tibco.bw.service.serviceAgent.ServiceServiceAgent</class>
+        <implType>bw</implType>
+        <groups>
+            <row isDefault="true" groupName="Default"/>
+        </groups>
+        <serviceChange>Thu Jun 26 17:14:08 SGT 2014</serviceChange>
+        <name>EBS-CreditCardVerfication-AS-I</name>
+        <resourceType>service.definition</resourceType>
+        <wsdl namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-CreditCardVerfication-AS-I" embedWsdlComponents="true" embedSchemaComponents="false" embedJndiProperties="false"/>
+        <interfaceImpl>
+            <tab>
+                <tabName>PortType</tabName>
+                <tabType>bw</tabType>
+                <config>
+                    <wsdlDetail location="/Services/EBS-CreditCardVerfication-AS-I/WSDL/EBS-CreditCardVerfication-AS-I.wsdl" portType="PortType" ns="http://schemas.ocbc.com/soa/WSDL/service/EBS-CreditCardVerfication-AS-I"/>
+                    <detail>
+                        <tab>
+                            <tabName>service.definition.impl.tab.label</tabName>
+                            <tabType>impl</tabType>
+                            <config>
+                                <operations>
+                                    <row opName="EBS-CreditCardVerfication-AS-I" opImpl="/Services/EBS-CreditCardVerfication-AS-I/Processes/MainRequestResponse.process"/>
+                                </operations>
+                            </config>
+                        </tab>
+                        <tab>
+                            <tabName>service.definition.ep.tab.label</tabName>
+                            <tabType>ep</tabType>
+                            <config>
+                                <epBindings>
+                                    <row epName="EBS-CreditCardVerfication-AS-I_JMS" epType="soap">
+                                        <config>
+                                            <epDetail>
+                                                <tab>
+                                                    <tabName>soap.service.transport.ui.transport.tab.label</tabName>
+                                                    <tabType>transport</tabType>
+                                                    <config>
+                                                        <sharedChannel>/Channels/EMS/EMSConnection.sharedjmscon</sharedChannel>
+                                                        <transport>
+                                                            <config>
+                                                                <JMSTo>%%EMSVariables/EMSQueuePrefix%%.%%CommonVariables/CountryCode%%.%%CommonVariables/Env%%.%%EBS-CreditCardVerfication-AS-I/EMSQueueSuffix%%</JMSTo>
+                                                                <JMSDestinationType>queue</JMSDestinationType>
+                                                                <JMSMessageType>Text</JMSMessageType>
+                                                                <JMSAcknowledgementMode>1</JMSAcknowledgementMode>
+                                                                <ApplicationProperties/>
+                                                                <JMSMaxSessions/>
+                                                                <operations>
+                                                                    <operation name="EBS-CreditCardVerfication-AS-I">
+                                                                        <general>
+                                                                            <config>
+                                                                                <JMSDurable>false</JMSDurable>
+                                                                                <JMSDurableName/>
+                                                                            </config>
+                                                                        </general>
+                                                                    </operation>
+                                                                </operations>
+                                                            </config>
+                                                        </transport>
+                                                    </config>
+                                                </tab>
+                                                <tab>
+                                                    <tabName>soap.service.transport.ui.details.tab.label</tabName>
+                                                    <tabType>details</tabType>
+                                                    <config>
+                                                        <operationStyle>document</operationStyle>
+                                                        <soapVersion>SOAP 1.2</soapVersion>
+                                                        <soap>
+                                                            <operation name="EBS-CreditCardVerfication-AS-I">
+                                                                <general>
+                                                                    <config>
+                                                                        <soapAction>/Services/EBS-CreditCardVerfication-AS-I/Processes/MainRequestResponse_JMS</soapAction>
+                                                                        <operationStyle/>
+                                                                        <soapUse>literal</soapUse>
+                                                                        <inputNamespace/>
+                                                                        <outputNamespace/>
+                                                                        <faultNamespace/>
+                                                                        <portAddressPrefix/>
+                                                                    </config>
+                                                                </general>
+                                                            </operation>
+                                                        </soap>
+                                                    </config>
+                                                </tab>
+                                            </epDetail>
+                                        </config>
+                                    </row>
+                                </epBindings>
+                            </config>
+                        </tab>
+                    </detail>
+                </config>
+            </tab>
+        </interfaceImpl>
+    </config>
+</serviceResource>

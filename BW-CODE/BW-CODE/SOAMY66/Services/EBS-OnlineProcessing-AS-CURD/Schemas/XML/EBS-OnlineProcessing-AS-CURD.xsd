@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns="http://schemas.ocbc.com/soa/emf/service/EBS-OnlineProcessing-AS-CURD"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:loan-elements="http://schemas.ocbc.com/soa/emf/loan/elements"
+	 xmlns:xfer-aggregates="http://schemas.ocbc.com/soa/emf/xfer/aggregates"
+	 xmlns:sibs="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/service/EBS-OnlineProcessing-AS-CURD"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/account/elements" schemaLocation="../../../../Schemas/BankingService/Account/AccountElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="../../../../Schemas/BaseService/CustomerProfile/CommonElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/loan/elements" schemaLocation="../../../../Schemas/BankingService/Loan/LoanElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/xfer/aggregates" schemaLocation="../../../../Schemas/ExternalProviders/XferAggregates.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" schemaLocation="../../../../Schemas/Internal/MessageFormatAggregate.xsd"/>
+	<xs:import namespace="http://www.w3.org/XML/1998/namespace"/>
+	<xs:element name="InquiryATMLimitRequest">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:MessageID"/>
+				<xs:element ref="account-elements:AccessCode"/>
+				<xs:element ref="account-elements:TransactionCode"/>
+				<xs:element ref="emf-elements:TransactionSubType"/>
+				<xs:element ref="emf-elements:TransactionSequenceNumber"/>
+				<xs:element ref="account-elements:PrimaryCIF"/>
+				<xs:element ref="account-elements:ATMCardNumber"/>
+				<xs:element ref="ICNo" minOccurs="0"/>
+				<xs:element ref="LimitTypeIndicator"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="InquiryATMLimitResponse">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:MessageID"/>
+				<xs:element ref="emf-elements:TransactionSequenceNumber"/>
+				<xs:element ref="account-elements:PrimaryCIF"/>
+				<xs:element ref="account-elements:TransactionTime"/>
+				<xs:element ref="TransactionDate"/>
+				<xs:element ref="emf-elements:ResponseCode"/>
+				<xs:element ref="account-elements:ATMCardNumber"/>
+				<xs:element ref="CurrentLimit"/>
+				<xs:element ref="CurrentAmount"/>
+				<xs:element ref="ServiceDetails" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ICNo" type="xs:string"/>
+	<xs:element name="LimitTypeIndicator" type="xs:string"/>
+	<xs:element name="TransactionDate" type="xs:string"/>
+	<xs:element name="CurrentLimit" type="xs:string"/>
+	<xs:element name="CurrentAmount" type="xs:decimal"/>
+	<xs:element name="ServiceDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ServiceName"/>
+				<xs:element ref="ServiceAmount"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ServiceName" type="xs:string"/>
+	<xs:element name="ServiceAmount" type="xs:decimal"/>
+	<xs:element name="UpdateATMLimitRequest">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:MessageID"/>
+				<xs:element ref="account-elements:AccessCode"/>
+				<xs:element ref="account-elements:TransactionCode"/>
+				<xs:element ref="emf-elements:TransactionSubType"/>
+				<xs:element ref="emf-elements:TransactionSequenceNumber"/>
+				<xs:element ref="account-elements:PrimaryCIF"/>
+				<xs:element ref="account-elements:ATMCardNumber"/>
+				<xs:element ref="LimitTypeIndicator"/>
+				<xs:element ref="ICNo" minOccurs="0"/>
+				<xs:element ref="CurrentLimit" minOccurs="0"/>
+				<xs:element ref="CurrentAmount"/>
+				<xs:element ref="NewLimit"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="NewLimit" type="xs:string"/>
+	<xs:element name="UpdateATMLimitResponse">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:MessageID"/>
+				<xs:element ref="emf-elements:TransactionSequenceNumber"/>
+				<xs:element ref="account-elements:TransactionTime"/>
+				<xs:element ref="TransactionDate"/>
+				<xs:element ref="emf-elements:ResponseCode"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

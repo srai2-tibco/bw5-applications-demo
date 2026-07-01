@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-IVRPINChange-AS-U-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>169</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+PhoneCode(24,44)
+TransactionCode(44,50)
+TransactionSubType(50,52)
+FrontEndTraceNumber(52,54)
+SequenceNumber(54,82)
+CIFKey(82,101)
+TransactionDate(101,105)
+EncryptionIndicator(105,107)
+SizeOfData(107,111)
+NewPIN(111,127)
+TerminalID(127,143)
+KCV(143,149)
+CardNumber(149,169)</OffsetString>
+        <DataFormat>
+            <xsd:element name="FixedRqDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PhoneCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionSubType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="EncryptionIndicator" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SizeOfData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="NewPIN" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TerminalID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="KCV" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardNumber" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

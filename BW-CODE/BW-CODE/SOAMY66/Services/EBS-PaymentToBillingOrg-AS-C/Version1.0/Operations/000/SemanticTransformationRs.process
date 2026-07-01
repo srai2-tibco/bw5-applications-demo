@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx6="http://schemas.ocbc.com/soa/emf/service/CBS-CustProfile-I" xmlns:pfx7="http://schemas.ocbc.com/soa/emf/common/body" xmlns:pfx8="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:pfx9="http://schemas.ocbc.com/soa/emf/service/CBS-CollRegOwner-CU" xmlns:pfx="http://schemas.ocbc.com/soa/emf/service/CBS-CustLookup-I" xmlns:pfx2="http://www.tibco.com/ns/no_namespace_schema_location/Services/CBS-CustLookup-I/Schemas/Fixed/CBS-CustLookup-I-Request.sharedparse" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:pfx3="http://www.tibco.com/ns/no_namespace_schema_location/Services/CBS-CustToCustRship-I/Schemas/Fixed/CBS-CustToCustRship-I-Request.sharedparse" xmlns:pfx4="http://schemas.ocbc.com/soa/emf/service/CBS-CustToCustRship-I" xmlns:pfx5="http://www.tibco.com/ns/no_namespace_schema_location/Services/CBS-CustToCustRship-I/Schemas/Fixed/CBS-CustToCustRship-I-Response.sharedparse" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns0="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="##targetNamespace" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:ns4="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns3="http://www.tibco.com/pe/EngineTypes" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns6="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:ns5="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:ns8="http://schemas.ocbc.com/soa/emf/subaccount/elements" xmlns:ns7="http://schemas.ocbc.com/soa/emf/loan/aggregates" xmlns:ns13="http://schemas.ocbc.com/soa/emf/ipo/elements" xmlns:ns9="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:ns12="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:ns11="http://schemas.ocbc.com/soa/emf/xfer/elments" xmlns:ns10="http://schemas.ocbc.com/soa/emf/creditcard/aggregates" xmlns:pfx22="http://schemas.ocbc.com/soa/emf/service/EBS-ESAApplication-C" xmlns:pfx23="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:pfx20="http://schemas.ocbc.com/soa/emf/service/EBS_Inquiry_LoginChannelBanking" xmlns:pfx21="http://schemas.ocbc.com/soa/emf/service/EBS-CustLoginProductList-I" xmlns:pfx26="http://schemas.ocbc.com/soa/emf/service/EBS-PaymentToBillingOrg-AS-C" xmlns:pfx24="http://schemas.ocbc.com/soa/emf/service/EBS-ChequeBookRequest-C" xmlns:pfx25="http://schemas.ocbc.com/soa/emf/service/yyy-ServiceName-Op" xmlns:DateUtilities="java://DateUtilityFunctions" xmlns:SOAUtilities="java://SOAUtilities" xmlns:pfx19="http://schemas.ocbc.com/soa/emf/service/EBS-GetRandomID" xmlns:pfx17="http://schemas.ocbc.com/soa/emf/service/CBS-AcctACUFDWdlInst-I" xmlns:pfx18="http://schemas.ocbc.com/soa/emf/service/GetRandomID-I" xmlns:ns02="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:pfx11="http://xmlns.example.com/unique/default/namespace/CBS-CustFacilityUtilisation-I" xmlns:pfx12="http://schemas.ocbc.com/soa/emf/service/CBS-CustFacilityUtilisation-I" xmlns:pfx10="http://schemas.ocbc.com/soa/emf/service/CBS-CollAddress-CU" xmlns:pfx15="http://schemas.ocbc.com/soa/emf/service/CBS-AcctLnTrancheStructureList-I" xmlns:pfx16="http://schemas.ocbc.com/soa/emf/service/CBS-AcctSGDFDTDAList-I" xmlns:pfx13="http://schemas.ocbc.com/soa/emf/service/CBS-SGDFDAccountDetails_GTD-I" xmlns:pfx14="http://schemas.ocbc.com/soa/emf/service/LN-AcctBilling-I">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustLookup-I" schemaLocation="/Services/CBS-CustLookup-I/Schemas/CBS-CustLookup-I.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Services/CBS-CustLookup-I/Schemas/Fixed/CBS-CustLookup-I-Request.sharedparse" schemaLocation="/Services/CBS-CustLookup-I/Schemas/Fixed/CBS-CustLookup-I-Request.sharedparse"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Services/CBS-CustToCustRship-I/Schemas/Fixed/CBS-CustToCustRship-I-Request.sharedparse" schemaLocation="/Services/CBS-CustToCustRship-I/Schemas/Fixed/CBS-CustToCustRship-I-Request.sharedparse"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Services/CBS-CustToCustRship-I/Schemas/Fixed/CBS-CustToCustRship-I-Response.sharedparse" schemaLocation="/Services/CBS-CustToCustRship-I/Schemas/Fixed/CBS-CustToCustRship-I-Response.sharedparse"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustToCustRship-I" schemaLocation="/Services/CBS-CustToCustRship-I/Schemas/XML/CBS-CustToCustRship-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustProfile-I" schemaLocation="/Services/CBS-CustProfile-I/Schemas/XML/CBS-CustProfile-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/XML/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CollRegOwner-CU" schemaLocation="/Services/CBS-CollRegOwner-CU/Schemas/XML/CBS-CollRegOwner-CU.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CollAddress-CU" schemaLocation="/Services/CBS-CollAddress-CU/Schemas/XML/CBS-CollAddress-CU.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-SGDFDAccountDetails_GTD-I" schemaLocation="/Services/CBS-AcctACUFDTDAList-I/Schemas/XML/CBS-AcctACUFDTDAList-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-AcctACUFDWdlInst-I" schemaLocation="/Services/CBS-AcctACUFDWdlInst-I/Schemas/XML/CBS-AcctACUFDWdlInst-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-AcctLnTrancheStructureList-I" schemaLocation="/Services/CBS-AcctLnTrancheStructureList-I/Schemas/XML/CBS-AcctLnTrancheStructureList-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/LN-AcctBilling-I"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-AcctSGDFDTDAList-I"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustFacilityUtilisation-I"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/GetRandomID-I" schemaLocation="/Services/GetRandomID-I/Schemas/XML/GetRandomID-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-GetRandomID" schemaLocation="/Services/EBS-GetRandomID/Schemas/XML/EBS-GetRandomID.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS_Inquiry_LoginChannelBanking" schemaLocation="/Services/EBS_Inquiry_LoginChannelBanking/Schemas/XML/EBS_Inquiry_LoginChannelBanking.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-CustLoginProductList-I" schemaLocation="/Services/EBS-CustLoginProductList-I/Schemas/XML/EBS-CustLoginProductList-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-ESAApplication-C" schemaLocation="/Services/EBS-ESAApplication-C/Schemas/XML/EBS-ESAApplication-C.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-ChequeBookRequest-C" schemaLocation="/Services/EBS-ChequeBookRequest-C/Schemas/XML/EBS-ChequeBookRequest-C.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/yyy-ServiceName-Op" schemaLocation="/Services/yyy-ServiceName-Op/Schemas/XML/yyy-ServiceName-Op.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-PaymentToBillingOrg-AS-C" schemaLocation="/Services/EBS-PaymentToBillingOrg-AS-C/Schemas/XML/EBS-PaymentToBillingOrg-AS-C.xsd"/>
+    <pd:name>Services/EBS-PaymentToBillingOrg-AS-C/Version1.0/Operations/000/SemanticTransformationRs.process</pd:name>
+    <pd:description>Converts backend specific fixed message format to the EMF XML message.
+The current process is for AS400 Delimited text.</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="FixedRs">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRs" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>42</pd:startX>
+    <pd:startY>74</pd:startY>
+    <pd:returnBindings>
+        <pfx7:RsDetail>
+            <xsl:copy-of select="$FormatResponse/pfx26:RsDetail"/>
+        </pfx7:RsDetail>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType ref="pfx7:RsDetail"/>
+    <pd:endX>473</pd:endX>
+    <pd:endY>65</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="pfx8:ErrorBody" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1311143637010</pd:targetNamespace>
+    <pd:activity name="GenerateError">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>262</pd:x>
+        <pd:y>228</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <ns12:ActivityInput>
+                <message>
+                    <xsl:value-of select="'Error occured in SOA while transforming FixedResponse to XMLResponse'"/>
+                </message>
+                <data>
+                    <root>
+                        <pfx8:ErrorBody>
+                            <pfx8:BWProcessContext>
+                                <pfx8:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns3:ProcessContext/TrackingInfo[1]"/>
+                                </pfx8:TrackingID>
+                                <pfx8:ProcessStack>
+                                    <xsl:value-of select="$_error/ns3:ErrorReport/ProcessStack"/>
+                                </pfx8:ProcessStack>
+                            </pfx8:BWProcessContext>
+                            <pfx8:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </pfx8:Timestamp>
+                            <pfx8:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns4:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </pfx8:TraceLevel>
+                            <pfx7:ErrorDetail>
+                                <pfx7:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/ns4:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </pfx7:ErrorType>
+                                <pfx7:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/ns4:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                </pfx7:ErrorCode>
+                                <pfx7:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/ns4:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </pfx7:ErrorStatus>
+                                <pfx7:ErrorDescription>
+                                    <xsl:value-of select="concat('Error occured in SOA while transforming FixedResponse to XMLResponse. The Stack Trace of the error is: ',$_error/ns3:ErrorReport/StackTrace)"/>
+                                </pfx7:ErrorDescription>
+                            </pfx7:ErrorDetail>
+                            <pfx8:ProcessPayload>
+                                <xsl:value-of select="string($Start/FixedRs)"/>
+                            </pfx8:ProcessPayload>
+                            <pfx8:LogDataInPersistantStore>
+                                <xsl:value-of select="1"/>
+                            </pfx8:LogDataInPersistantStore>
+                        </pfx8:ErrorBody>
+                    </root>
+                </data>
+            </ns12:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:group name="Group">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>104</pd:x>
+        <pd:y>0</pd:y>
+        <pd:width>308</pd:width>
+        <pd:height>141</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>simpleGroup</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>ParseFirstResposeString</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>FormatResponse</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>ParseFirstResposeString</pd:from>
+            <pd:to>FormatResponse</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="FormatResponse">
+            <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+            <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+            <pd:description>The key fields are mapped from the ParseFirstResponse Activity and that's why temp values are assigned in this activity
+</pd:description>
+            <pd:x>316</pd:x>
+            <pd:y>65</pd:y>
+            <config>
+                <element ref="pfx26:RsDetail"/>
+            </config>
+            <pd:inputBindings>
+                <pfx26:RsDetail>
+                    <xsl:if test="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/SequenceNo">
+                        <ns:TransactionSequenceNumber>
+                            <xsl:value-of select="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/SequenceNo"/>
+                        </ns:TransactionSequenceNumber>
+                    </xsl:if>
+                    <pfx26:TransactionTime>
+                        <xsl:value-of select="SOAUtilities:fix2time($ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/TransactionTime)"/>
+                    </pfx26:TransactionTime>
+                    <xsl:if test="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/TransactionDate">
+                        <pfx26:TransactionDate>
+                            <xsl:value-of select="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/TransactionDate"/>
+                        </pfx26:TransactionDate>
+                    </xsl:if>
+                    <xsl:if test="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/ResponseCode">
+                        <ns:ResponseCode>
+                            <xsl:value-of select="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/ResponseCode"/>
+                        </ns:ResponseCode>
+                    </xsl:if>
+                    <xsl:choose>
+                        <xsl:when test="substring($ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/AvailableBalance,1,1)='-'">
+                            <ns5:AvailableBalance>
+                                <xsl:value-of select="concat('-',SOAUtilities:fix2double(substring($ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/AvailableBalance,2),12,2))"/>
+                            </ns5:AvailableBalance>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <ns5:AvailableBalance>
+                                <xsl:value-of select="SOAUtilities:fix2double($ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/AvailableBalance,13,2)"/>
+                            </ns5:AvailableBalance>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <xsl:if test="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/BillerCode">
+                        <pfx26:BillerCode>
+                            <xsl:value-of select="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/BillerCode"/>
+                        </pfx26:BillerCode>
+                    </xsl:if>
+                    <xsl:if test="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/BillReference1">
+                        <pfx26:BillReference1>
+                            <xsl:value-of select="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/BillReference1"/>
+                        </pfx26:BillReference1>
+                    </xsl:if>
+                    <xsl:if test="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/BillReference2">
+                        <pfx26:BillReference2>
+                            <xsl:value-of select="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/BillReference2"/>
+                        </pfx26:BillReference2>
+                    </xsl:if>
+                    <xsl:if test="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/BillReference1DynamicFlag">
+                        <pfx26:BillRef1DynamicFlag>
+                            <xsl:value-of select="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/BillReference1DynamicFlag"/>
+                        </pfx26:BillRef1DynamicFlag>
+                    </xsl:if>
+                    <xsl:if test="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/CreditingTime">
+                        <pfx26:CreditingTime>
+                            <xsl:value-of select="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/CreditingTime"/>
+                        </pfx26:CreditingTime>
+                    </xsl:if>
+                    <xsl:if test="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/AccountType">
+                        <ns5:AccountType>
+                            <xsl:value-of select="$ParseFirstResposeString/Output/Rows/FixedRsDetails[1]/AccountType"/>
+                        </ns5:AccountType>
+                    </xsl:if>
+                </pfx26:RsDetail>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="ParseFirstResposeString">
+            <pd:type>com.tibco.plugin.parse.ParseActivity</pd:type>
+            <pd:resourceType>ae.activities.ParseActivity</pd:resourceType>
+            <pd:description>here, I cut out the fixed response Rs. as Input I got the full data including
+DSP header , application header, Rs and recurring subRs. the fixed Rs
+start at character 913. The full length of the data is 4556. I will cut out 
+from 913 character as stored it in the fixed Rs here. Under fixed Rs, I
+have SubAccountDetailsOccurence which will stored the recurring data
+for subRs. As of now, I'm storing the recurring subRs in a string under 
+SubAccountDetailsOccurence. Later, the string will be passed over to 
+ParseRsData to set in into the subRs structure.
+ See Output tab in here.
+</pd:description>
+            <pd:x>184</pd:x>
+            <pd:y>64</pd:y>
+            <config>
+                <InputType>String</InputType>
+                <Encoding>ASCII</Encoding>
+                <ParseSharedConfig>/Services/EBS-PaymentToBillingOrg-AS-C/Schemas/Fixed/EBS-PaymentToBillingOrg-AS-C-Rs.sharedparse</ParseSharedConfig>
+            </config>
+            <pd:inputBindings>
+                <Input>
+                    <text>
+                        <xsl:value-of select="tib:pad(substring($Start/FixedRs/FixedRs[1],913),180,' ')"/>
+                    </text>
+                    <noOfRecords>
+                        <xsl:value-of select="1"/>
+                    </noOfRecords>
+                </Input>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Group</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>GenerateError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

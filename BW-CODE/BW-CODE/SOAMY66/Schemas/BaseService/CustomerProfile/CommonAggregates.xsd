@@ -1,0 +1,599 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-aggregates="http://schemas.ocbc.com/soa/emf/common/aggregates"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:account-aggregates="http://schemas.ocbc.com/soa/emf/account/aggregates"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/common/aggregates"
+	 version="1.2"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These complex/simple aggregate comprises of content belonging to Customer related messages sets</documentation>
+	</annotation>
+
+	<!-- Requested  By: Abhishek (19 March 2009) For Reach P3  -->
+	<!--For EBS Submit Open COEBid added by Dharma-->
+	<!--Added by Dharma-->
+<import namespace="http://schemas.ocbc.com/soa/emf/common/elements"  schemaLocation="CommonElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/account/elements"  schemaLocation="../../BankingService/Account/AccountElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/account/aggregates"  schemaLocation="../../BankingService/Account/AccountAggregates.xsd"/>
+	<element name="CustomerID">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:IDNo"/>
+				<element ref="emf-elements:IDType"/>
+				<element ref="emf-elements:IDIssueCountry"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerPrimaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFNo"/>
+				<element ref="emf-aggregates:CustomerID"/>
+				<element ref="emf-elements:Salutation" minOccurs="0"/>
+				<element ref="emf-elements:CustomerName" minOccurs="0"/>
+				<element ref="emf-elements:CustomerType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerPersonalDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ShortName" minOccurs="0"/>
+				<choice>
+					<element ref="emf-elements:CitizenshipCountryCode"/>
+					<element ref="emf-elements:IncorporatedCountryCode"/>
+				</choice>
+				<element ref="emf-elements:CountryofDomicile" minOccurs="0"/>
+				<element ref="emf-elements:DateOfBirth" minOccurs="0"/>
+				<element ref="emf-elements:RaceCode" minOccurs="0"/>
+				<element ref="emf-elements:MaritalStatusCode" minOccurs="0"/>
+				<element ref="emf-elements:SexCode" minOccurs="0"/>
+				<choice>
+					<element ref="emf-elements:PROwnershipStatusCode" minOccurs="0"/>
+					<element ref="emf-elements:MASOwnershipStatusCode" minOccurs="0"/>
+				</choice>
+				<element ref="emf-elements:CPFNumber" minOccurs="0"/>
+				<element ref="emf-elements:CDPNumber" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerSecondaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:BenefitCode" minOccurs="0"/>
+				<element ref="emf-elements:BenefitApplicationDate" minOccurs="0"/>
+				<element ref="emf-elements:BumiputraIndicator" minOccurs="0"/>
+				<element ref="emf-elements:CountryOfMajorShareholder" minOccurs="0"/>
+				<element ref="emf-elements:PercentageOfCapitalOwnedByMajorShareholder" minOccurs="0"/>
+				<element ref="emf-elements:PRCountryCode" minOccurs="0"/>
+				<element ref="emf-elements:UnitTrustApplicationTaxStatus" minOccurs="0"/>
+				<element ref="emf-elements:YearOfResidence" minOccurs="0"/>
+				<element ref="emf-elements:EmploymentStatus" minOccurs="0"/>
+				<element ref="emf-elements:AnnualIncome" minOccurs="0"/>
+				<element ref="emf-elements:OtherIncome" minOccurs="0"/>
+				<element ref="emf-aggregates:RecordCreateUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SelectionDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:SelectionCriteria" minOccurs="0"/>
+				<element ref="emf-elements:SelectionOption" minOccurs="0"/>
+				<element ref="emf-elements:FilterIn" minOccurs="0"/>
+				<element ref="emf-elements:FilterOut" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LastUpdateDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:UpdateDate" minOccurs="0"/>
+				<element ref="emf-elements:UpdateTime" minOccurs="0"/>
+				<element ref="emf-elements:NatureOfUpdate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RecordCreateUpdateDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:BankNumber" minOccurs="0"/>
+				<element ref="emf-elements:BranchNumber" minOccurs="0"/>
+				<element ref="emf-elements:UserID" minOccurs="0"/>
+				<element ref="emf-elements:WorkstationName" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CreditCardDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CreditCardCompany"/>
+				<element ref="emf-elements:CreditCardNumber"/>
+				<element ref="emf-elements:CreditCardLimit"/>
+				<element ref="emf-elements:CreditCardJoinedYear"/>
+				<element ref="emf-elements:BankBranch" minOccurs="0"/>
+				<element ref="emf-elements:TypeOfAccount" minOccurs="0"/>
+				<element ref="emf-elements:AccountNumber" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="EmploymentDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:NumberOfYears" minOccurs="0"/>
+				<element ref="emf-elements:EmploymentStartYear" minOccurs="0"/>
+				<element ref="emf-elements:EmployerCode" minOccurs="0"/>
+				<element ref="emf-elements:JobDesignationCode" minOccurs="0"/>
+				<element ref="emf-elements:OccupationCode" minOccurs="0"/>
+				<element ref="emf-elements:EmployerName" minOccurs="0"/>
+				<element ref="emf-elements:Remarks1" minOccurs="0"/>
+				<element ref="emf-elements:Remarks2" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="EducationDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:SequenceNumber" minOccurs="0"/>
+				<element ref="emf-elements:EducationLevel" minOccurs="0"/>
+				<element ref="emf-elements:EducationInstitution" minOccurs="0"/>
+				<element ref="emf-elements:EducationCourse" minOccurs="0"/>
+				<element ref="emf-elements:EducationCountry" minOccurs="0"/>
+				<element ref="emf-elements:GraduationYear" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="EmployeeDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CompanyIDCode" minOccurs="0"/>
+				<element ref="emf-elements:EmployeeDeptCode" minOccurs="0"/>
+				<element ref="emf-elements:EmployeeID"/>
+				<element ref="emf-elements:StaffCode" minOccurs="0"/>
+				<element ref="emf-elements:InsiderCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AddressDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:AddressSequenceNo" minOccurs="0"/>
+				<element ref="emf-elements:AddressType"/>
+				<element ref="emf-elements:AddressFormat"/>
+				<element ref="emf-elements:BuildingNumber" minOccurs="0"/>
+				<element ref="emf-elements:StoreyNumber" minOccurs="0"/>
+				<element ref="emf-elements:UnitNumber" minOccurs="0"/>
+				<element ref="emf-elements:StreetName" minOccurs="0"/>
+				<element ref="emf-elements:BuildingName" minOccurs="0"/>
+				<element name="AdditionalName" type="xsd:string" minOccurs="0"/>
+				<element ref="emf-elements:POBoxNo" minOccurs="0"/>
+				<element ref="emf-elements:PostalCode" minOccurs="0"/>
+				<element ref="emf-elements:CityName" minOccurs="0"/>
+				<element ref="emf-elements:StateName" minOccurs="0"/>
+				<element ref="emf-elements:CountryCode" minOccurs="0"/>
+				<element ref="emf-elements:UnstructuredLocalAddress" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="emf-elements:AddressLine" minOccurs="0"/>
+				<element ref="emf-aggregates:AddressIndicatorDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AddressIndicatorDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:VerifyAddressIndicator" minOccurs="0"/>
+				<element ref="emf-elements:PreferredAddressIndicator" minOccurs="0"/>
+				<element ref="emf-elements:AddressPendingChangeindicator" minOccurs="0"/>
+				<element ref="emf-elements:ForeignAddressIndicator" minOccurs="0"/>
+				<element ref="emf-elements:InsufficientAddressIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerRelativeDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-aggregates:CustomerPrimaryDetail"/>
+				<element ref="emf-elements:RelationshipType" minOccurs="0"/>
+				<element ref="emf-elements:RelationshipDescription" minOccurs="0"/>
+				<element ref="emf-elements:PercentShare" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BlacklistDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:BlacklistSourceType" minOccurs="0"/>
+				<element ref="emf-elements:BlacklistReasonCode" minOccurs="0"/>
+				<element ref="emf-elements:BlacklistReasonDescription" minOccurs="0"/>
+				<element ref="emf-elements:MoreRecordIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerAliasDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:AliasSequenceNumber" minOccurs="0"/>
+				<element ref="emf-elements:NameTypeCode" minOccurs="0"/>
+				<element ref="emf-elements:Salutation" minOccurs="0"/>
+				<element ref="emf-elements:CustomerAlias" minOccurs="0"/>
+
+				<!-- Requeste By: Veeraraju Merugumala (17Dec2007) For SecuredLending  -->
+				<element ref="emf-elements:CustomerAlias1" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerAdditionalID">
+		<complexType>
+			<sequence>
+				<element ref="emf-aggregates:CustomerID"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerLifestyleDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:LifestyleCode" minOccurs="0"/>
+				<element ref="emf-elements:UserCode" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerStatusDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ChosenCustomer" minOccurs="0"/>
+				<element ref="emf-elements:CustomerStatus" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="emf-elements:ExistingCustomerFlag" minOccurs="0"/>
+				<element ref="emf-elements:CreditRating" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RMtoCustomerDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:RMCode" minOccurs="0"/>
+				<element ref="emf-elements:OfficerName" minOccurs="0"/>
+				<element ref="emf-elements:Segment" minOccurs="0"/>
+				<element ref="emf-elements:SubSegment" minOccurs="0"/>
+				<element ref="emf-elements:LendingControlUnit" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ContactDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-aggregates:HomePhoneDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:OfficePhoneDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:PagerDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:MobilePhoneDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:EmailAddressDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:FaxDetail" minOccurs="0"/>
+				<element ref="emf-elements:MoreRecordIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ContactPersonDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ContactName" minOccurs="0"/>
+				<element ref="emf-elements:ContactDepartmentName" minOccurs="0"/>
+				<element ref="emf-elements:JobDesignationCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="HomePhoneDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ContactDetailSequenceNumber" minOccurs="0"/>
+				<element ref="emf-elements:ContactType" minOccurs="0"/>
+				<element ref="emf-elements:HomePhoneNo" minOccurs="0"/>
+				<element ref="emf-aggregates:ContactPersonDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="OfficePhoneDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ContactDetailSequenceNumber" minOccurs="0"/>
+				<element ref="emf-elements:ContactType" minOccurs="0"/>
+				<element ref="emf-elements:OfficePhoneNo" minOccurs="0"/>
+				<element ref="emf-aggregates:ContactPersonDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="EmailAddressDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ContactDetailSequenceNumber" minOccurs="0"/>
+				<element ref="emf-elements:ContactType" minOccurs="0"/>
+				<element ref="emf-elements:EmailAddress" minOccurs="0"/>
+				<element ref="emf-aggregates:ContactPersonDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PagerDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ContactDetailSequenceNumber" minOccurs="0"/>
+				<element ref="emf-elements:ContactType" minOccurs="0"/>
+				<element ref="emf-elements:PagerNo" minOccurs="0"/>
+				<element ref="emf-aggregates:ContactPersonDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="MobilePhoneDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ContactDetailSequenceNumber" minOccurs="0"/>
+				<element ref="emf-elements:ContactType" minOccurs="0"/>
+				<element ref="emf-elements:MobilePhoneNo" minOccurs="0"/>
+				<element ref="emf-aggregates:ContactPersonDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FaxDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ContactDetailSequenceNumber" minOccurs="0"/>
+				<element ref="emf-elements:ContactType" minOccurs="0"/>
+				<element ref="emf-elements:FaxNo" minOccurs="0"/>
+				<element ref="emf-aggregates:ContactPersonDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerReferenceDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:PersonName" minOccurs="0"/>
+				<element ref="emf-elements:PersonIDNumber" minOccurs="0"/>
+				<element ref="emf-elements:RelationshipToCustomer" minOccurs="0"/>
+				<element ref="emf-elements:EmployerIndustry" minOccurs="0"/>
+				<element ref="emf-aggregates:ContactDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerRiskProfileDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:PrimaryIndustryCode" minOccurs="0"/>
+				<element ref="emf-elements:SecondaryIndustryCode" minOccurs="0"/>
+				<element ref="emf-elements:TertiaryIndustryCode" minOccurs="0"/>
+				<element ref="emf-elements:PrimaryCountryOfExposure" minOccurs="0"/>
+				<element ref="emf-elements:SecondaryCountryOfExposure" minOccurs="0"/>
+				<element ref="emf-elements:ObligorRiskGrade" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CursorAggregate">
+		<complexType>
+			<sequence>
+				<any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+			<anyAttribute namespace="##any" processContents="lax"/>
+		</complexType>
+	</element>
+
+	<!--For PSSG added by Naveen-->
+	<element name="FundTransferBeneDetails">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:BankID" minOccurs="0"/>
+				<element ref="emf-elements:BankNumber" minOccurs="0"/>
+				<element ref="account-elements:BranchCode" minOccurs="0"/>
+				<element ref="emf-elements:BankName" minOccurs="0"/>
+				<element ref="account-aggregates:AlternateAccountKeyDetail" minOccurs="0"/>
+				<element ref="emf-elements:CustomerName" minOccurs="0"/>
+				<element ref="emf-elements:RelationshipCode" minOccurs="0"/>
+				<element ref="emf-elements:RelationshipDescription" minOccurs="0"/>
+				<element ref="emf-elements:RelationshipToCustomer" minOccurs="0"/>
+				<element ref="emf-elements:OtherRelationShipDesc" minOccurs="0"/>
+				<element ref="emf-elements:StatementDescription" minOccurs="0"/>
+				<element ref="emf-elements:ShortName" minOccurs="0"/>
+				<element ref="emf-elements:BranchName" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BillPaymentPayeeDetails">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:BillReferenceNumber" minOccurs="0"/>
+				<element ref="emf-elements:PayeeCode" minOccurs="0"/>
+				<element ref="emf-elements:BillingOrganizationCode" minOccurs="0"/>
+				<element ref="emf-elements:BillingOrganizationName" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="IPOAuxilaryDetails">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:IPOCounterCode" minOccurs="0"/>
+				<element ref="emf-elements:IPOCounterName" minOccurs="0"/>
+				<element ref="emf-elements:CIUTapeIndicator" minOccurs="0"/>
+				<element ref="emf-elements:CIUFixedSuccessQTY" minOccurs="0"/>
+				<element ref="emf-elements:CIUTenderSuccessQTY" minOccurs="0"/>
+				<element ref="emf-elements:CIUFixedUnsuccessQTY" minOccurs="0"/>
+				<element ref="emf-elements:CIUTenderUnsuccessQTY" minOccurs="0"/>
+				<element ref="emf-elements:CashTapeIndicator" minOccurs="0"/>
+				<element ref="emf-elements:CashFixedSuccessQTY" minOccurs="0"/>
+				<element ref="emf-elements:CashTenderSuccessQTY" minOccurs="0"/>
+				<element ref="emf-elements:CashFixedUnsuccessQTY" minOccurs="0"/>
+				<element ref="emf-elements:CashTenderUnsuccessQTY" minOccurs="0"/>
+				<element ref="emf-elements:ESAIndicator" minOccurs="0"/>
+				<element ref="emf-elements:CIUFixedAppliedQTY" minOccurs="0"/>
+				<element ref="emf-elements:CIUTenderAppliedQTY" minOccurs="0"/>
+				<element ref="emf-elements:CashFixedAppliedQTY" minOccurs="0"/>
+				<element ref="emf-elements:CashTenderAppliedQTY" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Added by Venkat on 30th April-->
+	<element name="CorpAcTagDetails">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ActionCode" minOccurs="0"/>
+				<element ref="emf-elements:Remarks" minOccurs="0"/>
+				<element ref="emf-elements:ReturnStatus" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TransactionDetails">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:TransactionType" minOccurs="0"/>
+				<element ref="emf-elements:TransactionCode" minOccurs="0"/>
+				<element ref="emf-elements:TransactionFee" minOccurs="0"/>
+				<element ref="emf-elements:OriginalTransactionCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SubmitterDetails">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:SubmitterFlag" minOccurs="0"/>
+				<element ref="emf-elements:SubmitterId" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Abhishek (24July2007) For SecuredLending -->
+	<element name="ListOfOpportunity_Position">
+		<complexType>
+			<sequence>
+				<element ref="emf-aggregates:Opportunity_Position" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Opportunity_Position">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:StaffID" minOccurs="0"/>
+				<element ref="emf-elements:StaffBranch" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ListOfContact">
+		<complexType>
+			<sequence>
+				<element ref="emf-aggregates:Contact" minOccurs="0" maxOccurs="8"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Contact">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:NricNo" minOccurs="0"/>
+				<element ref="emf-elements:NRICNo" minOccurs="0"/>
+				<element ref="emf-elements:IDType" minOccurs="0"/>
+				<element ref="emf-elements:DateOfBirth" minOccurs="0"/>
+				<element ref="emf-elements:FullName" minOccurs="0"/>
+				<element ref="emf-elements:Nationality" minOccurs="0"/>
+				<element ref="emf-elements:Qualification" minOccurs="0"/>
+				<element ref="emf-elements:MaritalStatus" minOccurs="0"/>
+				<element ref="emf-elements:JobTitle" minOccurs="0"/>
+				<element ref="emf-elements:HomePhoneNo" minOccurs="0"/>
+				<element ref="emf-elements:MobilePhoneNo" minOccurs="0"/>
+				<element ref="emf-elements:Company" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Veeraraju Merugumala (17Dec2007) For SecuredLending  -->
+	<element name="ElectronicAddress">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:SequenceNumber" minOccurs="0"/>
+				<element ref="emf-elements:ElectronicAddressCode" minOccurs="0"/>
+				<element ref="emf-elements:ElectronicAddressDescription" minOccurs="0"/>
+				<element ref="emf-elements:ContactName" minOccurs="0"/>
+				<element ref="emf-elements:ContactDepartmentName" minOccurs="0"/>
+				<element ref="emf-elements:JobDesignationCode" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Rince Samuel Kutty (11 August 2008)  For eAlert Phase4 -->
+	<element name="Sender">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ContactType" minOccurs="0"/>
+				<element ref="emf-elements:Contact" minOccurs="0"/>
+				<element ref="emf-elements:CountryCode" minOccurs="0"/>
+				<element ref="emf-elements:SourceCode" minOccurs="0"/>
+				<element ref="emf-elements:SourceID" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Message">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:Title" minOccurs="0"/>
+				<element ref="emf-elements:Subject" minOccurs="0"/>
+				<element ref="emf-elements:Encoding" minOccurs="0"/>
+				<element ref="emf-elements:Body" minOccurs="0"/>
+				<element ref="emf-elements:Keyword" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested  By: Abhishek (19 March 2009) For Reach P3  -->
+	<element name="CustomerCreditRiskGrading">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFType" minOccurs="0"/>
+				<element ref="emf-elements:CreationDate" minOccurs="0"/>
+				<element ref="emf-elements:FacilityNo" minOccurs="0"/>
+				<element ref="emf-elements:RiskGrade" minOccurs="0"/>
+				<element ref="emf-elements:ScoreModel" minOccurs="0"/>
+				<element ref="emf-elements:OGStatus" minOccurs="0"/>
+				<element ref="emf-elements:FGStatus" minOccurs="0"/>
+				<element ref="emf-elements:LatestFGStatus" minOccurs="0"/>
+				<element ref="emf-elements:LatestOGStatus" minOccurs="0"/>
+				<element ref="emf-elements:ReturnStatus" minOccurs="0"/>
+				<element ref="emf-elements:FileName" minOccurs="0"/>
+				<element ref="emf-elements:GUID" minOccurs="0"/>
+				<element ref="emf-elements:DocType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested  By: Salahuddin (12th June 2009) For INB CN Ph2 -->
+	<element name="AdditionalCustInfo">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CustomerRiskRating" minOccurs="0"/>
+				<element ref="emf-elements:CustomerRiskRatingReviewDate" minOccurs="0"/>
+				<element ref="emf-elements:ForeignCorporate" minOccurs="0"/>
+				<element ref="emf-elements:CorporateProperties" minOccurs="0"/>
+				<element ref="emf-elements:ReservedDate1" minOccurs="0"/>
+				<element ref="emf-elements:ReservedDate2" minOccurs="0"/>
+				<element ref="emf-elements:ReservedIndicator1" minOccurs="0"/>
+				<element ref="emf-elements:ReservedIndicator2" minOccurs="0"/>
+				<element ref="emf-elements:ReservedFiller1" minOccurs="0"/>
+				<element ref="emf-elements:ReservedFiller2" minOccurs="0"/>
+				<element ref="emf-elements:ReservedAmount1" minOccurs="0"/>
+				<element ref="emf-elements:ReservedAmount2" minOccurs="0"/>
+				<element ref="emf-elements:ReservedCounter1" minOccurs="0"/>
+				<element ref="emf-elements:ReservedCounter2" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

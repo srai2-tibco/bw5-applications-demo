@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:pfx="http://schemas.ocbc.com/soa/atomicservice/Req/StopChequeRequest" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <import namespace="http://schemas.ocbc.com/soa/atomicservice/Req/StopChequeRequest" schemaLocation="/Services/StopChequeRequest/Schemas/XML/SPRequest.xsd"/>
+    <name>StopChequeRequest-DataFormat-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubType(50,52)
+FrontEndTraceNumber(52,54)
+SequenceNumber(54,82)
+CIFKey(82,101)
+FromAccountNumber(101,120)
+ToAccountNumber(120,139)
+SizeOfData(139,143)
+FromCheque(143,149)
+ToCheque(149,155)
+CurrencyCode(155,159)
+Remarks(159,191)</OffsetString>
+        <LineLength>191</LineLength>
+        <DataFormat>
+            <xsd:element name="RqDetail">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string"/>
+                        <xsd:element name="BitMap" type="xsd:string"/>
+                        <xsd:element name="AccessCode" type="xsd:string"/>
+                        <xsd:element name="TransactionCode" type="xsd:string"/>
+                        <xsd:element name="TransactionSubType" type="xsd:string"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string"/>
+                        <xsd:element name="CIFKey" type="xsd:string"/>
+                        <xsd:element name="FromAccountNumber" type="xsd:string"/>
+                        <xsd:element name="ToAccountNumber" type="xsd:string"/>
+                        <xsd:element name="SizeOfData" type="xsd:string"/>
+                        <xsd:element name="FromCheque" type="xsd:string"/>
+                        <xsd:element name="ToCheque" type="xsd:string"/>
+                        <xsd:element name="CurrencyCode" type="xsd:string"/>
+                        <xsd:element name="Remarks" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx6="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:pfx7="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:pfx5="http://schemas.ocbc.com/soa/emf/common/body" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="##targetNamespace" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:ns4="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns31="http://schemas.ocbc.com/soa/emf/service/retrieve" xmlns:ns5="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:ns30="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:ns8="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:ns35="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:ns13="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:ns9="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:ns34="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns12="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:ns33="http://www.tibco.com/pe/EngineTypes" xmlns:ns39="http://schemas.ocbc.com/soa/emf/service/EBS-BillPayment-AS-U" xmlns:SOAUtilities="java://SOAUtilities" xmlns:ns42="http://schemas.ocbc.com/soa/emf/creditcard/elements" xmlns:ns41="http://schemas.ocbc.com/soa/emf/common/header" xmlns:ns40="http://schemas.ocbc.com/soa/fx/elements" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns43="http://schemas.ocbc.com/soa/emf/trade/elements" xmlns:ns28="http://schemas.ocbc.com/soa/emf/xfer/elments" xmlns:ns29="http://schemas.ocbc.com/soa/emf/loan/elements">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/retrieve" schemaLocation="/Services/RetrieveCustomerATMList_AtomicServices/Schemas/XML/retrieve.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-BillPayment-AS-U" schemaLocation="/Services/EBS-BillPayment-AS-U/Schemas/XML/EBS-BillPayment-AS-U.xsd"/>
+    <pd:name>Services/EBS-BillPayment-AS-U/Version1.0/Operations/000/SemanticTransformationRq.process</pd:name>
+    <pd:description>Converts the EMF XML message to backend specific message format
+The current process is for AS400 Delimited text</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType ref="pfx6:ServiceEnvelope"/>
+    <pd:startX>88</pd:startX>
+    <pd:startY>123</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <FixedRqBody>
+                <xsl:value-of select="$Render-Data/Text"/>
+            </FixedRqBody>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRqBody" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>628</pd:endX>
+    <pd:endY>125</pd:endY>
+    <pd:errorSchemas>
+        <Error ref="pfx7:ErrorBody"/>
+    </pd:errorSchemas>
+    <pd:processVariables>
+        <Variable0>
+            <xsd:element name="root" type="xsd:string"/>
+        </Variable0>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1283461589323</pd:targetNamespace>
+    <pd:activity name="Render Data">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>450</pd:x>
+        <pd:y>127</pd:y>
+        <config>
+            <ParseSharedConfig>/Services/EBS-BillPayment-AS-U/Schemas/Fixed/EBS-BillPayment-AS-U--Rq.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:coercions>
+            <pd:coercion xpath="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/*" element="ns39:RqDetail" cardinality=""/>
+        </pd:coercions>
+        <pd:inputBindings>
+            <Rows>
+                <xsl:for-each select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail">
+                    <RqDetails>
+                        <Messagetype>
+                            <xsl:value-of select="ns28:MessageType"/>
+                        </Messagetype>
+                        <PrimaryAccountnumber>
+                            <xsl:value-of select="ns:AccountNumber"/>
+                        </PrimaryAccountnumber>
+                        <ProcessingCode>
+                            <xsl:value-of select="ns12:ProcessingCode"/>
+                        </ProcessingCode>
+                        <TransactionAmount>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns12:TransactionAmount[1],12,0)"/>
+                        </TransactionAmount>
+                        <SettlementAmount>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns12:SettlementAmount, 12, 0)"/>
+                        </SettlementAmount>
+                        <BillingAmount>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns12:Amount,12,0)"/>
+                        </BillingAmount>
+                        <TransactionDateTime>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns:TransactionDateTime, 14,0)"/>
+                        </TransactionDateTime>
+                        <ConvRateSettlement>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns39:ConversionRateSettlement, 8, 0)"/>
+                        </ConvRateSettlement>
+                        <ConvRateCardholderBillg>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns39:ConversionRateCardholderBilling, 8, 0)"/>
+                        </ConvRateCardholderBillg>
+                        <SystemAuditTraceNumber>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns:TraceNumber, 6, 0)"/>
+                        </SystemAuditTraceNumber>
+                        <LocalTransactionTime>
+                            <xsl:value-of select="SOAUtilities:time2fix(ns12:TransactionTime)"/>
+                        </LocalTransactionTime>
+                        <LocalTransactionDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(ns12:TransactionDate, 'yyyyMMdd','9999-12-31')"/>
+                        </LocalTransactionDate>
+                        <ExpiryDate>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns12:ExpiryDateOfNotice, 4,0)"/>
+                        </ExpiryDate>
+                        <SettlementDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(ns12:SettlementDate, 'yyyyMMdd','9999-12-31')"/>
+                        </SettlementDate>
+                        <ConversionDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(ns:ConversionDate, 'yyyyMMdd','9999-12-31')"/>
+                        </ConversionDate>
+                        <MerchantsType>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns:MerchantsType, 4, 0)"/>
+                        </MerchantsType>
+                        <AcquiringCountryCode>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns12:CountryCode,3,0)"/>
+                        </AcquiringCountryCode>
+                        <ExtendedPANCountryCode>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns39:ExtendedPANCountryCode, 3, 0)"/>
+                        </ExtendedPANCountryCode>
+                        <ForwardingInstitutionID1>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns39:ForwardingInstitutionID1, 3, 0)"/>
+                        </ForwardingInstitutionID1>
+                        <POSEntryModeCode>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns:EntryModeCode, 4, 0)"/>
+                        </POSEntryModeCode>
+                        <POSConditionCode1>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns39:POSConditionCode1/ns:ConditionCode, 2, 0)"/>
+                        </POSConditionCode1>
+                        <POSConditionCode2>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns39:POSConditionCode2/ns:ConditionCode, 2, 0)"/>
+                        </POSConditionCode2>
+                        <TransactionFeeAmount>
+                            <xsl:value-of select="ns12:TransactionFeeAmount"/>
+                        </TransactionFeeAmount>
+                        <AcquirerInstIdentification>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns39:AcquirerInstIdentification,11, 0)"/>
+                        </AcquirerInstIdentification>
+                        <ForwardingInstitutionID2>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns39:ForwardingInstitutionID2/ns:InstitutionID,11,0)"/>
+                        </ForwardingInstitutionID2>
+                        <Track2Data>
+                            <xsl:value-of select="ns:Track2Data"/>
+                        </Track2Data>
+                        <RetrievalReferenceNo>
+                            <xsl:value-of select="ns30:ReferenceNumber[1]"/>
+                        </RetrievalReferenceNo>
+                        <AuthorizationIDResponse>
+                            <xsl:value-of select="ns:AuthorizationIDResponse"/>
+                        </AuthorizationIDResponse>
+                        <ResponseCode>
+                            <xsl:value-of select="ns:ResponseCode"/>
+                        </ResponseCode>
+                        <CardAcceptorTerminalID>
+                            <xsl:value-of select="ns:TerminalID"/>
+                        </CardAcceptorTerminalID>
+                        <CardAcceptorIDCode>
+                            <xsl:value-of select="concat(tib:pad(substring(ns39:TerminalOwner,1,4), 4), SOAUtilities:number2fix(ns12:BankNumber, 2, 0), tib:pad(ns12:BranchCode, 5), tib:pad(ns28:Type, 2) )"/>
+                        </CardAcceptorIDCode>
+                        <CardAcceptorNameLoc>
+                            <xsl:value-of select="concat(tib:pad(ns12:TerminalLocation, 25),tib:pad(ns43:City,15))"/>
+                        </CardAcceptorNameLoc>
+                        <AdditionalResponseData>
+                            <xsl:value-of select="ns:AdditionalResponseData"/>
+                        </AdditionalResponseData>
+                        <PrivateField>
+                            <xsl:value-of select="ns12:ReverseField"/>
+                        </PrivateField>
+                        <CurrencyCodeTransaction>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns:Transaction, 3, 0)"/>
+                        </CurrencyCodeTransaction>
+                        <CurrencyCodeSettlement>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns:Settlement, 3, 0)"/>
+                        </CurrencyCodeSettlement>
+                        <CurrencyCodeBilling>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns:Billing, 3, 0)"/>
+                        </CurrencyCodeBilling>
+                        <PINBlock>
+                            <xsl:value-of select="ns:ExtendedPinBlock"/>
+                        </PINBlock>
+                        <SecurityControlInfo>
+                            <xsl:value-of select="ns:SecurityControlInfo"/>
+                        </SecurityControlInfo>
+                        <AdditionalAmounts>
+                            <xsl:value-of select="ns39:AdditionalAmounts"/>
+                        </AdditionalAmounts>
+                        <ReservedISOE55>
+                            <xsl:value-of select="ns39:ReservedISOE55"/>
+                        </ReservedISOE55>
+                        <ReservedISOE56>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns39:ReservedISOE56,6,0)"/>
+                        </ReservedISOE56>
+                        <PaymentServiceFields>
+                            <xsl:value-of select="ns:PaymentServiceFields"/>
+                        </PaymentServiceFields>
+                        <PrivateFieldsE63>
+                            <xsl:value-of select="concat('                                                  ',ns30:ControlUnitId,'                                                                                                                                                                             ',ns30:OverrideIndicator)"/>
+                        </PrivateFieldsE63>
+                        <ReceivingInstCtyCode>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns:ReceivingInstCtyCode, 3, 0)"/>
+                        </ReceivingInstCtyCode>
+                        <OriginalDataElements>
+                            <xsl:value-of select="ns:OriginalDataElements"/>
+                        </OriginalDataElements>
+                        <ReceivingInstID>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns:ReceivingInstID, 11, 0)"/>
+                        </ReceivingInstID>
+                        <AccountIdentification1>
+                            <xsl:value-of select="concat(tib:pad(ns12:FromAccountNo, 19), tib:pad(ns30:FromAccType, 2),tib:pad(ns39:FromAccountCurrency, 3))"/>
+                        </AccountIdentification1>
+                        <AccountIdentification2>
+                            <xsl:value-of select="concat(tib:pad(ns12:ToAccountNo, 19),tib:pad(ns30:ToAccType, 2),tib:pad(ns39:ToAccountCurrency, 3))"/>
+                        </AccountIdentification2>
+                        <ReservedISOE105>
+                            <xsl:value-of select="ns:ReservedISOE105"/>
+                        </ReservedISOE105>
+                        <AdditionalTraceData1>
+                            <xsl:value-of select="ns:AdditionalTraceData"/>
+                        </AdditionalTraceData1>
+                        <SettlementServiceData>
+                            <xsl:value-of select="ns:SettlementServiceData"/>
+                        </SettlementServiceData>
+                        <PrivateFields>
+                            <xsl:value-of select="$Render-Data-1/Text"/>
+                        </PrivateFields>
+                    </RqDetails>
+                </xsl:for-each>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Generate Error">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>454</pd:x>
+        <pd:y>259</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <ns35:ActivityInput>
+                <data>
+                    <pfx7:ErrorBody>
+                        <pfx7:BWProcessContext>
+                            <pfx7:TrackingID>
+                                <xsl:value-of select="$_processContext/ns33:ProcessContext/TrackingInfo[1]"/>
+                            </pfx7:TrackingID>
+                            <pfx7:ProcessStack>
+                                <xsl:value-of select="$_error/ns33:ErrorReport/StackTrace"/>
+                            </pfx7:ProcessStack>
+                        </pfx7:BWProcessContext>
+                        <pfx7:Timestamp>
+                            <xsl:value-of select="current-dateTime()"/>
+                        </pfx7:Timestamp>
+                        <pfx7:TraceLevel>
+                            <xsl:value-of select="$_globalVariables/ns34:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                        </pfx7:TraceLevel>
+                        <pfx5:ErrorDetail>
+                            <pfx5:ErrorType>
+                                <xsl:value-of select="$_globalVariables/ns34:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                            </pfx5:ErrorType>
+                            <pfx5:ErrorCode>
+                                <xsl:value-of select="$_globalVariables/ns34:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                            </pfx5:ErrorCode>
+                            <pfx5:ErrorStatus>
+                                <xsl:value-of select="$_globalVariables/ns34:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                            </pfx5:ErrorStatus>
+                            <pfx5:ErrorDescription>
+                                <xsl:value-of select="concat(&quot;General Error - &quot;,$_error/ns33:ErrorReport/Msg)"/>
+                            </pfx5:ErrorDescription>
+                        </pfx5:ErrorDetail>
+                        <pfx7:ProcessPayload>
+                            <xsl:value-of select="'Services/EBS-BillPayment-AS-U/Version1.0/Operations/000/SemanticTransformationRq-SOA'"/>
+                        </pfx7:ProcessPayload>
+                        <pfx7:LogDataInPersistantStore>
+                            <xsl:value-of select="$_globalVariables/ns34:GlobalVariables/LogDataInPersistantStore"/>
+                        </pfx7:LogDataInPersistantStore>
+                    </pfx7:ErrorBody>
+                </data>
+            </ns35:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render-Data-1">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>267</pd:x>
+        <pd:y>123</pd:y>
+        <config>
+            <ParseSharedConfig>/Services/EBS-BillPayment-AS-U/Schemas/Fixed/PrivateFields.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:coercions>
+            <pd:coercion xpath="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/*" element="ns39:RqDetail" cardinality=""/>
+        </pd:coercions>
+        <pd:inputBindings>
+            <Rows>
+                <PrivateFields>
+                    <PaymentMode>
+                        <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns30:PaymentMode"/>
+                    </PaymentMode>
+                    <PayeeCode>
+                        <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns:PayeeCode"/>
+                    </PayeeCode>
+                    <ReferenceNumber>
+                        <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns39:ReferenceNumber1/ns30:ReferenceNumber"/>
+                    </ReferenceNumber>
+                    <ChequeNumber>
+                        <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns40:ChequeNumber"/>
+                    </ChequeNumber>
+                    <xsl:if test="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns12:BankCode">
+                        <BankCode>
+                            <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns12:BankCode"/>
+                        </BankCode>
+                    </xsl:if>
+                    <xsl:if test="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns39:BankerOrder/ns43:OrderNumber">
+                        <BankerOrder>
+                            <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns39:BankerOrder/ns43:OrderNumber"/>
+                        </BankerOrder>
+                    </xsl:if>
+                    <DepositeDate>
+                        <xsl:value-of select="if(contains(string($Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns12:FirstDepositDate), '9999'))&#xA;then '00000000'&#xA;else&#xA;SOAUtilities:date2fix($Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns12:FirstDepositDate, 'ddMMyyyy', '9999-01-01')"/>
+                    </DepositeDate>
+                    <Ref2>
+                        <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns39:Ref2/ns12:TransactionReference"/>
+                    </Ref2>
+                    <Ref3>
+                        <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns39:Ref3/ns12:TransactionReference"/>
+                    </Ref3>
+                    <Ref4>
+                        <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns39:Ref4/ns12:TransactionReference"/>
+                    </Ref4>
+                    <PayeeType>
+                        <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns39:PayeeType/ns28:Type"/>
+                    </PayeeType>
+                    <RefNo2>
+                        <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns39:ReferenceNumber2/ns30:ReferenceNumber"/>
+                    </RefNo2>
+                    <TransactionType>
+                        <xsl:value-of select="$Start/pfx6:ServiceEnvelope/pfx6:ServiceBody/ns39:RqDetail/ns30:TransactionType"/>
+                    </TransactionType>
+                </PrivateFields>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Render Data</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render Data</pd:from>
+        <pd:to>Generate Error</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-6750208</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Render-Data-1</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-Data-1</pd:from>
+        <pd:to>Render Data</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render-Data-1</pd:from>
+        <pd:to>Generate Error</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65485</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

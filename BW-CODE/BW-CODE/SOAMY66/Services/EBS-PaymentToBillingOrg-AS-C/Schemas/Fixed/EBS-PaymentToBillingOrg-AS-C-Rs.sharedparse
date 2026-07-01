@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-PaymentToBillingOrg-AS-C-Rs</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>180</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+Bitmap(8,24)
+FrontEndTraceNo(24,26)
+SequenceNo(26,54)
+TransactionTime(54,60)
+TransactionDate(60,64)
+ResponseCode(64,66)
+AvailableBalance(66,79)
+SizeofData(79,83)
+BillerCode(83,93)
+BillReference1(93,123)
+BillReference2(123,153)
+BillReference1DynamicFlag(153,154)
+CreditingTime(154,179)
+AccountType(179,180)</OffsetString>
+        <DataFormat>
+            <xsd:element name="FixedRsDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Bitmap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ResponseCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AvailableBalance" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SizeofData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillerCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillReference1 " type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillReference2 " type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillReference1DynamicFlag" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CreditingTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

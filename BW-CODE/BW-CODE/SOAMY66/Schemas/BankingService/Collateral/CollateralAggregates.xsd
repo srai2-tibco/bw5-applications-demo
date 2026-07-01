@@ -1,0 +1,763 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:collateral-aggregates="http://schemas.ocbc.com/soa/emf/collateral/aggregates"
+	 xmlns:facility-aggregates="http://schemas.ocbc.com/soa/emf/facility/aggregates"
+	 xmlns:collateral-elements="http://schemas.ocbc.com/soa/emf/collateral/elements"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:facility-elements="http://schemas.ocbc.com/soa/emf/facility/elements"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/collateral/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>Theses complex/simple aggregate comprises of content belonging to Collateral related messages sets</documentation>
+	</annotation>
+	<import namespace="http://schemas.ocbc.com/soa/emf/facility/aggregates"  schemaLocation="../Facility/FacilityAggregates.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/collateral/elements"  schemaLocation="CollateralElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/elements"  schemaLocation="../../BaseService/CustomerProfile/CommonElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/facility/elements"  schemaLocation="../Facility/FacilityElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/account/elements"  schemaLocation="../Account/AccountElements.xsd"/>	<element name="CollateralDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-aggregates:CollateralPrimaryDetail"/>
+				<choice>
+					<element ref="collateral-aggregates:GeneralCollateralDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:RealEstateDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:LeaseDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:VehicleDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:VesselDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:DebentureDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:GoldDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:BondDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:StandbyL-CDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:StocksDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:MachineryDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:PromissearyNoteChequeDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:RepossessionDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:DepositDetail"/>
+					<element ref="collateral-aggregates:TransactionContractDetail" minOccurs="0"/>
+					<element ref="collateral-aggregates:GuaranteeDetail" minOccurs="0"/>
+				</choice>
+				<element ref="collateral-aggregates:CollateralAuxilliaryDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CollateralPrimaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:CollateralID" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralDescription" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralStatus" minOccurs="0"/>
+				<element ref="collateral-elements:Currency" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralCashValue" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralCode" minOccurs="0"/>
+				<element ref="emf-elements:BranchNumber" minOccurs="0"/>
+				<element ref="collateral-elements:FairMarketValue" minOccurs="0"/>
+				<element ref="collateral-elements:RegisteredOwnerCIFNumber" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralName" minOccurs="0"/>
+				<element ref="collateral-elements:RegisteredOwnerRelationship" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralMessage" minOccurs="0"/>
+				<element ref="collateral-elements:Insurance" minOccurs="0"/>
+				<element ref="collateral-elements:Bank-BranchCode" minOccurs="0"/>
+				<element ref="collateral-elements:CountryOfRegistration" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralRemarks" minOccurs="0"/>
+				<element ref="collateral-elements:ValuationType" minOccurs="0"/>
+				<element ref="collateral-elements:LastRevaluationDate" minOccurs="0"/>
+				<element ref="collateral-elements:LastRevaluationTime" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralOfficerCode" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralStatusChangedDate" minOccurs="0"/>
+				<element ref="collateral-elements:BasisOfAdvancedIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="GeneralCollateralDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:AppraisedValue" minOccurs="0"/>
+				<element ref="collateral-elements:ValuerName" maxOccurs="unbounded"/>
+				<element ref="collateral-elements:AppraisalDate" minOccurs="0"/>
+				<element ref="collateral-elements:ForcedSalesValue"/>
+				<element ref="collateral-elements:ExpirationDate"/>
+				<element ref="collateral-elements:IssueDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RealEstateDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:TitleNumber" minOccurs="0"/>
+				<element ref="collateral-elements:LotNumber" minOccurs="0"/>
+				<element ref="collateral-elements:QuitRentAmount" minOccurs="0"/>
+				<element ref="collateral-elements:AssessmentAmount" minOccurs="0"/>
+				<element ref="collateral-elements:AppraisedValue" minOccurs="0"/>
+				<element ref="collateral-elements:ValuerName" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="collateral-elements:FairMarketValue"/>
+				<element ref="collateral-elements:ReservedPrice" minOccurs="0"/>
+				<element ref="collateral-elements:QuitRentPaymentDate" minOccurs="0"/>
+				<element ref="collateral-elements:AssessmentPaymentDate" minOccurs="0"/>
+				<element ref="collateral-elements:ValuationDate" minOccurs="0"/>
+				<element ref="collateral-elements:NextValuationDate" minOccurs="0"/>
+				<element ref="collateral-elements:PropertyType"/>
+				<element ref="collateral-elements:ForcedSalesValue"/>
+				<element ref="collateral-elements:LocationOfLotLine1" minOccurs="0"/>
+				<element ref="collateral-elements:LocationOfLotLine2" minOccurs="0"/>
+				<element ref="collateral-elements:LocationOfLotLine3" minOccurs="0"/>
+				<element ref="collateral-elements:OfficialValuation" minOccurs="0"/>
+				<element ref="collateral-elements:OfficialValuer1" minOccurs="0"/>
+				<element ref="collateral-elements:OfficialValuer2" minOccurs="0"/>
+				<element ref="collateral-elements:OfficialValuationDate" minOccurs="0"/>
+				<element ref="collateral-elements:FreeholdLeasehold"/>
+				<element ref="collateral-elements:TitleExpiryDate" minOccurs="0"/>
+				<element ref="collateral-elements:LandArea" minOccurs="0"/>
+				<element ref="collateral-elements:RedemptionValue" minOccurs="0"/>
+				<element ref="collateral-elements:AgreementSigned" minOccurs="0"/>
+				<element ref="collateral-elements:DateAgreementSigned" minOccurs="0"/>
+				<element ref="collateral-elements:PrivateCaveatOrGuaranteeExpiryDate" minOccurs="0"/>
+				<element ref="collateral-elements:County-District-Town" minOccurs="0"/>
+				<element ref="collateral-elements:LandValue" minOccurs="0"/>
+				<element ref="collateral-elements:BuildingValue" minOccurs="0"/>
+				<element ref="collateral-elements:Improvement" minOccurs="0"/>
+				<element ref="collateral-elements:LandOffice" minOccurs="0"/>
+				<element ref="collateral-elements:ReservedPriceDate" minOccurs="0"/>
+				<element ref="collateral-elements:TittleNoPrefix" minOccurs="0"/>
+				<element ref="collateral-elements:TittleHeldBy" minOccurs="0"/>
+				<element ref="collateral-elements:CategoryOfLand" minOccurs="0"/>
+				<element ref="collateral-elements:SurveyNumber" minOccurs="0"/>
+				<element ref="collateral-elements:MortgageType" minOccurs="0"/>
+				<element ref="collateral-elements:MasterTitle" minOccurs="0"/>
+				<element ref="collateral-elements:MasterTitleNumber" minOccurs="0"/>
+				<element ref="collateral-elements:Assumption"/>
+				<element ref="collateral-elements:AuctionPrice" minOccurs="0"/>
+				<element ref="collateral-elements:AuctionDate" minOccurs="0"/>
+				<element ref="collateral-elements:PurchasePrice" minOccurs="0"/>
+				<element ref="collateral-elements:PurchaseDate" minOccurs="0"/>
+				<element ref="collateral-elements:DealerNumber" minOccurs="0"/>
+				<element ref="collateral-elements:Auctioneer" minOccurs="0"/>
+				<element ref="collateral-elements:TOPDate" minOccurs="0"/>
+				<element ref="collateral-elements:PropertyStatus"/>
+				<element ref="collateral-elements:UsageOfProperty"/>
+				<element ref="collateral-elements:FMVOnComplete" minOccurs="0"/>
+				<element ref="collateral-elements:FSVOnComplete" minOccurs="0"/>
+				<element ref="collateral-elements:BuildUpArea-Size" minOccurs="0"/>
+				<element ref="collateral-elements:UnitOfMeasure" minOccurs="0"/>
+				<element ref="collateral-elements:TenantType"/>
+				<element ref="collateral-elements:AcquisitionValue" minOccurs="0"/>
+				<element ref="collateral-elements:ReinstatementCost" minOccurs="0"/>
+				<element ref="collateral-elements:LegalCompletionDate" minOccurs="0"/>
+				<element ref="collateral-elements:AgeOfProperty" minOccurs="0"/>
+				<element ref="collateral-elements:AgeOfPropAsAtDate8" minOccurs="0"/>
+				<element ref="collateral-elements:CPFUtilisationFlag"/>
+				<element ref="collateral-elements:CPFARPSNumber" minOccurs="0"/>
+				<element ref="collateral-elements:OwnershipIndicator"/>
+				<element ref="collateral-elements:Solicitor" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LeaseDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:AppraisedValue" minOccurs="0"/>
+				<element ref="collateral-elements:ValuerName" maxOccurs="unbounded"/>
+				<element ref="collateral-elements:ValuationFrequency" minOccurs="0"/>
+				<element ref="collateral-elements:ValuationFrequencyCode"/>
+				<element ref="collateral-elements:AppraisalDate" minOccurs="0"/>
+				<element ref="collateral-elements:PropertyType" minOccurs="0"/>
+				<element ref="collateral-elements:LocationOfLotLine1" minOccurs="0"/>
+				<element ref="collateral-elements:LocationOfLotLine2" minOccurs="0"/>
+				<element ref="collateral-elements:LocationOfLotLine3" minOccurs="0"/>
+				<element ref="collateral-elements:LandArea" minOccurs="0"/>
+				<element ref="collateral-elements:County-District-Town" minOccurs="0"/>
+				<element ref="collateral-elements:BuildingValue" minOccurs="0"/>
+				<element ref="collateral-elements:IssueDate" minOccurs="0"/>
+				<element ref="collateral-elements:ExpirationDate"/>
+				<element ref="collateral-elements:LeaseAgreementFlag"/>
+				<element ref="collateral-elements:LeasorName" minOccurs="0"/>
+				<element ref="collateral-elements:BuildingOwnership" minOccurs="0"/>
+				<element ref="collateral-elements:LimitationInExeLsAgr" minOccurs="0"/>
+				<element ref="collateral-elements:DeliveryContractRightDate" minOccurs="0"/>
+				<element ref="collateral-elements:Acknowledge-ConsentDate" minOccurs="0"/>
+				<element ref="collateral-elements:UnitOfMeasure" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="VehicleDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:ChassisNumber"/>
+				<element ref="collateral-elements:EngineNumber" minOccurs="0"/>
+				<element ref="collateral-elements:ValuerName" maxOccurs="unbounded"/>
+				<element ref="collateral-elements:ValuationDate" minOccurs="0"/>
+				<element ref="collateral-elements:RegistrationNumber"/>
+				<element ref="collateral-elements:ForcedSalesValue"/>
+				<element ref="collateral-elements:Solicitor" minOccurs="0"/>
+				<element ref="collateral-elements:AllowPassage-PublicUse"/>
+				<element ref="collateral-elements:SecurityType"/>
+				<element ref="collateral-elements:TypeOfUnit"/>
+				<element ref="collateral-elements:LogBookNumber" minOccurs="0"/>
+				<element ref="collateral-elements:PurchasePrice" minOccurs="0"/>
+				<element ref="collateral-elements:DownpaymentTradeIn" minOccurs="0"/>
+				<element ref="collateral-elements:DownpaymentCash" minOccurs="0"/>
+				<element ref="collateral-elements:RetensionSumHoldBack" minOccurs="0"/>
+				<element ref="collateral-elements:DateOfRefund" minOccurs="0"/>
+				<element ref="collateral-elements:YearOfManufacture"/>
+				<element ref="collateral-elements:RegistrationDate"/>
+				<element ref="collateral-elements:RLSerialNumber" minOccurs="0"/>
+				<element ref="collateral-elements:Store" minOccurs="0"/>
+				<element ref="collateral-elements:ReservedAmount" minOccurs="0"/>
+				<element ref="collateral-elements:DescriptionOfExtra" minOccurs="0"/>
+				<element ref="collateral-elements:RentalRebate" minOccurs="0"/>
+				<element ref="collateral-elements:SalesProceed" minOccurs="0"/>
+				<element ref="collateral-elements:DateOfChattelRepo" minOccurs="0"/>
+				<element ref="collateral-elements:DateChattelSold" minOccurs="0"/>
+				<element ref="collateral-elements:AmountSold" minOccurs="0"/>
+				<element ref="collateral-elements:AmountCollectedForSale" minOccurs="0"/>
+				<element ref="collateral-elements:DateGoodsReturned" minOccurs="0"/>
+				<element ref="collateral-elements:RoadTaxExpiryDate" minOccurs="0"/>
+				<element ref="collateral-elements:NoOfPrepaidRental" minOccurs="0"/>
+				<element ref="collateral-elements:PrepaidRental" minOccurs="0"/>
+				<element ref="collateral-elements:SecondaryLeaseRental" minOccurs="0"/>
+				<element ref="collateral-elements:ModelNumber"/>
+				<element ref="collateral-elements:PortOfRegistration" minOccurs="0"/>
+				<element ref="collateral-elements:ResidualValue" minOccurs="0"/>
+				<element ref="collateral-elements:ProductionCapacity"/>
+				<element ref="collateral-elements:DetailOfComposition" minOccurs="0"/>
+				<element ref="collateral-elements:BlankTransfer"/>
+				<element ref="collateral-elements:PurchaseDate" minOccurs="0"/>
+				<element ref="collateral-elements:COEPrice" minOccurs="0"/>
+				<element ref="collateral-elements:COEExpiryDate"/>
+				<element ref="collateral-elements:BuildUpArea-Size" minOccurs="0"/>
+				<element ref="collateral-elements:RoadTaxAmount" minOccurs="0"/>
+				<element ref="collateral-elements:FreightCharges" minOccurs="0"/>
+				<element ref="collateral-elements:RoadTaxTenor" minOccurs="0"/>
+				<element ref="collateral-elements:RegisteredFeesAmount" minOccurs="0"/>
+				<element ref="collateral-elements:CarInsuranceCharges" minOccurs="0"/>
+				<element ref="collateral-elements:OpenMarketValue" minOccurs="0"/>
+				<element ref="collateral-elements:PARFValue" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralMiscCost" minOccurs="0"/>
+				<element ref="collateral-elements:AdvertismentDate" minOccurs="0"/>
+				<element ref="collateral-elements:OrganizationRegisteredDate" minOccurs="0"/>
+				<element ref="collateral-elements:E-Transaction1Date" minOccurs="0"/>
+				<element ref="collateral-elements:E-Transaction2Date" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralCollectlDate" minOccurs="0"/>
+				<element ref="collateral-elements:COERegistrationDate" minOccurs="0"/>
+				<element ref="collateral-elements:PoliceReportDate" minOccurs="0"/>
+				<element ref="collateral-elements:Sub-CollateralStatus" minOccurs="0"/>
+				<element ref="collateral-elements:PoliceReportIndicator" minOccurs="0"/>
+				<element ref="collateral-elements:CurrentOwnerName" minOccurs="0"/>
+				<element ref="collateral-elements:CurrentOwnerID" minOccurs="0"/>
+				<element ref="collateral-elements:CurrentOwnerIDType" minOccurs="0"/>
+				<element ref="collateral-elements:HPAFormARefNumber" minOccurs="0"/>
+				<element ref="collateral-elements:HPAFormBRefNumber" minOccurs="0"/>
+				<element ref="collateral-elements:BrandOfVehicle"/>
+				<element ref="collateral-elements:PriceOfGood" minOccurs="0"/>
+				<element ref="collateral-elements:InvoiceNumber" minOccurs="0"/>
+				<element ref="collateral-elements:CollSupplyInd" minOccurs="0"/>
+				<element ref="collateral-elements:TypeOfVehicleUsage"/>
+				<element ref="collateral-elements:NoOfOwnerTransfer"/>
+				<element ref="collateral-elements:MakeOfVehicleCode"/>
+				<element ref="collateral-elements:ModelOfVehicleCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="VesselDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:ValuerName" maxOccurs="unbounded"/>
+				<element ref="collateral-elements:ValuationDate" minOccurs="0"/>
+				<element ref="collateral-elements:RegistrationNumber" minOccurs="0"/>
+				<element ref="collateral-elements:ForcedSalesValue"/>
+				<element ref="collateral-elements:AllowPassage-PublicUse"/>
+				<element ref="collateral-elements:PurchasePrice" minOccurs="0"/>
+				<element ref="collateral-elements:YearOfManufacture"/>
+				<element ref="collateral-elements:RegistrationDate"/>
+				<element ref="collateral-elements:DescriptionOfExtra" minOccurs="0"/>
+				<element ref="collateral-elements:ModelNumber" minOccurs="0"/>
+				<element ref="collateral-elements:PortOfRegistration" minOccurs="0"/>
+				<element ref="collateral-elements:ProductionCapacity" minOccurs="0"/>
+				<element ref="collateral-elements:DetailOfComposition" minOccurs="0"/>
+				<element ref="collateral-elements:BlankTransfer"/>
+				<element ref="collateral-elements:PurchaseDate" minOccurs="0"/>
+				<element ref="collateral-elements:BuildUpArea-Size" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DebentureDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:ValuerName" maxOccurs="unbounded"/>
+				<element ref="collateral-elements:OriginalValue" minOccurs="0"/>
+				<element ref="collateral-elements:ValuationDate" minOccurs="0"/>
+				<element ref="collateral-elements:AssetsUnderFixedCharge"/>
+				<element ref="collateral-elements:RankingOfFixedCharge" minOccurs="0"/>
+				<element ref="collateral-elements:AssetsUnderFloatCharge"/>
+				<element ref="collateral-elements:RankingOfFloatCharge" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="GoldDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:ReservedPrice" minOccurs="0"/>
+				<element ref="collateral-elements:AuctionPrice" minOccurs="0"/>
+				<element ref="collateral-elements:AuctionDate" minOccurs="0"/>
+				<element ref="collateral-elements:PurchasePrice" minOccurs="0"/>
+				<element ref="collateral-elements:SalesProceed" minOccurs="0"/>
+				<element ref="collateral-elements:ItemType"/>
+				<element ref="collateral-elements:PurchaseReceiptNumber" minOccurs="0"/>
+				<element ref="collateral-elements:GoldCode"/>
+				<element ref="collateral-elements:Weight" minOccurs="0"/>
+				<element ref="collateral-elements:Auctioneer" minOccurs="0"/>
+				<element ref="collateral-elements:GoldCertificateExpiryDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BondDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:NoOfSharesUnitsSecurities"/>
+				<element ref="collateral-elements:BondNumber" minOccurs="0"/>
+				<element ref="collateral-elements:BondIssuerName" minOccurs="0"/>
+				<element ref="collateral-elements:BondMaturityDate" minOccurs="0"/>
+				<element ref="collateral-elements:TypeOfBond"/>
+				<element ref="collateral-elements:RegistrationNumber" minOccurs="0"/>
+				<element ref="collateral-elements:DateRegistered" minOccurs="0"/>
+				<element ref="collateral-elements:IssuedTimes" minOccurs="0"/>
+				<element ref="collateral-elements:InterestReceivableDate" minOccurs="0"/>
+				<element ref="collateral-elements:DiscountRate" minOccurs="0"/>
+				<element ref="collateral-elements:DiscountPeriod" minOccurs="0"/>
+				<element ref="collateral-elements:Deposit-BondInterestRate" minOccurs="0"/>
+				<element ref="collateral-elements:IssueDate" minOccurs="0"/>
+				<element ref="collateral-elements:BuildingOwnership" minOccurs="0"/>
+				<element ref="collateral-elements:LimitationInExeLsAgr" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="StandbyL-CDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:BondNumber" minOccurs="0"/>
+				<element ref="collateral-elements:BondIssuerName" minOccurs="0"/>
+				<element ref="collateral-elements:BondMaturityDate" minOccurs="0"/>
+				<element ref="collateral-elements:ExpirationDate"/>
+				<element ref="collateral-elements:IssuingInstitution" minOccurs="0"/>
+				<element ref="collateral-elements:IssueDate" minOccurs="0"/>
+				<element ref="collateral-elements:ConfirmationDate" minOccurs="0"/>
+				<element ref="collateral-elements:LimitationInExeLsAgr" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="StocksDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:ShareCounter"/>
+				<element ref="collateral-elements:NoOfSharesUnitsSecurities"/>
+				<element ref="collateral-elements:ValuationDate" minOccurs="0"/>
+				<element ref="collateral-elements:BuildingOwnership" minOccurs="0"/>
+				<element ref="collateral-elements:StandardBOADefault"/>
+				<element ref="collateral-elements:CeilingPrice" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="MachineryDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:ChassisNumber" minOccurs="0"/>
+				<element ref="collateral-elements:EngineNumber" minOccurs="0"/>
+				<element ref="collateral-elements:ValuerName" maxOccurs="unbounded"/>
+				<element ref="collateral-elements:ValuationDate" minOccurs="0"/>
+				<element ref="collateral-elements:ForcedSalesValue"/>
+				<element ref="collateral-elements:Solicitor" minOccurs="0"/>
+				<element ref="collateral-elements:SecurityType"/>
+				<element ref="collateral-elements:TypeOfUnit"/>
+				<element ref="collateral-elements:LogBookNumber" minOccurs="0"/>
+				<element ref="collateral-elements:PurchasePrice" minOccurs="0"/>
+				<element ref="collateral-elements:DownpaymentTradeIn" minOccurs="0"/>
+				<element ref="collateral-elements:DownpaymentCash" minOccurs="0"/>
+				<element ref="collateral-elements:RetensionSumHoldBack" minOccurs="0"/>
+				<element ref="collateral-elements:DateOfRefund" minOccurs="0"/>
+				<element ref="collateral-elements:YearOfManufacture"/>
+				<element ref="collateral-elements:Store" minOccurs="0"/>
+				<element ref="collateral-elements:ReservedAmount" minOccurs="0"/>
+				<element ref="collateral-elements:DescriptionOfExtra" minOccurs="0"/>
+				<element ref="collateral-elements:RentalRebate" minOccurs="0"/>
+				<element ref="collateral-elements:SalesProceed" minOccurs="0"/>
+				<element ref="collateral-elements:DateOfChattelRepo" minOccurs="0"/>
+				<element ref="collateral-elements:DateChattelSold" minOccurs="0"/>
+				<element ref="collateral-elements:AmountSold" minOccurs="0"/>
+				<element ref="collateral-elements:AmountCollectedForSale" minOccurs="0"/>
+				<element ref="collateral-elements:DateGoodsReturned" minOccurs="0"/>
+				<element ref="collateral-elements:NoOfPrepaidRental" minOccurs="0"/>
+				<element ref="collateral-elements:PrepaidRental" minOccurs="0"/>
+				<element ref="collateral-elements:SecondaryLeaseRental" minOccurs="0"/>
+				<element ref="collateral-elements:ModelNumber" minOccurs="0"/>
+				<element ref="collateral-elements:PortOfRegistration" minOccurs="0"/>
+				<element ref="collateral-elements:ResidualValue" minOccurs="0"/>
+				<element ref="collateral-elements:ProductionCapacity" minOccurs="0"/>
+				<element ref="collateral-elements:DetailOfComposition" minOccurs="0"/>
+				<element ref="collateral-elements:BlankTransfer"/>
+				<element ref="collateral-elements:PurchaseDate" minOccurs="0"/>
+				<element ref="collateral-elements:Sub-CollateralStatus" minOccurs="0"/>
+				<element ref="collateral-elements:HPAFormARefNumber" minOccurs="0"/>
+				<element ref="collateral-elements:HPAFormBRefNumber" minOccurs="0"/>
+				<element ref="collateral-elements:InvoiceNumber" minOccurs="0"/>
+				<element ref="collateral-elements:CollSupplyInd" minOccurs="0"/>
+				<element ref="collateral-elements:BrandOfVehicle" minOccurs="0"/>
+				<element ref="collateral-elements:PriceOfGood" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PromissearyNoteChequeDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:ExpirationDate"/>
+				<element ref="collateral-elements:IssuingInstitution" minOccurs="0"/>
+				<element ref="collateral-elements:Deposit-BondInterestRate" minOccurs="0"/>
+				<element ref="collateral-elements:IssueDate" minOccurs="0"/>
+				<element ref="collateral-elements:LimitationInExeLsAgr" minOccurs="0"/>
+				<element ref="collateral-elements:Acknowledge-ConsentDate" minOccurs="0"/>
+				<element ref="collateral-elements:PromissoryNoteNumber" minOccurs="0"/>
+				<element ref="collateral-elements:P-NOrCheques"/>
+				<element ref="collateral-elements:PayeeName" minOccurs="0"/>
+				<element ref="collateral-elements:Endorsers" minOccurs="0"/>
+				<element ref="collateral-elements:DrawerName" minOccurs="0"/>
+				<element ref="collateral-elements:ChequeDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RepossessionDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:RegistrationNumber" minOccurs="0"/>
+				<element ref="collateral-elements:Store" minOccurs="0"/>
+				<element ref="collateral-elements:DisposalValue" minOccurs="0"/>
+				<element ref="collateral-elements:CurrentOwnerName" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TransactionContractDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:ExpirationDate"/>
+				<element ref="collateral-elements:ContractNumber" minOccurs="0"/>
+				<element ref="collateral-elements:ContractName" minOccurs="0"/>
+				<element ref="collateral-elements:ContractAmount" minOccurs="0"/>
+				<element ref="collateral-elements:ContractDate" minOccurs="0"/>
+				<element ref="collateral-elements:InstalmentAmount" minOccurs="0"/>
+				<element ref="collateral-elements:DealerNumber"/>
+				<element ref="collateral-elements:TransferAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="GuaranteeDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:ExpirationDate"/>
+				<element ref="collateral-elements:IssuingInstitution" minOccurs="0"/>
+				<element ref="collateral-elements:LogBookNumber" minOccurs="0"/>
+				<element ref="collateral-elements:ContractDate" minOccurs="0"/>
+				<element ref="collateral-elements:GuaranteeAmount"/>
+				<element ref="collateral-elements:Guarantee"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DepositDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:ReviewDate" minOccurs="0"/>
+				<element ref="collateral-elements:DepositAccountNumber"/>
+				<element ref="collateral-elements:Bank-OtherIssuer"/>
+				<element ref="collateral-elements:ExpirationDate"/>
+				<element ref="collateral-elements:IssuingInstitution" minOccurs="0"/>
+				<element ref="collateral-elements:Deposit-BondInterestRate" minOccurs="0"/>
+				<element ref="collateral-elements:DepositorName1" minOccurs="0"/>
+				<element ref="collateral-elements:DepositorName2" minOccurs="0"/>
+				<element ref="collateral-elements:DepositorName3" minOccurs="0"/>
+				<element ref="collateral-elements:FDRDepositedAmount"/>
+
+				<!-- Modified By: Shirley Chin (22Jun2007) DepositTerm, DepositTermCode set as optional -->
+				<element ref="collateral-elements:DepositTerm" minOccurs="0"/>
+				<element ref="collateral-elements:DepositTermCode" minOccurs="0"/>
+				<element ref="collateral-elements:IssueDate" minOccurs="0"/>
+				<element ref="collateral-elements:DueDateInstruction" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralLienOfficer" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CollateralAuxilliaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:AccountNumber" minOccurs="0"/>
+				<element ref="collateral-elements:AccountType" minOccurs="0"/>
+				<element ref="collateral-elements:CUSIPNumber" minOccurs="0"/>
+				<element ref="collateral-elements:RecordingLocation" minOccurs="0"/>
+				<element ref="collateral-elements:ValuationMethod" minOccurs="0"/>
+				<element ref="collateral-elements:LocationCode" minOccurs="0"/>
+				<element ref="collateral-elements:DateReceived" minOccurs="0"/>
+				<element ref="collateral-elements:DateRecorded" minOccurs="0"/>
+				<element ref="collateral-elements:DiscountFrequencyCode" minOccurs="0"/>
+				<element ref="collateral-elements:InternalOrBranchValuation" minOccurs="0"/>
+				<element ref="collateral-elements:InternalOrBranchValuationDate" minOccurs="0"/>
+				<element ref="collateral-elements:InternalOrBranchValuer" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="collateral-elements:SolicitorCode" minOccurs="0"/>
+				<element ref="collateral-elements:LandUsed" minOccurs="0"/>
+				<element ref="collateral-elements:SectionNumber" minOccurs="0"/>
+				<element ref="collateral-elements:DateTitle-BondIssued" minOccurs="0"/>
+				<element ref="collateral-elements:ProjectName" minOccurs="0"/>
+				<element ref="collateral-elements:CarParkLotNumber" minOccurs="0"/>
+				<element ref="collateral-elements:ParriPassuCharge" minOccurs="0"/>
+				<element ref="collateral-elements:ParriPassuChangeWithWho" minOccurs="0"/>
+				<element ref="collateral-elements:LetterOfExclusionDate" minOccurs="0"/>
+				<element ref="collateral-elements:RestrictionInInterest" minOccurs="0"/>
+				<element ref="collateral-elements:Acct-NonAcct" minOccurs="0"/>
+				<element ref="collateral-elements:CommissionType" minOccurs="0"/>
+				<element ref="collateral-elements:CommissionAmount" minOccurs="0"/>
+				<element ref="collateral-elements:NoOfPrepayment" minOccurs="0"/>
+				<element ref="collateral-elements:PrepaymentAmount" minOccurs="0"/>
+				<element ref="collateral-elements:SecondaryRental" minOccurs="0"/>
+				<element ref="collateral-elements:SecondaryRentalTerm" minOccurs="0"/>
+				<element ref="collateral-elements:SecondaryRentalTermCode" minOccurs="0"/>
+				<element ref="collateral-elements:SecondaryRentalDueDate" minOccurs="0"/>
+				<element ref="collateral-elements:AdvanceRental" minOccurs="0"/>
+				<element ref="collateral-elements:InitialAllowance" minOccurs="0"/>
+				<element ref="collateral-elements:AnnualAllowance" minOccurs="0"/>
+				<element ref="collateral-elements:SerialNumber" minOccurs="0"/>
+				<element ref="collateral-elements:SecurityDeposit" minOccurs="0"/>
+				<element ref="collateral-elements:SharesInNomsName" minOccurs="0"/>
+				<element ref="collateral-elements:SharesInStreetName" minOccurs="0"/>
+				<element ref="collateral-elements:SharesInCustName" minOccurs="0"/>
+				<element ref="collateral-elements:IssuingBank" minOccurs="0"/>
+				<element ref="collateral-elements:ExchangeRate" minOccurs="0"/>
+				<element ref="collateral-elements:LoanToCollateralRatio" minOccurs="0"/>
+				<element ref="collateral-elements:SecurityMarketValue" minOccurs="0"/>
+				<element ref="collateral-elements:EngineCapacity" minOccurs="0"/>
+				<element ref="collateral-elements:CollRedemptionDt" minOccurs="0"/>
+				<element ref="collateral-elements:CollRedemptionInd" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!--Modified By: Akila (23July2007) For Secured Lending Project-->
+	<element name="CollateralRegisteredOwnerDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFNo"/>
+				<element ref="emf-elements:RelationshipType" minOccurs="0"/>
+				<element ref="collateral-elements:RegisteredOwnerIDNumber" minOccurs="0"/>
+				<element ref="collateral-elements:RegisteredOwnerIDType" minOccurs="0"/>
+				<element ref="collateral-elements:RegisteredOwnerIDIssueCountry" minOccurs="0"/>
+				<element ref="collateral-elements:RegisteredOwnerShortName" minOccurs="0"/>
+				<element ref="collateral-elements:RegisteredOwnerRelationship" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CollateralInsuranceDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-aggregates:InsurancePolicyDetail" minOccurs="0"/>
+				<element ref="collateral-aggregates:InsurancePremiumDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="InsurancePolicyDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:CompanyName" minOccurs="0"/>
+				<element ref="collateral-elements:AmountInsured" minOccurs="0"/>
+				<element ref="collateral-elements:ExpirationDate" minOccurs="0"/>
+				<element ref="collateral-elements:TypeOfCoverage" minOccurs="0"/>
+				<element ref="collateral-elements:BankOrCustomerArranged" minOccurs="0"/>
+				<element ref="collateral-elements:PolicyNo" minOccurs="0"/>
+				<element ref="collateral-elements:Premium" minOccurs="0"/>
+				<element ref="collateral-elements:IssueDate"/>
+				<element ref="collateral-elements:BeneficiaryName" minOccurs="0"/>
+				<element ref="collateral-elements:EndorsementIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="InsurancePremiumDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:BanksCommission" minOccurs="0"/>
+				<element ref="collateral-elements:PremiumToInsuranceAgent" minOccurs="0"/>
+				<element ref="collateral-elements:DebitMode" minOccurs="0"/>
+				<element ref="collateral-elements:DateDebited" minOccurs="0"/>
+				<element ref="collateral-elements:AccountToDebit" minOccurs="0"/>
+				<element ref="collateral-elements:AccountType" minOccurs="0"/>
+				<element ref="collateral-elements:ACHBankNumber" minOccurs="0"/>
+				<element ref="collateral-elements:ACHBranchNumber" minOccurs="0"/>
+				<element ref="collateral-elements:ACHAccountNumber" minOccurs="0"/>
+				<element ref="collateral-elements:DebtorReference" minOccurs="0"/>
+				<element ref="collateral-elements:ExtractionSN" minOccurs="0"/>
+				<element ref="collateral-elements:ACHAccountName" minOccurs="0"/>
+				<element ref="collateral-elements:PremiumAdjustment" minOccurs="0"/>
+				<element ref="collateral-elements:PremiumAdjustment-I" minOccurs="0"/>
+				<element ref="collateral-elements:PremiumAdjustment-B" minOccurs="0"/>
+				<element ref="collateral-elements:PremiumAdjustCode" minOccurs="0"/>
+				<element ref="collateral-elements:CancelCloseDate" minOccurs="0"/>
+				<element ref="collateral-elements:StatusCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CollateralSupplierDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-aggregates:SupplierPrimaryDetail" minOccurs="0"/>
+				<element ref="collateral-aggregates:GoodsDetail" minOccurs="0"/>
+				<element ref="collateral-aggregates:SupplierAuxilliaryDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SupplierPrimaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:SupplierCode"/>
+				<element ref="collateral-elements:SupplierName"/>
+				<element ref="collateral-elements:SupplierIDNo" minOccurs="0"/>
+				<element ref="collateral-elements:SupplierIDType" minOccurs="0"/>
+				<element ref="collateral-elements:SupplierAddress" minOccurs="0" maxOccurs="3"/>
+				<element ref="collateral-elements:SupplierGSTRegNo" minOccurs="0"/>
+				<element ref="collateral-elements:SupplierStatus"/>
+				<element ref="collateral-elements:Contact" minOccurs="0" maxOccurs="4"/>
+				<element ref="collateral-elements:SupplierFaxnumber" minOccurs="0"/>
+				<element ref="collateral-elements:SupplierEmailID" minOccurs="0"/>
+				<element ref="collateral-elements:OldSupplierCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="GoodsDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:SupplierTaxInvoiceNo" minOccurs="0"/>
+				<element ref="collateral-elements:SuppTaxInvoiceDate" minOccurs="0"/>
+				<element ref="collateral-elements:SupplierAmount" maxOccurs="2"/>
+				<element ref="collateral-elements:SupplierGSTAmount" minOccurs="0" maxOccurs="2"/>
+				<element ref="collateral-elements:SupplierInvoiceAmt" minOccurs="0"/>
+				<element ref="collateral-elements:DownPaymentOrgAmount" minOccurs="0"/>
+				<element ref="collateral-elements:DownPaymentGSTAmount" minOccurs="0"/>
+				<element ref="collateral-elements:GSTPercentage" minOccurs="0" maxOccurs="2"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SupplierAuxilliaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:JournalSeqNo" minOccurs="0"/>
+				<element ref="collateral-elements:Tax-CreditNotePrintStatus" minOccurs="0"/>
+				<element ref="collateral-elements:GSTIndicator" minOccurs="0"/>
+				<element ref="collateral-elements:Buy-BackIndicator"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TradeAccountLineNoDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:TradeAccountNo"/>
+				<element ref="collateral-elements:AccountType"/>
+				<element ref="collateral-elements:LineNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CollateralChargeTypeDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:TypeOfCharge" minOccurs="0"/>
+				<element ref="collateral-elements:ChargeAssignment" minOccurs="0"/>
+				<element ref="collateral-elements:ChargeStatus" minOccurs="0"/>
+				<element ref="collateral-elements:DateOfStatus" minOccurs="0"/>
+				<element ref="collateral-elements:ChargeAmount" minOccurs="0"/>
+				<element ref="collateral-elements:ChargePresentationNo" minOccurs="0"/>
+				<element ref="collateral-elements:ChargeAsAtDate" minOccurs="0"/>
+				<element ref="collateral-elements:DateChargeRegistered" minOccurs="0"/>
+				<element ref="collateral-elements:Folio" minOccurs="0"/>
+				<element ref="collateral-elements:Jilid" minOccurs="0"/>
+				<element ref="collateral-elements:ClassOfSecurity" minOccurs="0"/>
+				<element ref="collateral-elements:ParriPassuCharge" minOccurs="0"/>
+				<element ref="collateral-elements:ParriPassuChgWithWho" minOccurs="0"/>
+				<element ref="collateral-elements:DateOfStampingUpstamp" minOccurs="0"/>
+				<element ref="collateral-elements:FirstOrThirdPartyCharge" minOccurs="0"/>
+				<element ref="collateral-elements:UnlimitedChrgAmt"/>
+				<element ref="collateral-elements:Chargee"/>
+				<element ref="collateral-elements:ChargePercent" minOccurs="0"/>
+				<element ref="collateral-elements:Seniority"/>
+				<element ref="collateral-elements:ChargeCurrency" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="IndexedCollateralDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:CollateralCategory" minOccurs="0"/>
+				<element ref="collateral-elements:Pledgestatus"/>
+				<element ref="collateral-elements:PledgedAmtbasedOnCollCurr" minOccurs="0"/>
+				<element ref="collateral-elements:Percentpledged" minOccurs="0"/>
+				<element ref="collateral-elements:AuthorisedPledgedAmt" minOccurs="0"/>
+				<element ref="collateral-elements:FixedAmountBasedOnFacilityCurr" minOccurs="0"/>
+				<element ref="collateral-elements:BasisOfAdvanced" minOccurs="0"/>
+				<element ref="collateral-elements:ExpirationDate" minOccurs="0"/>
+				<element ref="collateral-elements:DateOfStatus" minOccurs="0"/>
+				<element ref="collateral-elements:MortgageDate" minOccurs="0"/>
+				<element ref="collateral-elements:ExchangeRate" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralValue" minOccurs="0"/>
+				<element ref="collateral-elements:LastCollateralValue" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralValDate" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralValTime" minOccurs="0"/>
+				<element ref="collateral-elements:FacilityCIFNo" minOccurs="0"/>
+
+				<!-- Requested By: Salahuddin (30July2007) For Secured Lending Project-->
+				<element ref="collateral-elements:CollateralID" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CollateralIndexDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-aggregates:FacilityKeyDetail"/>
+				<element ref="collateral-aggregates:IndexedCollateralDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TradeCollateralIndexDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-aggregates:TradeAccountLineNoDetail"/>
+				<element ref="collateral-aggregates:IndexedCollateralDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PledgeDetail">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:PledgeAmount" minOccurs="0"/>
+				<element ref="collateral-elements:PledgePercentage" minOccurs="0"/>
+				<element ref="collateral-elements:FixedAmount" minOccurs="0"/>
+				<element ref="collateral-elements:BasisOfAdvanced" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Salahuddin (23July2007) For Secured Lending Project-->
+	<element name="CollateralRelationshipDetails">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:CollateralCode" minOccurs="0"/>
+				<element ref="collateral-elements:CollateralName" minOccurs="0"/>
+				<element ref="collateral-elements:Currency" minOccurs="0"/>
+				<element ref="collateral-elements:FairMarketValue" minOccurs="0"/>
+				<element ref="collateral-elements:AppraisedValue" minOccurs="0"/>
+				<element ref="account-elements:DepositAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Ramesh Jonnalagadda (23 Jan 2008) For UT services (Finatiq .to Boleh) -->
+	<element name="OrderDetails">
+		<complexType>
+			<sequence>
+				<element ref="collateral-elements:OrderDate" minOccurs="0"/>
+				<element ref="emf-elements:ActionCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Repository:repository xmlns:Repository="http://www.tibco.com/xmlns/repo/types/2002">
+    <enterpriseArchive>
+        <sharedArchive name="Shared Archive">
+            <resourceType>shared.archive.resource</resourceType>
+            <authorProperty>Kurian.Kuruvilla</authorProperty>
+        </sharedArchive>
+        <processArchive name="Process Archive">
+            <resourceType>process.archive.resource</resourceType>
+            <authorProperty>Kurian.Kuruvilla</authorProperty>
+            <processProperty>/3CommLayer/Listeners/CarInsuranceEventsFilePoller.process</processProperty>
+        </processArchive>
+        <versionProperty>4</versionProperty>
+        <authorProperty>Kurian.Kuruvilla</authorProperty>
+        <addServiceSettableGvars>true</addServiceSettableGvars>
+        <name>HilanCarInsuranceEvents</name>
+        <designer/>
+        <fileLocationProperty>C:\wa\BW5xEARs\HilanCarInsuranceEvents.ear</fileLocationProperty>
+    </enterpriseArchive>
+</Repository:repository>

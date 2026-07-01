@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-body="http://schemas.ocbc.com/soa/emf/common/body"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/common/body"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These elements comprises of content belonging to JDBC based transaction.  Elements, should not be used for any mapping or content use. Unless approved by SCC team</documentation>
+	</annotation>
+	<element name="JDBCRq" type="xsd:string"/>
+	<element name="JDBCRqDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-body:JDBCRq" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="JDBCRs" type="xsd:string"/>
+	<element name="JDBCRsDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-body:JDBCRs" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

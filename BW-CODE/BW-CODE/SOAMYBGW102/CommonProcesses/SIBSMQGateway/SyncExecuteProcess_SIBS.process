@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/header" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/body" xmlns:ns4="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns3="http://www.tibco.com/pe/EngineTypes">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/XML/AuditLog.xsd"/>
+    <pd:name>CommonProcesses/SIBSMQGateway/SyncExecuteProcess_SIBS.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedData" type="xsd:string"/>
+                    <xsd:element name="TransactionCode" type="xsd:string"/>
+                    <xsd:element name="RqUUID" type="xsd:string"/>
+                    <xsd:element name="ClientSystem" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>27</pd:startX>
+    <pd:startY>188</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <FixedData>
+                <xsl:value-of select="concat($CallHeaderTransformationRs/root/FixedHeaderRs, $CallSemanticTransformationRs/root/FixedRsData)"/>
+            </FixedData>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedData" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>660</pd:endX>
+    <pd:endY>189</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="pfx2:ErrorBody"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1308113575292</pd:targetNamespace>
+    <pd:group name="Group">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>122</pd:x>
+        <pd:y>47</pd:y>
+        <pd:width>411</pd:width>
+        <pd:height>266</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>simpleGroup</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>CallHeaderTransformationRq</pd:to>
+            <pd:lineType>One Bend</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>CallHeaderTransformationRs</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>One Bend</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>CallHeaderTransformationRq</pd:from>
+            <pd:to>CallSemanticTransformationRq</pd:to>
+            <pd:lineType>One Bend</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>CallSemanticTransformationRq</pd:from>
+            <pd:to>CallSOAService</pd:to>
+            <pd:lineType>One Bend</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>CallSOAService</pd:from>
+            <pd:to>CallSemanticTransformationRs</pd:to>
+            <pd:lineType>One Bend</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>CallSemanticTransformationRs</pd:from>
+            <pd:to>CallHeaderTransformationRs</pd:to>
+            <pd:lineType>One Bend</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="CallHeaderTransformationRq">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>191</pd:x>
+            <pd:y>110</pd:y>
+            <config>
+                <processName>/CommonProcesses/SIBSMQGateway/HeaderTransformationRq_SIBS.process</processName>
+                <processNameXPath/>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <FixedHeader>
+                        <xsl:value-of select="tib:left($Start/root/FixedData, 912)"/>
+                    </FixedHeader>
+                    <xsl:if test="$Start/root/TransactionCode">
+                        <TransactionCode>
+                            <xsl:value-of select="$Start/root/TransactionCode"/>
+                        </TransactionCode>
+                    </xsl:if>
+                    <RqUUID>
+                        <xsl:value-of select="$Start/root/RqUUID"/>
+                    </RqUUID>
+                    <xsl:if test="$Start/root/ClientSystem">
+                        <ClientSystem>
+                            <xsl:value-of select="$Start/root/ClientSystem"/>
+                        </ClientSystem>
+                    </xsl:if>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="CallSemanticTransformationRq">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:description>Instead of only the body the whole fixed data is passed to this process 
+because ActionCode in CollateralIndex-CUD is retrived from Application Header</pd:description>
+            <pd:x>249</pd:x>
+            <pd:y>237</pd:y>
+            <config>
+                <processName>/CommonProcesses/SIBSMQGateway/SemanticTransformationRq_SIBS_None.process</processName>
+                <processNameXPath>concat('/Services/', $CallHeaderTransformationRq/root/ns:ServiceHeader/pfx:CommonDetail/pfx:ServiceName,'/Version', $CallHeaderTransformationRq/root/ns:ServiceHeader/pfx:CommonDetail/pfx:ServiceVersion, '/Operations/', $CallHeaderTransformationRq/root/ns:ServiceHeader/pfx:CommonDetail/pfx:OperationCode, '/SemanticTransformationRq.process')</processNameXPath>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <xsl:copy-of select="$CallHeaderTransformationRq/root/ns:ServiceHeader"/>
+                    <FixedData>
+                        <xsl:value-of select="$Start/root/FixedData"/>
+                    </FixedData>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="CallSOAService">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>308</pd:x>
+            <pd:y>114</pd:y>
+            <config>
+                <processName>/CommonProcesses/SOAPoverJMSRqRs_None.process</processName>
+                <processNameXPath>concat('/Services/',$CallHeaderTransformationRq/root/ns:ServiceHeader/pfx:CommonDetail/pfx:ServiceName,'/Version',$CallHeaderTransformationRq/root/ns:ServiceHeader/pfx:CommonDetail/pfx:ServiceVersion,'/Operations/',$CallHeaderTransformationRq/root/ns:ServiceHeader/pfx:CommonDetail/pfx:OperationCode,'/SOAPoverJMSRqRs.process')</processNameXPath>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ns:ServiceEnvelope>
+                        <xsl:copy-of select="$CallHeaderTransformationRq/root/ns:ServiceHeader"/>
+                        <ns:ServiceBody>
+                            <xsl:copy-of select="$CallSemanticTransformationRq/ns1:RqDetail"/>
+                        </ns:ServiceBody>
+                    </ns:ServiceEnvelope>
+                    <TransactionCode>
+                        <xsl:value-of select="$Start/root/TransactionCode"/>
+                    </TransactionCode>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="CallHeaderTransformationRs">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>432</pd:x>
+            <pd:y>110</pd:y>
+            <config>
+                <processName>/CommonProcesses/SIBSMQGateway/HeaderTransformationRs_SIBS.process</processName>
+                <processNameXPath/>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <xsl:copy-of select="$CallSOAService/ns:ServiceEnvelope"/>
+                    <FixedHeaderRq>
+                        <xsl:value-of select="tib:left($Start/root/FixedData, 913)"/>
+                    </FixedHeaderRq>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="CallSemanticTransformationRs">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>372</pd:x>
+            <pd:y>230</pd:y>
+            <config>
+                <processName>/CommonProcesses/SIBSMQGateway/SemanticTransformationRs_SIBS_None.process</processName>
+                <processNameXPath>concat('/Services/', $CallHeaderTransformationRq/root/ns:ServiceHeader/pfx:CommonDetail/pfx:ServiceName,'/Version', $CallHeaderTransformationRq/root/ns:ServiceHeader/pfx:CommonDetail/pfx:ServiceVersion, '/Operations/', $CallHeaderTransformationRq/root/ns:ServiceHeader/pfx:CommonDetail/pfx:OperationCode, '/SemanticTransformationRs.process')</processNameXPath>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ns:ServiceBody>
+                        <xsl:copy-of select="$CallSOAService/ns:ServiceEnvelope/ns:ServiceBody/*"/>
+                    </ns:ServiceBody>
+                    <ErrorStatus>
+                        <xsl:value-of select="exists($CallSOAService/ns:ServiceEnvelope/ns:ServiceHeader/pfx:CommonDetail/pfx:RsNature/pfx:RsResult[1]/pfx:RsStatus) and upper-case(tib:trim($CallSOAService/ns:ServiceEnvelope/ns:ServiceHeader/pfx:CommonDetail/pfx:RsNature/pfx:RsResult[1]/pfx:RsStatus)) !='SUCCESS'"/>
+                    </ErrorStatus>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:activity name="GenerateError">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>582</pd:x>
+        <pd:y>284</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInput>
+                <data>
+                    <root>
+                        <xsl:choose>
+                            <xsl:when test="exists($_error_CallSOAService/root/pfx2:ErrorBody/pfx2:Timestamp)">
+                                <xsl:copy-of select="$_error_CallSOAService/root/pfx2:ErrorBody"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <pfx2:ErrorBody>
+                                    <pfx2:BWProcessContext>
+                                        <pfx2:TrackingID>
+                                            <xsl:value-of select="$_processContext/ns3:ProcessContext/TrackingInfo[1]"/>
+                                        </pfx2:TrackingID>
+                                        <pfx2:ProcessStack>
+                                            <xsl:value-of select="$_error/ns3:ErrorReport/ProcessStack"/>
+                                        </pfx2:ProcessStack>
+                                    </pfx2:BWProcessContext>
+                                    <pfx2:Timestamp>
+                                        <xsl:value-of select="current-dateTime()"/>
+                                    </pfx2:Timestamp>
+                                    <pfx2:TraceLevel>
+                                        <xsl:value-of select="$_globalVariables/ns4:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                                    </pfx2:TraceLevel>
+                                    <ns1:ErrorDetail>
+                                        <ns1:ErrorType>
+                                            <xsl:value-of select="$_globalVariables/ns4:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                        </ns1:ErrorType>
+                                        <ns1:ErrorCode>
+                                            <xsl:value-of select="$_globalVariables/ns4:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                        </ns1:ErrorCode>
+                                        <ns1:ErrorStatus>
+                                            <xsl:value-of select="$_globalVariables/ns4:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                        </ns1:ErrorStatus>
+                                        <ns1:ErrorDescription>
+                                            <xsl:value-of select="concat('Some technical error occured in MQAdapter gateway for SOA. The stacktrace of the error is: ', $_error/ns3:ErrorReport/StackTrace)"/>
+                                        </ns1:ErrorDescription>
+                                    </ns1:ErrorDetail>
+                                    <pfx2:ProcessPayload>
+                                        <xsl:value-of select="tib:render-xml($Start/root, false(), true())"/>
+                                    </pfx2:ProcessPayload>
+                                    <pfx2:RequestPayload>
+                                        <xsl:value-of select="tib:render-xml($Start/root, false(), true())"/>
+                                    </pfx2:RequestPayload>
+                                    <pfx2:LogDataInPersistantStore>
+                                        <xsl:value-of select="1"/>
+                                    </pfx2:LogDataInPersistantStore>
+                                </pfx2:ErrorBody>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </root>
+                </data>
+            </ns2:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Group</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>GenerateError</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

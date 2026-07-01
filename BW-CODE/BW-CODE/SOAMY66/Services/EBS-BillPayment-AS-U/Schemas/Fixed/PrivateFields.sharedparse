@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>PrivateFields</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>106</LineLength>
+        <OffsetString>PaymentMode(0,2)
+PayeeCode(2,8)
+ReferenceNumber(8,38)
+ChequeNumber(38,44)
+BankCode(44,46)
+BankerOrder(46,47)
+DepositeDate(47,55)
+Ref2(55,63)
+Ref3(63,65)
+Ref4(65,71)
+PayeeType(71,74)
+RefNo2(74,104)
+TransactionType(104,106)</OffsetString>
+        <DataFormat>
+            <xsd:element name="PrivateFields">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="PaymentMode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PayeeCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ReferenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ChequeNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BankCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BankerOrder" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DepositeDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Ref2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Ref3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Ref4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PayeeType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RefNo2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionType" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

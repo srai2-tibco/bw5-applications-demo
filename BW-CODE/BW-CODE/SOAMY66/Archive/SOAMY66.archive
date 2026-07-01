@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Repository:repository xmlns:Repository="http://www.tibco.com/xmlns/repo/types/2002">
+    <enterpriseArchive>
+        <sharedArchive name="Shared Archive">
+            <resourceType>shared.archive.resource</resourceType>
+            <authorProperty>locusr</authorProperty>
+            <sharedResources>/</sharedResources>
+            <sharedFiles/>
+            <sharedJarFiles/>
+        </sharedArchive>
+        <processArchive name="Engine">
+            <resourceType>process.archive.resource</resourceType>
+            <authorProperty>locusr</authorProperty>
+            <processProperty>/Services/EBS-AddDelBeneficir-AS-CD/Processes/EBS-AddDelBeneficir-AS-CD.serviceagent,/Services/EBS-AddDelBeneficir-AS-CD/Processes/JMSReceiver-MainAtomicProcess.process,/Services/EBS-AddDeletePayee-AS-CD/Processes/EBS-AddDeletePayee-AS-CD.serviceagent,/Services/EBS-AddDeletePayee-AS-CD/Processes/JMSReceiver-MainAtomicProcess.process,/Services/EBS-AdDel3rdPtyFvBn-AS-CD/Processes/EBS-AdDel3rdPtyFvBn-AS-CD.serviceagent,/Services/EBS-AdDel3rdPtyFvBn-AS-CD/Processes/JMSReceiver-MainAtomicProcess.process,/Services/EBS-BillPayment-AS-U/Processes/EBS-BillPayment-AS-U.serviceagent,/Services/EBS-BillPayment-AS-U/Processes/JMSReceiver-MainAtomicProcess.process,/Services/EBS-CheqStatusInq-AS-I/Processes/EBS-CheqStatusInq-AS-I.serviceagent,/Services/EBS-CheqStatusInq-AS-I/Processes/JMSReceiver-MainAtomicProcess.process,/Services/EBS-GetEChannelFacilityList-AS-I/Processes/EBS-GetEChannelFacilityList-AS-I.serviceagent,/Services/EBS-GetEChannelFacilityList-AS-I/Processes/JMSReciever_MainAtomicProcess.process,/Services/EBS-GetRandomNo-AS-I/Processes/EBS-GetRandomNo-AS-I.serviceagent,/Services/EBS-GetRandomNo-AS-I/Processes/JMSReceiver-MainAtomicProcess.process,/Services/EBS-MEPSIBFundTransfer-AS-I/Processes/EBS-MEPSIBFundTransfer-AS-I.serviceagent,/Services/EBS-MEPSIBFundTransfer-AS-U/Processes/EBS-MEPSIBFundTransfer-AS-U.serviceagent,/Services/EBS-OnlineProcessing-AS-CURD/Processes/EBS-OnlineProcessing-AS-CURD.serviceagent,/Services/EBS-PaymentToBillingOrg-AS-C/Processes/EBS-PaymentToBillingOrg-AS-C.serviceagent,/Services/EBS-PhoneInquiry-AS-I/Processes/EBS-PhoneInquiry-AS-I.serviceagent,/Services/EBS-PINAuthType-AS-I/Processes/EBS-PINAuthType-AS-I.serviceagent,/Services/EBS-PhoneInquiry-AS-I/Processes/JMSReceiver-MainAtomicProcess.process,/Services/EBS-PINAuthType-AS-I/Processes/JMSReceiver-MainAtomicProcess.process,/Services/EBS-RetrCustATMList-AS-I/Processes/EBS-RetrCustATMList-AS-I.serviceagent,/Services/EBS-RetrCustATMList-AS-I/Processes/JMSReceiver-MainAtomicProcess.process,/Services/EBS-StopCheqRequest-AS-U/Processes/EBS-StopCheqRequest-AS-U.serviceagent,/Services/EBS-StopCheqRequest-AS-U/Processes/JMSReceiver-MainAtomicProcess.process,/Util/TestEMS.process,/Services/EBS-ATMDebitCardVerfication-AS-I/Processes/EBS-ATMDebitCardVerfication-AS-I.serviceagent,/Services/EBS-CreditCardVerfication-AS-I/Processes/EBS-CreditCardVerfication-AS-I.serviceagent,/Services/EBS-PINChange-AS-U/Processes/EBS-PINChange-AS-U.serviceagent,/Services/EBS-PINChange-AS-U/Version1.0/Operations/000/FormatHeadersRq_IVR.process,/Services/EBS-PINChange-AS-U/Version1.0/Operations/000/SemanticTransformationRq_IVR.process,/Services/EBS-PINChange-AS-U/Version1.0/Operations/000/SemanticTransformationRs_IVR.process,/Services/EBS-ContactLessIndicator-AS-I/Processes/EBS-ContactLessIndicator-AS-I.serviceagent,/Services/EBS-ContactLessIndicator-AS-U/Processes/EBS-ContactLessIndicator-AS-U.serviceagent,/Services/EBS-MEPSIBFundTransfer-AS-I/Version1.0/Operations/010/ExecuteOperation.process,/Services/EBS-MEPSIBFundTransfer-AS-I/Version1.0/Operations/010/BusinessOperation.process,/Services/EBS-MEPSIBFundTransfer-AS-I/Version1.0/Operations/010/FormatHeadersRq.process,/Services/EBS-MEPSIBFundTransfer-AS-I/Version1.0/Operations/010/FormatHeadersRs.process,/Services/EBS-MEPSIBFundTransfer-AS-I/Version1.0/Operations/010/RequestResponse.process,/Services/EBS-MEPSIBFundTransfer-AS-I/Version1.0/Operations/010/SemanticTransformationRq.process,/Services/EBS-MEPSIBFundTransfer-AS-I/Version1.0/Operations/010/SemanticTransformationRs.process,/Services/EBS-MEPSIBFundTransfer-AS-U/Version1.0/Operations/010/BusinessOperation.process,/Services/EBS-MEPSIBFundTransfer-AS-U/Version1.0/Operations/010/ExecuteOperation.process,/Services/EBS-MEPSIBFundTransfer-AS-U/Version1.0/Operations/010/FormatHeadersRq.process,/Services/EBS-MEPSIBFundTransfer-AS-U/Version1.0/Operations/010/FormatHeadersRs.process,/Services/EBS-MEPSIBFundTransfer-AS-U/Version1.0/Operations/010/RequestResponse.process,/Services/EBS-MEPSIBFundTransfer-AS-U/Version1.0/Operations/010/SemanticTransformationRq.process,/Services/EBS-MEPSIBFundTransfer-AS-U/Version1.0/Operations/010/SemanticTransformationRs.process</processProperty>
+        </processArchive>
+        <versionProperty>41</versionProperty>
+        <authorProperty/>
+        <addServiceSettableGvars>true</addServiceSettableGvars>
+        <name>SOAMY66</name>
+        <designer>
+            <lockedProperties/>
+            <fixedChildren/>
+            <resourceDescriptions/>
+        </designer>
+        <fileLocationProperty>F:\workspace\workspace\SOA\BUILD_MY\package\SOAMY66.ear</fileLocationProperty>
+    </enterpriseArchive>
+</Repository:repository>

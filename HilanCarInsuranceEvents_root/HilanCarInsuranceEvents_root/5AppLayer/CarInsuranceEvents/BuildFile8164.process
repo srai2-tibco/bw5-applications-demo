@@ -1,0 +1,809 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:pfx2="http://www.hadassah.org.il/BaseSchema.xsd" xmlns:ns="www.tibco.com/plugin/java/JavaMethodActivityInput" xmlns:ns12="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://www.hadassah.org.il/CarInsuranceEventsSchema.xsd" xmlns:ns1="http://www.tibco.com/namespaces/tnt/plugins/file" xmlns:ns4="http://www.tibco.com/pe/EngineTypes" xmlns:ns3="http://www.tibco.com/pe/DeployedVarsType">
+    <xsd:import namespace="http://www.hadassah.org.il/CarInsuranceEventsSchema.xsd" schemaLocation="/0SharedResource/Schema/General/CarInsuranceEventsSchema.xsd"/>
+    <xsd:import namespace="http://www.hadassah.org.il/BaseSchema.xsd" schemaLocation="/0SharedResource/Schema/General/BaseSchema.xsd"/>
+    <pd:name>5AppLayer/CarInsuranceEvents/BuildFile8164.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="Input">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="Rows">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element ref="ns2:SourceRecord" minOccurs="0" maxOccurs="unbounded"/>
+                            </xsd:sequence>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="DestFileName" type="xsd:string"/>
+                    <xsd:element name="DestFullFileName" type="xsd:string"/>
+                    <xsd:element name="SourceFile" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>66</pd:startX>
+    <pd:startY>64</pd:startY>
+    <pd:returnBindings>
+        <CID>
+            <xsl:value-of select="$GetNextCorrelationID/GetSequence/NextSequence"/>
+        </CID>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="CID" type="xsd:long"/>
+    </pd:endType>
+    <pd:endX>1306</pd:endX>
+    <pd:endY>174</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <File8164Data>
+            <xsd:element name="Lines">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="Line" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </File8164Data>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1530005638424</pd:targetNamespace>
+    <pd:activity name="CreateForArchive">
+        <pd:type>com.tibco.plugin.file.FileCreateActivity</pd:type>
+        <pd:resourceType>ae.activities.FileCreateActivity</pd:resourceType>
+        <pd:x>974</pd:x>
+        <pd:y>174</pd:y>
+        <config>
+            <overwrite>true</overwrite>
+        </config>
+        <pd:inputBindings>
+            <ns1:CreateActivityInputClass>
+                <fileName>
+                    <xsl:value-of select="concat(&#xA;&#x9;$_globalVariables/ns3:GlobalVariables/Application/Hilan/CarInsuranceEventsArchive, &#xA;&#x9;$_globalVariables/ns3:GlobalVariables/Application/Hilan/CarInsuranceEventsDestFileName8164,&#xA;&#x9;&quot;_Sent_CID=&quot;,&#xA;&#x9;$GetNextCorrelationID/GetSequence,&#xA;&#x9;&quot;_&quot;,&#xA;&#x9;tib:format-dateTime($_globalVariables/ns3:GlobalVariables/Application/Hilan/CarInsuranceEventsDTFileFormat, current-dateTime()),&#xA;&#x9;&quot;.txt&quot;&#xA;)"/>
+                </fileName>
+            </ns1:CreateActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="WriteToArchive">
+        <pd:type>com.tibco.plugin.file.FileWriteActivity</pd:type>
+        <pd:resourceType>ae.activities.FileWriteActivity</pd:resourceType>
+        <pd:x>1089</pd:x>
+        <pd:y>174</pd:y>
+        <config>
+            <encoding>text</encoding>
+            <compressFile>None</compressFile>
+        </config>
+        <pd:inputBindings>
+            <ns1:WriteActivityInputTextClass>
+                <fileName>
+                    <xsl:value-of select="$CreateForArchive/ns1:CreateActivityOutputClass/fileInfo/fullName"/>
+                </fileName>
+                <textContent>
+                    <xsl:value-of select="tib:concat-sequence($File8164Data/Lines/Line)"/>
+                </textContent>
+            </ns1:WriteActivityInputTextClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="MaskForDate">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>72</pd:x>
+        <pd:y>154</pd:y>
+        <config>
+            <element>
+                <xsd:element name="Masks">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="DAY" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xsd:element name="MONTH" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xsd:element name="YEAR_TENTHS" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </element>
+        </config>
+        <pd:inputBindings>
+            <Masks>
+                <DAY>
+                    <xsl:value-of select="&quot;1&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;2&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;3&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;4&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;5&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;6&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;7&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;8&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;9&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;A&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;B&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;C&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;D&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;E&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;F&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;G&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;H&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;I&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;J&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;K&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;L&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;M&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;N&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;O&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;P&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;Q&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;R&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;S&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;T&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;U&quot;"/>
+                </DAY>
+                <DAY>
+                    <xsl:value-of select="&quot;V&quot;"/>
+                </DAY>
+                <MONTH>
+                    <xsl:value-of select="&quot;1&quot;"/>
+                </MONTH>
+                <MONTH>
+                    <xsl:value-of select="&quot;2&quot;"/>
+                </MONTH>
+                <MONTH>
+                    <xsl:value-of select="&quot;3&quot;"/>
+                </MONTH>
+                <MONTH>
+                    <xsl:value-of select="&quot;4&quot;"/>
+                </MONTH>
+                <MONTH>
+                    <xsl:value-of select="&quot;5&quot;"/>
+                </MONTH>
+                <MONTH>
+                    <xsl:value-of select="&quot;6&quot;"/>
+                </MONTH>
+                <MONTH>
+                    <xsl:value-of select="&quot;7&quot;"/>
+                </MONTH>
+                <MONTH>
+                    <xsl:value-of select="&quot;8&quot;"/>
+                </MONTH>
+                <MONTH>
+                    <xsl:value-of select="&quot;9&quot;"/>
+                </MONTH>
+                <MONTH>
+                    <xsl:value-of select="&quot;A&quot;"/>
+                </MONTH>
+                <MONTH>
+                    <xsl:value-of select="&quot;B&quot;"/>
+                </MONTH>
+                <MONTH>
+                    <xsl:value-of select="&quot;C&quot;"/>
+                </MONTH>
+                <YEAR_TENTHS>
+                    <xsl:value-of select="&quot;B&quot;"/>
+                </YEAR_TENTHS>
+                <YEAR_TENTHS>
+                    <xsl:value-of select="&quot;C&quot;"/>
+                </YEAR_TENTHS>
+                <YEAR_TENTHS>
+                    <xsl:value-of select="&quot;D&quot;"/>
+                </YEAR_TENTHS>
+                <YEAR_TENTHS>
+                    <xsl:value-of select="&quot;E&quot;"/>
+                </YEAR_TENTHS>
+                <YEAR_TENTHS>
+                    <xsl:value-of select="&quot;F&quot;"/>
+                </YEAR_TENTHS>
+                <YEAR_TENTHS>
+                    <xsl:value-of select="&quot;6&quot;"/>
+                </YEAR_TENTHS>
+                <YEAR_TENTHS>
+                    <xsl:value-of select="&quot;7&quot;"/>
+                </YEAR_TENTHS>
+                <YEAR_TENTHS>
+                    <xsl:value-of select="&quot;8&quot;"/>
+                </YEAR_TENTHS>
+                <YEAR_TENTHS>
+                    <xsl:value-of select="&quot;9&quot;"/>
+                </YEAR_TENTHS>
+            </Masks>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:group name="LoopOn_SourceRecord">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>200</pd:x>
+        <pd:y>38</pd:y>
+        <pd:width>454</pd:width>
+        <pd:height>263</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>inputLoop</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+            <pd:over>$Start/Input/Rows/ns2:SourceRecord</pd:over>
+            <pd:iterationElementSlot>Iter_SourceRecord</pd:iterationElementSlot>
+            <pd:indexSlot>i</pd:indexSlot>
+            <pd:activityOutputName/>
+            <pd:accumulateOutput>false</pd:accumulateOutput>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>GetEmployeeNum</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>LogNoEmployeeNum</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Multiple Bends</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>InsertLineToFile8164</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>RenderLine1</pd:from>
+            <pd:to>InsertLineToFile8164</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>RenderLine2</pd:from>
+            <pd:to>InsertLineToFile8164</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>GetEmployeeNum</pd:from>
+            <pd:to>RenderLine2</pd:to>
+            <pd:xpathDescription>ReturnCode = 0</pd:xpathDescription>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16776961</pd:lineColor>
+            <pd:conditionType>xpath</pd:conditionType>
+            <pd:xpath>$GetEmployeeNum/Output/ReturnCode = 0</pd:xpath>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>GetEmployeeNum</pd:from>
+            <pd:to>RenderLine1</pd:to>
+            <pd:xpathDescription>ReturnCode = 0</pd:xpathDescription>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16776961</pd:lineColor>
+            <pd:conditionType>xpath</pd:conditionType>
+            <pd:xpath>$GetEmployeeNum/Output/ReturnCode = 0</pd:xpath>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>GetEmployeeNum</pd:from>
+            <pd:to>LogNoEmployeeNum</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-13261</pd:lineColor>
+            <pd:conditionType>otherwise</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="RenderLine1">
+            <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+            <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+            <pd:x>429</pd:x>
+            <pd:y>94</pd:y>
+            <config>
+                <ParseSharedConfig>/0SharedResource/DataFormats/CarInsuranceEventsFile8164FormatLine1.sharedparse</ParseSharedConfig>
+            </config>
+            <pd:inputBindings>
+                <Rows>
+                    <xsl:for-each select="$Iter_SourceRecord/ns2:SourceRecord">
+                        <ns2:File8164Line1>
+                            <ns2:EventID>
+                                <xsl:value-of select="800"/>
+                            </ns2:EventID>
+                            <ns2:FactoryID>
+                                <xsl:value-of select="2434"/>
+                            </ns2:FactoryID>
+                            <ns2:EmployeeNum>
+                                <xsl:value-of select="$GetEmployeeNum/Output/EmployeeNumber"/>
+                            </ns2:EmployeeNum>
+                            <ns2:UpdateCode>
+                                <xsl:value-of select="4"/>
+                            </ns2:UpdateCode>
+                            <ns2:SubEvent>
+                                <xsl:value-of select="164"/>
+                            </ns2:SubEvent>
+                            <ns2:Nomination>
+                                <xsl:value-of select="&quot;&quot;"/>
+                            </ns2:Nomination>
+                            <ns2:PaymentType>
+                                <xsl:value-of select="41"/>
+                            </ns2:PaymentType>
+                            <xsl:choose>
+                                <xsl:when test="string-length(ns2:VehiclePropertyApprovalDate)>1">
+                                    <ns2:ValidityDate>
+                                        <xsl:value-of select="concat(&#xA;substring(current()/ns2:VehiclePropertyApprovalDate, 1, 2),&#xA;substring(current()/ns2:VehiclePropertyApprovalDate, 4, 2),&#xA;substring(current()/ns2:VehiclePropertyApprovalDate, 7, 4)&#xA;&#xA;&#xA;)"/>
+                                    </ns2:ValidityDate>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <ns2:ValidityDate>
+                                        <xsl:value-of select="concat(&#xA;substring(current()/ns2:ApprovalSupplementDate, 1, 2),&#xA;substring(current()/ns2:ApprovalSupplementDate, 4, 2),&#xA;substring(current()/ns2:ApprovalSupplementDate, 7, 4)&#xA;&#xA;&#xA;)"/>
+                                    </ns2:ValidityDate>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                            <ns2:ExperationDate>
+                                <xsl:value-of select="concat(&#xA;substring(ns2:OriginalInsuranceEndDate, 1, 2),&#xA;substring(ns2:OriginalInsuranceEndDate, 4, 2),&#xA;substring(ns2:OriginalInsuranceEndDate ,7, 4)&#xA;&#xA;&#xA;)"/>
+                            </ns2:ExperationDate>
+                            <ns2:RowNum>
+                                <xsl:value-of select="1"/>
+                            </ns2:RowNum>
+                            <ns2:SegementSize>
+                                <xsl:value-of select="126"/>
+                            </ns2:SegementSize>
+                            <ns2:PaymentMethods>
+                                <xsl:value-of select="2"/>
+                            </ns2:PaymentMethods>
+                            <xsl:choose>
+                                <xsl:when test="ns2:TotalPaymentFromHadassah >= 0">
+                                    <ns2:InsuranceAmount>
+                                        <xsl:value-of select="tib:left(concat(tib:pad-front(tib:tokenize(ns2:TotalPaymentFromHadassah, '.')[1], 5, '0'), tib:pad(tib:tokenize(ns2:TotalPaymentFromHadassah, '.')[2], 2, '0')), 7)"/>
+                                    </ns2:InsuranceAmount>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <ns2:InsuranceAmount>
+                                        <xsl:value-of select="tib:left(concat(tib:pad-front(tib:tokenize(ns2:TotalPaymentFromHadassah, '.')[1] * -1, 5, '0'), tib:pad(tib:left(tib:tokenize(ns2:TotalPaymentFromHadassah, '.')[2], 1), 1, '0'), '}'), 7)"/>
+                                    </ns2:InsuranceAmount>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                            <ns2:CalcPayment>
+                                <xsl:value-of select="&quot;&quot;"/>
+                            </ns2:CalcPayment>
+                            <ns2:PaymentsCount>
+                                <xsl:value-of select="&quot;&quot;"/>
+                            </ns2:PaymentsCount>
+                            <ns2:Ceiling>
+                                <xsl:value-of select="&quot;&quot;"/>
+                            </ns2:Ceiling>
+                            <ns2:LastUpdateDate>
+                                <xsl:value-of select="concat(&#xA;&#x9;if(number(substring(current-date(), 3, 1)) = 0) then &quot;A&quot; else ($MaskForDate/Masks/YEAR_TENTHS[number(substring(current-date(), 3, 1))]), &#xA;&#x9;substring(current-date(), 4, 1),&#xA;&#x9;$MaskForDate/Masks/MONTH[number(substring(current-date(), 6, 2))], &#xA;&#x9;$MaskForDate/Masks/DAY[number(substring(current-date(), 9, 2))]&#xA;)"/>
+                            </ns2:LastUpdateDate>
+                            <ns2:UpdatedBy>
+                                <xsl:value-of select="&quot;ממשק הראל&quot;"/>
+                            </ns2:UpdatedBy>
+                            <xsl:variable name="InsuranceStartDateVar" select="concat(&#xA;substring(ns2:InsuranceStartDate, 7, 4),&quot;-&quot;,&#xA;substring(ns2:InsuranceStartDate, 4, 2),&quot;-&quot;,&#xA;substring(ns2:InsuranceStartDate, 1, 2))"/>
+                            <ns2:InsuranceStartDate>
+                                <xsl:value-of select="concat(&#xA;&#x9;if(number(substring($InsuranceStartDateVar, 3, 1)) = 0) then &quot;A&quot; else ($MaskForDate/Masks/YEAR_TENTHS[number(substring($InsuranceStartDateVar, 3, 1))]), &#xA;&#x9;substring($InsuranceStartDateVar, 4, 1),&#xA;&#x9;$MaskForDate/Masks/MONTH[number(substring($InsuranceStartDateVar, 6, 2))], &#xA;&#x9;$MaskForDate/Masks/DAY[number(substring($InsuranceStartDateVar, 9, 2))]&#xA;)"/>
+                            </ns2:InsuranceStartDate>
+                            <xsl:variable name="InsuranceEndDateVar" select="concat(&#xA;substring(ns2:OriginalInsuranceEndDate, 7, 4),&quot;-&quot;,&#xA;substring(ns2:OriginalInsuranceEndDate, 4, 2),&quot;-&quot;,&#xA;substring(ns2:OriginalInsuranceEndDate, 1, 2))"/>
+                            <ns2:InsuranceEndDate>
+                                <xsl:value-of select="concat(&#xA;&#x9;if(number(substring($InsuranceEndDateVar, 3, 1)) = 0) then &quot;A&quot; else ($MaskForDate/Masks/YEAR_TENTHS[number(substring($InsuranceEndDateVar, 3, 1))]), &#xA;&#x9;substring($InsuranceEndDateVar, 4, 1),&#xA;&#x9;$MaskForDate/Masks/MONTH[number(substring($InsuranceEndDateVar, 6, 2))], &#xA;&#x9;$MaskForDate/Masks/DAY[number(substring($InsuranceEndDateVar, 9, 2))]&#xA;)"/>
+                            </ns2:InsuranceEndDate>
+                            <ns2:ModelPart1>
+                                <xsl:value-of select="11"/>
+                            </ns2:ModelPart1>
+                        </ns2:File8164Line1>
+                    </xsl:for-each>
+                </Rows>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="RenderLine2">
+            <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+            <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+            <pd:x>431</pd:x>
+            <pd:y>174</pd:y>
+            <config>
+                <ParseSharedConfig>/0SharedResource/DataFormats/CarInsuranceEventsFile8164FormatLine2.sharedparse</ParseSharedConfig>
+            </config>
+            <pd:inputBindings>
+                <Rows>
+                    <xsl:for-each select="$Iter_SourceRecord/ns2:SourceRecord">
+                        <ns2:File8164Line2>
+                            <ns2:EventID>
+                                <xsl:value-of select="800"/>
+                            </ns2:EventID>
+                            <ns2:FactoryID>
+                                <xsl:value-of select="2434"/>
+                            </ns2:FactoryID>
+                            <ns2:EmployeeNum>
+                                <xsl:value-of select="$GetEmployeeNum/Output/EmployeeNumber"/>
+                            </ns2:EmployeeNum>
+                            <ns2:UpdateCode>
+                                <xsl:value-of select="4"/>
+                            </ns2:UpdateCode>
+                            <ns2:SubEvent>
+                                <xsl:value-of select="164"/>
+                            </ns2:SubEvent>
+                            <ns2:Nomination>
+                                <xsl:value-of select="&quot;&quot;"/>
+                            </ns2:Nomination>
+                            <ns2:PaymentType>
+                                <xsl:value-of select="41"/>
+                            </ns2:PaymentType>
+                            <xsl:choose>
+                                <xsl:when test="string-length(ns2:VehiclePropertyApprovalDate)>1">
+                                    <ns2:ValidityDate>
+                                        <xsl:value-of select="concat(&#xA;substring(current()/ns2:VehiclePropertyApprovalDate, 1, 2),&#xA;substring(current()/ns2:VehiclePropertyApprovalDate, 4, 2),&#xA;substring(current()/ns2:VehiclePropertyApprovalDate, 7, 4)&#xA;&#xA;&#xA;)"/>
+                                    </ns2:ValidityDate>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <ns2:ValidityDate>
+                                        <xsl:value-of select="concat(&#xA;substring(current()/ns2:ApprovalSupplementDate, 1, 2),&#xA;substring(current()/ns2:ApprovalSupplementDate, 4, 2),&#xA;substring(current()/ns2:ApprovalSupplementDate, 7, 4)&#xA;&#xA;&#xA;)"/>
+                                    </ns2:ValidityDate>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                            <ns2:ExperationDate>
+                                <xsl:value-of select="concat(&#xA;substring(ns2:OriginalInsuranceEndDate, 1, 2),&#xA;substring(ns2:OriginalInsuranceEndDate, 4, 2),&#xA;substring(ns2:OriginalInsuranceEndDate ,7, 4)&#xA;&#xA;&#xA;)"/>
+                            </ns2:ExperationDate>
+                            <ns2:RowNum>
+                                <xsl:value-of select="2"/>
+                            </ns2:RowNum>
+                            <ns2:SegementSize>
+                                <xsl:value-of select="126"/>
+                            </ns2:SegementSize>
+                            <ns2:ModelPart2>
+                                <xsl:value-of select="11118"/>
+                            </ns2:ModelPart2>
+                            <ns2:CarLicenseNumber7>
+                                <xsl:value-of select="&quot;&quot;"/>
+                            </ns2:CarLicenseNumber7>
+                            <xsl:choose>
+                                <xsl:when test="not(exists(ns2:ComprehensiveInsuranceExtras))">
+                                    <ns2:YoungInsurance>
+                                        <xsl:value-of select="&quot;0000000&quot;"/>
+                                    </ns2:YoungInsurance>
+                                </xsl:when>
+                                <xsl:when test="ns2:ComprehensiveInsuranceExtras >= 0">
+                                    <ns2:YoungInsurance>
+                                        <xsl:value-of select="tib:left(concat(tib:pad-front(tib:tokenize(ns2:ComprehensiveInsuranceExtras, '.')[1], 5, '0'), tib:pad(tib:tokenize(ns2:ComprehensiveInsuranceExtras, '.')[2], 2, '0')), 7)"/>
+                                    </ns2:YoungInsurance>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <ns2:YoungInsurance>
+                                        <xsl:value-of select="tib:left(concat(tib:pad-front(tib:tokenize(ns2:ComprehensiveInsuranceExtras, '.')[1] * -1, 5, '0'), tib:pad(tib:left(tib:tokenize(ns2:ComprehensiveInsuranceExtras, '.')[2], 1), 1, '0'), '}'), 7)"/>
+                                    </ns2:YoungInsurance>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                            <xsl:choose>
+                                <xsl:when test="not(exists(ns2:AccessoriesComprehensiveInsuranceExtras))">
+                                    <ns2:AccessoriesInsurance>
+                                        <xsl:value-of select="&quot;0000000&quot;"/>
+                                    </ns2:AccessoriesInsurance>
+                                </xsl:when>
+                                <xsl:when test="ns2:AccessoriesComprehensiveInsuranceExtras >= 0">
+                                    <ns2:AccessoriesInsurance>
+                                        <xsl:value-of select="tib:left(concat(tib:pad-front(tib:tokenize(ns2:AccessoriesComprehensiveInsuranceExtras, '.')[1], 5, '0'), tib:pad(tib:tokenize(ns2:AccessoriesComprehensiveInsuranceExtras, '.')[2], 2, '0')), 7)"/>
+                                    </ns2:AccessoriesInsurance>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <ns2:AccessoriesInsurance>
+                                        <xsl:value-of select="tib:left(concat(tib:pad-front(tib:tokenize(ns2:AccessoriesComprehensiveInsuranceExtras, '.')[1] * -1, 5, '0'), tib:pad(tib:left(tib:tokenize(ns2:AccessoriesComprehensiveInsuranceExtras, '.')[2], 1), 1, '0'), '}'), 7)"/>
+                                    </ns2:AccessoriesInsurance>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                            <xsl:choose>
+                                <xsl:when test="not(exists(ns2:ExtraComprehensiveInsuranceForClaims))">
+                                    <ns2:RadioInsurance>
+                                        <xsl:value-of select="&quot;0000000&quot;"/>
+                                    </ns2:RadioInsurance>
+                                </xsl:when>
+                                <xsl:when test="ns2:ExtraComprehensiveInsuranceForClaims >= 0">
+                                    <ns2:RadioInsurance>
+                                        <xsl:value-of select="tib:left(concat(tib:pad-front(tib:tokenize(ns2:ExtraComprehensiveInsuranceForClaims, '.')[1], 5, '0'), tib:pad(tib:tokenize(ns2:ExtraComprehensiveInsuranceForClaims, '.')[2], 2, '0')), 7)"/>
+                                    </ns2:RadioInsurance>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <ns2:RadioInsurance>
+                                        <xsl:value-of select="tib:left(concat(tib:pad-front(tib:tokenize(ns2:ExtraComprehensiveInsuranceForClaims, '.')[1] * -1, 5, '0'), tib:pad(tib:left(tib:tokenize(ns2:ExtraComprehensiveInsuranceForClaims, '.')[2], 1), 1, '0'), '}'), 7)"/>
+                                    </ns2:RadioInsurance>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                            <ns2:TotalExtras>
+                                <xsl:value-of select="&quot;&quot;"/>
+                            </ns2:TotalExtras>
+                            <ns2:Ceiling>
+                                <xsl:value-of select="&quot;&quot;"/>
+                            </ns2:Ceiling>
+                            <ns2:Inactive>
+                                <xsl:value-of select="&quot;&quot;"/>
+                            </ns2:Inactive>
+                            <ns2:CeilingSample>
+                                <xsl:value-of select="&quot;&quot;"/>
+                            </ns2:CeilingSample>
+                            <ns2:CarLicenseNumber8>
+                                <xsl:value-of select="tib:pad-front(ns2:LicenseNumber, 8, '0')"/>
+                            </ns2:CarLicenseNumber8>
+                        </ns2:File8164Line2>
+                    </xsl:for-each>
+                </Rows>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="GetEmployeeNum">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>275</pd:x>
+            <pd:y>135</pd:y>
+            <config>
+                <processName>/5AppLayer/CarInsuranceEvents/GetEmployeeNum.process</processName>
+            </config>
+            <pd:inputBindings>
+                <Input>
+                    <EmployeeID>
+                        <xsl:value-of select="$Iter_SourceRecord/ns2:SourceRecord/ns2:InsuredID"/>
+                    </EmployeeID>
+                </Input>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="InsertLineToFile8164">
+            <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+            <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+            <pd:x>550</pd:x>
+            <pd:y>124</pd:y>
+            <config>
+                <variableName>File8164Data</variableName>
+            </config>
+            <pd:inputBindings>
+                <Lines>
+                    <xsl:copy-of select="$File8164Data/Lines/Line"/>
+                    <Line>
+                        <xsl:value-of select="concat($RenderLine1/Text, $RenderLine2/Text)"/>
+                    </Line>
+                </Lines>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="LogNoEmployeeNum">
+            <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+            <pd:resourceType>ae.activities.log</pd:resourceType>
+            <pd:x>333</pd:x>
+            <pd:y>234</pd:y>
+            <config>
+                <role>Error</role>
+            </config>
+            <pd:inputBindings>
+                <ns12:ActivityInput>
+                    <message>
+                        <xsl:value-of select="concat(&quot;No EmployeeNum for ID: &quot;, $Iter_SourceRecord/ns2:SourceRecord/ns2:InsuredID)"/>
+                    </message>
+                </ns12:ActivityInput>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:activity name="ZiroFile8164">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>65</pd:x>
+        <pd:y>244</pd:y>
+        <config>
+            <variableName>File8164Data</variableName>
+        </config>
+        <pd:inputBindings>
+            <Lines/>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>1146</pd:x>
+        <pd:y>294</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="LogError">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>1260</pd:x>
+        <pd:y>294</pd:y>
+        <config>
+            <role>Error</role>
+        </config>
+        <pd:inputBindings>
+            <ns12:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat(&quot;Error in Dest file: &quot;, $Start/Input/DestFileName, &quot;, StackTrace: &quot;, $_error/ns4:ErrorReport/StackTrace)"/>
+                </message>
+                <xsl:if test="$_error/ns4:ErrorReport/MsgCode">
+                    <msgCode>
+                        <xsl:value-of select="$_error/ns4:ErrorReport/MsgCode"/>
+                    </msgCode>
+                </xsl:if>
+            </ns12:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogExcelConveted">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>1197</pd:x>
+        <pd:y>174</pd:y>
+        <config>
+            <role>User</role>
+        </config>
+        <pd:inputBindings>
+            <ns12:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat(&quot;File: &quot;, $Start/Input/DestFullFileName, &quot; created, and written to archive on: &quot;, $CreateForArchive/ns1:CreateActivityOutputClass/fileInfo/fullName)"/>
+                </message>
+            </ns12:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="PackAndSendToCA">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>865</pd:x>
+        <pd:y>251</pd:y>
+        <config>
+            <processName>/5AppLayer/PackAndSendToCA.process</processName>
+        </config>
+        <pd:inputBindings>
+            <Input>
+                <fileInfo>
+                    <FileName>
+                        <xsl:value-of select="$Start/Input/DestFileName"/>
+                    </FileName>
+                    <DestFullFileName>
+                        <xsl:value-of select="$Start/Input/DestFullFileName"/>
+                    </DestFullFileName>
+                    <FileContent>
+                        <xsl:value-of select="tib:concat-sequence($File8164Data/Lines/Line)"/>
+                    </FileContent>
+                    <ConfigID>
+                        <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/Application/CA_ConfigIDs/File8164"/>
+                    </ConfigID>
+                    <MessageID>
+                        <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/Application/ApplicationID/HILAN.FILE.CARINSURANCE"/>
+                    </MessageID>
+                </fileInfo>
+                <CorrelationID>
+                    <xsl:value-of select="$GetNextCorrelationID/GetSequence/NextSequence"/>
+                </CorrelationID>
+            </Input>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="GetNextCorrelationID">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>724</pd:x>
+        <pd:y>176</pd:y>
+        <config>
+            <processName>/5AppLayer/GetNextCorrelationID.process</processName>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>CreateForArchive</pd:from>
+        <pd:to>WriteToArchive</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>MaskForDate</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MaskForDate</pd:from>
+        <pd:to>ZiroFile8164</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ZiroFile8164</pd:from>
+        <pd:to>LoopOn_SourceRecord</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>LogError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogError</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogExcelConveted</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LoopOn_SourceRecord</pd:from>
+        <pd:to>GetNextCorrelationID</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>GetNextCorrelationID</pd:from>
+        <pd:to>CreateForArchive</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>PackAndSendToCA</pd:from>
+        <pd:to>CreateForArchive</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>WriteToArchive</pd:from>
+        <pd:to>LogExcelConveted</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

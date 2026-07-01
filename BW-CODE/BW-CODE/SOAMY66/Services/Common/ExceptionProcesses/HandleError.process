@@ -1,0 +1,930 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx6="http://schemas.ocbc.com/soa/emf/common/envelope-Extended" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/body" xmlns:pfx3="http://www.tibco.com/pe/DeployedVarsType" xmlns:pfx4="http://schemas.ocbc.com/soa/emf/common/header" xmlns:pfx5="http://schemas.ocbc.com/soa/emf/common/header-Extended" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://www.tibco.com/pe/EngineTypes" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns4="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Internal/AuditLog.xsd" xmlns:ns3="http://www.tibco.com/schemas/ICC_ELF/Configurations/Shared/Schemas/Custom/Exception Logging/ExceptionSchema.xsd" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns13="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:BW="java://com.tibco.pe.core.JavaCustomXPATHFunctions" xmlns:ns12="http://www.tibco.com/namespaces/tnt/plugins/jms">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/Internal/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/header-Extended" schemaLocation="/Schemas/Internal/CommonHeader-Extended.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope-Extended" schemaLocation="/Schemas/Internal/ServiceEnvelope-Extended.xsd"/>
+    <pd:name>Services/Common/ExceptionProcesses/HandleError.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx:ErrorBody"/>
+                    <xsd:element ref="pfx2:ServiceHeader" minOccurs="0"/>
+                    <xsd:element ref="pfx5:ServiceHeader" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>51</pd:startX>
+    <pd:startY>221</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <xsl:copy-of select="$MapErrorResponse/root/pfx2:ServiceEnvelope"/>
+            <xsl:copy-of select="$MapErrorResponse/root/pfx6:ServiceEnvelope"/>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx2:ServiceEnvelope" minOccurs="0"/>
+                    <xsd:element ref="pfx6:ServiceEnvelope" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>793</pd:endX>
+    <pd:endY>223</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1281439719350</pd:targetNamespace>
+    <pd:activity name="MapErrorResponse">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>159</pd:x>
+        <pd:y>222</pd:y>
+        <config>
+            <element>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element ref="pfx2:ServiceEnvelope" minOccurs="0"/>
+                            <xsd:element ref="pfx6:ServiceEnvelope" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </element>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <pfx2:ServiceEnvelope>
+                    <xsl:for-each select="$Start/root/pfx2:ServiceHeader">
+                        <pfx2:ServiceHeader>
+                            <xsl:for-each select="pfx4:CommonDetail">
+                                <pfx4:CommonDetail>
+                                    <pfx4:ServiceName>
+                                        <xsl:value-of select="pfx4:ServiceName"/>
+                                    </pfx4:ServiceName>
+                                    <pfx4:OperationCode>
+                                        <xsl:value-of select="pfx4:OperationCode"/>
+                                    </pfx4:OperationCode>
+                                    <pfx4:EMFVersion>
+                                        <xsl:value-of select="pfx4:EMFVersion"/>
+                                    </pfx4:EMFVersion>
+                                    <pfx4:ServiceVersion>
+                                        <xsl:value-of select="pfx4:ServiceVersion"/>
+                                    </pfx4:ServiceVersion>
+                                    <pfx4:OperationVersion>
+                                        <xsl:value-of select="pfx4:OperationVersion"/>
+                                    </pfx4:OperationVersion>
+                                    <pfx4:RqUuid>
+                                        <xsl:value-of select="pfx4:RqUuid"/>
+                                    </pfx4:RqUuid>
+                                    <pfx4:RsDateTime>
+                                        <xsl:value-of select="current-dateTime()"/>
+                                    </pfx4:RsDateTime>
+                                    <pfx4:RqExpiryTime>
+                                        <xsl:value-of select="pfx4:RqExpiryTime"/>
+                                    </pfx4:RqExpiryTime>
+                                    <xsl:for-each select="pfx4:RecordControl">
+                                        <pfx4:RecordControl>
+                                            <pfx4:ProviderControl>
+                                                <xsl:if test="pfx4:ClientControl/pfx4:Cursor">
+                                                    <pfx4:Cursor>
+                                                        <xsl:value-of select="pfx4:ClientControl/pfx4:Cursor"/>
+                                                    </pfx4:Cursor>
+                                                </xsl:if>
+                                            </pfx4:ProviderControl>
+                                        </pfx4:RecordControl>
+                                    </xsl:for-each>
+                                    <pfx4:RsNature>
+                                        <pfx4:RsResult>
+                                            <pfx4:OperationCode>
+                                                <xsl:value-of select="pfx4:OperationCode"/>
+                                            </pfx4:OperationCode>
+                                            <pfx4:TransactionRefNo>
+                                                <xsl:value-of select="pfx4:RqNature/pfx4:TransactionRefNo"/>
+                                            </pfx4:TransactionRefNo>
+                                            <pfx4:RsStatus>
+                                                <xsl:value-of select="if (exists($Start/root/pfx:ErrorBody/ns:ErrorDetail/ns:ProviderError))  then 'FAILURE' else 'ERROR'"/>
+                                            </pfx4:RsStatus>
+                                        </pfx4:RsResult>
+                                    </pfx4:RsNature>
+                                    <xsl:for-each select="pfx4:RemarkDetail">
+                                        <pfx4:RemarkDetail>
+                                            <xsl:if test="pfx4:RemarkType">
+                                                <pfx4:RemarkType>
+                                                    <xsl:value-of select="pfx4:RemarkType"/>
+                                                </pfx4:RemarkType>
+                                            </xsl:if>
+                                            <xsl:if test="pfx4:RemarkCode">
+                                                <pfx4:RemarkCode>
+                                                    <xsl:value-of select="pfx4:RemarkCode"/>
+                                                </pfx4:RemarkCode>
+                                            </xsl:if>
+                                            <xsl:if test="pfx4:RemarkStatus">
+                                                <pfx4:RemarkStatus>
+                                                    <xsl:value-of select="pfx4:RemarkStatus"/>
+                                                </pfx4:RemarkStatus>
+                                            </xsl:if>
+                                            <xsl:if test="pfx4:RemarkDescription">
+                                                <pfx4:RemarkDescription>
+                                                    <xsl:value-of select="pfx4:RemarkDescription"/>
+                                                </pfx4:RemarkDescription>
+                                            </xsl:if>
+                                            <xsl:if test="pfx4:RemarkActor">
+                                                <pfx4:RemarkActor>
+                                                    <xsl:value-of select="pfx4:RemarkActor"/>
+                                                </pfx4:RemarkActor>
+                                            </xsl:if>
+                                        </pfx4:RemarkDetail>
+                                    </xsl:for-each>
+                                    <xsl:if test="pfx4:CallingServiceName">
+                                        <pfx4:CallingServiceName>
+                                            <xsl:value-of select="pfx4:CallingServiceName"/>
+                                        </pfx4:CallingServiceName>
+                                    </xsl:if>
+                                </pfx4:CommonDetail>
+                            </xsl:for-each>
+                            <pfx4:ProviderDetail>
+                                <pfx4:ID>
+                                    <xsl:value-of select="&quot;&quot;"/>
+                                </pfx4:ID>
+                                <pfx4:Organization>
+                                    <xsl:value-of select="&quot;&quot;"/>
+                                </pfx4:Organization>
+                                <pfx4:Subsystem>
+                                    <xsl:value-of select="&quot;&quot;"/>
+                                </pfx4:Subsystem>
+                                <pfx4:RegionDetail>
+                                    <pfx4:RegionCode>
+                                        <xsl:value-of select="&quot;&quot;"/>
+                                    </pfx4:RegionCode>
+                                    <pfx4:CountryCode>
+                                        <xsl:value-of select="&quot;&quot;"/>
+                                    </pfx4:CountryCode>
+                                </pfx4:RegionDetail>
+                                <pfx4:Channel>
+                                    <xsl:value-of select="&quot;&quot;"/>
+                                </pfx4:Channel>
+                                <xsl:copy-of select="pfx4:ClientDetail/pfx4:UserDetail"/>
+                            </pfx4:ProviderDetail>
+                            <xsl:for-each select="pfx4:SecurityDetail">
+                                <pfx4:SecurityDetail>
+                                    <xsl:for-each select="pfx4:SecurityContext">
+                                        <pfx4:SecurityContext>
+                                            <pfx4:AuthenticationId>
+                                                <xsl:value-of select="pfx4:AuthenticationId"/>
+                                            </pfx4:AuthenticationId>
+                                            <pfx4:AuthenticationPassword>
+                                                <xsl:value-of select="pfx4:AuthenticationPassword"/>
+                                            </pfx4:AuthenticationPassword>
+                                            <pfx4:SecurityToken>
+                                                <xsl:value-of select="pfx4:SecurityToken"/>
+                                            </pfx4:SecurityToken>
+                                        </pfx4:SecurityContext>
+                                    </xsl:for-each>
+                                    <pfx4:MessageIntegrity>
+                                        <xsl:value-of select="pfx4:MessageIntegrity"/>
+                                    </pfx4:MessageIntegrity>
+                                </pfx4:SecurityDetail>
+                            </xsl:for-each>
+                        </pfx2:ServiceHeader>
+                    </xsl:for-each>
+                    <pfx2:ServiceBody>
+                        <xsl:copy-of select="$Start/root/pfx:ErrorBody"/>
+                    </pfx2:ServiceBody>
+                </pfx2:ServiceEnvelope>
+                <xsl:if test="exists($Start/root/pfx5:ServiceHeader)">
+                    <pfx6:ServiceEnvelope>
+                        <pfx6:ServiceHeader>
+                            <xsl:for-each select="$Start/root/pfx5:ServiceHeader/pfx5:CommonDetail">
+                                <pfx5:CommonDetail>
+                                    <pfx5:ServiceName>
+                                        <xsl:value-of select="pfx5:ServiceName"/>
+                                    </pfx5:ServiceName>
+                                    <pfx5:OperationCode>
+                                        <xsl:value-of select="pfx5:OperationCode"/>
+                                    </pfx5:OperationCode>
+                                    <pfx5:EMFVersion>
+                                        <xsl:value-of select="pfx5:EMFVersion"/>
+                                    </pfx5:EMFVersion>
+                                    <pfx5:ServiceVersion>
+                                        <xsl:value-of select="pfx5:ServiceVersion"/>
+                                    </pfx5:ServiceVersion>
+                                    <pfx5:OperationVersion>
+                                        <xsl:value-of select="pfx5:OperationVersion"/>
+                                    </pfx5:OperationVersion>
+                                    <pfx5:RqUuid>
+                                        <xsl:value-of select="pfx5:RqUuid"/>
+                                    </pfx5:RqUuid>
+                                    <pfx5:RsDateTime>
+                                        <xsl:value-of select="current-dateTime()"/>
+                                    </pfx5:RsDateTime>
+                                    <pfx5:RqExpiryTime>
+                                        <xsl:value-of select="pfx5:RqExpiryTime"/>
+                                    </pfx5:RqExpiryTime>
+                                    <xsl:for-each select="pfx5:RecordControl">
+                                        <pfx5:RecordControl>
+                                            <pfx5:ProviderControl>
+                                                <xsl:if test="pfx5:ClientControl/pfx5:Cursor">
+                                                    <pfx5:Cursor>
+                                                        <xsl:value-of select="pfx5:ClientControl/pfx5:Cursor"/>
+                                                    </pfx5:Cursor>
+                                                </xsl:if>
+                                                <xsl:if test="pfx5:ClientControl/pfx5:SoftLockReleaseKey">
+                                                    <pfx5:SoftLockReleaseKey>
+                                                        <xsl:value-of select="pfx5:ClientControl/pfx5:SoftLockReleaseKey"/>
+                                                    </pfx5:SoftLockReleaseKey>
+                                                </xsl:if>
+                                                <xsl:if test="pfx5:ClientControl/pfx5:SoftLockTimeStamp">
+                                                    <pfx5:SoftLockTimeStamp>
+                                                        <xsl:value-of select="pfx5:ClientControl/pfx5:SoftLockTimeStamp"/>
+                                                    </pfx5:SoftLockTimeStamp>
+                                                </xsl:if>
+                                            </pfx5:ProviderControl>
+                                        </pfx5:RecordControl>
+                                    </xsl:for-each>
+                                    <pfx5:RsNature>
+                                        <pfx5:RsResult>
+                                            <pfx5:OperationCode>
+                                                <xsl:value-of select="pfx5:OperationCode"/>
+                                            </pfx5:OperationCode>
+                                            <xsl:if test="pfx5:RqNature/pfx5:TransactionRefNo">
+                                                <pfx5:TransactionRefNo>
+                                                    <xsl:value-of select="pfx5:RqNature/pfx5:TransactionRefNo"/>
+                                                </pfx5:TransactionRefNo>
+                                            </xsl:if>
+                                            <pfx5:RsStatus>
+                                                <xsl:value-of select="if (exists($Start/root/pfx:ErrorBody/ns:ErrorDetail/ns:ProviderError))  then 'FAILURE' else 'ERROR'"/>
+                                            </pfx5:RsStatus>
+                                        </pfx5:RsResult>
+                                    </pfx5:RsNature>
+                                    <xsl:for-each select="pfx5:RemarkDetail">
+                                        <pfx5:RemarkDetail>
+                                            <pfx5:RemarkType>
+                                                <xsl:value-of select="pfx5:RemarkType"/>
+                                            </pfx5:RemarkType>
+                                            <pfx5:RemarkCode>
+                                                <xsl:value-of select="pfx5:RemarkCode"/>
+                                            </pfx5:RemarkCode>
+                                            <pfx5:RemarkStatus>
+                                                <xsl:value-of select="pfx5:RemarkStatus"/>
+                                            </pfx5:RemarkStatus>
+                                            <pfx5:RemarkDescription>
+                                                <xsl:value-of select="pfx5:RemarkDescription"/>
+                                            </pfx5:RemarkDescription>
+                                            <pfx5:RemarkActor>
+                                                <xsl:value-of select="pfx5:RemarkActor"/>
+                                            </pfx5:RemarkActor>
+                                        </pfx5:RemarkDetail>
+                                    </xsl:for-each>
+                                    <xsl:for-each select="pfx5:AdditionalInformation">
+                                        <pfx5:AdditionalInformation>
+                                            <xsl:for-each select="pfx5:BankInfo">
+                                                <pfx5:BankInfo>
+                                                    <pfx5:BankIdType>
+                                                        <xsl:value-of select="pfx5:BankIdType"/>
+                                                    </pfx5:BankIdType>
+                                                    <pfx5:BankId>
+                                                        <xsl:value-of select="pfx5:BankId"/>
+                                                    </pfx5:BankId>
+                                                    <pfx5:RefInfo>
+                                                        <xsl:if test="pfx5:RefInfo/pfx5:RefId">
+                                                            <pfx5:RefId>
+                                                                <xsl:value-of select="pfx5:RefInfo/pfx5:RefId"/>
+                                                            </pfx5:RefId>
+                                                        </xsl:if>
+                                                        <xsl:if test="pfx5:RefInfo/pfx5:RefType">
+                                                            <pfx5:RefType>
+                                                                <xsl:value-of select="pfx5:RefInfo/pfx5:RefType"/>
+                                                            </pfx5:RefType>
+                                                        </xsl:if>
+                                                    </pfx5:RefInfo>
+                                                    <pfx5:Name>
+                                                        <xsl:value-of select="pfx5:Name"/>
+                                                    </pfx5:Name>
+                                                    <pfx5:BranchId>
+                                                        <xsl:value-of select="pfx5:BranchId"/>
+                                                    </pfx5:BranchId>
+                                                    <pfx5:BranchName>
+                                                        <xsl:value-of select="pfx5:BranchName"/>
+                                                    </pfx5:BranchName>
+                                                    <pfx5:City>
+                                                        <xsl:value-of select="pfx5:City"/>
+                                                    </pfx5:City>
+                                                    <pfx5:StateProv>
+                                                        <xsl:value-of select="pfx5:StateProv"/>
+                                                    </pfx5:StateProv>
+                                                    <pfx5:PostalCode>
+                                                        <xsl:value-of select="pfx5:PostalCode"/>
+                                                    </pfx5:PostalCode>
+                                                    <pfx5:Country>
+                                                        <xsl:value-of select="pfx5:Country"/>
+                                                    </pfx5:Country>
+                                                </pfx5:BankInfo>
+                                            </xsl:for-each>
+                                        </pfx5:AdditionalInformation>
+                                    </xsl:for-each>
+                                    <xsl:if test="pfx5:CallingServiceName">
+                                        <pfx5:CallingServiceName>
+                                            <xsl:value-of select="pfx5:CallingServiceName"/>
+                                        </pfx5:CallingServiceName>
+                                    </xsl:if>
+                                </pfx5:CommonDetail>
+                            </xsl:for-each>
+                            <pfx5:ProviderDetail>
+                                <pfx5:ID>
+                                    <xsl:value-of select="&quot;&quot;"/>
+                                </pfx5:ID>
+                                <pfx5:Organization>
+                                    <xsl:value-of select="&quot;&quot;"/>
+                                </pfx5:Organization>
+                                <pfx5:Subsystem>
+                                    <xsl:value-of select="&quot;&quot;"/>
+                                </pfx5:Subsystem>
+                                <pfx5:RegionDetail>
+                                    <pfx5:RegionCode>
+                                        <xsl:value-of select="&quot;&quot;"/>
+                                    </pfx5:RegionCode>
+                                    <pfx5:CountryCode>
+                                        <xsl:value-of select="&quot;&quot;"/>
+                                    </pfx5:CountryCode>
+                                </pfx5:RegionDetail>
+                                <pfx5:Channel>
+                                    <xsl:value-of select="&quot;&quot;"/>
+                                </pfx5:Channel>
+                                <xsl:copy-of select="$Start/root/pfx5:ServiceHeader/pfx5:ClientDetail/pfx5:UserDetail"/>
+                            </pfx5:ProviderDetail>
+                            <xsl:copy-of select="$Start/root/pfx5:ServiceHeader/pfx5:SecurityDetail"/>
+                        </pfx6:ServiceHeader>
+                        <pfx6:ServiceBody>
+                            <xsl:copy-of select="$Start/root/pfx:ErrorBody"/>
+                        </pfx6:ServiceBody>
+                    </pfx6:ServiceEnvelope>
+                </xsl:if>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="SendErrorEnvelop">
+        <pd:type>com.tibco.plugin.jms.JMSQueueSendActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueSendActivity</pd:resourceType>
+        <pd:x>375</pd:x>
+        <pd:y>138</pd:y>
+        <config>
+            <PermittedMessageType>Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+                <destination>%%EMSVariables/EMSAuditQueuePrefix%%.%%CommonVariables/CountryCode%%.%%CommonVariables/Env%%.%%EMSVariables/ErrorQueueSuffix%%</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>%%EMSVariables/DeliveryMode%%</JMSDeliveryMode>
+                <JMSExpiration>%%EMSVariables/JMSExpiration%%</JMSExpiration>
+                <JMSPriority>%%EMSVariables/JMSPriority%%</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/Channels/EMS/EMSConnection-Logging.sharedjmscon</ConnectionReference>
+        </config>
+        <pd:inputBindings>
+            <ns12:ActivityInput>
+                <JMSExpiration>
+                    <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/EMSVariables/JMSExpiration"/>
+                </JMSExpiration>
+                <JMSPriority>
+                    <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/EMSVariables/JMSPriority"/>
+                </JMSPriority>
+                <JMSDeliveryMode>
+                    <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/EMSVariables/DeliveryMode"/>
+                </JMSDeliveryMode>
+                <Body>
+                    <xsl:value-of select="tib:render-xml($MapErrorEnvelop/pfx:ErrorEnvelope, false(), true())"/>
+                </Body>
+            </ns12:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ErrorLog">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>793</pd:x>
+        <pd:y>53</pd:y>
+        <config>
+            <role>Error</role>
+        </config>
+        <pd:inputBindings>
+            <ns13:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat('Fail to send the LogEnvelop to EMS: the error message --- [' ,&#xA;$_error/ns2:ErrorReport/Msg,&#xA;'], the message --- ['&#xA;,tib:render-xml($MapErrorEnvelop/pfx:ErrorEnvelope, false(), true()),&#xA;']'&#xA;)"/>
+                </message>
+            </ns13:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="MapErrorEnvelop">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>288</pd:x>
+        <pd:y>221</pd:y>
+        <config>
+            <element ref="pfx:ErrorEnvelope"/>
+        </config>
+        <pd:inputBindings>
+            <pfx:ErrorEnvelope>
+                <xsl:choose>
+                    <xsl:when test="exists($Start/root/pfx5:ServiceHeader/pfx5:CommonDetail/pfx5:RecordControl/pfx5:ClientControl/pfx5:SoftLockReleaseKey)">
+                        <pfx:ErrorHeader>
+                            <pfx4:ServiceName>
+                                <xsl:value-of select="$Start/root/pfx5:ServiceHeader/pfx5:CommonDetail/pfx5:ServiceName"/>
+                            </pfx4:ServiceName>
+                            <pfx4:ServiceVersion>
+                                <xsl:value-of select="$Start/root/pfx5:ServiceHeader/pfx5:CommonDetail/pfx5:ServiceVersion"/>
+                            </pfx4:ServiceVersion>
+                            <pfx4:OperationCode>
+                                <xsl:value-of select="$Start/root/pfx5:ServiceHeader/pfx5:CommonDetail/pfx5:OperationCode"/>
+                            </pfx4:OperationCode>
+                            <pfx4:OperationVersion>
+                                <xsl:value-of select="$Start/root/pfx5:ServiceHeader/pfx5:CommonDetail/pfx5:OperationVersion"/>
+                            </pfx4:OperationVersion>
+                            <pfx4:RqUuid>
+                                <xsl:value-of select="$Start/root/pfx5:ServiceHeader/pfx5:CommonDetail/pfx5:RqUuid"/>
+                            </pfx4:RqUuid>
+                            <pfx:ClientID>
+                                <xsl:value-of select="$Start/root/pfx5:ServiceHeader/pfx5:ClientDetail/pfx5:ID"/>
+                            </pfx:ClientID>
+                            <xsl:if test="$Start/root/pfx5:ServiceHeader/pfx5:CommonDetail/pfx5:CallingServiceName">
+                                <pfx:CallingServiceName>
+                                    <xsl:value-of select="$Start/root/pfx5:ServiceHeader/pfx5:CommonDetail/pfx5:CallingServiceName"/>
+                                </pfx:CallingServiceName>
+                            </xsl:if>
+                            <pfx:ServerName>
+                                <xsl:value-of select="BW:getHostName()"/>
+                            </pfx:ServerName>
+                        </pfx:ErrorHeader>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <pfx:ErrorHeader>
+                            <pfx4:ServiceName>
+                                <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:ServiceName"/>
+                            </pfx4:ServiceName>
+                            <pfx4:ServiceVersion>
+                                <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:ServiceVersion"/>
+                            </pfx4:ServiceVersion>
+                            <pfx4:OperationCode>
+                                <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:OperationCode"/>
+                            </pfx4:OperationCode>
+                            <pfx4:OperationVersion>
+                                <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:OperationVersion"/>
+                            </pfx4:OperationVersion>
+                            <pfx4:RqUuid>
+                                <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:RqUuid"/>
+                            </pfx4:RqUuid>
+                            <xsl:if test="$Start/root/pfx2:ServiceHeader/pfx4:ClientDetail/pfx4:ID">
+                                <pfx:ClientID>
+                                    <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:ClientDetail/pfx4:ID"/>
+                                </pfx:ClientID>
+                            </xsl:if>
+                            <xsl:if test="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:CallingServiceName">
+                                <pfx:CallingServiceName>
+                                    <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:CallingServiceName"/>
+                                </pfx:CallingServiceName>
+                            </xsl:if>
+                            <pfx:ServerName>
+                                <xsl:value-of select="BW:getHostName()"/>
+                            </pfx:ServerName>
+                        </pfx:ErrorHeader>
+                    </xsl:otherwise>
+                </xsl:choose>
+                <xsl:copy-of select="$Start/root/pfx:ErrorBody"/>
+            </pfx:ErrorEnvelope>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Log Error in LEAF DB">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>447</pd:x>
+        <pd:y>376</pd:y>
+        <config>
+            <processName>/Libraries/Exception Handling/AddException.process</processName>
+        </config>
+        <pd:inputBindings>
+            <ns3:ExceptionCollection>
+                <ns3:Exception>
+                    <ns3:ExceptionCode>
+                        <xsl:value-of select="$MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorCode"/>
+                    </ns3:ExceptionCode>
+                    <ns3:ProcessName>
+                        <xsl:value-of select="$MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorHeader/pfx4:ServiceName"/>
+                    </ns3:ProcessName>
+                    <xsl:if test="$MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorBody/pfx:Timestamp">
+                        <ns3:ExceptionLoggedDateTime>
+                            <xsl:value-of select="$MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorBody/pfx:Timestamp"/>
+                        </ns3:ExceptionLoggedDateTime>
+                    </xsl:if>
+                    <ns3:ExceptionDetails>
+                        <xsl:value-of select="tib:render-xml($MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorBody/ns:ErrorDetail[1], false(), true())"/>
+                    </ns3:ExceptionDetails>
+                    <ns3:ErrorReport>
+                        <ns3:Msg>
+                            <xsl:value-of select="$MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorDescription"/>
+                        </ns3:Msg>
+                        <xsl:if test="$MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorBody/pfx:BWProcessContext/pfx:ProcessStack">
+                            <ns3:ProcessStack>
+                                <xsl:value-of select="$MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorBody/pfx:BWProcessContext/pfx:ProcessStack"/>
+                            </ns3:ProcessStack>
+                        </xsl:if>
+                        <xsl:if test="$MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorCode">
+                            <ns3:MsgCode>
+                                <xsl:value-of select="$MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorCode"/>
+                            </ns3:MsgCode>
+                        </xsl:if>
+                    </ns3:ErrorReport>
+                    <ns3:ProcessContext>
+                        <xsl:if test="$MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorBody/pfx:BWProcessContext/pfx:TrackingID">
+                            <ns3:TrackingInfo>
+                                <xsl:value-of select="$MapErrorEnvelop/pfx:ErrorEnvelope/pfx:ErrorBody/pfx:BWProcessContext/pfx:TrackingID"/>
+                            </ns3:TrackingInfo>
+                        </xsl:if>
+                    </ns3:ProcessContext>
+                </ns3:Exception>
+            </ns3:ExceptionCollection>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LEAF Error Log">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>626</pd:x>
+        <pd:y>291</pd:y>
+        <config>
+            <role>Error</role>
+        </config>
+        <pd:inputBindings>
+            <ns13:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat('Failed to send the LogEnvelop to LEAF EMS: the error message --- [' ,&#xA;$_error/ns2:ErrorReport/Msg,&#xA;'], the message --- ['&#xA;,tib:render-xml($MapErrorEnvelop/pfx:ErrorEnvelope, false(), true()),&#xA;']'&#xA;)"/>
+                </message>
+            </ns13:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogData">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>459</pd:x>
+        <pd:y>224</pd:y>
+        <config>
+            <processName>/Services/Common/LogProcess/LogXMLData.process</processName>
+            <processNameXPath/>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <pfx:LogEnvelope>
+                    <pfx:LogHeader>
+                        <pfx4:ServiceName>
+                            <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:ServiceName"/>
+                        </pfx4:ServiceName>
+                        <pfx4:ServiceVersion>
+                            <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:ServiceVersion"/>
+                        </pfx4:ServiceVersion>
+                        <pfx4:OperationCode>
+                            <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:OperationCode"/>
+                        </pfx4:OperationCode>
+                        <pfx4:OperationVersion>
+                            <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:OperationVersion"/>
+                        </pfx4:OperationVersion>
+                        <pfx4:RqUuid>
+                            <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:RqUuid"/>
+                        </pfx4:RqUuid>
+                        <xsl:if test="$Start/root/pfx2:ServiceHeader/pfx4:ClientDetail/pfx4:ID">
+                            <pfx:ClientID>
+                                <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:ClientDetail/pfx4:ID"/>
+                            </pfx:ClientID>
+                        </xsl:if>
+                        <xsl:if test="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:CallingServiceName">
+                            <pfx:CallingServiceName>
+                                <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:CallingServiceName"/>
+                            </pfx:CallingServiceName>
+                        </xsl:if>
+                        <pfx:ServerName>
+                            <xsl:value-of select="BW:getHostName()"/>
+                        </pfx:ServerName>
+                    </pfx:LogHeader>
+                    <pfx:LogDetail>
+                        <xsl:copy-of select="$Start/root/pfx:ErrorBody/pfx:BWProcessContext"/>
+                        <xsl:if test="$Start/root/pfx:ErrorBody/pfx:Timestamp">
+                            <pfx:Timestamp>
+                                <xsl:value-of select="$Start/root/pfx:ErrorBody/pfx:Timestamp"/>
+                            </pfx:Timestamp>
+                        </xsl:if>
+                        <xsl:if test="$Start/root/pfx:ErrorBody/pfx:TraceLevel">
+                            <pfx:TraceLevel>
+                                <xsl:value-of select="$Start/root/pfx:ErrorBody/pfx:TraceLevel"/>
+                            </pfx:TraceLevel>
+                        </xsl:if>
+                        <xsl:if test="$Start/root/pfx:ErrorBody/pfx:RequestPayload">
+                            <pfx:Payload>
+                                <xsl:value-of select="$Start/root/pfx:ErrorBody/pfx:RequestPayload"/>
+                            </pfx:Payload>
+                        </xsl:if>
+                        <xsl:copy-of select="$Start/root/pfx:ErrorBody/pfx:BizIDReference"/>
+                        <pfx:LogDataInPersistantStore>
+                            <xsl:value-of select="$Start/root/pfx:ErrorBody/pfx:LogDataInPersistantStore"/>
+                        </pfx:LogDataInPersistantStore>
+                        <pfx:PayloadType>
+                            <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                        </pfx:PayloadType>
+                    </pfx:LogDetail>
+                </pfx:LogEnvelope>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="WriteDebugLogError">
+        <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+        <pd:resourceType>ae.activities.null</pd:resourceType>
+        <pd:x>702</pd:x>
+        <pd:y>143</pd:y>
+        <config/>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="SendLogEnvelop">
+        <pd:type>com.tibco.plugin.jms.JMSQueueSendActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueSendActivity</pd:resourceType>
+        <pd:x>406</pd:x>
+        <pd:y>49</pd:y>
+        <config>
+            <PermittedMessageType>Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+                <destination>%%EMSVariables/EMSAuditQueuePrefix%%.%%CommonVariables/CountryCode%%.%%CommonVariables/Env%%.%%EMSVariables/LogQueueSuffix%%</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>%%EMSVariables/DeliveryMode%%</JMSDeliveryMode>
+                <JMSExpiration>%%EMSVariables/JMSExpiration%%</JMSExpiration>
+                <JMSPriority>%%EMSVariables/JMSPriority%%</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/Channels/EMS/EMSConnection-Logging.sharedjmscon</ConnectionReference>
+        </config>
+        <pd:inputBindings>
+            <ns12:ActivityInput>
+                <JMSExpiration>
+                    <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/EMSVariables/JMSExpiration"/>
+                </JMSExpiration>
+                <JMSPriority>
+                    <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/EMSVariables/JMSPriority"/>
+                </JMSPriority>
+                <JMSDeliveryMode>
+                    <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/EMSVariables/DeliveryMode"/>
+                </JMSDeliveryMode>
+                <Body>
+                    <xsl:value-of select="$Render-XML/xmlString"/>
+                </Body>
+            </ns12:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Render XML">
+        <pd:type>com.tibco.plugin.xml.XMLRendererActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLRendererActivity</pd:resourceType>
+        <pd:x>287</pd:x>
+        <pd:y>49</pd:y>
+        <config>
+            <renderAsText>text</renderAsText>
+            <validateInput>true</validateInput>
+            <textEncoding>UTF-8</textEncoding>
+            <term ref="pfx:LogEnvelope"/>
+        </config>
+        <pd:inputBindings>
+            <pfx:LogEnvelope>
+                <pfx:LogHeader>
+                    <pfx4:ServiceName>
+                        <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:ServiceName"/>
+                    </pfx4:ServiceName>
+                    <pfx4:ServiceVersion>
+                        <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:ServiceVersion"/>
+                    </pfx4:ServiceVersion>
+                    <pfx4:OperationCode>
+                        <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:OperationCode"/>
+                    </pfx4:OperationCode>
+                    <pfx4:OperationVersion>
+                        <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:OperationVersion"/>
+                    </pfx4:OperationVersion>
+                    <pfx4:RqUuid>
+                        <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:RqUuid"/>
+                    </pfx4:RqUuid>
+                    <pfx:ClientID>
+                        <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:ClientDetail/pfx4:ID"/>
+                    </pfx:ClientID>
+                    <pfx:CallingServiceName>
+                        <xsl:value-of select="$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:CallingServiceName"/>
+                    </pfx:CallingServiceName>
+                    <pfx:ServerName>
+                        <xsl:value-of select="BW:getHostName()"/>
+                    </pfx:ServerName>
+                </pfx:LogHeader>
+                <pfx:LogDetail>
+                    <pfx:BWProcessContext>
+                        <pfx:TrackingID>
+                            <xsl:value-of select="$_processContext/ns2:ProcessContext/TrackingInfo[1]"/>
+                        </pfx:TrackingID>
+                        <pfx:ProcessStack>
+                            <xsl:value-of select="$_processContext/ns2:ProcessContext/EngineName"/>
+                        </pfx:ProcessStack>
+                    </pfx:BWProcessContext>
+                    <pfx:Timestamp>
+                        <xsl:value-of select="current-dateTime()"/>
+                    </pfx:Timestamp>
+                    <pfx:TraceLevel>
+                        <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                    </pfx:TraceLevel>
+                    <pfx:NatureOfMessage>
+                        <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/AuditGlobalVariables/MessageTypes/Response"/>
+                    </pfx:NatureOfMessage>
+                    <xsl:choose>
+                        <xsl:when test="contains($Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:ServiceName, &quot;-AS-&quot;)">
+                            <pfx:ProcessState>
+                                <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/ProcessStatesForLogging/AS_SentResponseToBSService"/>
+                            </pfx:ProcessState>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <pfx:ProcessState>
+                                <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/ProcessStatesForLogging/BS_ReceivedResponseFromASService"/>
+                            </pfx:ProcessState>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <pfx:Payload>
+                        <xsl:value-of select="tib:render-xml($Start/root/pfx:ErrorBody,false(),true())"/>
+                    </pfx:Payload>
+                    <pfx:LogDataInPersistantStore>
+                        <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/LogDataInPersistantStore"/>
+                    </pfx:LogDataInPersistantStore>
+                    <pfx:PayloadType>
+                        <xsl:value-of select="$_globalVariables/pfx3:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                    </pfx:PayloadType>
+                </pfx:LogDetail>
+            </pfx:LogEnvelope>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="WriteEngineLog">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>51</pd:x>
+        <pd:y>435</pd:y>
+        <config>
+            <role>User</role>
+            <suppressHeader>true</suppressHeader>
+        </config>
+        <pd:inputBindings>
+            <ns13:ActivityInput>
+                <message>
+                    <xsl:value-of select="translate(concat(&quot;ERROR|&quot;,&#xA;$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:ServiceName,&quot;|&quot;,&#xA;$Start/root/pfx2:ServiceHeader/pfx4:ClientDetail/pfx4:ID,&quot;|&quot;,&#xA;$Start/root/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorActor,&quot;|&quot;,&#xA;$Start/root/pfx2:ServiceHeader/pfx4:CommonDetail/pfx4:RqUuid,&quot;|&quot;,&#xA;$Start/root/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorStatus,&quot;|&quot;,&#xA;$Start/root/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorType,&quot;|&quot;,&#xA;$Start/root/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorDescription), &quot;&#xA;&quot;,&quot; &quot;)"/>
+                </message>
+            </ns13:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>MapErrorResponse</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MapErrorResponse</pd:from>
+        <pd:to>MapErrorEnvelop</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>SendErrorEnvelop</pd:from>
+        <pd:to>ErrorLog</pd:to>
+        <pd:lineType>Curved</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ErrorLog</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>SendErrorEnvelop</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:description>Use the default logging system.</pd:description>
+        <pd:from>MapErrorEnvelop</pd:from>
+        <pd:to>SendErrorEnvelop</pd:to>
+        <pd:xpathDescription>Otherwise</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>otherwise</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:description>This flow is taken, if it is configured to use 
+LEAF for Logging and Exception Handling.</pd:description>
+        <pd:from>MapErrorEnvelop</pd:from>
+        <pd:to>Log Error in LEAF DB</pd:to>
+        <pd:xpathDescription>Use LEAF</pd:xpathDescription>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$_globalVariables/pfx3:GlobalVariables/AuditGlobalVariables/UseLEAF = 'true'</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Log Error in LEAF DB</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Log Error in LEAF DB</pd:from>
+        <pd:to>LEAF Error Log</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LEAF Error Log</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MapErrorEnvelop</pd:from>
+        <pd:to>LogData</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$_globalVariables/pfx3:GlobalVariables/CommonVariables/LogFile ='1'</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogData</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>WriteDebugLogError</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogData</pd:from>
+        <pd:to>WriteDebugLogError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65485</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Render XML</pd:from>
+        <pd:to>SendLogEnvelop</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MapErrorEnvelop</pd:from>
+        <pd:to>Render XML</pd:to>
+        <pd:xpathDescription>NonSIBS Audit Log</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$Start/root/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorCode='0400'</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>SendLogEnvelop</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>WriteEngineLog</pd:to>
+        <pd:xpathDescription>EngineError Log</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>contains($_globalVariables/pfx3:GlobalVariables/AuditGlobalVariables/ErrorCodes/EngineErrorCodes,$Start/root/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorCode)</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>WriteEngineLog</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

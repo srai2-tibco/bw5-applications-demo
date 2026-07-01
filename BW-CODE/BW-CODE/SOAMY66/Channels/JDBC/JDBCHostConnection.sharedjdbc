@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource>
+    <name>JDBCHostConnection</name>
+    <resourceType>ae.shared.JDBCSharedResource</resourceType>
+    <config>
+        <driver>%%JDBCVariables/HostJDBCDriver%%</driver>
+        <maxConnections>%%JDBCVariables/HostMaxConn%%</maxConnections>
+        <loginTimeout>%%JDBCVariables/HostTimeOut%%</loginTimeout>
+        <connectionType>JDBC</connectionType>
+        <UseSharedJndiConfig>false</UseSharedJndiConfig>
+        <location>%%JDBCVariables/HostJDBCUrl%%</location>
+        <user>%%JDBCVariables/HostUser%%</user>
+        <password>%%JDBCVariables/HostPassword%%</password>
+    </config>
+</BWSharedResource>

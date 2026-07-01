@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource>
+    <name>DBLogOracleJDBCConnection</name>
+    <resourceType>ae.shared.JDBCSharedResource</resourceType>
+    <config>
+        <driver>oracle.jdbc.driver.OracleDriver (thin)</driver>
+        <maxConnections>%%DBLog/DBLogMaxConnections%%</maxConnections>
+        <loginTimeout>%%DBLog/DBLoginTimeout%%</loginTimeout>
+        <connectionType>JDBC</connectionType>
+        <UseSharedJndiConfig>false</UseSharedJndiConfig>
+        <location>%%DBLog/DBUrl%%</location>
+        <user>%%DBLog/DBUser%%</user>
+        <password>%%DBLog/DBPassword%%</password>
+    </config>
+</BWSharedResource>

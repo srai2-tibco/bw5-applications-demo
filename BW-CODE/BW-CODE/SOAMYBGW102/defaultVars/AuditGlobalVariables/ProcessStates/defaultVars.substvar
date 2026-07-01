@@ -1,0 +1,37 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<repository xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns = "http://www.tibco.com/xmlns/repo/types/2002">
+	<globalVariables>
+		<globalVariable>
+			<name>BWGateway_ReceivedRequestFromClient</name>
+			<value>BWGateway_ReceivedRequestFromClient</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>BWGateway_ReceivedResponseFromSOA</name>
+			<value>BWGateway_ReceivedResponseFromSOA</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>BWGateway_SentRequestToSOA</name>
+			<value>BWGateway_SentRequestToSOA</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>BWGateway_SentResponseToClient</name>
+			<value>BWGateway_SentResponseToClient</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+	</globalVariables>
+</repository>

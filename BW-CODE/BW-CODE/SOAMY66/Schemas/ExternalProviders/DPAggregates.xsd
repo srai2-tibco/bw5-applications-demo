@@ -1,0 +1,690 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:DP-aggregates="http://schemas.ocbc.com/soa/emf/DP/aggregates"
+	 xmlns:DPElements="http://schemas.ocbc.com/soa/emf/DP/elements"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:collateral-elements="http://schemas.ocbc.com/soa/emf/collateral/elements"
+	 xmlns:payment-elements="http://schemas.ocbc.com/soa/emf/payment/elements"
+	 xmlns:creditcard-aggregates="http://schemas.ocbc.com/soa/emf/creditcard/aggregates"
+	 xmlns:loan-elements="http://schemas.ocbc.com/soa/emf/loan/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/DP/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These complex/simple aggregate comprises of content belonging to DP Elements related messages sets, should be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/DP/elements" schemaLocation="../ExternalProviders/DPElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/account/elements" schemaLocation="../BankingService/Account/AccountElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="../BaseService/CustomerProfile/CommonElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/collateral/elements" schemaLocation="../BankingService/Collateral/CollateralElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/payment/elements" schemaLocation="../BankingService/Payment/PaymentElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/creditcard/aggregates" schemaLocation="../BankingService/CreditCard/CreditCardAggregate.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/loan/elements" schemaLocation="../BankingService/Loan/LoanElements.xsd"/>
+	<xs:element name="Shareholders">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:Shareholder" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Officers">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:Officer" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="FormerNames">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:FormerName" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Chargee">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:ChargeeName" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:ChargeItem" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Charge">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:ChargeNo" minOccurs="0"/>
+				<xs:element ref="DPElements:ChargeRegDate" minOccurs="0"/>
+				<xs:element ref="DPElements:SatisfiedDate" minOccurs="0"/>
+				<xs:element ref="DPElements:SatisfactionType" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Chargee" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Appointment">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:AppointmentDate1" minOccurs="0"/>
+				<xs:element ref="DPElements:DateOfCessation" minOccurs="0"/>
+				<xs:element ref="DPElements:Position" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AlternateDirector">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Name" minOccurs="0"/>
+				<xs:element ref="DPElements:AlternateDirectorID" minOccurs="0"/>
+				<xs:element ref="DPElements:Nationality" minOccurs="0"/>
+				<xs:element ref="DPElements:BlockNumber" minOccurs="0"/>
+				<xs:element ref="DPElements:LevelUnit" minOccurs="0"/>
+				<xs:element ref="DPElements:Building" minOccurs="0"/>
+				<xs:element ref="DPElements:PostalCode" minOccurs="0"/>
+				<xs:element ref="DPElements:AddressSource" minOccurs="0"/>
+				<xs:element ref="DPElements:AddrChangeDate" minOccurs="0"/>
+				<xs:element ref="DPElements:StartDate" minOccurs="0"/>
+				<xs:element ref="DPElements:EndDate" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Allotment">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Type" minOccurs="0"/>
+				<xs:element ref="DPElements:SharesAlloted" minOccurs="0"/>
+				<xs:element ref="DPElements:ValuePerShare" minOccurs="0"/>
+				<xs:element ref="DPElements:Currency" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Compliances">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Compliance" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Capital">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Category" minOccurs="0"/>
+				<xs:element ref="DPElements:Amount" minOccurs="0"/>
+				<xs:element ref="DPElements:ValuePerShare" minOccurs="0"/>
+				<xs:element ref="DPElements:Currency" minOccurs="0"/>
+				<xs:element ref="DPElements:SharesAlloted" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Errors">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Error" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute ref="DPElements:Status"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Company">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Name" minOccurs="0"/>
+				<xs:element ref="DPElements:RegistrationNo" minOccurs="0"/>
+				<xs:element ref="DPElements:DateOfRegistration" minOccurs="0"/>
+				<xs:element ref="DPElements:Type" minOccurs="0"/>
+				<xs:element ref="DPElements:CountryOfIncorporation" minOccurs="0"/>
+				<xs:element ref="DPElements:BlockNumber" minOccurs="0"/>
+				<xs:element ref="DPElements:LevelUnit" minOccurs="0"/>
+				<xs:element ref="DPElements:Building" minOccurs="0"/>
+				<xs:element ref="DPElements:PostalCode" minOccurs="0"/>
+				<xs:element ref="DPElements:NameChangeDate" minOccurs="0"/>
+				<xs:element ref="DPElements:AddrChangeDate" minOccurs="0"/>
+				<xs:element ref="DPElements:Activity1" minOccurs="0"/>
+				<xs:element ref="DPElements:Activity2" minOccurs="0"/>
+				<xs:element ref="DPElements:Status" minOccurs="0"/>
+				<xs:element ref="DPElements:StatusDate" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:FormerNames" minOccurs="0"/>
+				<xs:element ref="DPElements:FormerRegNo" minOccurs="0"/>
+				<xs:element ref="DPElements:AnnualGeneralMeetingDate" minOccurs="0"/>
+				<xs:element ref="DPElements:AnnualReturnDate" minOccurs="0"/>
+				<xs:element ref="DPElements:AccountDate" minOccurs="0"/>
+
+				<!-- BEGIN Added with 1.6 DP schema : By Omair 18-06-2010 : Missing HOST Fields-->
+				<xs:element ref="DPElements:ExpiryDate" minOccurs="0"/>
+				<xs:element ref="DPElements:CompanyCategory" minOccurs="0"/>
+				<xs:element ref="DPElements:TelephoneNumber" minOccurs="0"/>
+
+				<!-- END Added with 1.6 DP schema : By Omair 18-06-2010 : Missing HOST Fields-->
+				<xs:element ref="DP-aggregates:Amalgamation" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Capitals" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Auditors" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Charges" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Officers" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Shareholders" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Compliances" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Liquidators" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:History" minOccurs="0"/>
+				<xs:element ref="DPElements:ReportDate" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Auditors">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Auditor" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Capitals">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:Capital" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Charges">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:Charge" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Officer">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Name" minOccurs="0"/>
+				<xs:element ref="DPElements:IDNo" minOccurs="0"/>
+				<xs:element ref="DPElements:Nationality" minOccurs="0"/>
+				<xs:element ref="DPElements:BlockNumber" minOccurs="0"/>
+				<xs:element ref="DPElements:LevelUnit" minOccurs="0"/>
+				<xs:element ref="DPElements:Building" minOccurs="0"/>
+				<xs:element ref="DPElements:PostalCode" minOccurs="0"/>
+				<xs:element ref="DPElements:AddressSource" minOccurs="0"/>
+				<xs:element ref="DPElements:AddrChangeDate" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Appointment" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="DP-aggregates:AlternateDirector" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Shareholder">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Name" minOccurs="0"/>
+				<xs:element ref="DPElements:IDNo" minOccurs="0"/>
+				<xs:element ref="DPElements:Nationality" minOccurs="0"/>
+				<xs:element ref="DPElements:BlockNumber" minOccurs="0"/>
+				<xs:element ref="DPElements:LevelUnit" minOccurs="0"/>
+				<xs:element ref="DPElements:Building" minOccurs="0"/>
+				<xs:element ref="DPElements:PostalCode" minOccurs="0"/>
+				<xs:element ref="DPElements:AddressSource" minOccurs="0"/>
+				<xs:element ref="DPElements:AddrChangeDate" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Allotment" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Liquidators">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Liquidator" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="History">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Activity" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="DPElements:Type" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="DPElements:Constitution" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="DPElements:Address" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="DPElements:Capital" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="DPElements:Shareholder" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RequestDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:KeyFinancialInfo" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:WindingUpOrJudicialManagement" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:LitiSrh" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:WritOfSeizureSalesOrWritOfExecution" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:SubsidiaryOrAssociatedCompanies" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Acc" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:FinSrhCnt" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:ComSrhCnt" minOccurs="0"/>
+
+				<!-- Added by omair for ECPS -->
+				<xs:element ref="DPElements:CurrentBusinessInfo" minOccurs="0"/>
+				<xs:element ref="DPElements:PreviousBusinessInfo" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:OtherBusiness" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:BizLitSrh" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Bankruptcy" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:IndLitiSrh" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:WssLitiSrh" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:SdLitiSrh" minOccurs="0"/>
+				<xs:element ref="DPElements:CompStatus" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="WindingUpOrJudicialManagement">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:CsDtl" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:Total"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="LitiSrh">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:CsDtl" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:Total"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="WritOfSeizureSalesOrWritOfExecution">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:CsDtl" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:Total"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="SubsidiaryOrAssociatedCompanies">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Info" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Acc">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Info" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="FinSrhCnt">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Info" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ComSrhCnt">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Info" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:attribute name="Total" type="xs:string"/>
+	<xs:element name="Business">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Name"/>
+				<xs:element ref="DP-aggregates:FormerNames" minOccurs="0"/>
+				<xs:element ref="DPElements:NameChangeDate" minOccurs="0"/>
+				<xs:element ref="DPElements:FormerRegNo" minOccurs="0"/>
+				<xs:element ref="DPElements:RegistrationNo" minOccurs="0"/>
+				<xs:element ref="DPElements:DateOfRegistration" minOccurs="0"/>
+				<xs:element ref="DPElements:CommencementDate" minOccurs="0"/>
+				<xs:element ref="DPElements:RenewalDate" minOccurs="0"/>
+				<xs:element ref="DPElements:ExpiryDate" minOccurs="0"/>
+				<xs:element ref="DPElements:CompanyCategory" minOccurs="0"/>
+				<xs:element ref="DPElements:TelephoneNumber" minOccurs="0"/>
+				<xs:element ref="DPElements:AnnualDeclarationDate" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Compliances" minOccurs="0"/>
+				<xs:element ref="DPElements:Constitution" minOccurs="0"/>
+				<xs:element ref="DPElements:BlockNumber" minOccurs="0"/>
+				<xs:element ref="DPElements:LevelUnit" minOccurs="0"/>
+				<xs:element ref="DPElements:Building" minOccurs="0"/>
+				<xs:element ref="DPElements:PostalCode" minOccurs="0"/>
+				<xs:element ref="DPElements:AddrChangeDate" minOccurs="0"/>
+				<xs:element ref="DPElements:Activity1" minOccurs="0"/>
+				<xs:element ref="DPElements:Activity2" minOccurs="0"/>
+				<xs:element ref="DPElements:Status" minOccurs="0"/>
+				<xs:element ref="DPElements:StatusDate" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Branches" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Managers" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Owners" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:WithdrawnOwners" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Liquidators" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:History" minOccurs="0"/>
+				<xs:element ref="DPElements:ReportDate" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CsDtl">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:AmountInfo" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="DPElements:PartyDetails" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:Court"/>
+			<xs:attribute ref="DP-aggregates:CsNo"/>
+			<xs:attribute ref="DP-aggregates:Year"/>
+			<xs:attribute ref="DP-aggregates:Fdt"/>
+			<xs:attribute ref="DP-aggregates:CsStatus"/>
+			<xs:attribute ref="DP-aggregates:Cause"/>
+			<xs:attribute ref="DP-aggregates:DocRmk"/>
+			<xs:attribute ref="DP-aggregates:DocRmkDt"/>
+			<xs:attribute ref="DP-aggregates:HrRst"/>
+			<xs:attribute ref="DP-aggregates:HrDt"/>
+			<xs:attribute ref="DP-aggregates:DBDt"/>
+			<xs:attribute ref="DP-aggregates:Occ"/>
+			<xs:attribute ref="DP-aggregates:OccDate"/>
+
+			<!-- ECPS Application based on DP version 1.6 : 15th March -->
+			<xs:attribute ref="DP-aggregates:WOSCaseNo"/>
+			<xs:attribute ref="DP-aggregates:WOSCourt"/>
+			<xs:attribute ref="DP-aggregates:WOSYear"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:attribute name="Court" type="xs:string"/>
+	<xs:attribute name="CsNo" type="xs:string"/>
+	<xs:attribute name="Year" type="xs:integer"/>
+	<xs:attribute name="Fdt" type="xs:string"/>
+	<xs:attribute name="CsStatus" type="xs:string"/>
+	<xs:attribute name="Cause" type="xs:string"/>
+	<xs:attribute name="DocRmk" type="xs:string"/>
+	<xs:attribute name="DocRmkDt" type="xs:string"/>
+	<xs:attribute name="HrRst" type="xs:string"/>
+	<xs:attribute name="HrDt" type="xs:string"/>
+	<xs:attribute name="DBDt" type="xs:string"/>
+	<xs:attribute name="Occ" type="xs:string"/>
+	<xs:attribute name="OccDate" type="xs:string"/>
+	<xs:attribute name="WOSCaseNo" type="xs:string"/>
+	<xs:attribute name="WOSCourt" type="xs:string"/>
+	<xs:attribute name="WOSYear" type="xs:string"/>
+	<xs:element name="Branches">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:Branch" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Branch">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:BranchNo" minOccurs="0"/>
+				<xs:element ref="DPElements:BlockNumber" minOccurs="0"/>
+				<xs:element ref="DPElements:LevelUnit" minOccurs="0"/>
+				<xs:element ref="DPElements:Building" minOccurs="0"/>
+				<xs:element ref="DPElements:PostalCode" minOccurs="0"/>
+				<xs:element ref="DPElements:CommencementDate" minOccurs="0"/>
+				<xs:element ref="DPElements:CessationDate" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Managers">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:Manager" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Manager">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Name" minOccurs="0"/>
+				<xs:element ref="DPElements:IDNo" minOccurs="0"/>
+				<xs:element ref="DPElements:Nationality" minOccurs="0"/>
+				<xs:element ref="DPElements:BlockNumber" minOccurs="0"/>
+				<xs:element ref="DPElements:LevelUnit" minOccurs="0"/>
+				<xs:element ref="DPElements:Building" minOccurs="0"/>
+				<xs:element ref="DPElements:PostalCode" minOccurs="0"/>
+				<xs:element ref="DPElements:AddrChangeDate" minOccurs="0"/>
+				<xs:element ref="DPElements:EntryDate" minOccurs="0"/>
+				<xs:element ref="DPElements:WithdrawalDate" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Owners">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:Owner" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Owner">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Name" minOccurs="0"/>
+				<xs:element ref="DPElements:IDNo" minOccurs="0"/>
+				<xs:element ref="DPElements:Nationality" minOccurs="0"/>
+				<xs:element ref="DPElements:BlockNumber" minOccurs="0"/>
+				<xs:element ref="DPElements:LevelUnit" minOccurs="0"/>
+				<xs:element ref="DPElements:Building" minOccurs="0"/>
+				<xs:element ref="DPElements:PostalCode" minOccurs="0"/>
+				<xs:element ref="DPElements:AddrChangeDate" minOccurs="0"/>
+				<xs:element ref="DPElements:EntryDate" minOccurs="0"/>
+				<xs:element ref="DPElements:WithdrawalDate" minOccurs="0"/>
+				<xs:element ref="DPElements:Position" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="WithdrawnOwners">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:WithdrawnOwner" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="WithdrawnOwner">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Name" minOccurs="0"/>
+				<xs:element ref="DPElements:IDNo" minOccurs="0"/>
+				<xs:element ref="DPElements:Nationality" minOccurs="0"/>
+				<xs:element ref="DPElements:BlockNumber" minOccurs="0"/>
+				<xs:element ref="DPElements:LevelUnit" minOccurs="0"/>
+				<xs:element ref="DPElements:Building" minOccurs="0"/>
+				<xs:element ref="DPElements:PostalCode" minOccurs="0"/>
+				<xs:element ref="DPElements:AddrChangeDate" minOccurs="0"/>
+				<xs:element ref="DPElements:EntryDate" minOccurs="0"/>
+				<xs:element ref="DPElements:WithdrawalDate" minOccurs="0"/>
+
+				<!-- Added as per DP 1.6 version : By Omair -->
+				<xs:element ref="DPElements:Position" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Amalgamation">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Amalgamate" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:ID"/>
+			<xs:attribute ref="DP-aggregates:Name"/>
+			<xs:attribute ref="DP-aggregates:IntendedDt"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:attribute name="ID" type="xs:string"/>
+	<xs:attribute name="Name" type="xs:string"/>
+	<xs:attribute name="IntendedDt" type="xs:string"/>
+	<xs:element name="ChargeItem">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:AmountSecured" minOccurs="0"/>
+				<xs:element ref="DPElements:Currency" minOccurs="0"/>
+				<xs:element ref="DPElements:AllMoniesOwing" minOccurs="0"/>
+				<xs:element ref="DPElements:SerialNo" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Suits">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:SuitNo" minOccurs="0"/>
+				<xs:element ref="DPElements:Date" minOccurs="0"/>
+				<xs:element ref="emf-elements:Status" minOccurs="0"/>
+				<xs:element ref="DPElements:Occurrence" minOccurs="0"/>
+				<xs:element ref="DPElements:DateOfOccurrence" minOccurs="0"/>
+				<xs:element ref="DPElements:Cause" minOccurs="0"/>
+				<xs:element ref="DPElements:Amount" minOccurs="0"/>
+				<xs:element ref="DPElements:NoOfPlaintiffs" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Plaintiffs" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="DPElements:NoOfDefendants" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Defendants" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Plaintiffs">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Plaintiff" minOccurs="0"/>
+				<xs:element ref="DPElements:Solicitor" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Defendants">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:Defendant" minOccurs="0"/>
+				<xs:element ref="emf-elements:IDNo" minOccurs="0"/>
+				<xs:element ref="DPElements:Address" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Header">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:RequestCriteria" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Errors" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute ref="DPElements:CompanyCategory"/>
+			<xs:attribute ref="DPElements:OrderNumber"/>
+			<xs:attribute ref="DPElements:ProductCode"/>
+			<xs:attribute ref="DPElements:Status"/>
+			<xs:attribute ref="DPElements:ResultCode"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ResponseDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:SearchRecord" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:BizLitSrh" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:Bankruptcy" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:LitiSrh" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:WritOfSeizureSalesOrWritOfExecution" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="DP-aggregates:StatutoryDemands" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:WindingUpOrJudicialManagement" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:FinSrhCnt" minOccurs="0"/>
+				<xs:element ref="DP-aggregates:ComSrhCnt" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Updated with 1.6 DP schema : By Omair 08-03-2010 -->
+	<!-- <xs:element ref="DP-aggregates:WssLitiSrh" minOccurs="0"/> -->
+	<xs:element name="SearchRecord">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:NameInfo" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="DPElements:AddressInfo" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:ID"/>
+			<xs:attribute ref="DP-aggregates:NameMismatched"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:attribute name="NameMismatched" type="xs:string"/>
+	<xs:element name="BizLitSrh">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:CsDtl" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:Total"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Bankruptcy">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:CsDtl" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:Total"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="StatutoryDemands">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:CsDtl" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:Total"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CurrentBusiness">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:CurrentBusinessInfo" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PreviousBusiness">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:PreviousBusinessInfo" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="OtherBusiness">
+		<xs:complexType>
+			<xs:attribute name="SerialNo" type="xs:string"/>
+			<xs:attribute ref="DP-aggregates:Name"/>
+			<xs:attribute name="OtherProfession" type="xs:string"/>
+			<xs:attribute name="LastUpdate" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="IndLitiSrh">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:CsDtl" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:Total"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="SdLitiSrh">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:CsDtlLitigation" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:Total"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CsDtlLitigation">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:PartyDetails" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="ReferenceNo" type="xs:string"/>
+			<xs:attribute ref="DP-aggregates:Year"/>
+			<xs:attribute ref="DP-aggregates:Fdt"/>
+			<xs:attribute ref="DP-aggregates:Cause"/>
+			<xs:attribute name="Amount" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CsDtlWssLitiSrh">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DPElements:AmountInfo" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="DPElements:PartyDetails" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:Court"/>
+			<xs:attribute ref="DP-aggregates:CsNo"/>
+			<xs:attribute ref="DP-aggregates:Year"/>
+			<xs:attribute ref="DP-aggregates:Fdt"/>
+			<xs:attribute name="WOSCsNo" type="xs:string"/>
+			<xs:attribute name="WOSCourt" type="xs:string"/>
+			<xs:attribute name="WOSYear" type="xs:string"/>
+			<xs:attribute name="LUDate" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="WssLitiSrh">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DP-aggregates:CsDtlWssLitiSrh" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="DP-aggregates:Total"/>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

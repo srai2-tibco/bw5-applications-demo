@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Repository:repository xmlns="http://www.tibco.com/xmlns/aemeta/types/2002" xmlns:Repository="http://www.tibco.com/xmlns/repo/types/2002" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <designer>
+        <lockedProperties>
+            <locked>
+                <resource>/Classes/Operation</resource>
+                <properties>name</properties>
+            </locked>
+            <locked>
+                <resource>/Classes/CommDoc</resource>
+                <properties>name</properties>
+            </locked>
+            <locked>
+                <resource>/Classes/XMLDoc</resource>
+                <properties>name</properties>
+            </locked>
+        </lockedProperties>
+        <fixedChildren/>
+        <resourceDescriptions/>
+    </designer>
+    <class name="XMLDoc">
+        <attribute>
+            <isReadable>true</isReadable>
+            <isWriteable>true</isWriteable>
+            <name>DATA</name>
+            <attributeType isRef="true">/AESchemas/ae.aeschema#scalar.string</attributeType>
+        </attribute>
+    </class>
+    <rpcClass name="Operation">
+        <operation>
+            <oneway>false</oneway>
+            <name>OpXML</name>
+            <parameter>
+                <direction>in</direction>
+                <name>RqXML</name>
+                <parameterType isRef="true">#class.XMLDoc</parameterType>
+            </parameter>
+            <returnType isRef="true">#class.XMLDoc</returnType>
+        </operation>
+        <operation>
+            <oneway>false</oneway>
+            <name>OpCommDoc</name>
+            <returnType isRef="true">#class.CommDoc</returnType>
+            <parameter>
+                <direction>in</direction>
+                <name>RqCommDoc</name>
+                <parameterType isRef="true">#class.CommDoc</parameterType>
+            </parameter>
+        </operation>
+        <operation>
+            <oneway>false</oneway>
+            <name>OpCommarea</name>
+            <returnType isRef="true">#class.Commarea</returnType>
+            <parameter>
+                <direction>in</direction>
+                <name>CommMsg</name>
+                <parameterType isRef="true">#class.Commarea</parameterType>
+            </parameter>
+            <designer>
+                <lockedProperties/>
+                <fixedChildren/>
+                <resourceDescriptions/>
+            </designer>
+        </operation>
+    </rpcClass>
+    <class name="CommDoc">
+        <attribute>
+            <isReadable>true</isReadable>
+            <isWriteable>true</isWriteable>
+            <name>DATA</name>
+            <attributeType isRef="true">/AESchemas/ae.aeschema#scalar.binary</attributeType>
+        </attribute>
+    </class>
+    <class name="Commarea">
+        <attribute>
+            <isReadable>true</isReadable>
+            <isWriteable>true</isWriteable>
+            <name>DATA</name>
+            <isKey>false</isKey>
+            <attributeType isRef="true">/AESchemas/ae.aeschema#scalar.binary</attributeType>
+        </attribute>
+    </class>
+</Repository:repository>

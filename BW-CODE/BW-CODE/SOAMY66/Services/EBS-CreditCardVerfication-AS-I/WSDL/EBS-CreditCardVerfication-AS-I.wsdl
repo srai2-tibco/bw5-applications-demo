@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.ocbc.com/soa/WSDL/service/EBS-CreditCardVerfication-AS-I" targetNamespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-CreditCardVerfication-AS-I">
+    <import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" location="../Schemas/XML/EBS-CreditCardVerfication-AS-I-ServiceEnvelope.xsd"/>
+    <message name="InputMessage">
+        <part name="InputMessage" element="ns:ServiceEnvelope"/>
+    </message>
+    <message name="OutputMessage">
+        <part name="OutputMessage" element="ns:ServiceEnvelope"/>
+    </message>
+    <message name="FaultMessage">
+        <part name="FaultMessage" element="ns:ServiceEnvelope"/>
+    </message>
+    <portType name="PortType">
+        <operation name="EBS-CreditCardVerfication-AS-I">
+            <input message="tns:InputMessage"/>
+            <output message="tns:OutputMessage"/>
+            <fault name="fault1" message="tns:FaultMessage"/>
+        </operation>
+    </portType>
+</definitions>

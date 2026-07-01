@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:emf9="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:emf8="http://schemas.ocbc.com/soa/emf/trade/elements" xmlns:emf7="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:as197="http://schemas.ocbc.com/soa/emf/service/EBS-PINAuthType-AS-I" xmlns:emf6="http://schemas.ocbc.com/soa/emf/service/retrieve" xmlns:emf5="http://schemas.ocbc.com/soa/emf/common/header" xmlns:emf51="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:emf4="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:emf52="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:emf3="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:was197="http://schemas.ocbc.com/soa/WSDL/service/EBS-PINAuthType-AS-I" xmlns:emf2="http://schemas.ocbc.com/soa/emf/common/body" xmlns:emf50="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:emf11="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" xmlns:emf55="http://schemas.ocbc.com/soa/emf/fintranx/elements" xmlns:emf1="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:emf12="http://schemas.ocbc.com/soa/emf/common/gateway" xmlns:emf56="http://schemas.ocbc.com/soa/emf/accountEnquiry/elements" xmlns:emf53="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:emf10="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:emf54="http://schemas.ocbc.com/soa/emf/accountEnquiry/aggregates" xmlns:emf59="http://schemas.ocbc.com/soa/fx/elements" xmlns:emf15="http://schemas.ocbc.com/soa/emf/xfer/elments" xmlns:emf57="http://schemas.ocbc.com/soa/emf/common/elementslist" xmlns:emf13="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:emf58="http://schemas.ocbc.com/soa/emf/creditcard/elements" xmlns:emf14="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:leaf1="http://www.tibco.com/schemas/ICC_ELF/Configurations/Shared/Schemas/Custom/Exception Logging/ExceptionSchema.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:jdbc="http://schemas.ocbc.com/soa/emf/jdbc/envelope" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:mdas197="http://www.tibco.com/schemas/OCBC_SIBS_AtomicServices/Services/EBS-PINAuthType-AS-I/Schemas/XML/MQData.xsd" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl" xmlns:ws1="http://schemas.ocbc.com/soa/webservice/service/retrieve" xmlns:env="http://schemas.xmlsoap.org/soap/envelope" xmlns:tib3="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:tib4="http://www.tibco.com/pe/DeployedVarsType" xmlns:tib1="http://www.tibco.com/bw/xslt/custom-functions" xmlns:tib2="http://www.tibco.com/pe/EngineTypes" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:sp2="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/EBS-ApplicationHeader.sharedparse" xmlns:sp1="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-DSPHeader.sharedparse" xmlns:sp4="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-ApplicationHeader.sharedparse" xmlns:sp3="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/SIBS-DSPHeader-CN.sharedparse" xmlns:sp6="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-ApplicationHeader-LN.sharedparse" xmlns:sp5="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/EBS-DSPHeader.sharedparse" xmlns:tib7="http://www.tibco.com/xmlns/ae2xsd/2002/05/ae/MQAESchema" xmlns:tib5="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:tib6="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/header" schemaLocation="/Schemas/Internal/CommonHeader.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/gateway" schemaLocation="/Schemas/Internal/CommonGateway.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-PINAuthType-AS-I" schemaLocation="/Services/EBS-PINAuthType-AS-I/Schemas/XML/EBS-PINAuthType-AS-I.xsd"/>
+    <pd:name>Services/EBS-PINAuthType-AS-I/Version1.0/Operations/000/ExecuteOperation.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="emf1:ServiceEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>50</pd:startX>
+    <pd:startY>153</pd:startY>
+    <pd:returnCoercions>
+        <pd:coercion xpath="$SemanticTransformation-Rs/emf1:ServiceBody/*" element="as197:RsDetail" cardinality=""/>
+    </pd:returnCoercions>
+    <pd:returnBindings>
+        <root>
+            <emf1:ServiceEnvelope>
+                <xsl:copy-of select="$FormatHeaders-Rs/root/emf1:ServiceHeader"/>
+                <emf1:ServiceBody>
+                    <as197:RsDetail>
+                        <emf3:AdditionalTraceData>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf3:AdditionalTraceData"/>
+                        </emf3:AdditionalTraceData>
+                        <as197:SequenceNumber>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/as197:SequenceNumber"/>
+                        </as197:SequenceNumber>
+                        <emf3:CIFNo>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf3:CIFNo"/>
+                        </emf3:CIFNo>
+                        <emf9:TransactionTime>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf9:TransactionTime"/>
+                        </emf9:TransactionTime>
+                        <emf10:ClassifiedDate>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf10:ClassifiedDate"/>
+                        </emf10:ClassifiedDate>
+                        <emf3:ResponseCode>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf3:ResponseCode"/>
+                        </emf3:ResponseCode>
+                        <emf3:IDNo>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf3:IDNo"/>
+                        </emf3:IDNo>
+                        <emf3:IDType>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf3:IDType"/>
+                        </emf3:IDType>
+                        <emf3:IDIssueCountry>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf3:IDIssueCountry"/>
+                        </emf3:IDIssueCountry>
+                        <emf9:ShortName>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf9:ShortName"/>
+                        </emf9:ShortName>
+                        <emf9:CustomerName>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf9:CustomerName"/>
+                        </emf9:CustomerName>
+                        <emf9:CustomerName2>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf9:CustomerName2"/>
+                        </emf9:CustomerName2>
+                        <emf3:Salutation>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/emf3:Salutation"/>
+                        </emf3:Salutation>
+                        <as197:TitleAfterName>
+                            <emf3:Title>
+                                <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/as197:TitleAfterName/emf3:Title"/>
+                            </emf3:Title>
+                        </as197:TitleAfterName>
+                        <as197:Indicator3D>
+                            <xsl:value-of select="$SemanticTransformation-Rs/emf1:ServiceBody/as197:RsDetail/as197:Indicator3D"/>
+                        </as197:Indicator3D>
+                        <xsl:copy-of select="$FormatHeaders-Rs/root/emf11:ApplicationHeader"/>
+                    </as197:RsDetail>
+                </emf1:ServiceBody>
+            </emf1:ServiceEnvelope>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="emf1:ServiceEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>860</pd:endX>
+    <pd:endY>150</pd:endY>
+    <pd:errorSchemas>
+        <Schema0>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="emf4:ErrorBody"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Schema0>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1281915431840</pd:targetNamespace>
+    <pd:group name="Group">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>119</pd:x>
+        <pd:y>17</pd:y>
+        <pd:width>678</pd:width>
+        <pd:height>252</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>simpleGroup</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>FormatHeaders-Rq</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>FormatHeaders-Rs</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>FormatHeaders-Rq</pd:from>
+            <pd:to>SemanticTransformation-Rq</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>SemanticTransformation-Rs</pd:from>
+            <pd:to>FormatHeaders-Rs</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Null</pd:from>
+            <pd:to>SemanticTransformation-Rs</pd:to>
+            <pd:xpathDescription>Sucess</pd:xpathDescription>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>otherwise</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Null</pd:from>
+            <pd:to>HandleProviderErrors</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-3407872</pd:lineColor>
+            <pd:conditionType>xpath</pd:conditionType>
+            <pd:xpath>substring($RequestResponse/FixedRs[1], 534, 2) !='AA'
+{--The main business logic in this process is to check whether the response received from MQ System contains ERRORs. If the condition is satisfied, then HandleProviderError process will be executed and it populates the Provider Errors and also populates RsStatus as ERROR in the ServiceHeader. Otherwise it proceeds with semantic transformation of ServiceBody and Header to convert fixed length format to XML message. --}</pd:xpath>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>HandleProviderErrors</pd:from>
+            <pd:to>GenerateProviderError</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>SemanticTransformation-Rq</pd:from>
+            <pd:to>LogProcessOfFixedRequest</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>RequestResponse</pd:from>
+            <pd:to>LogProcessOfFixedResponse</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>LogProcessOfFixedRequest</pd:from>
+            <pd:to>RequestResponse</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>LogProcessOfFixedResponse</pd:from>
+            <pd:to>Null</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="SemanticTransformation-Rq">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>191</pd:x>
+            <pd:y>214</pd:y>
+            <config>
+                <processName>/Services/EBS-PINAuthType-AS-I/Version1.0/Operations/000/SemanticTransformationRq.process</processName>
+            </config>
+            <pd:coercions>
+                <pd:coercion xpath="$Start/root/emf1:ServiceEnvelope/emf1:ServiceBody/*" element="as197:RqDetail" cardinality=""/>
+            </pd:coercions>
+            <pd:inputBindings>
+                <emf1:ServiceBody>
+                    <xsl:copy-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceBody/as197:RqDetail"/>
+                </emf1:ServiceBody>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="SemanticTransformation-Rs">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>715</pd:x>
+            <pd:y>80</pd:y>
+            <config>
+                <processName>/Services/EBS-PINAuthType-AS-I/Version1.0/Operations/000/SemanticTransformationRs.process</processName>
+            </config>
+            <pd:inputBindings>
+                <emf1:ServiceBody>
+                    <emf12:Payload>
+                        <xsl:value-of select="$RequestResponse/FixedRs[1]"/>
+                    </emf12:Payload>
+                </emf1:ServiceBody>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="FormatHeaders-Rq">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>184</pd:x>
+            <pd:y>79</pd:y>
+            <config>
+                <processName>/Services/EBS-PINAuthType-AS-I/Version1.0/Operations/000/FormatHeadersRq-SIBS.process</processName>
+            </config>
+            <pd:coercions>
+                <pd:coercion xpath="$Start/root/emf1:ServiceEnvelope/emf1:ServiceBody/*" element="as197:RqDetail" cardinality=""/>
+            </pd:coercions>
+            <pd:inputBindings>
+                <root>
+                    <xsl:copy-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader"/>
+                    <xsl:copy-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceBody/as197:RqDetail/emf11:ApplicationHeader"/>
+                    <TransactionType>
+                        <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceBody/as197:RqDetail/emf9:TransactionCode"/>
+                    </TransactionType>
+                    <TransactionSubType>
+                        <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceBody/as197:RqDetail/emf3:TransactionSubType"/>
+                    </TransactionSubType>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="FormatHeaders-Rs">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>722</pd:x>
+            <pd:y>213</pd:y>
+            <config>
+                <processName>/Services/EBS-PINAuthType-AS-I/Version1.0/Operations/000/FormatHeadersRs-SOA.process</processName>
+            </config>
+            <pd:inputBindings>
+                <Headers>
+                    <MULHeader>
+                        <xsl:value-of select="substring($RequestResponse/FixedRs[last()], 1, 221)"/>
+                    </MULHeader>
+                    <DSPHeader>
+                        <xsl:value-of select="substring($RequestResponse/FixedRs[last()],222,312)"/>
+                    </DSPHeader>
+                    <ApplicationHeader>
+                        <xsl:value-of select="substring($RequestResponse/FixedRs[last()], 534, 379)"/>
+                    </ApplicationHeader>
+                    <xsl:copy-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader"/>
+                </Headers>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="RequestResponse">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>301</pd:x>
+            <pd:y>79</pd:y>
+            <config>
+                <processName>/MQRequestResponseServices/EBS_ReqRes_INQ/Call_MQ_RequestResponse_INQ.process</processName>
+            </config>
+            <pd:inputBindings>
+                <FixedRq>
+                    <xsl:value-of select="concat($FormatHeaders-Rq/root/FixedRqHeader,$SemanticTransformation-Rq/root/FixedRqBody)"/>
+                </FixedRq>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="HandleProviderErrors">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>513</pd:x>
+            <pd:y>215</pd:y>
+            <config>
+                <processName>/Services/Common/ExceptionProcesses/HandleProviderErrors.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <FixedRsData>
+                        <xsl:value-of select="$RequestResponse/FixedRs[1]"/>
+                    </FixedRsData>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Null">
+            <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+            <pd:resourceType>ae.activities.null</pd:resourceType>
+            <pd:x>510</pd:x>
+            <pd:y>80</pd:y>
+            <config/>
+            <pd:inputBindings/>
+        </pd:activity>
+        <pd:activity name="GenerateProviderError">
+            <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+            <pd:resourceType>ae.activities.throw</pd:resourceType>
+            <pd:x>604</pd:x>
+            <pd:y>129</pd:y>
+            <config>
+                <faultName>Schema0</faultName>
+            </config>
+            <pd:inputBindings>
+                <tib6:ActivityInput>
+                    <data>
+                        <root>
+                            <xsl:copy-of select="$HandleProviderErrors/root/emf4:ErrorBody"/>
+                        </root>
+                    </data>
+                </tib6:ActivityInput>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="LogProcessOfFixedRequest">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>328</pd:x>
+            <pd:y>213</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <emf4:LogEnvelope>
+                        <emf4:LogHeader>
+                            <emf5:ServiceName>
+                                <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceName"/>
+                            </emf5:ServiceName>
+                            <emf5:ServiceVersion>
+                                <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceVersion"/>
+                            </emf5:ServiceVersion>
+                            <emf5:OperationCode>
+                                <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationCode"/>
+                            </emf5:OperationCode>
+                            <emf5:OperationVersion>
+                                <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationVersion"/>
+                            </emf5:OperationVersion>
+                            <xsl:if test="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqUuid">
+                                <emf5:RqUuid>
+                                    <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqUuid"/>
+                                </emf5:RqUuid>
+                            </xsl:if>
+                            <xsl:if test="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID">
+                                <emf4:ClientID>
+                                    <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID"/>
+                                </emf4:ClientID>
+                            </xsl:if>
+                            <xsl:if test="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:CallingServiceName">
+                                <emf4:CallingServiceName>
+                                    <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:CallingServiceName"/>
+                                </emf4:CallingServiceName>
+                            </xsl:if>
+                        </emf4:LogHeader>
+                        <emf4:LogDetail>
+                            <emf4:BWProcessContext>
+                                <emf4:TrackingID>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/TrackingInfo[1]"/>
+                                </emf4:TrackingID>
+                                <emf4:ProcessStack>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/EngineName"/>
+                                </emf4:ProcessStack>
+                            </emf4:BWProcessContext>
+                            <emf4:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </emf4:Timestamp>
+                            <emf4:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </emf4:TraceLevel>
+                            <emf4:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/MessageTypes/Request"/>
+                            </emf4:NatureOfMessage>
+                            <emf4:ProcessState>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/ProcessStatesForLogging/AS_SentRequestToBackEnd"/>
+                            </emf4:ProcessState>
+                            <emf4:Payload>
+                                <xsl:value-of select="concat($FormatHeaders-Rq/root/FixedRqHeader,$SemanticTransformation-Rq/root/FixedRqBody)"/>
+                            </emf4:Payload>
+                            <emf4:LogDataInPersistantStore>
+                                <xsl:value-of select="substring($_globalVariables/tib4:GlobalVariables/*[local-name()=$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceName]/TraceOptions/LogPersistenceIndicators,2,1)"/>
+                            </emf4:LogDataInPersistantStore>
+                            <emf4:PayloadType>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/PayloadTypes/FIXED"/>
+                            </emf4:PayloadType>
+                        </emf4:LogDetail>
+                    </emf4:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="LogProcessOfFixedResponse">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>422</pd:x>
+            <pd:y>85</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <emf4:LogEnvelope>
+                        <emf4:LogHeader>
+                            <emf5:ServiceName>
+                                <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceName"/>
+                            </emf5:ServiceName>
+                            <emf5:ServiceVersion>
+                                <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceVersion"/>
+                            </emf5:ServiceVersion>
+                            <emf5:OperationCode>
+                                <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationCode"/>
+                            </emf5:OperationCode>
+                            <emf5:OperationVersion>
+                                <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationVersion"/>
+                            </emf5:OperationVersion>
+                            <xsl:if test="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqUuid">
+                                <emf5:RqUuid>
+                                    <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqUuid"/>
+                                </emf5:RqUuid>
+                            </xsl:if>
+                            <xsl:if test="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID">
+                                <emf4:ClientID>
+                                    <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID"/>
+                                </emf4:ClientID>
+                            </xsl:if>
+                            <xsl:if test="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:CallingServiceName">
+                                <emf4:CallingServiceName>
+                                    <xsl:value-of select="$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:CallingServiceName"/>
+                                </emf4:CallingServiceName>
+                            </xsl:if>
+                        </emf4:LogHeader>
+                        <emf4:LogDetail>
+                            <emf4:BWProcessContext>
+                                <emf4:TrackingID>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/TrackingInfo[1]"/>
+                                </emf4:TrackingID>
+                                <emf4:ProcessStack>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/EngineName"/>
+                                </emf4:ProcessStack>
+                            </emf4:BWProcessContext>
+                            <emf4:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </emf4:Timestamp>
+                            <emf4:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </emf4:TraceLevel>
+                            <emf4:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/MessageTypes/Response"/>
+                            </emf4:NatureOfMessage>
+                            <emf4:ProcessState>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/ProcessStatesForLogging/AS_ReceivedResponseFromBackEnd"/>
+                            </emf4:ProcessState>
+                            <emf4:Payload>
+                                <xsl:value-of select="$RequestResponse/FixedRs"/>
+                            </emf4:Payload>
+                            <emf4:LogDataInPersistantStore>
+                                <xsl:value-of select="substring($_globalVariables/tib4:GlobalVariables/*[local-name()=$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceName]/TraceOptions/LogPersistenceIndicators,3,1)"/>
+                            </emf4:LogDataInPersistantStore>
+                            <emf4:PayloadType>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/PayloadTypes/FIXED"/>
+                            </emf4:PayloadType>
+                        </emf4:LogDetail>
+                    </emf4:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:activity name="Generate Error">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>460</pd:x>
+        <pd:y>331</pd:y>
+        <config>
+            <faultName>Schema0</faultName>
+        </config>
+        <pd:inputBindings>
+            <tib6:ActivityInput>
+                <message>
+                    <xsl:value-of select="$_error/tib2:ErrorReport/Msg"/>
+                </message>
+                <xsl:if test="$_error/tib2:ErrorReport/MsgCode">
+                    <messageCode>
+                        <xsl:value-of select="$_error/tib2:ErrorReport/MsgCode"/>
+                    </messageCode>
+                </xsl:if>
+                <data>
+                    <root>
+                        <xsl:choose>
+                            <xsl:when test="string-length($_error_GenerateProviderError/root/emf4:ErrorBody)>0">
+                                <xsl:copy-of select="$_error_GenerateProviderError/root/emf4:ErrorBody"/>
+                            </xsl:when>
+                            <xsl:when test="string-length($_error_RequestResponse/root/emf4:ErrorBody)>0">
+                                <xsl:copy-of select="$_error_RequestResponse/root/emf4:ErrorBody"/>
+                            </xsl:when>
+                            <xsl:when test="string-length($_error_SemanticTransformation-Rq)>0">
+                                <xsl:copy-of select="$_error_SemanticTransformation-Rq/emf4:ErrorBody"/>
+                            </xsl:when>
+                            <xsl:when test="string-length($_error_FormatHeaders-Rs)>0&#xA;or&#xA;string-length($_error_SemanticTransformation-Rs)>0">
+                                <emf4:ErrorBody>
+                                    <emf4:BWProcessContext>
+                                        <emf4:TrackingID>
+                                            <xsl:value-of select="$_processContext/tib2:ProcessContext/TrackingInfo[1]"/>
+                                        </emf4:TrackingID>
+                                        <emf4:ProcessStack>
+                                            <xsl:value-of select="$_error/tib2:ErrorReport/ProcessStack"/>
+                                        </emf4:ProcessStack>
+                                    </emf4:BWProcessContext>
+                                    <emf4:Timestamp>
+                                        <xsl:value-of select="current-dateTime()"/>
+                                    </emf4:Timestamp>
+                                    <emf4:TraceLevel>
+                                        <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                                    </emf4:TraceLevel>
+                                    <xsl:choose>
+                                        <xsl:when test="string-length($_error_FormatHeaders-Rs/emf4:ErrorBody)>0">
+                                            <xsl:copy-of select="$_error_FormatHeaders-Rs/emf4:ErrorBody/emf2:ErrorDetail"/>
+                                        </xsl:when>
+                                        <xsl:otherwise>
+                                            <xsl:copy-of select="$_error_SemanticTransformation-Rs/root/emf4:ErrorBody/emf2:ErrorDetail"/>
+                                        </xsl:otherwise>
+                                    </xsl:choose>
+                                    <emf4:ProcessPayload>
+                                        <xsl:value-of select="concat('/Services/', $Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceName, '/Version',$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceVersion, '/Operations/',$Start/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationCode, '/ExecuteOperation.process')"/>
+                                    </emf4:ProcessPayload>
+                                    <emf4:RequestPayload>
+                                        <xsl:value-of select="tib1:render-xml($Start/root/emf1:ServiceEnvelope)"/>
+                                    </emf4:RequestPayload>
+                                    <emf4:LogDataInPersistantStore>
+                                        <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/LogDataInPersistantStore"/>
+                                    </emf4:LogDataInPersistantStore>
+                                </emf4:ErrorBody>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <emf4:ErrorBody>
+                                    <emf4:BWProcessContext>
+                                        <emf4:TrackingID>
+                                            <xsl:value-of select="$_processContext/tib2:ProcessContext/TrackingInfo[1]"/>
+                                        </emf4:TrackingID>
+                                        <emf4:ProcessStack>
+                                            <xsl:value-of select="$_error/tib2:ErrorReport/ProcessStack"/>
+                                        </emf4:ProcessStack>
+                                    </emf4:BWProcessContext>
+                                    <emf4:Timestamp>
+                                        <xsl:value-of select="current-dateTime()"/>
+                                    </emf4:Timestamp>
+                                    <emf4:TraceLevel>
+                                        <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                                    </emf4:TraceLevel>
+                                    <emf2:ErrorDetail>
+                                        <emf2:ErrorType>
+                                            <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                        </emf2:ErrorType>
+                                        <emf2:ErrorCode>
+                                            <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                        </emf2:ErrorCode>
+                                        <emf2:ErrorStatus>
+                                            <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                        </emf2:ErrorStatus>
+                                        <emf2:ErrorDescription>
+                                            <xsl:value-of select="&quot;GeneralError&quot;"/>
+                                        </emf2:ErrorDescription>
+                                    </emf2:ErrorDetail>
+                                    <emf4:ProcessPayload>
+                                        <xsl:value-of select="&quot;Error in /Services/EBS-PINAuthType-AS-I/Version1.0/Operations/000/ExecuteOperation.process&quot;"/>
+                                    </emf4:ProcessPayload>
+                                    <emf4:RequestPayload>
+                                        <xsl:value-of select="tib1:render-xml($Start/root/emf1:ServiceEnvelope)"/>
+                                    </emf4:RequestPayload>
+                                    <emf4:LogDataInPersistantStore>
+                                        <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/LogDataInPersistantStore"/>
+                                    </emf4:LogDataInPersistantStore>
+                                </emf4:ErrorBody>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </root>
+                </data>
+            </tib6:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Group</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>Generate Error</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65485</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

@@ -1,0 +1,974 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-PhoneInquiry-AS-I-DataFormat-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>3651</LineLength>
+        <OffsetString>CardNumber(0,20)
+Member(20,21)
+VerbalID(21,41)
+CardStatus(41,45)
+EffectiveDate(45,53)
+ExpiryDate(53,57)
+PINCardGenIndicator(57,58)
+CardIndicator(58,59)
+AccountIndicator(59,60)
+CardType(60,64)
+CardGenerationRule(64,66)
+CardFace(66,69)
+LanguageCode(69,71)
+BankNumber(71,73)
+HotReason(73,75)
+ServiceName1(75,83)
+ServiceStatus1(83,87)
+ServiceName2(87,95)
+ServiceStatus2(95,99)
+ServiceName3(99,107)
+ServiceStatus3(107,111)
+ServiceName4(111,119)
+ServiceStatus4(119,123)
+Account1(123,142)
+AccountType1(142,143)
+AccountCategory1(143,144)
+AccountCurrency1(144,148)
+Account1Branch(148,151)
+Account1Bank(151,153)
+Account2(153,172)
+AccountType2(172,173)
+AccountCategory2(173,174)
+AccountCurrency2(174,178)
+Account2Branch(178,181)
+Account2Bank(181,183)
+Account3(183,202)
+AccountType3(202,203)
+AccountCategory3(203,204)
+AccountCurrency3(204,208)
+Account3Branch(208,211)
+Account3Bank(211,213)
+Account4(213,232)
+AccountType4(232,233)
+AccountCategory4(233,234)
+AccountCurrency4(234,238)
+Account4Branch(238,241)
+Account4Bank(241,243)
+Account5(243,262)
+AccountType5(262,263)
+AccountCategory5(263,264)
+AccountCurrency5(264,268)
+Account5Branch(268,271)
+Account5Bank(271,273)
+Account6(273,292)
+AccountType6(292,293)
+AccountCategory6(293,294)
+AccountCurrency6(294,298)
+Account6Branch(298,301)
+Account6Bank(301,303)
+Account7(303,322)
+AccountType7(322,323)
+AccountCategory7(323,324)
+AccountCurrency7(324,328)
+Account7Branch(328,331)
+Account7Bank(331,333)
+Account8(333,352)
+AccountType8(352,353)
+AccountCategory8(353,354)
+AccountCurrency8(354,358)
+Account8Branch(358,361)
+Account8Bank(361,363)
+Account9(363,382)
+AccountType9(382,383)
+AccountCategory9(383,384)
+AccountCurrency9(384,388)
+Account9Branch(388,391)
+Account9Bank(391,393)
+Account10(393,412)
+AccountType10(412,413)
+AccountCategory10(413,414)
+AccountCurrency10(414,418)
+Account10Branch(418,421)
+Account10Bank(421,423)
+Account11(423,442)
+AccountType11(442,443)
+AccountCategory11(443,444)
+AccountCurrency11(444,448)
+Account11Branch(448,451)
+Account11Bank(451,453)
+Account12(453,472)
+AccountType12(472,473)
+AccountCategory12(473,474)
+AccountCurrency12(474,478)
+Account12Branch(478,481)
+Account12Bank(481,483)
+Account13(483,502)
+AccountType13(502,503)
+AccountCategory13(503,504)
+AccountCurrency13(504,508)
+Account13Branch(508,511)
+Account13Bank(511,513)
+Account14(513,532)
+AccountType14(532,533)
+AccountCategory14(533,534)
+AccountCurrency14(534,538)
+Account14Branch(538,541)
+Account14Bank(541,543)
+Account15(543,562)
+AccountType15(562,563)
+AccountCategory15(563,564)
+AccountCurrency15(564,568)
+Account15Branch(568,571)
+Account15Bank(571,573)
+Account16(573,592)
+AccountType16(592,593)
+AccountCategory16(593,594)
+AccountCurrency16(594,598)
+Account16Branch(598,601)
+Account16Bank(601,603)
+Account17(603,622)
+AccountType17(622,623)
+AccountCategory17(623,624)
+AccountCurrency17(624,628)
+Account17Branch(628,631)
+Account17Bank(631,633)
+Account18(633,652)
+AccountType18(652,653)
+AccountCategory18(653,654)
+AccountCurrency18(654,658)
+Account18Branch(658,661)
+Account18Bank(661,663)
+Account19(663,682)
+AccountType19(682,683)
+AccountCategory19(683,684)
+AccountCurrency19(684,688)
+Account19Branch(688,691)
+Account19Bank(691,693)
+Account20(693,712)
+AccountType20(712,713)
+AccountCategory20(713,714)
+AccountCurrency20(714,718)
+Account20Branch(718,721)
+Account20Bank(721,723)
+Account21(723,742)
+AccountType21(742,743)
+AccountCategory21(743,744)
+AccountCurrency21(744,748)
+Account21Branch(748,751)
+Account21Bank(751,753)
+Account22(753,772)
+AccountType22(772,773)
+AccountCategory22(773,774)
+AccountCurrency22(774,778)
+Account22Branch(778,781)
+Account22Bank(781,783)
+Account23(783,802)
+AccountType23(802,803)
+AccountCategory23(803,804)
+AccountCurrency23(804,808)
+Account23Branch(808,811)
+Account23Bank(811,813)
+Account24(813,832)
+AccountType24(832,833)
+AccountCategory24(833,834)
+AccountCurrency24(834,838)
+Account24Branch(838,841)
+Account24Bank(841,843)
+Account25(843,862)
+AccountType25(862,863)
+AccountCategory25(863,864)
+AccountCurrency25(864,868)
+Account25Branch(868,871)
+Account25Bank(871,873)
+Account26(873,892)
+AccountType26(892,893)
+AccountCategory26(893,894)
+AccountCurrency26(894,898)
+Account26Branch(898,901)
+Account26Bank(901,903)
+Account27(903,922)
+AccountType27(922,923)
+AccountCategory27(923,924)
+AccountCurrency27(924,928)
+Account27Branch(928,931)
+Account27Bank(931,933)
+Account28(933,952)
+AccountType28(952,953)
+AccountCategory28(953,954)
+AccountCurrency28(954,958)
+Account28Branch(958,961)
+Account28Bank(961,963)
+Account29(963,982)
+AccountType29(982,983)
+AccountCategory29(983,984)
+AccountCurrency29(984,988)
+Account29Branch(988,991)
+Account29Bank(991,993)
+Account30(993,1012)
+AccountType30(1012,1013)
+AccountCategory30(1013,1014)
+AccountCurrency30(1014,1018)
+Account30Branch(1018,1021)
+Account30Bank(1021,1023)
+Account31(1023,1042)
+AccountType31(1042,1043)
+AccountCategory31(1043,1044)
+AccountCurrency31(1044,1048)
+Account31Branch(1048,1051)
+Account31Bank(1051,1053)
+Account32(1053,1072)
+AccountType32(1072,1073)
+AccountCategory32(1073,1074)
+AccountCurrency32(1074,1078)
+Account32Branch(1078,1081)
+Account32Bank(1081,1083)
+ChipCardCAN(1083,1102)
+CCSerialNumber(1102,1118)
+CANStatus(1118,1120)
+CCStatusDate(1120,1128)
+CCIssueDate(1128,1136)
+CCSaleDate(1136,1144)
+CCTransactionCode(1144,1148)
+CCLastTransactionDate(1148,1156)
+CCLastTransactionAmount(1156,1171)
+CCCurrentBalance(1171,1186)
+CCMaximumCardAmount(1186,1201)
+CCDepositedAmount(1201,1216)
+CCOrignalDepositedAmount(1216,1231)
+CCDebitAmount(1231,1246)
+CCCreditAmount(1246,1261)
+CCLastDebitDate(1261,1269)
+CCLastTransacionAmount(1269,1284)
+CCTransactionLimit(1284,1299)
+CCTransactionCount(1299,1306)
+PreviousCCStatus(1306,1308)
+PrevouisCCBalance(1308,1323)
+CCKeySetIndex(1323,1325)
+CCChipUpdateIndicator(1325,1326)
+CashCardCurrentBalance(1326,1341)
+ExpireDate(1341,1347)
+1stUsageDate(1347,1355)
+CardPINOffset(1355,1371)
+ChipPINOffset(1371,1387)
+CVVOffset(1387,1403)
+PVKIndex(1403,1405)
+CVKIndex(1405,1407)
+PINTypePinPad(1407,1411)
+PINStatus(1411,1415)
+PINRetry(1415,1417)
+PINGenerationDate(1417,1425)
+DateLastPINChange(1425,1433)
+DateLastPINre-issue(1433,1441)
+PINAcknowledgementDate(1441,1449)
+CardAcknowlegmentDate(1449,1457)
+IssueBranch(1457,1460)
+IssueDate(1460,1468)
+NumberofCardIssued(1468,1470)
+LastReactivatedDate(1470,1478)
+DateLastTerminated(1478,1486)
+LastHotlistedDate(1486,1494)
+StatusChangeDate(1494,1502)
+PreviousStatus(1502,1506)
+CIFNumber(1506,1525)
+IDNumber1(1525,1540)
+IDType1(1540,1542)
+ID1IssCtry(1542,1545)
+IDNumber2(1545,1560)
+IDType2(1560,1562)
+ID2IssCtry(1562,1565)
+ShortName(1565,1585)
+EmbossingName(1585,1611)
+CustomerName1(1611,1651)
+CustomerName2(1651,1691)
+HoldMailIndicator(1691,1692)
+AddressSequenceNumber(1692,1695)
+AddressLine1(1695,1735)
+AddressLine2(1735,1775)
+AddressLine3(1775,1815)
+AddressLine4(1815,1855)
+HouseTelephoneNumber(1855,1875)
+OfficeTelephoneNumber(1875,1895)
+InterchangeTransactionIndicator(1895,1896)
+DisputeNo(1896,1900)
+Remark1(1900,1940)
+Remark2(1940,1980)
+LastSharedATMTrxDate(1980,1988)
+SharedATMTrxCount(1988,1991)
+Filler(3598,3651)
+MonthlyLogonCount(2001,2004)
+LastAdminAction(2004,2008)
+LastAdminDate(2008,2016)
+LastAdminTime(2016,2022)
+LastTransactionDate(2022,2030)
+LastTransactionTime(2030,2036)
+OperatorID(2036,2046)
+EmployeeCIFNumber(2046,2065)
+EmployeeName(2065,2105)
+EmployeeNumber(2105,2121)
+EmployeeLegalID(2121,2136)
+EmployeeIDtype(2136,2138)
+IssueCountryCode(2138,2141)
+TerminalID(2141,2151)
+DateCardRetained(2151,2159)
+TimeCardRetained(2159,2165)
+CardCollectionDate(2165,2173)
+Location(2173,2198)
+ReasonCode(2198,2200)
+DamageYN(2200,2201)
+DateMailReturned(2201,2209)
+DateCardMailed(2209,2217)
+ServiceType(2217,2218)
+StatusCode(2218,2222)
+PersonalizedCardNumber(2222,2242)
+ExpirationDate(2242,2250)
+AllowPersonalizedLimit(2250,2251)
+LimitCheckingGroup1(2251,2257)
+Index1(2257,2259)
+DailyLimit1(2259,2274)
+DailyCount1(2274,2280)
+MonthlyLimit1(2280,2297)
+MonthlyCount1(2297,2303)
+LimitCheckingGroup2(2303,2309)
+Index2(2309,2311)
+DailyLimit2(2311,2326)
+DailyCount2(2326,2332)
+MonthlyLimit2(2332,2349)
+MonthlyCount2(2349,2355)
+LimitCheckingGroup3(2355,2361)
+Index3(2361,2363)
+DailyLimit3(2363,2378)
+DailyCount3(2378,2384)
+MonthlyLimit3(2384,2401)
+MonthlyCount3(2401,2407)
+LimitCheckingGroup4(2407,2413)
+Index4(2413,2415)
+DailyLimit4(2415,2430)
+DailyCount4(2430,2436)
+MonthlyLimit4(2436,2453)
+MonthlyCount4(2453,2459)
+LimitCheckingGroup5(2459,2465)
+Index5(2465,2467)
+DailyLimit5(2467,2482)
+DailyCount5(2482,2488)
+MonthlyLimit5(2488,2505)
+MonthlyCount5(2505,2511)
+LimitCheckingGroup6(2511,2517)
+Index6(2517,2519)
+DailyLimit6(2519,2534)
+DailyCount6(2534,2540)
+MonthlyLimit6(2540,2557)
+MonthlyCount6(2557,2563)
+LimitCheckingGroup7(2563,2569)
+Index7(2569,2571)
+DailyLimit7(2571,2586)
+DailyCount7(2586,2592)
+MonthlyLimit7(2592,2609)
+MonthlyCount7(2609,2615)
+LimitCheckingGroup8(2615,2621)
+Index8(2621,2623)
+DailyLimit8(2623,2638)
+DailyCount8(2638,2644)
+MonthlyLimit8(2644,2661)
+MonthlyCount8(2661,2667)
+LimitCheckingGroup9(2667,2673)
+Index9(2673,2675)
+DailyLimit9(2675,2690)
+DailyCount9(2690,2696)
+MonthlyLimit9(2696,2713)
+MonthlyCount9(2713,2719)
+LimitCheckingGroup10(2719,2725)
+Index10(2725,2727)
+DailyLimit10(2727,2742)
+DailyCount10(2742,2748)
+MonthlyLimit10(2748,2765)
+MonthlyCount10(2765,2771)
+LimitCheckingGroup11(2771,2777)
+Index11(2777,2779)
+DailyLimit11(2779,2794)
+DailyCount11(2794,2800)
+MonthlyLimit11(2800,2817)
+MonthlyCount11(2817,2823)
+LimitCheckingGroup12(2823,2829)
+Index12(2829,2831)
+DailyLimit12(2831,2846)
+DailyCount12(2846,2852)
+MonthlyLimit12(2852,2869)
+MonthlyCount12(2869,2875)
+LimitCheckingGroup13(2875,2881)
+Index13(2881,2883)
+DailyLimit13(2883,2898)
+DailyCount13(2898,2904)
+MonthlyLimit13(2904,2921)
+MonthlyCount13(2921,2927)
+LimitCheckingGroup14(2927,2933)
+Index14(2933,2935)
+DailyLimit14(2935,2950)
+DailyCount14(2950,2956)
+MonthlyLimit14(2956,2973)
+MonthlyCount14(2973,2979)
+LimitCheckingGroup15(2979,2985)
+Index15(2985,2987)
+DailyLimit15(2987,3002)
+DailyCount15(3002,3008)
+MonthlyLimit15(3008,3025)
+MonthlyCount15(3025,3031)
+LimitCheckingGroup16(3031,3037)
+Index16(3037,3039)
+DailyLimit16(3039,3054)
+DailyCount16(3054,3060)
+MonthlyLimit16(3060,3077)
+MonthlyCount16(3077,3083)
+LimitCheckingGroup17(3083,3089)
+Index17(3089,3091)
+DailyLimit17(3091,3106)
+DailyCount17(3106,3112)
+MonthlyLimit17(3112,3129)
+MonthlyCount17(3129,3135)
+LimitCheckingGroup18(3135,3141)
+Index18(3141,3143)
+DailyLimit18(3143,3158)
+DailyCount18(3158,3164)
+MonthlyLimit18(3164,3181)
+MonthlyCount18(3181,3187)
+LimitCheckingGroup19(3187,3193)
+Index19(3193,3195)
+DailyLimit19(3195,3210)
+DailyCount19(3210,3216)
+MonthlyLimit19(3216,3233)
+MonthlyCount19(3233,3239)
+LimitCheckingGroup20(3239,3245)
+Index20(3245,3247)
+DailyLimit20(3247,3262)
+DailyCount20(3262,3268)
+MonthlyLimit20(3268,3285)
+MonthlyCount20(3285,3291)
+LimitCheckingGroup21(3291,3297)
+Index21(3297,3299)
+DailyLimit21(3299,3314)
+DailyCount21(3314,3320)
+MonthlyLimit21(3320,3337)
+MonthlyCount21(3337,3343)
+LimitCheckingGroup22(3343,3349)
+Index22(3349,3351)
+DailyLimit22(3351,3366)
+DailyCount22(3366,3372)
+MonthlyLimit22(3372,3389)
+MonthlyCount22(3389,3395)
+LimitCheckingGroup23(3395,3401)
+Index23(3401,3403)
+DailyLimit23(3403,3418)
+DailyCount23(3418,3424)
+MonthlyLimit23(3424,3441)
+MonthlyCount23(3441,3447)
+LimitCheckingGroup24(3447,3453)
+Index24(3453,3455)
+DailyLimit24(3455,3470)
+DailyCount24(3470,3476)
+MonthlyLimit24(3476,3493)
+MonthlyCount24(3493,3499)
+LimitCheckingGroup25(3499,3505)
+Index25(3505,3507)
+DailyLimit25(3507,3522)
+DailyCount25(3522,3528)
+MonthlyLimit25(3528,3545)
+MonthlyCount25(3545,3551)
+ChannelID(3551,3552)
+CCType(3552,3553)
+BSKSI(3553,3555)
+CCPinRetry(3555,3557)
+DispatchIndicator(3557,3558)
+InternetID(3558,3578)
+Filler1(3578,3631)
+CustomerSegmentCode(3631,3633)
+MailerReferenceNumber(3633,3644)
+PinVerificationMethod(3644,3645)
+StatusChangeTime(3645,3651)</OffsetString>
+        <DataFormat>
+            <xsd:element name="RqDetail">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="CardNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Member" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="VerbalID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardStatus" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="EffectiveDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ExpiryDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PINCardGenIndicator" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardIndicator" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountIndicator" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardGenerationRule" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardFace" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LanguageCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BankNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="HotReason" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceStatus1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceStatus2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceStatus3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceName4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceStatus4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account1Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account1Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account2Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account2Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account3Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account3Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account4Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account4Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account5" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType5" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory5" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency5" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account5Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account5Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account6" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType6" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory6" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency6" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account6Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account6Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account7" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType7" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory7" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency7" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account7Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account7Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account8" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType8" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory8" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency8" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account8Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account8Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account9" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType9" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory9" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency9" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account9Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account9Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account10" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType10" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory10" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency10" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account10Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account10Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account11" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType11" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory11" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency11" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account11Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account11Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account12" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType12" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory12" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency12" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account12Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account12Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account13" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType13" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory13" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency13" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account13Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account13Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account14" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType14" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory14" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency14" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account14Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account14Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account15" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType15" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory15" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency15" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account15Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account15Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account16" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType16" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory16" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency16" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account16Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account16Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account17" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType17" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory17" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency17" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account17Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account17Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account18" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType18" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory18" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency18" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account18Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account18Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account19" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType19" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory19" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency19" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account19Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account19Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account20" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType20" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory20" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency20" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account20Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account20Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account21" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType21" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory21" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency21" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account21Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account21Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account22" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType22" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory22" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency22" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account22Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account22Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account23" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType23" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory23" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency23" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account23Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account23Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account24" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType24" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory24" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency24" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account24Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account24Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account25" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType25" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory25" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency25" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account25Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account25Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account26" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType26" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory26" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency26" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account26Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account26Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account27" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType27" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory27" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency27" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account27Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account27Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account28" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType28" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory28" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency28" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account28Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account28Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account29" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType29" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory29" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency29" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account29Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account29Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account30" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType30" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory30" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency30" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account30Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account30Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account31" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType31" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory31" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency31" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account31Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account31Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account32" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType32" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCategory32" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountCurrency32" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account32Branch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Account32Bank" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ChipCardCAN" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCSerialNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CANStatus" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCStatusDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCIssueDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCSaleDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCTransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCLastTransactionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCLastTransactionAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCCurrentBalance" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCMaximumCardAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCDepositedAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCOrignalDepositedAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCDebitAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCCreditAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCLastDebitDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCLastTransacionAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCTransactionLimit" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCTransactionCount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PreviousCCStatus" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PrevouisCCBalance" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCKeySetIndex" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCChipUpdateIndicator" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CashCardCurrentBalance" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ExpireDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="1stUsageDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardPINOffset" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ChipPINOffset" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CVVOffset" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PVKIndex" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CVKIndex" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PINTypePinPad" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PINStatus" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PINRetry" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PINGenerationDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DateLastPINChange" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DateLastPINre-issue" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PINAcknowledgementDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardAcknowlegmentDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="IssueBranch" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="IssueDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="NumberofCardIssued" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LastReactivatedDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DateLastTerminated" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LastHotlistedDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="StatusChangeDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PreviousStatus" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="IDNumber1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="IDType1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ID1IssCtry" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="IDNumber2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="IDType2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ID2IssCtry" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ShortName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="EmbossingName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CustomerName1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CustomerName2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="HoldMailIndicator" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AddressSequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AddressLine1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AddressLine2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AddressLine3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AddressLine4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="HouseTelephoneNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="OfficeTelephoneNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="InterchangeTransactionIndicator" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DisputeNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Remark1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Remark2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LastSharedATMTrxDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SharedATMTrxCount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Filler" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLogonCount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LastAdminAction" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LastAdminDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LastAdminTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LastTransactionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LastTransactionTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="OperatorID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="EmployeeCIFNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="EmployeeName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="EmployeeNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="EmployeeLegalID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="EmployeeIDtype" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="IssueCountryCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TerminalID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DateCardRetained" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TimeCardRetained" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardCollectionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Location" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ReasonCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DamageYN" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DateMailReturned" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DateCardMailed" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ServiceType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="StatusCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PersonalizedCardNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ExpirationDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AllowPersonalizedLimit" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount3" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount4" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup5" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index5" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit5" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount5" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit5" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount5" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup6" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index6" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit6" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount6" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit6" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount6" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup7" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index7" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit7" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount7" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit7" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount7" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup8" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index8" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit8" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount8" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit8" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount8" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup9" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index9" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit9" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount9" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit9" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount9" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup10" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index10" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit10" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount10" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit10" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount10" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup11" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index11" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit11" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount11" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit11" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount11" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup12" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index12" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit12" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount12" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit12" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount12" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup13" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index13" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit13" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount13" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit13" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount13" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup14" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index14" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit14" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount14" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit14" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount14" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup15" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index15" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit15" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount15" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit15" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount15" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup16" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index16" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit16" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount16" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit16" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount16" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup17" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index17" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit17" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount17" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit17" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount17" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup18" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index18" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit18" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount18" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit18" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount18" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup19" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index19" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit19" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount19" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit19" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount19" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup20" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index20" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit20" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount20" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit20" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount20" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup21" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index21" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit21" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount21" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit21" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount21" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup22" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index22" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit22" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount22" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit22" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount22" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup23" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index23" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit23" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount23" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit23" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount23" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup24" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index24" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit24" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount24" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit24" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount24" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LimitCheckingGroup25" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Index25" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyLimit25" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DailyCount25" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyLimit25" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MonthlyCount25" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ChannelID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BSKSI" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CCPinRetry" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DispatchIndicator" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="InternetID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Filler1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CustomerSegmentCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MailerReferenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PinVerificationMethod" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="StatusChangeTime" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

@@ -1,0 +1,2029 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:account-aggregates="http://schemas.ocbc.com/soa/emf/account/aggregates"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:collateral-elements="http://schemas.ocbc.com/soa/emf/collateral/elements"
+	 xmlns:subaccount-elements="http://schemas.ocbc.com/soa/emf/subaccount/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:fx-elements="http://schemas.ocbc.com/soa/fx/elements"
+	 xmlns:payment-elements="http://schemas.ocbc.com/soa/emf/payment/elements"
+	 xmlns:creditcard-elements="http://schemas.ocbc.com/soa/emf/creditcard/elements"
+	 xmlns:fx-aggregates="http://schemas.ocbc.com/soa/fx/aggregates"
+	 xmlns:ns0="http://schemas.ocbc.com/soa/emf/common/aggregates"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/account/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>The Account Aggregates contain information for messages such as deposit account Inquiries, Transfers, Recurring Transfers.</documentation>
+	</annotation>
+
+	<!-- Requested By: Ramesh (04July2007) For MINT Migration Grp-II project-->
+	<!-- end TD full withdrawal list inquiry-->
+	<!-- end tarakesh module-->
+	<import namespace="http://schemas.ocbc.com/soa/emf/account/elements" schemaLocation="AccountElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/subaccount/elements" schemaLocation="SubAccountElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="../../BaseService/CustomerProfile/CommonElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/collateral/elements" schemaLocation="../Collateral/CollateralElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/fx/elements" schemaLocation="../Trade/FXElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/payment/elements" schemaLocation="../Payment/PaymentElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/creditcard/elements" schemaLocation="../CreditCard/CreditCardElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/fx/aggregates" schemaLocation="../Trade/FXAggregates.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/aggregates" schemaLocation="../../BaseService/CustomerProfile/CommonAggregates.xsd"/>
+	<element name="TimeDepositAdviseACUDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:IntDepositAcCurrency" minOccurs="0"/>
+				<element ref="account-elements:IntSettlementModeCurrency" minOccurs="0"/>
+				<element ref="account-elements:MarketingOfficerCode" minOccurs="0"/>
+				<element ref="account-elements:DepartmentOfClient" minOccurs="0"/>
+				<element ref="account-elements:FundValueDate" minOccurs="0"/>
+				<element ref="account-elements:USEquivalentDepositAmt" minOccurs="0"/>
+				<element ref="account-elements:FundsOnHold" minOccurs="0"/>
+				<element ref="account-elements:HouseChequeOnHold" minOccurs="0"/>
+				<element ref="account-elements:HouseCheque1DayFloat" minOccurs="0"/>
+				<element ref="account-elements:HouseCheque2DayFloat" minOccurs="0"/>
+				<element ref="account-elements:HouseCheque3DayFloat" minOccurs="0"/>
+				<element ref="account-elements:BranchChequeOnHold" minOccurs="0"/>
+				<element ref="account-elements:BranchCheque1DayFloat" minOccurs="0"/>
+				<element ref="account-elements:BranchCheque2DayFloat" minOccurs="0"/>
+				<element ref="account-elements:BranchCheque3DayFloat" minOccurs="0"/>
+				<element ref="account-elements:ClearingChequeOnHold" minOccurs="0"/>
+				<element ref="account-elements:ClearingCheque1DayFloat" minOccurs="0"/>
+				<element ref="account-elements:ClearingCheque2DayFloat" minOccurs="0"/>
+				<element ref="account-elements:ClearingCheque3DayFloat" minOccurs="0"/>
+				<element ref="account-elements:InstructionRemarks" minOccurs="0"/>
+				<element ref="account-elements:DatePledged" minOccurs="0"/>
+				<element ref="account-elements:PledgeCode" minOccurs="0"/>
+				<element ref="account-elements:TenureInDays" minOccurs="0"/>
+				<element ref="account-elements:CustomerCategory" minOccurs="0"/>
+				<element ref="account-elements:TranchNumber" minOccurs="0"/>
+				<element ref="account-elements:IndexOptInIndicator" minOccurs="0"/>
+				<element ref="account-elements:PremiumRate" minOccurs="0"/>
+				<element ref="account-elements:PremiumAmount" minOccurs="0"/>
+				<element ref="account-elements:InterestDate" minOccurs="0"/>
+				<element ref="account-elements:CollectionItem" minOccurs="0"/>
+				<element ref="account-elements:InterestDealerCode" minOccurs="0"/>
+				<element ref="account-elements:DualControlMaintStatus" minOccurs="0"/>
+				<element ref="account-elements:MD2Flag" minOccurs="0"/>
+				<element ref="account-elements:SGDOrgBal" minOccurs="0"/>
+				<element ref="account-elements:OriginalAmountCCY" minOccurs="0"/>
+				<element ref="account-elements:DealerQuotedRate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimeDepositAdviseCPF-ASPFDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AgentBankCode" minOccurs="0"/>
+				<element ref="account-elements:CPF-ASPFCode" minOccurs="0"/>
+				<element ref="account-elements:CPF-ASPFIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TDNRenewalDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:MaturityInstruction" minOccurs="0"/>
+				<element ref="account-elements:AutomaticRenewal" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimeDepositAdviseAdditionalDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-aggregates:TimeDepositAdviseCPF-ASPFDetail"/>
+				<element ref="account-aggregates:TDNRenewalDetail"/>
+				<element ref="account-aggregates:LastMaintenanceDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimeDepositAdviseInterestDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:LastIntPaymntDate" minOccurs="0"/>
+				<element ref="account-elements:NextIntPaymntDate" minOccurs="0"/>
+				<element ref="account-elements:AccrualMethod" minOccurs="0"/>
+				<element ref="account-elements:YearBase" minOccurs="0"/>
+				<element ref="account-elements:EvenPayment" minOccurs="0"/>
+				<element ref="account-elements:InterestRate" minOccurs="0"/>
+				<element ref="account-elements:RateVariance" minOccurs="0"/>
+				<element ref="account-elements:RateVarianceCode" minOccurs="0"/>
+				<element ref="account-elements:RateFloor" minOccurs="0"/>
+				<element ref="account-elements:RateCeiling" minOccurs="0"/>
+				<element ref="account-elements:VariableRateNumber" minOccurs="0"/>
+				<element ref="account-elements:RateScheduleCode" minOccurs="0"/>
+				<element ref="account-elements:InterestDisposition" minOccurs="0"/>
+				<element ref="account-elements:DepositACNumber" minOccurs="0"/>
+				<element ref="account-elements:DepositACType" minOccurs="0"/>
+				<element ref="account-elements:AccruedInterest" minOccurs="0"/>
+				<element ref="account-elements:WithdrawableInterest" minOccurs="0"/>
+				<element ref="account-elements:WithInterestWHTax" minOccurs="0"/>
+				<element ref="account-elements:DailyAccrual" minOccurs="0"/>
+				<element ref="account-elements:InterestAvailAmount" minOccurs="0"/>
+				<element ref="account-elements:YTDInterest" minOccurs="0"/>
+				<element ref="account-elements:TermToDateInterest" minOccurs="0"/>
+				<element ref="account-elements:ContractInterest" minOccurs="0"/>
+				<element ref="account-elements:AnticipatedInterest" minOccurs="0"/>
+				<element ref="account-elements:CapitalisedInterest" minOccurs="0"/>
+				<element ref="account-elements:GrossIntPayable" minOccurs="0"/>
+				<element ref="account-elements:GrossIntPybWHTax" minOccurs="0"/>
+				<element ref="account-elements:LifeToDateInterest" minOccurs="0"/>
+				<element ref="account-elements:LifeToDateWHTax" minOccurs="0"/>
+				<element ref="account-elements:BonusInterest" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimeDepositAdviseAuxilliaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:CurrencyDecimal" minOccurs="0"/>
+				<element ref="account-elements:TellerInquiryStatus" minOccurs="0"/>
+				<element ref="account-elements:TypeCode" minOccurs="0"/>
+				<element ref="account-elements:StatementPassbook" minOccurs="0"/>
+				<element ref="emf-elements:UserCode" minOccurs="0"/>
+				<element ref="account-elements:HoldMail" minOccurs="0"/>
+				<element ref="account-elements:MailReminders" minOccurs="0"/>
+				<element ref="account-elements:IncludeOnCombinedStm" minOccurs="0"/>
+				<element ref="account-elements:RateVarChangeIndicator" minOccurs="0"/>
+				<element ref="account-elements:DepositStatus" minOccurs="0"/>
+				<element ref="emf-elements:BankNumber" minOccurs="0"/>
+				<element ref="account-elements:ExtraMargin" minOccurs="0"/>
+				<element ref="account-elements:DealerCode" minOccurs="0"/>
+				<element ref="account-elements:TranchDescription" minOccurs="0"/>
+				<element ref="account-elements:SpecialInfoCode" minOccurs="0" maxOccurs="4"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimeDepositAdvisePrimaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TimeDepositNo" minOccurs="0"/>
+				<element ref="account-elements:TimeDepositRenewalCounter" minOccurs="0"/>
+				<element ref="emf-elements:BranchNumber" minOccurs="0"/>
+				<element ref="account-elements:CostCenter" minOccurs="0"/>
+				<element ref="account-elements:ProductType" minOccurs="0"/>
+				<element ref="account-elements:Status" minOccurs="0"/>
+				<element ref="account-elements:HoldCodeIndicator" minOccurs="0"/>
+				<element ref="account-elements:ReceiptSerial" minOccurs="0"/>
+				<element ref="account-elements:DateIssued" minOccurs="0"/>
+				<element ref="account-elements:ValueDate" minOccurs="0"/>
+				<element ref="account-elements:MaturityDate" minOccurs="0"/>
+				<element ref="account-elements:DateLastRenewed" minOccurs="0"/>
+				<element ref="account-elements:NextPaymentDate" minOccurs="0"/>
+				<element ref="account-elements:EffectiveDate" minOccurs="0"/>
+				<element ref="account-elements:TDTerm" minOccurs="0"/>
+				<element ref="account-elements:TDTermCode" minOccurs="0"/>
+				<element ref="account-elements:InterestTerm" minOccurs="0"/>
+				<element ref="account-elements:InterestTermCode" minOccurs="0"/>
+				<element ref="account-elements:WithholdingTaxCode" minOccurs="0"/>
+				<element ref="account-elements:OriginalBalance" minOccurs="0"/>
+				<element ref="account-elements:LedgerBalance" minOccurs="0"/>
+				<element ref="account-elements:AvailableBalance" minOccurs="0"/>
+				<element ref="account-elements:AccountBalance" minOccurs="0"/>
+				<element ref="account-elements:NetSettlementAmt" minOccurs="0"/>
+				<element ref="account-elements:EarmarkedAmount" minOccurs="0"/>
+				<element ref="account-elements:TermToDatePenalty" minOccurs="0"/>
+				<element ref="account-elements:TermToFederalWitholding" minOccurs="0"/>
+				<element ref="account-elements:YTDInterestPenalty" minOccurs="0"/>
+				<element ref="account-elements:PenaltyForEarlyRedemption" minOccurs="0"/>
+				<element ref="account-elements:TotalAccrualFloat" minOccurs="0"/>
+				<element ref="account-elements:TotalAvailFloat" minOccurs="0"/>
+				<element ref="account-elements:TotalOCAmount" minOccurs="0"/>
+				<element ref="account-elements:TotalMCAmount" minOccurs="0"/>
+				<element ref="account-elements:TotalIBTAmount" minOccurs="0"/>
+				<element ref="account-elements:TotalLLCAmount" minOccurs="0"/>
+				<element ref="account-elements:TotalSuspenseAmt" minOccurs="0"/>
+				<element ref="account-elements:FederalWithldYTD" minOccurs="0"/>
+				<element ref="account-elements:Amount1DayFloat" minOccurs="0"/>
+				<element ref="account-elements:Amount2DayFloat" minOccurs="0"/>
+				<element ref="account-elements:Amount3DayFloat" minOccurs="0"/>
+				<element ref="account-elements:WithholdingTax" minOccurs="0"/>
+				<element ref="account-elements:OriginalRate" minOccurs="0"/>
+
+				<!-- Added By: Omair Suleman (25 May 2009) For ECPS SG -->
+				<element ref="account-elements:PurposeRemarks" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimeDepositAdviseDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-aggregates:TimeDepositAdvisePrimaryDetail"/>
+				<element ref="account-aggregates:TimeDepositAdviseAuxilliaryDetail"/>
+				<element ref="account-aggregates:TimeDepositAdviseInterestDetail"/>
+				<element ref="account-aggregates:TimeDepositAdviseAdditionalDetail"/>
+				<element ref="account-aggregates:TimeDepositAdviseACUDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimeDepositSecondaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:RMCode" minOccurs="0"/>
+				<element ref="account-elements:ACRating" minOccurs="0"/>
+				<element ref="account-elements:Constitution" minOccurs="0"/>
+				<element ref="account-elements:ProductGroup" minOccurs="0"/>
+				<element ref="account-elements:StatementCycle" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimeDepositPrimaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CustomerName" minOccurs="0" maxOccurs="2"/>
+				<element ref="emf-elements:StaffCode" minOccurs="0"/>
+				<element ref="account-elements:NumberOfAccountHolder" minOccurs="0"/>
+				<element ref="account-elements:LastTransactionDate" minOccurs="0"/>
+				<element ref="account-elements:AdditionalName" minOccurs="0"/>
+				<element ref="account-elements:SignatureCondition" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimeDepositAccountDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-aggregates:AccountKeyDetail"/>
+				<element ref="account-aggregates:TimeDepositPrimaryDetail"/>
+				<element ref="account-aggregates:TimeDepositSecondaryDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimeDepositDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-aggregates:TimeDepositAccountDetail"/>
+				<element ref="account-aggregates:TimeDepositAdviseDetail"/>
+				<element ref="account-aggregates:TimeDepositCustomerInfo"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountKeyDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AccountNo" minOccurs="0"/>
+				<element ref="account-elements:AccountType" minOccurs="0"/>
+				<element ref="account-elements:CurrencyType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountPrimaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-aggregates:AccountKeyDetail"/>
+				<element ref="account-elements:AvailableLimit" minOccurs="0"/>
+				<element ref="account-elements:Currency" minOccurs="0"/>
+				<element ref="emf-elements:RelationshipType" minOccurs="0"/>
+				<element ref="account-elements:AccountName" minOccurs="0"/>
+				<element ref="account-elements:Remark" minOccurs="0"/>
+
+				<!-- Added By: Omair Suleman(10 June 2009) For FinIQ SG -->
+				<element ref="account-elements:AccountOpenDate" minOccurs="0"/>
+				<element ref="account-elements:CustomerAccountType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountStatusDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AccountStatus" minOccurs="0"/>
+				<element ref="account-elements:CloseAccountCurrentStatus" minOccurs="0"/>
+				<element ref="account-elements:AccountClassification" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountBalanceDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AccountBalance" minOccurs="0"/>
+				<element ref="account-elements:AvailableBalance" minOccurs="0"/>
+				<element ref="account-elements:BalanceDerivedDate" minOccurs="0"/>
+				<element ref="account-elements:Encryption" minOccurs="0"/>
+				<element ref="account-elements:AccountCurrentBalance" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PrimaryAccountHolderDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CustomerName" minOccurs="0"/>
+				<element ref="ns0:CustomerID" minOccurs="0"/>
+				<element ref="account-elements:BalanceDerivedDate" minOccurs="0"/>
+				<element ref="account-elements:Encryption" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountAuxiliaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:FixedDepositSeqNum" minOccurs="0"/>
+				<element ref="account-elements:AcctCareOfName" minOccurs="0"/>
+				<element ref="account-elements:SecondaryAccountHolderName" minOccurs="0"/>
+				<element ref="account-elements:SigningCondition" minOccurs="0"/>
+				<element ref="account-elements:AcctRelationshipType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-aggregates:AccountPrimaryDetail"/>
+				<element ref="ns0:RecordCreateUpdateDetail"/>
+				<element ref="account-aggregates:AccountStatusDetail"/>
+				<element ref="account-aggregates:AccountBalanceDetail"/>
+				<element ref="account-aggregates:PrimaryAccountHolderDetail"/>
+				<element ref="account-aggregates:AccountAuxiliaryDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ProductDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:ProductType" minOccurs="0"/>
+				<element ref="account-elements:ProductTypeDesc" minOccurs="0"/>
+				<element ref="account-elements:ProductGroupCode" minOccurs="0"/>
+				<element ref="account-elements:ProductGroupDesc" minOccurs="0"/>
+				<element ref="account-elements:ProdictIndicator"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountProductDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-aggregates:AccountDetail"/>
+				<element ref="account-aggregates:ProductDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimeDepositCustomerInfo">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFNo"/>
+				<element ref="ns0:CustomerID"/>
+				<element ref="emf-elements:Segment"/>
+				<element ref="emf-elements:CustomerStatus" maxOccurs="16"/>
+				<element ref="account-elements:NameAddressLine" maxOccurs="7"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LastMaintenanceDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:UserID" minOccurs="0"/>
+				<element ref="emf-elements:UpdateDate" minOccurs="0"/>
+				<element ref="emf-elements:UpdateTime" minOccurs="0"/>
+				<element ref="emf-elements:WorkstationName" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!--start added tarakesh module-->
+	<element name="AlternateAccountKeyDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AccountNo1" minOccurs="0"/>
+				<element ref="account-elements:AccountType" minOccurs="0"/>
+				<element ref="account-elements:CurrencyType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerBankAccountGroupDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-aggregates:BWC_AccountKeyDetail" minOccurs="0"/>
+				<element ref="account-aggregates:CustomerAccountDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BWC_AccountKeyDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:BWCAccountNumber" minOccurs="0"/>
+				<element ref="account-elements:BWCAccountType" minOccurs="0"/>
+				<element ref="account-elements:BWCCurrencyType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerAccountSummary">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:PromotionPlan" minOccurs="0"/>
+				<element ref="account-elements:PromotionPlanEffectiveDate" minOccurs="0"/>
+				<element ref="account-elements:PromotionPlanExpiryDate" minOccurs="0"/>
+				<element ref="account-elements:AvailableBalance" minOccurs="0"/>
+				<element ref="account-elements:LedgerBalance" minOccurs="0"/>
+				<element ref="account-elements:AvailableLimitDrawingLimit" minOccurs="0"/>
+				<element ref="account-elements:AuthorisedLimitODPCreditLimit" minOccurs="0"/>
+				<element ref="account-elements:AutomaticLimit" minOccurs="0"/>
+				<element ref="account-elements:AmountOfCreditMTD" minOccurs="0"/>
+				<element ref="account-elements:AmountOfDebitMTD" minOccurs="0"/>
+				<element ref="account-elements:DrAverageBalance" minOccurs="0"/>
+				<element ref="account-elements:CrAverageBalance" minOccurs="0"/>
+				<element ref="account-elements:ExcessTime" minOccurs="0"/>
+				<element ref="account-elements:LastExcessDate" minOccurs="0"/>
+				<element ref="account-elements:AccountClosedDate" minOccurs="0"/>
+				<element ref="account-elements:CurrentExcessDaysMTD" minOccurs="0"/>
+				<element ref="account-elements:NoOfLatePaymentMTD" minOccurs="0"/>
+				<element ref="account-elements:ClearingFloats" minOccurs="0"/>
+				<element ref="account-elements:HoldCode" minOccurs="0"/>
+				<element ref="account-elements:ODReviewDate" minOccurs="0"/>
+				<element ref="account-elements:EarmarkedAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="URMAST_URCMasterFile">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:OldestBilledDueDate" minOccurs="0"/>
+				<element ref="account-elements:CurrentDaysPastDue" minOccurs="0"/>
+				<element ref="account-aggregates:DPDDays"/>
+				<element ref="account-elements:BillingMethod" minOccurs="0"/>
+				<element ref="account-elements:ExcessAmt" minOccurs="0"/>
+				<element ref="account-elements:TotalPayable" minOccurs="0"/>
+				<element ref="account-elements:OSBills" minOccurs="0"/>
+				<element ref="account-elements:ExcessSince" minOccurs="0"/>
+				<element ref="account-elements:LastBillPaid" minOccurs="0"/>
+				<element ref="account-elements:PaymentRate" minOccurs="0"/>
+				<element ref="account-aggregates:PaymentStatus" minOccurs="0" maxOccurs="9"/>
+				<element ref="account-aggregates:CurrentBillStatus" minOccurs="0" maxOccurs="9"/>
+				<element ref="account-elements:PaymentAmount" minOccurs="0"/>
+				<element ref="account-elements:OSDebitBalance" minOccurs="0"/>
+				<element ref="account-elements:BilledAmountOS" minOccurs="0"/>
+				<element ref="account-elements:BilledDueSince" minOccurs="0"/>
+				<element ref="account-elements:Filler" minOccurs="0"/>
+				<element ref="account-elements:LastExcessDate" minOccurs="0"/>
+				<element ref="account-elements:NextAnnualFeeCharge" minOccurs="0"/>
+				<element ref="account-elements:AnnualChargeCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DPDDays">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:DPDxDays" minOccurs="0"/>
+				<element ref="account-elements:DPD30Days" minOccurs="0"/>
+				<element ref="account-elements:DPD60Days" minOccurs="0"/>
+				<element ref="account-elements:DPD90days" minOccurs="0"/>
+				<element ref="account-elements:DPD120Days" minOccurs="0"/>
+				<element ref="account-elements:DPD150Days" minOccurs="0"/>
+				<element ref="account-elements:DPD180Days" minOccurs="0"/>
+				<element ref="account-elements:DPD210Days" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PaymentStatus">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:DueDate" minOccurs="0"/>
+				<element ref="account-elements:PaidDate" minOccurs="0"/>
+				<element ref="account-elements:BilledAmt" minOccurs="0"/>
+				<element ref="account-elements:ArrearsAmt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CurrentBillStatus">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:BilledDate" minOccurs="0"/>
+				<element ref="account-elements:AdvancePaidAmt" minOccurs="0"/>
+				<element ref="account-elements:ExcessPaidAmt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DDTIER">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:SequenceNumber" minOccurs="0"/>
+				<element ref="account-elements:FacilityType" minOccurs="0"/>
+				<element ref="account-elements:InterestRateCode1" minOccurs="0"/>
+				<element ref="account-elements:InterestRateCode2" minOccurs="0"/>
+				<element ref="account-elements:InterestRate1" minOccurs="0"/>
+				<element ref="account-elements:InterestRate2" minOccurs="0"/>
+				<element ref="account-elements:RateVariance1" minOccurs="0"/>
+				<element ref="account-elements:RateVariance2" minOccurs="0"/>
+				<element ref="account-elements:RateVarianceCode1" minOccurs="0"/>
+				<element ref="account-elements:RateVarianceCode2" minOccurs="0"/>
+				<element ref="account-elements:ApprovedLimitCommitment" minOccurs="0"/>
+				<element ref="account-elements:ImplementedLimit" minOccurs="0"/>
+				<element ref="account-elements:ImplementedDate" minOccurs="0"/>
+				<element ref="account-elements:ReviewDate" minOccurs="0"/>
+				<element ref="account-elements:ExpiryDate" minOccurs="0"/>
+				<element ref="account-elements:Term" minOccurs="0"/>
+				<element ref="account-elements:TermCode" minOccurs="0"/>
+				<element ref="account-elements:PricingMethod" minOccurs="0"/>
+				<element ref="account-elements:UtilisationAmount1" minOccurs="0"/>
+				<element ref="account-elements:UtilisationAmount2" minOccurs="0"/>
+				<element ref="account-elements:PercentOfAuthorisation1OnCommitment" minOccurs="0"/>
+				<element ref="account-elements:PercentOfAuthorisation2OnCommitment" minOccurs="0"/>
+
+				<!-- Added By: Omair Suleman (25 May 2009) For ECPS SG -->
+				<element ref="account-elements:PrioritySequence" minOccurs="0"/>
+				<element ref="account-elements:AccrualMethod" minOccurs="0"/>
+				<element ref="account-elements:ReductionLimit" minOccurs="0"/>
+				<element ref="account-elements:ReductionPercentage" minOccurs="0"/>
+				<element ref="account-elements:ReductionDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DDUBST_URUBSTDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:Month" minOccurs="0"/>
+				<element ref="account-elements:DebitHighBalance" minOccurs="0"/>
+				<element ref="account-elements:DebitLowBalance" minOccurs="0"/>
+				<element ref="account-elements:DebitAvgBalance" minOccurs="0"/>
+				<element ref="account-elements:DebitNoOfDays" minOccurs="0"/>
+				<element ref="account-elements:CreditNoOfDays" minOccurs="0"/>
+				<element ref="account-elements:TotalDebit" minOccurs="0"/>
+				<element ref="account-elements:NoOfDritem" minOccurs="0"/>
+				<element ref="account-elements:MTDNoOfReturnedDebitInwardReturnedCheque" minOccurs="0"/>
+				<element ref="account-elements:TotalCredit" minOccurs="0"/>
+				<element ref="account-elements:NoOfCritem" minOccurs="0"/>
+				<element ref="account-elements:MTDNoOfReturnedCreditOutwardReturnedCheque" minOccurs="0"/>
+				<element ref="account-elements:DayEndBalance" minOccurs="0"/>
+				<element ref="account-elements:HighExcess" minOccurs="0"/>
+				<element ref="account-elements:AverageBalance" minOccurs="0"/>
+				<element ref="account-elements:NoOfTimeInExcess" minOccurs="0"/>
+				<element ref="account-elements:ExcessDays" minOccurs="0"/>
+				<element ref="account-elements:NoOfLatePayment" minOccurs="0"/>
+				<element ref="account-elements:PaymentAmount1" minOccurs="0"/>
+				<element ref="account-elements:OSDebitBalance" minOccurs="0"/>
+
+				<!-- Added By: Omair Suleman (25 May 2009) For ECPS SG -->
+				<element ref="account-elements:CreditHighBalance" minOccurs="0"/>
+				<element ref="account-elements:CreditLowBalance" minOccurs="0"/>
+				<element ref="account-elements:CreditAvgBalance" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SGDFDAccountAmountDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TotalPrinciple" minOccurs="0"/>
+				<element ref="account-elements:TotalTDR" minOccurs="0"/>
+				<element ref="account-elements:LedgerBalance" minOccurs="0"/>
+				<element ref="account-elements:PrincipleBal" minOccurs="0"/>
+				<element ref="account-elements:AvailableBalance" minOccurs="0"/>
+				<element ref="account-elements:EarmarkedAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AuxiliarySGDFDAccountDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:BranchNumber" minOccurs="0"/>
+				<element ref="account-elements:CostCenter" minOccurs="0"/>
+				<element ref="emf-elements:CIFNo" minOccurs="0"/>
+				<element ref="emf-elements:IDIssueCountry" minOccurs="0"/>
+				<element ref="account-elements:CIFStatus" minOccurs="0" maxOccurs="16"/>
+				<element ref="account-elements:AdditionalName" minOccurs="0"/>
+				<element ref="account-elements:AccountStatus" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Indicators">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:StaffIndicator" minOccurs="0"/>
+				<element ref="account-elements:HoldCodeIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TDRDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TimeDepositNo" minOccurs="0"/>
+				<element ref="account-elements:TimeDepositRenewalCounter" minOccurs="0"/>
+				<element ref="account-elements:ProductType" minOccurs="0"/>
+				<element ref="account-elements:MaturityDate" minOccurs="0"/>
+				<element ref="account-elements:ValueDate" minOccurs="0"/>
+				<element ref="account-elements:InterestRate" minOccurs="0"/>
+				<element ref="account-elements:PrincipleBal" minOccurs="0"/>
+				<element ref="account-elements:Remark" minOccurs="0"/>
+				<element ref="account-elements:CDTerm" minOccurs="0"/>
+				<element ref="account-elements:CDTermCode" minOccurs="0"/>
+				<element ref="account-elements:TermToDateInterest" minOccurs="0"/>
+				<element ref="account-elements:HoldCode" minOccurs="0"/>
+				<element ref="account-elements:LastMaintenanceUser" minOccurs="0"/>
+				<element ref="account-elements:LastMaintenanceDate" minOccurs="0"/>
+				<element ref="account-elements:LastMaintenanceTime" minOccurs="0"/>
+				<element ref="account-elements:DepositStatus" minOccurs="0"/>
+				<element ref="account-elements:WorkstationId" minOccurs="0"/>
+
+				<!-- Added By: Omair Suleman (25 May 2009) For ECPS SG -->
+				<element ref="account-elements:LastMaintenanceWS" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="GTDDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TimeDepositNo" minOccurs="0"/>
+				<element ref="account-elements:DepositCurrency" minOccurs="0"/>
+				<element ref="account-elements:TimeDepositRenewalCounter" minOccurs="0"/>
+				<element ref="account-elements:ProductType" minOccurs="0"/>
+				<element ref="account-elements:TDHoldCodeIndicator" minOccurs="0"/>
+				<element ref="account-elements:MaturityDate" minOccurs="0"/>
+				<element ref="account-elements:ValueDate" minOccurs="0"/>
+				<element ref="account-elements:FundValueDate" minOccurs="0"/>
+				<element ref="account-elements:DateIssued" minOccurs="0"/>
+				<element ref="account-elements:InterestRate" minOccurs="0"/>
+				<element ref="account-elements:DepositAmount" minOccurs="0"/>
+				<element ref="account-elements:AccruedInterest" minOccurs="0"/>
+				<element ref="account-elements:WithdrawableInterest" minOccurs="0"/>
+				<element ref="account-elements:Tenure" minOccurs="0"/>
+				<element ref="account-elements:TenureCode" minOccurs="0"/>
+				<element ref="account-elements:PledgeCode" minOccurs="0"/>
+				<element ref="account-elements:CollateralNameFXCounterPartyName" minOccurs="0"/>
+				<element ref="account-elements:Remark" minOccurs="0"/>
+				<element ref="account-elements:LastMaintenanceUserID" minOccurs="0"/>
+				<element ref="account-elements:LastMaintenanceDate" minOccurs="0"/>
+				<element ref="account-elements:LastMaintenanceTime" minOccurs="0"/>
+				<element ref="account-elements:WorkstationId" minOccurs="0"/>
+				<element ref="account-elements:EarmarkIndicator" minOccurs="0"/>
+				<element ref="account-elements:InterestDisposition" minOccurs="0"/>
+				<element ref="account-elements:NoOfDays" minOccurs="0"/>
+				<element ref="account-elements:DepositStatus" minOccurs="0"/>
+				<element ref="account-elements:WithdrawalAmount" minOccurs="0"/>
+				<element ref="account-elements:PrematureAmount" minOccurs="0"/>
+				<element ref="account-elements:FixedAmount" minOccurs="0"/>
+				<element ref="account-elements:PartialRenewalAmount" minOccurs="0"/>
+				<element ref="account-elements:TopUpAmount" minOccurs="0"/>
+				<element ref="account-elements:MD2Flags" minOccurs="0"/>
+				<element ref="account-elements:SettlementDate" minOccurs="0"/>
+				<element ref="account-elements:FXStatus" minOccurs="0"/>
+				<element ref="account-elements:XXXAmount" minOccurs="0"/>
+				<element ref="account-elements:SettlementCurrency" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Aggregates Created by Prakash for RBK Account Opening Service  - START -->
+	<element name="RBKAccountDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AccountNo" minOccurs="0"/>
+				<element ref="account-elements:AccountType"/>
+				<element ref="account-elements:CurrencyType"/>
+				<element ref="ns0:CustomerID" minOccurs="0"/>
+				<element ref="account-elements:StaffIndicator" minOccurs="0"/>
+				<element ref="account-elements:ResNonResInd" minOccurs="0"/>
+				<element ref="account-elements:OfficerCode"/>
+				<element ref="account-aggregates:RBKAccountPrimaryHolderDetail"/>
+				<element ref="account-aggregates:JointRBKAccountSecondaryHolderDetail" minOccurs="0" maxOccurs="7"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RBKAccountPrimaryHolderDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:ACName1"/>
+				<element ref="account-elements:ACName2"/>
+				<element ref="account-elements:ProductType"/>
+				<element ref="account-elements:ACConstitutionCode" minOccurs="0"/>
+				<element ref="account-elements:SignatureCondition"/>
+				<element ref="account-elements:IncludeOnCombinedStm" minOccurs="0"/>
+				<element ref="emf-elements:CustomerType" minOccurs="0"/>
+				<element ref="emf-elements:DateOfBirth" minOccurs="0"/>
+				<element ref="account-elements:RateVariance" minOccurs="0"/>
+				<element ref="account-elements:RateVarianceCode" minOccurs="0"/>
+				<element ref="account-elements:ServiceChangeIndicator" minOccurs="0"/>
+				<element ref="account-elements:ATMServiceInd" minOccurs="0"/>
+				<element ref="account-elements:TelebankInternetSI" minOccurs="0"/>
+				<element ref="account-elements:NoOfCycleWaiveServiceCharge" minOccurs="0"/>
+				<element ref="account-elements:SWIFTServiceCharge" minOccurs="0"/>
+				<element ref="account-elements:AutomaticChequeBookServiceIndicator" minOccurs="0"/>
+				<element ref="account-elements:PersonalisedChequeBookServiceIndicator" minOccurs="0"/>
+				<element ref="account-elements:ChequeBookTypeIndicator" minOccurs="0"/>
+				<element ref="account-elements:NoOfChequeBookRequestLimit" minOccurs="0"/>
+				<element ref="account-elements:WithHoldingCode"/>
+				<element ref="account-elements:HoldMailCode"/>
+				<element ref="account-elements:InterestDisposition" minOccurs="0"/>
+				<element ref="account-aggregates:DepositDetail" minOccurs="0"/>
+				<element ref="account-elements:EffectiveDate" minOccurs="0"/>
+				<element ref="account-elements:TLASTSStatus" minOccurs="0"/>
+				<element ref="account-elements:ProductGroupCode" minOccurs="0"/>
+				<element ref="account-elements:COName" minOccurs="0"/>
+				<element ref="account-elements:CustomerName" minOccurs="0"/>
+				<element ref="account-elements:CustomerName2" minOccurs="0"/>
+				<element ref="account-elements:AutomaticRenewalCode" minOccurs="0"/>
+				<element ref="account-elements:MarketingOfficerCode" minOccurs="0"/>
+				<element ref="account-elements:CustomerCategory" minOccurs="0"/>
+				<element ref="account-elements:PromotionalPlan" minOccurs="0"/>
+				<element ref="account-elements:NoOfAccountHolders" minOccurs="0"/>
+				<element ref="account-elements:AddressCIFNumber" minOccurs="0"/>
+				<element ref="emf-elements:AddressSequenceNo" minOccurs="0"/>
+				<element ref="account-elements:ACReferenceBranch" minOccurs="0"/>
+				<element ref="account-elements:CrSubLedger"/>
+				<element ref="account-elements:DrSubLedger"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DepositDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:DepositACNumber" minOccurs="0"/>
+				<element ref="account-elements:DepositACType" minOccurs="0"/>
+				<element ref="account-elements:DepositACCurrency" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="JointRBKAccountSecondaryHolderDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:SecondaryHolderIDNo" minOccurs="0"/>
+				<element ref="account-elements:SecondaryHolderIDType" minOccurs="0"/>
+				<element ref="account-elements:SecondaryHolderOwnerCountry" minOccurs="0"/>
+				<element ref="account-elements:SecondaryHolderCIFNumber" minOccurs="0"/>
+				<element ref="account-elements:SecondaryHolderACRelationship" minOccurs="0"/>
+				<element ref="account-elements:SecondaryHolderOwnerRelationship" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Aggregates Created by Prakash for RBK Account Opening Service  - END -->
+	<!-- Aggregate for 5510 - START -->
+	<element name="CustomerAccountDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-aggregates:AccountKeyDetail"/>
+				<element ref="account-elements:PrimaryCIF" minOccurs="0"/>
+				<element ref="account-aggregates:PrimaryHolderDetail"/>
+				<element ref="account-aggregates:AccountSpecificDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PrimaryHolderDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:PrimaryHolderIDNumber" minOccurs="0"/>
+				<element ref="account-elements:PrimaryHolderIDType" minOccurs="0"/>
+				<element ref="account-elements:PrimaryHolderIDIssuedCountry" minOccurs="0"/>
+				<element ref="account-elements:PrimaryHolderName1" minOccurs="0"/>
+				<element ref="account-elements:PrimaryHolderName2" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountSpecificDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:CustomerAccountType" minOccurs="0"/>
+				<element ref="account-elements:Bank" minOccurs="0"/>
+				<element ref="account-elements:BranchNumber" minOccurs="0"/>
+				<element ref="account-elements:ProductType" minOccurs="0"/>
+				<element ref="account-elements:AcctOpenDate" minOccurs="0"/>
+				<element ref="account-elements:ACClassCARCode" minOccurs="0"/>
+				<element ref="account-elements:ACOfficer" minOccurs="0"/>
+				<element ref="account-elements:ACName1" minOccurs="0"/>
+				<element ref="account-elements:ACName2" minOccurs="0"/>
+				<element ref="account-elements:CustomerACType" minOccurs="0"/>
+				<element ref="account-elements:SignatureCondition" minOccurs="0"/>
+				<element ref="account-elements:AccountGroupStatus" minOccurs="0"/>
+				<element ref="account-elements:NumberOfAccountHolder" minOccurs="0"/>
+				<element ref="account-elements:ClassificationDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Aggregate for 5510 - END -->
+	<!-- Aggregate for Auto Fund Transfer -->
+	<element name="AFTDebitDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:DebitStatus" minOccurs="0"/>
+				<element ref="account-elements:DebitBranch" minOccurs="0"/>
+				<element ref="account-elements:AccountType" minOccurs="0"/>
+				<element ref="account-elements:AccountNo" minOccurs="0"/>
+				<element ref="account-elements:CurrencyType" minOccurs="0"/>
+				<element ref="account-elements:DebitSequenceNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AFTCreditDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:CreditBranch" minOccurs="0"/>
+				<element ref="account-elements:AccountType" minOccurs="0"/>
+				<element ref="account-elements:AccountNo" minOccurs="0"/>
+				<element ref="account-elements:CurrencyType" minOccurs="0"/>
+				<element ref="account-elements:PurposeRemarks" minOccurs="0"/>
+				<element ref="account-elements:PaymentMode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AFTBeneficiaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFNo" minOccurs="0"/>
+				<element ref="account-elements:BeneficiaryName" minOccurs="0"/>
+				<element ref="account-elements:BeneficiaryIDType" minOccurs="0"/>
+				<element ref="account-elements:BeneficiaryIDNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AFTAmountTransferDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AmountTransferToday" minOccurs="0"/>
+				<element ref="account-elements:CycleToDateAmount" minOccurs="0"/>
+				<element ref="account-elements:TransferAmount" minOccurs="0"/>
+				<element ref="account-elements:LTDAmount" minOccurs="0"/>
+				<element ref="account-elements:Frequency" minOccurs="0"/>
+				<element ref="account-elements:FrequencyCode" minOccurs="0"/>
+				<element ref="account-elements:TransferDayofMonth" minOccurs="0"/>
+				<element ref="account-elements:FirstTransferDate" minOccurs="0"/>
+				<element ref="account-elements:NextTransferDate" minOccurs="0"/>
+				<element ref="account-elements:LastTransferDate" minOccurs="0"/>
+				<element ref="account-elements:ExpiryDate" minOccurs="0"/>
+				<element ref="account-elements:LastMaintenanceDate" minOccurs="0"/>
+				<element ref="account-elements:UseAFTAmountforTransfer" minOccurs="0"/>
+				<element ref="account-elements:PostAFTTransactionsifNS" minOccurs="0"/>
+				<element ref="account-elements:DaysforNSF" minOccurs="0"/>
+				<element ref="account-elements:RetryCounter" minOccurs="0"/>
+				<element ref="account-elements:DaysforNotice" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AFTDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AFTCode" minOccurs="0"/>
+				<element ref="account-elements:AFTDebitFee" minOccurs="0"/>
+				<element ref="account-elements:BankNumberforACHRef" minOccurs="0"/>
+				<element ref="account-elements:BranchNumberforACHRef" minOccurs="0"/>
+				<element ref="account-elements:DebitIBGAccountNo" minOccurs="0"/>
+				<element ref="account-elements:FXCRefNo" minOccurs="0"/>
+				<element ref="account-elements:FXCRate" minOccurs="0"/>
+				<element ref="account-elements:EmployerSubsidy" minOccurs="0"/>
+				<element ref="account-elements:AFTGIROCreationDAte" minOccurs="0"/>
+				<element ref="account-elements:DebtorRef" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- AFT Aggregates - END -->
+	<element name="PledgeIndexDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:PledgeStatus" minOccurs="0"/>
+				<element ref="account-elements:PledgedAmountCollCurr" minOccurs="0"/>
+				<element ref="account-elements:PercentPledged" minOccurs="0"/>
+				<element ref="account-elements:AuthorisedPledgedAmount" minOccurs="0"/>
+				<element ref="account-elements:FixedAmountACCurr" minOccurs="0"/>
+				<element ref="account-elements:BasisofAdvanced" minOccurs="0"/>
+				<element ref="account-elements:ExpiryDate" minOccurs="0"/>
+				<element ref="account-elements:DateofStatus" minOccurs="0"/>
+				<element ref="account-elements:MortgageDate" minOccurs="0"/>
+				<element ref="account-elements:ExchangeRate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="HolderAccountTypeDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:CurrencyDecimal" minOccurs="0"/>
+				<element ref="account-elements:Branch" minOccurs="0"/>
+				<element ref="account-elements:AccountName" minOccurs="0"/>
+				<element ref="account-elements:CostCentre" minOccurs="0"/>
+				<element ref="account-elements:OfficerCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AdditionalAccountDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFNo" minOccurs="0"/>
+				<element ref="emf-elements:IDType" minOccurs="0"/>
+				<element ref="emf-elements:IDNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountMaintenanceDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:StatementCycle" minOccurs="0"/>
+				<element ref="account-elements:StatementCode" minOccurs="0"/>
+				<element ref="account-elements:InterestCycle" minOccurs="0"/>
+				<element ref="account-elements:ServiceChargeCycle" minOccurs="0"/>
+				<element ref="account-elements:ServiceChargeType" minOccurs="0"/>
+				<element ref="account-elements:ServiceCharge" minOccurs="0"/>
+				<element ref="account-elements:ServiceChargeCode" minOccurs="0"/>
+				<element ref="account-elements:ServiceChargeWaiverMths" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BankerProcessingDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:IntAccStmtSrvFlag" minOccurs="0"/>
+				<element ref="account-elements:BankersFeeTrxnVoChg" minOccurs="0"/>
+				<element ref="account-elements:MonthlyFee" minOccurs="0"/>
+				<element ref="account-elements:BankersFeeMT950SrvChg" minOccurs="0"/>
+				<element ref="account-elements:NoActivityStmt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="HolderChequeDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:ValidForChqBookFlg" minOccurs="0"/>
+				<element ref="account-elements:TypeOfChequeBook" minOccurs="0"/>
+				<element ref="account-elements:AutoChqBookSrvFlg" minOccurs="0"/>
+				<element ref="account-elements:PersonalisedChqBkFlg" minOccurs="0"/>
+				<element ref="account-elements:MaxNoofChqBkPerorder" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TransactionDateDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:DateLastTrxn" minOccurs="0"/>
+				<element ref="account-elements:ClassificationDate" minOccurs="0"/>
+				<element ref="account-elements:DateOpened" minOccurs="0"/>
+				<element ref="account-elements:LastActivityDate" minOccurs="0"/>
+				<element ref="account-elements:LastStmtDate" minOccurs="0"/>
+				<element ref="account-elements:LastStatusDate" minOccurs="0"/>
+				<element ref="account-elements:DateLastDeposit" minOccurs="0"/>
+				<element ref="account-elements:DateLastStpPymt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PassbookDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:StatementPassbook" minOccurs="0"/>
+				<element ref="account-elements:PassbookSerialNo" minOccurs="0"/>
+				<element ref="account-elements:LostPassbookSerialNo" minOccurs="0"/>
+				<element ref="account-elements:PassbookBalance" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ServiceChargeDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:OSServiceCharge" minOccurs="0"/>
+				<element ref="account-elements:AccruedServiceCharge" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AmountDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TotalOCAmount" minOccurs="0"/>
+				<element ref="account-elements:TotalMCAmount" minOccurs="0"/>
+				<element ref="account-elements:TotalIBTAmount" minOccurs="0"/>
+				<element ref="account-elements:TotalLLCAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FloatDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TotalAccrualFloat" minOccurs="0"/>
+				<element ref="account-elements:TotalAvailFloat" minOccurs="0"/>
+				<element ref="account-elements:FloatAmountB" minOccurs="0" maxOccurs="3"/>
+				<element ref="account-elements:FloatAmountH" minOccurs="0" maxOccurs="2"/>
+				<element ref="account-elements:Amount1DayFloat" minOccurs="0"/>
+				<element ref="account-elements:Amount2DayFloat" minOccurs="0"/>
+				<element ref="account-elements:Amount3DayFloat" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="IndicatorsForAccount">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:PhoneBankIindicator" minOccurs="0"/>
+				<element ref="account-elements:InternetIndicator" minOccurs="0"/>
+				<element ref="account-elements:VISAElectronIndicator" minOccurs="0"/>
+				<element ref="account-elements:ReferenceIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ExcessRateDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:ExcessRateNumber" minOccurs="0"/>
+				<element ref="account-elements:ExcessRateVariance" minOccurs="0"/>
+				<element ref="account-elements:ExcessRateVarianceCd" minOccurs="0"/>
+
+				<!--Added by Omair for ECPS -->
+				<element ref="account-elements:ExcessInterestRate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="MTDRecoveredDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:MTDPrincipalRecovered" minOccurs="0"/>
+				<element ref="account-elements:MTDLegalCostRecovered" minOccurs="0"/>
+				<element ref="account-elements:MTDOtherCostRecovered" minOccurs="0"/>
+				<element ref="account-elements:MTDIISPaymentRecovered" minOccurs="0"/>
+				<element ref="account-elements:PriorMTDPrincipalRecover" minOccurs="0"/>
+				<element ref="account-elements:PriorMTDLegalCostRecover" minOccurs="0"/>
+				<element ref="account-elements:PriorMTDOtherCostRecover" minOccurs="0"/>
+				<element ref="account-elements:PriorMTDIISPymtRecover" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="MTDReversalDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:MTDPrincipalPymtReversal" minOccurs="0"/>
+				<element ref="account-elements:MTDLegalCostPymtReversal" minOccurs="0"/>
+				<element ref="account-elements:MTDIISPaymentReversal" minOccurs="0"/>
+				<element ref="account-elements:MTDOtherCostPymtReversal" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="YTDRecoveredDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:YTDPrincipalRecovered" minOccurs="0"/>
+				<element ref="account-elements:YTDLegalCostRecovered" minOccurs="0"/>
+				<element ref="account-elements:YTDOtherCostRecovered" minOccurs="0"/>
+				<element ref="account-elements:YTDIISPaymentRecovered" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BTDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:BTOriginalAmount" minOccurs="0"/>
+				<element ref="account-elements:BTOutstandingAmount" minOccurs="0"/>
+				<element ref="account-elements:BTCount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LTDBTDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:LTDBTProcessingFeeCharge" minOccurs="0"/>
+				<element ref="account-elements:LTDBTProcFeeChrgCount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoyaltyDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:LoyaltyPoint" minOccurs="0"/>
+				<element ref="account-elements:LoyaltyDollar" minOccurs="0"/>
+				<element ref="account-elements:LastLoyaltyDollarRedempt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LTDLoyaltyDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:LTDLoyaltyDollarRedeemed" minOccurs="0"/>
+				<element ref="account-elements:LTDLoyaltyDollarDropped" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="YTDWaiverDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:YTDBankWaiverCount" minOccurs="0"/>
+				<element ref="account-elements:YTDCustomerWaiverCount" minOccurs="0"/>
+				<element ref="account-elements:YTDCustDeferWaiverCount" minOccurs="0"/>
+				<element ref="account-elements:YTDBankWaiverAmount" minOccurs="0"/>
+				<element ref="account-elements:YTDCustomerWaiverAmount" minOccurs="0"/>
+				<element ref="account-elements:YTDCustDeferWaiverAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LTDWaiverDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:LTDBankWaiverCount" minOccurs="0"/>
+				<element ref="account-elements:LTDCustomerWaiverCount" minOccurs="0"/>
+				<element ref="account-elements:LTDCustDeferWaiverCount" minOccurs="0"/>
+				<element ref="account-elements:LTDBankWaiverAmount" minOccurs="0"/>
+				<element ref="account-elements:LTDCustomerWaiverAmount" minOccurs="0"/>
+				<element ref="account-elements:LTDCustDeferWaiverAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ChequeBookDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:ChequeBookNoSeqNo" minOccurs="0"/>
+				<element ref="account-elements:StartChequeNo" minOccurs="0"/>
+				<element ref="account-elements:EndChequeNo" minOccurs="0"/>
+				<element ref="account-elements:IssueDate" minOccurs="0"/>
+				<element ref="account-elements:DateAutoChequeTriggered" minOccurs="0"/>
+				<element ref="account-elements:NoOfUnusedChq" minOccurs="0"/>
+				<element ref="account-elements:ChequeFirstReceived" minOccurs="0"/>
+				<element ref="account-elements:LastChequeReceived" minOccurs="0"/>
+
+				<!-- Added for ECPS by Omair 21st Aug2009 -->
+				<element ref="account-elements:ChqBookChargeIndicator" minOccurs="0"/>
+				<element ref="account-elements:ChqBookExpiryDate" minOccurs="0"/>
+				<element ref="account-elements:ChqBookExpiryDateJulian" minOccurs="0"/>
+				<element ref="account-elements:NoOfCycleWaiveServiceCharge" minOccurs="0"/>
+				<element ref="account-elements:NoOfTimeExcessQtr1" minOccurs="0"/>
+				<element ref="account-elements:NoOfTimeExcessQtr2" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TransferDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TransferFromACNo" minOccurs="0"/>
+				<element ref="account-elements:TransferFromACType" minOccurs="0"/>
+				<element ref="account-elements:TransferToACNo" minOccurs="0"/>
+				<element ref="account-elements:TransferToACType" minOccurs="0"/>
+				<element ref="account-elements:NextTransferDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DepositStatusDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:DepositACNumber" minOccurs="0"/>
+				<element ref="account-elements:DepositACType" minOccurs="0"/>
+				<element ref="account-elements:DepositStatus" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AuxiliaryAccountStaticBalanceDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:UserCode" minOccurs="0"/>
+				<element ref="account-elements:OverdraftLimitCode" minOccurs="0"/>
+				<element ref="account-elements:SignatureVerification" minOccurs="0"/>
+				<element ref="account-elements:OverdraftProtection" minOccurs="0"/>
+				<element ref="account-elements:CheckGuarantyCard" minOccurs="0"/>
+				<element ref="account-elements:ATMCard" minOccurs="0"/>
+				<element ref="account-elements:HasNSFItems" minOccurs="0"/>
+				<element ref="account-elements:HoldMail" minOccurs="0"/>
+				<element ref="account-elements:HasAFT" minOccurs="0"/>
+				<element ref="account-aggregates:PassbookDetail" minOccurs="0"/>
+				<element ref="account-elements:NoofUnpostedItems" minOccurs="0"/>
+				<element ref="account-elements:SpecialInfoCode" minOccurs="0"/>
+				<element ref="account-elements:EarmarkedAmount" minOccurs="0"/>
+				<element ref="account-elements:NetSettlementAmt" minOccurs="0"/>
+				<element ref="account-elements:LedgerBalance" minOccurs="0"/>
+				<element ref="account-elements:AccrualInterest" minOccurs="0"/>
+				<element ref="account-elements:AvailableBalance" minOccurs="0"/>
+				<element ref="account-elements:AccountBalance" minOccurs="0"/>
+				<element ref="account-elements:TodaysCredit" minOccurs="0"/>
+				<element ref="account-elements:TodaysDebit" minOccurs="0"/>
+				<element ref="account-elements:BadAndDoubtfulDebts" minOccurs="0"/>
+				<element ref="account-elements:InterestInSuspense" minOccurs="0"/>
+				<element ref="account-aggregates:ServiceChargeDetail" minOccurs="0"/>
+				<element ref="account-elements:BonusInterest" minOccurs="0"/>
+				<element ref="account-aggregates:AmountDetail" minOccurs="0"/>
+				<element ref="account-elements:ODInterest" minOccurs="0"/>
+				<element ref="account-elements:InterestRate" minOccurs="0"/>
+				<element ref="account-elements:BonusIntRate" minOccurs="0"/>
+				<element ref="account-elements:RateVariance" minOccurs="0"/>
+				<element ref="account-elements:VarianceCode" minOccurs="0"/>
+				<element ref="account-aggregates:FloatDetail" minOccurs="0"/>
+				<element ref="account-elements:FederalWitholdingToday" minOccurs="0"/>
+				<element ref="account-elements:ODPCreditLimit" minOccurs="0"/>
+				<element ref="account-elements:ODPDrawingLimit" minOccurs="0"/>
+				<element ref="account-elements:ODPAccrualInterest" minOccurs="0"/>
+				<element ref="account-elements:STCDrawingLimit" minOccurs="0"/>
+				<element ref="account-elements:ODDrawingLimit" minOccurs="0"/>
+				<element ref="account-elements:NameAddressLine" minOccurs="0"/>
+				<element ref="account-elements:AllowIntBackValuation" minOccurs="0"/>
+				<element ref="account-elements:WitholdingTaxCode" minOccurs="0"/>
+				<element ref="account-elements:SignatureCondition" minOccurs="0"/>
+				<element ref="account-elements:ProductGroupCode" minOccurs="0"/>
+				<element ref="account-elements:SwiftAddress" minOccurs="0"/>
+				<element ref="account-elements:IncludeProdRateVar" minOccurs="0"/>
+				<element ref="account-elements:ExcMoneyLaunderingInd" minOccurs="0"/>
+				<element ref="account-elements:AddressCIFNumber" minOccurs="0"/>
+				<element ref="account-elements:AddressSequenceNumber" minOccurs="0"/>
+				<element ref="account-elements:TotalTDAmt" minOccurs="0"/>
+				<element ref="account-elements:TDAccountNumber" minOccurs="0"/>
+				<element ref="account-elements:BULKCASHCWIND" minOccurs="0"/>
+				<element ref="account-elements:SegmentCode" minOccurs="0"/>
+				<element ref="account-aggregates:IndicatorsForAccount" minOccurs="0"/>
+				<element ref="account-elements:SignificantBalance" minOccurs="0"/>
+				<element ref="account-elements:PromotionPlan" minOccurs="0"/>
+				<element ref="account-elements:CIFStatus" minOccurs="0"/>
+				<element ref="account-elements:SharedLimit" minOccurs="0"/>
+				<element ref="account-elements:ODUtilization" minOccurs="0"/>
+				<element ref="account-elements:HaveCollectionItem" minOccurs="0"/>
+				<element ref="account-elements:AnnualFeeCharge" minOccurs="0"/>
+				<element ref="account-elements:AnnualFeeWaiverSchedule" minOccurs="0"/>
+				<element ref="account-elements:LastMaintenanceDate" minOccurs="0"/>
+				<element ref="account-elements:LastMaintenanceTime" minOccurs="0"/>
+				<element ref="account-elements:NPLChangeDate" minOccurs="0"/>
+				<element ref="account-elements:NPLFlag" minOccurs="0"/>
+				<element ref="account-elements:AccountStatus" minOccurs="0"/>
+				<element ref="account-elements:LMSIndicator" minOccurs="0"/>
+				<element ref="account-elements:LastExcessDate" minOccurs="0"/>
+				<element ref="account-elements:CurQtrExcessDate" minOccurs="0"/>
+				<element ref="account-elements:LastwithdrawalDate" minOccurs="0"/>
+				<element ref="account-elements:ODGroupDesc" minOccurs="0"/>
+				<element ref="account-elements:FirstDepositDate" minOccurs="0"/>
+				<element ref="account-elements:AccrualMethod" minOccurs="0"/>
+				<element ref="account-elements:CommissionIndicator" minOccurs="0"/>
+				<element ref="account-elements:LastRtnChqDate" minOccurs="0"/>
+				<element ref="account-elements:AlternateName" minOccurs="0"/>
+				<element ref="account-elements:CollectionBrn" minOccurs="0"/>
+				<element ref="account-elements:MailingChargeInd" minOccurs="0"/>
+				<element ref="account-elements:ReinstateDate" minOccurs="0"/>
+				<element ref="account-elements:BankNumber" minOccurs="0"/>
+				<element ref="account-elements:SecondaryODint" minOccurs="0"/>
+				<element ref="account-elements:YesterdayBalance" minOccurs="0"/>
+				<element ref="account-aggregates:ExcessRateDetail" minOccurs="0"/>
+				<element ref="account-elements:ODStopaccrue" minOccurs="0"/>
+				<element ref="account-elements:WriteOffAmt" minOccurs="0"/>
+				<element ref="account-elements:DebitInterestRate" minOccurs="0"/>
+				<element ref="account-elements:ODPurposeCode" minOccurs="0"/>
+				<element ref="account-elements:AverageBalance" minOccurs="0"/>
+				<element ref="account-elements:TimeinExcess" minOccurs="0"/>
+				<element ref="account-elements:ReturnDeposit" minOccurs="0"/>
+				<element ref="account-elements:ReturnCheque" minOccurs="0"/>
+				<element ref="account-elements:ExcessDate2ndQtr" minOccurs="0"/>
+				<element ref="account-elements:PromotionStartdate" minOccurs="0"/>
+				<element ref="account-elements:PromotionEndDate" minOccurs="0"/>
+				<element ref="account-elements:CMSFlag" minOccurs="0"/>
+				<element ref="account-elements:CreditAdviceFlag" minOccurs="0"/>
+				<element ref="account-elements:ExcessReminderSts" minOccurs="0"/>
+				<element ref="account-elements:Miscgroupcode2" minOccurs="0"/>
+				<element ref="account-elements:DateLastExcessReminder" minOccurs="0"/>
+				<element ref="account-elements:ExpiryDateOfNotice" minOccurs="0"/>
+				<element ref="account-elements:RecallCode" minOccurs="0"/>
+				<element ref="account-elements:MAS606ApprovalIndicator" minOccurs="0"/>
+				<element ref="account-elements:SolicitorAgentCode" minOccurs="0"/>
+				<element ref="account-elements:CallateralLiquidationDate" minOccurs="0"/>
+				<element ref="account-elements:LastRecallDate" minOccurs="0"/>
+				<element ref="account-elements:ReinstatementOfRecall" minOccurs="0"/>
+				<element ref="account-elements:WriteOffDate" minOccurs="0"/>
+				<element ref="account-elements:ReinstatementOfWrittenOffDate" minOccurs="0"/>
+				<element ref="account-elements:OriginalWriteOffAmount" minOccurs="0"/>
+				<element ref="account-elements:PrincipleBal" minOccurs="0"/>
+				<element ref="account-elements:LegalCost" minOccurs="0"/>
+				<element ref="account-elements:OtherCost" minOccurs="0"/>
+				<element ref="account-elements:IPPBalance" minOccurs="0"/>
+				<element ref="account-aggregates:MTDRecoveredDetail" minOccurs="0"/>
+				<element ref="account-aggregates:MTDReversalDetail" minOccurs="0"/>
+				<element ref="account-aggregates:YTDRecoveredDetail" minOccurs="0"/>
+				<element ref="account-aggregates:BTDetail" minOccurs="0"/>
+				<element ref="account-aggregates:LTDBTDetail" minOccurs="0"/>
+				<element ref="account-elements:GiftShortfall" minOccurs="0"/>
+				<element ref="account-elements:LastContributedDate" minOccurs="0"/>
+				<element ref="account-elements:NextContributedDate" minOccurs="0"/>
+				<element ref="account-elements:InterestPaymentDate" minOccurs="0"/>
+				<element ref="account-elements:MaturityDate" minOccurs="0"/>
+				<element ref="account-elements:AdvancePremiumIntAccrued" minOccurs="0"/>
+				<element ref="account-elements:PremiumIntAccrued" minOccurs="0"/>
+				<element ref="account-elements:PremiumInterestRate" minOccurs="0"/>
+				<element ref="account-elements:InterestTerm" minOccurs="0"/>
+				<element ref="account-elements:InterestTermCode" minOccurs="0"/>
+				<element ref="account-elements:ContributionTerm" minOccurs="0"/>
+				<element ref="account-elements:ContributionTermCode" minOccurs="0"/>
+				<element ref="account-elements:SuccessfulContribCount" minOccurs="0"/>
+				<element ref="account-elements:FailedContributionCount" minOccurs="0"/>
+				<element ref="account-elements:FixContributionAmount" minOccurs="0"/>
+				<element ref="account-elements:CurrentContributedAmount" minOccurs="0"/>
+				<element ref="account-elements:TotalContributedAmount" minOccurs="0"/>
+				<element ref="account-aggregates:LoyaltyDetail" minOccurs="0"/>
+				<element ref="account-aggregates:LTDLoyaltyDetail" minOccurs="0"/>
+				<element ref="account-elements:ContributionFreqTerm" minOccurs="0"/>
+				<element ref="account-elements:ContributionFreqCode" minOccurs="0"/>
+				<element ref="account-elements:LTDInterimInterestPaid" minOccurs="0"/>
+				<element ref="account-elements:TotalExcessAmount" minOccurs="0"/>
+				<element ref="account-elements:FinalContributionDate" minOccurs="0"/>
+				<element ref="account-elements:LastInterestPayment" minOccurs="0"/>
+				<element ref="account-elements:DebittingAccount" minOccurs="0"/>
+				<element ref="account-elements:NextAnnualFeeDate" minOccurs="0"/>
+				<element ref="account-elements:BankRemainCycleTowaive" minOccurs="0"/>
+				<element ref="account-elements:CustDeferCycleToWaive" minOccurs="0"/>
+				<element ref="account-aggregates:YTDWaiverDetail" minOccurs="0"/>
+				<element ref="account-aggregates:LTDWaiverDetail" minOccurs="0"/>
+				<element ref="account-elements:BankLastAFWaiverDate" minOccurs="0"/>
+				<element ref="account-elements:CustLastAFWaiverDate" minOccurs="0"/>
+				<element ref="account-elements:CustDeferLastAFWaiver-date" minOccurs="0"/>
+				<element ref="account-elements:ReverseField" minOccurs="0"/>
+				<element ref="account-elements:CashRebateIndicator" minOccurs="0"/>
+
+				<!-- Added By: Omair Suleman (8th Jan 2010 ) For ECPS -->
+				<element ref="account-elements:AccountClassificationIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!--TD full withdrawal list inquiry -->
+	<element name="DepositDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:DepositCurrencyCode" minOccurs="0"/>
+				<element ref="account-elements:ACName1" minOccurs="0"/>
+				<element ref="account-elements:ACName2" minOccurs="0"/>
+				<element ref="account-elements:TransactionDate" minOccurs="0"/>
+				<element ref="account-elements:EffectingBranch" minOccurs="0"/>
+				<element ref="account-elements:TellerID" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DepositHistoryDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:DepositAmount" minOccurs="0"/>
+				<element ref="account-elements:DepositCurrencyCode" minOccurs="0"/>
+				<element ref="account-elements:ValueDate" minOccurs="0"/>
+				<element ref="account-elements:DueDate" minOccurs="0"/>
+				<element ref="account-elements:ProductCode" minOccurs="0"/>
+				<element ref="account-elements:Tenure" minOccurs="0"/>
+				<element ref="account-elements:TenureCode" minOccurs="0"/>
+				<element ref="account-elements:InterestRate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DepositPrimaryDetails">
+		<complexType>
+			<sequence>
+				<element ref="ns0:CustomerID" minOccurs="0"/>
+				<element ref="account-elements:WithdrawalAmount" minOccurs="0"/>
+				<element ref="account-elements:DealerCode" minOccurs="0"/>
+				<element ref="emf-elements:CIFNo" minOccurs="0"/>
+				<element ref="account-elements:ProductType" minOccurs="0"/>
+				<element ref="account-elements:StaffIndicator" minOccurs="0"/>
+				<element ref="account-elements:CIFStatus" minOccurs="0" maxOccurs="16"/>
+				<element ref="account-elements:AdditionalName" minOccurs="0"/>
+				<element ref="account-elements:NumberOfAccountHolder" minOccurs="0"/>
+				<element ref="account-elements:DepositStatus" minOccurs="0"/>
+				<element ref="emf-elements:SequenceNumber" minOccurs="0"/>
+
+				<!-- Requested By:Sriharsha Janga (06 March 2008) For Siebel CRM -->
+				<element ref="account-elements:OldDealerRate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SettlementDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:SettlementMode" minOccurs="0"/>
+				<element ref="account-elements:NetSettlementAmount" minOccurs="0"/>
+				<element ref="account-elements:SettlementCurrency" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FXDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:FXAccountNumber" minOccurs="0"/>
+				<element ref="account-elements:FXDealReferenceNumber" minOccurs="0"/>
+				<element ref="account-elements:FXDealerCode" minOccurs="0"/>
+				<element ref="account-elements:FXExchangeType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BeneficiaryDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:BeneficiaryBankIndicator" minOccurs="0"/>
+				<element ref="account-elements:BeneficiaryCountry" minOccurs="0"/>
+				<element ref="account-elements:BeneficiaryCity" minOccurs="0"/>
+				<element ref="account-elements:BeneficiaryAccountNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CreditDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:CreditAccountNumber" minOccurs="0"/>
+				<element ref="account-elements:CreditAccountType" minOccurs="0"/>
+				<element ref="account-elements:CreditAccountCurrency" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CollectionDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:CollectionBranch" minOccurs="0"/>
+				<element ref="account-elements:MailingMethod" minOccurs="0"/>
+				<element ref="account-elements:PostingType" minOccurs="0"/>
+				<element ref="account-elements:PostingAmount" minOccurs="0"/>
+				<element ref="account-elements:PaymentMethod" minOccurs="0"/>
+				<element ref="account-elements:CommissionType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AuxilaryDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TrfCountry" minOccurs="0"/>
+				<element ref="account-elements:TrfCity" minOccurs="0"/>
+				<element ref="account-elements:Agent" minOccurs="0"/>
+				<element ref="account-elements:Remark" minOccurs="0" maxOccurs="9"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RenewalDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:RenewalTerm" minOccurs="0"/>
+				<element ref="account-elements:RenewalTermCode" minOccurs="0"/>
+				<element ref="account-elements:RenewalDealerCode" minOccurs="0"/>
+				<element ref="account-elements:RenewalMaturityDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PaymentDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:InterestRate" minOccurs="0"/>
+				<element ref="account-elements:InterestDisposition" minOccurs="0"/>
+				<element ref="account-elements:TDPaymentMode" minOccurs="0"/>
+				<element ref="account-elements:FeeType" minOccurs="0"/>
+				<element ref="account-elements:FeeCharge" minOccurs="0"/>
+				<element ref="account-elements:Commission" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="IntermediaryBankInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:IntermediaryBankIndicator" minOccurs="0"/>
+				<element ref="account-elements:IntermediaryCountry" minOccurs="0"/>
+				<element ref="account-elements:IntermediaryCity" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Address">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:Address" minOccurs="0" maxOccurs="4"/>
+				<element ref="account-elements:UseAccountAddress" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TransmissionDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TransmissionType" minOccurs="0"/>
+				<element ref="account-elements:TransmissionCharges" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountStatusParams">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AccountStatusParam1" minOccurs="0"/>
+				<element ref="account-elements:AccountStatusParam2" minOccurs="0"/>
+				<element ref="account-elements:AccountStatusParam3" minOccurs="0"/>
+				<element ref="account-elements:AccountStatusParam4" minOccurs="0"/>
+				<element ref="account-elements:AccountStatusParam5" minOccurs="0"/>
+				<element ref="account-elements:AccountStatusParam6" minOccurs="0"/>
+				<element ref="account-elements:AccountStatusParam7" minOccurs="0"/>
+				<element ref="account-elements:AccountStatusParam8" minOccurs="0"/>
+				<element ref="account-elements:AccountStatusParam9" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SubAccountKeyDetail">
+		<complexType>
+			<sequence>
+				<element ref="subaccount-elements:SubAccountNumber" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountType" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountCurrencyType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountSearchKeyDetail">
+		<complexType>
+			<sequence>
+				<element ref="subaccount-elements:SubAccountNumber" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountType" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountCurrencyType" minOccurs="0"/>
+				<element ref="account-elements:BilledDueDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!--Aggregates for PSSG-->
+	<!--added by naveen-->
+	<element name="CustomerAccountsInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-aggregates:AlternateAccountKeyDetail" minOccurs="0" maxOccurs="12"/>
+				<element ref="account-aggregates:AccountHolderListInfo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountHolderListInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:NoOfAccountHolders" minOccurs="0"/>
+				<element ref="account-elements:OverDraftIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DepositAccountBalanceDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AvailableBalance" minOccurs="0"/>
+				<element ref="account-elements:LedgerBalance" minOccurs="0"/>
+				<element ref="account-elements:FixedAmount" minOccurs="0"/>
+				<element ref="account-elements:OtherAmount" minOccurs="0"/>
+				<element ref="account-elements:OverDraftAmount" minOccurs="0"/>
+				<element ref="account-elements:CurrencyType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!--Modifying the aggregate to include AccountSubType-->
+	<element name="AccountBalancelnquiryKey">
+		<complexType>
+			<sequence>
+				<element ref="account-aggregates:AlternateAccountKeyDetail" minOccurs="0"/>
+				<element ref="account-elements:AccountSubType" minOccurs="0"/>
+				<element ref="account-elements:ProductType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountCreditInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:CreditLimit" minOccurs="0"/>
+				<element ref="account-elements:MinimumBillingAmount" minOccurs="0"/>
+				<element ref="account-elements:DueDate" minOccurs="0"/>
+				<element ref="account-elements:ProductCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ATMCardKeyDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:ATMCardNumber" minOccurs="0"/>
+				<element ref="account-elements:ATMCardType" minOccurs="0"/>
+				<element ref="account-elements:ATMCardStatus" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountTransactionInquiryKey">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AccountNo1"/>
+				<element ref="account-elements:NextFileInd" minOccurs="0"/>
+				<element ref="account-elements:LastTransactionKey" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TransactionStatementDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TransactionDate" minOccurs="0"/>
+				<element ref="account-elements:PostDate" minOccurs="0"/>
+				<element ref="account-elements:TransactionReference" minOccurs="0"/>
+				<element ref="account-elements:Amount" minOccurs="0"/>
+				<element ref="account-elements:DebitCreditIndicator" minOccurs="0"/>
+
+				<!-- Added By: Omair Suleman (18 June 2009) For INB(SG) -->
+				<element ref="account-elements:ClientReference" minOccurs="0"/>
+				<element ref="account-elements:BankReference" minOccurs="0"/>
+				<element ref="account-elements:Description" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ShareBrokerDetails">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:BrokerNumber" minOccurs="0"/>
+				<element ref="emf-elements:ClientCode" minOccurs="0"/>
+				<element ref="emf-elements:BrokerName" minOccurs="0"/>
+				<element ref="account-aggregates:AlternateAccountKeyDetail" minOccurs="0"/>
+				<element ref="emf-elements:NIC-ID" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ShareContractDetails">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:BillingOrganizationCode" minOccurs="0"/>
+				<element ref="emf-elements:BrokerName" minOccurs="0"/>
+				<element ref="emf-elements:ClientCode" minOccurs="0"/>
+				<element ref="account-aggregates:AlternateAccountKeyDetail" minOccurs="0"/>
+				<element ref="emf-elements:NIC-ID" minOccurs="0"/>
+				<element ref="emf-elements:ContractNumber" minOccurs="0"/>
+				<element ref="account-elements:Amount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!--Added by venkat for EBS Direct Debit Status-->
+	<element name="OriginalTransactionDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:OriginalReasonCode" minOccurs="0"/>
+				<element ref="account-elements:OriginalTransactionTime" minOccurs="0"/>
+				<element ref="account-elements:OriginalTransactionDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!--Aggregates for EBS DirectDebit-->
+	<!--Added by Venkat-->
+	<element name="DirectDebitIDDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:MerchantID"/>
+				<element ref="account-elements:TransactionID"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!--Aggregates for EBS Submit OpenCOEBid-->
+	<element name="CIFNos">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:OldCIFNo" minOccurs="0"/>
+				<element ref="account-elements:NewCIFNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Deposit_Details">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:Deposit_Amount" minOccurs="0"/>
+				<element ref="account-elements:DepositAccountNo"/>
+				<element ref="account-elements:DepositACType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Added By Manish (08 June 2007) For PS MY Phase II -->
+	<element name="TransactionRefDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TransactionType" minOccurs="0"/>
+				<element ref="account-elements:WorkstationId" minOccurs="0"/>
+				<element ref="account-elements:Filler" minOccurs="0"/>
+				<element ref="account-elements:TellerID" minOccurs="0"/>
+				<element ref="account-elements:TransactionDate" minOccurs="0"/>
+				<element ref="collateral-elements:JournalSeqNo" minOccurs="0"/>
+				<element ref="fx-elements:ChannelType" minOccurs="0"/>
+				<element ref="emf-elements:FieldPresence1" minOccurs="0"/>
+				<element ref="emf-elements:FieldPresence2" minOccurs="0"/>
+				<element ref="emf-elements:TransactionCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ChequeDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:NewCIFNo" minOccurs="0"/>
+				<element ref="account-elements:FromChequeNo" minOccurs="0"/>
+				<element ref="account-elements:ToChequeNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Akila (25Jun2007) For Pilot Migration-->
+	<element name="TransactionLimit">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:LastTransactionDate" minOccurs="0"/>
+				<element ref="account-elements:DailyLimit" minOccurs="0"/>
+				<element ref="account-elements:DailyUsedLimit" minOccurs="0"/>
+				<element ref="account-elements:DailyCustomerCount" minOccurs="0"/>
+				<element ref="account-elements:DailyUsedCount" minOccurs="0"/>
+				<element ref="account-elements:MonthlyLimit" minOccurs="0"/>
+				<element ref="account-elements:MonthlyUsedLimit" minOccurs="0"/>
+				<element ref="account-elements:MonthlyCustomerCount" minOccurs="0"/>
+				<element ref="account-elements:MonthlyUsedCount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Venkatesh (02July2007) For NETS-CUP project-->
+	<element name="RemitBenificiaryDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:BankCode" minOccurs="0"/>
+				<element ref="account-elements:CardNo" minOccurs="0"/>
+				<element ref="account-elements:BeneficiaryName" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RemittanceDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:OrgCode" minOccurs="0"/>
+				<element ref="account-elements:BankCode" minOccurs="0"/>
+				<element ref="account-elements:TransactionAmount" minOccurs="0"/>
+				<element ref="account-elements:CurrencyType" minOccurs="0"/>
+				<element ref="account-elements:CurrencyRate" minOccurs="0"/>
+				<element ref="account-elements:ServiceCharge" minOccurs="0"/>
+				<element ref="emf-elements:ReferenceNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Ramesh (04July2007) For MINT Migration Grp-II project-->
+	<complexType name="TransactionDetails">
+		<sequence>
+			<element ref="emf-elements:SequenceNumber" minOccurs="0"/>
+			<element ref="emf-elements:TransactionCode" minOccurs="0"/>
+			<element ref="payment-elements:BankRefNo" minOccurs="0"/>
+			<element ref="payment-elements:CustRefNo" minOccurs="0"/>
+			<element ref="account-elements:Description" minOccurs="0"/>
+			<element ref="emf-elements:Remarks" minOccurs="0"/>
+		</sequence>
+	</complexType>
+	<element name="AccountStatementDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:WorkstationId" minOccurs="0"/>
+				<element ref="account-elements:SupervisorID" minOccurs="0"/>
+				<element ref="account-elements:TellerID" minOccurs="0"/>
+				<element ref="account-elements:SourceChannelID" minOccurs="0"/>
+				<element ref="emf-elements:BankBranch" minOccurs="0"/>
+				<element ref="account-elements:EFTAccNumber" minOccurs="0"/>
+				<element ref="account-elements:LedgerBalance" minOccurs="0"/>
+				<element ref="creditcard-elements:StatementDate" minOccurs="0"/>
+				<element ref="account-aggregates:TransactionStatementDetails" minOccurs="0"/>
+				<element ref="account-elements:SubSequenceNo" minOccurs="0"/>
+				<element ref="fx-aggregates:OriginalAmountDetails" minOccurs="0"/>
+				<element name="TransactionDetails" type="account-aggregates:TransactionDetails" minOccurs="0"/>
+				<element ref="payment-elements:BillIndicator" minOccurs="0"/>
+				<element ref="account-elements:ChequeNumber" minOccurs="0"/>
+				<element ref="account-elements:InterestRate" minOccurs="0"/>
+				<element ref="account-aggregates:FXDetails" minOccurs="0"/>
+				<element ref="account-elements:ExchangeRate" minOccurs="0"/>
+				<element ref="account-aggregates:LastMaintenanceDetail" minOccurs="0"/>
+				<element ref="emf-elements:ErrorSubCode" minOccurs="0"/>
+				<element ref="payment-elements:PrintAdviceIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Abishek Kishor (23July2007) For Secured Lending Project -->
+	<element name="JointAccountRelationshipDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFNo" minOccurs="0"/>
+				<element ref="emf-elements:IDNo" minOccurs="0"/>
+				<element ref="emf-elements:IDType" minOccurs="0"/>
+				<element ref="emf-elements:IDIssueCountry" minOccurs="0"/>
+				<element ref="emf-elements:Salutation" minOccurs="0"/>
+				<element ref="emf-elements:CustomerName" minOccurs="0" maxOccurs="2"/>
+				<element ref="emf-elements:CustomerType" minOccurs="0"/>
+				<element ref="account-elements:AcctRelationshipType" minOccurs="0"/>
+				<element ref="account-elements:OwnerRelationShipCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Too Pian Liang (12Oct2007) For SecuredLending -->
+	<element name="FixContributionInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:FixContributionAmount" minOccurs="0"/>
+				<element ref="account-elements:ContributionFreqTerm" minOccurs="0"/>
+				<element ref="account-elements:ContributionFreqCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="InterestInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:PremiumInterestRate" minOccurs="0"/>
+				<element ref="account-elements:InterestTerm" minOccurs="0"/>
+				<element ref="account-elements:InterestTermCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BadDebtsInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:InterestInSuspenseAdjustmentAmt" minOccurs="0"/>
+				<element ref="account-elements:InterestInSuspenseWrite-OffAmt" minOccurs="0"/>
+				<element ref="account-elements:BadAndDoubtfulDebtsAmt" minOccurs="0"/>
+				<element ref="account-elements:SuspenseInterestWOFF" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PromotionDateInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:PromotionStartdate" minOccurs="0"/>
+				<element ref="account-elements:PromotionEndDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AnnualFeeInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AnnualFeeCharge" minOccurs="0"/>
+				<element ref="account-elements:AnnualFeeWaiverSchedule" minOccurs="0"/>
+				<element ref="account-elements:NextAnnualFeeDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Sriharsha Janga (25 March 2008) For Siebel CRM -->
+	<element name="OverDueInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:BilledPrinAmtOD" minOccurs="0"/>
+				<element ref="account-elements:BilledIntAmtOD" minOccurs="0"/>
+				<element ref="account-elements:BilledLateChgsOD" minOccurs="0"/>
+				<element ref="account-elements:BilledOtherChgsOD" minOccurs="0"/>
+				<element ref="account-elements:BilledMiscCostOD" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AdditionalAccountInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:Month" minOccurs="0"/>
+				<element ref="account-elements:DebitHighBalance" minOccurs="0"/>
+				<element ref="account-elements:DebitLowBalance" minOccurs="0"/>
+				<element ref="account-elements:DebitAvgBalance" minOccurs="0"/>
+				<element ref="account-elements:DebitNoOfDays" minOccurs="0"/>
+				<element ref="account-elements:CreditHighBalance" minOccurs="0"/>
+				<element ref="account-elements:CreditLowBalance" minOccurs="0"/>
+				<element ref="account-elements:CreditAvgBalance" minOccurs="0"/>
+				<element ref="account-elements:CreditNoOfDays" minOccurs="0"/>
+				<element ref="account-elements:TotalDebit" minOccurs="0"/>
+				<element ref="account-elements:NoOfDritem" minOccurs="0"/>
+				<element ref="account-elements:TotalCredit" minOccurs="0"/>
+				<element ref="account-elements:NoOfCritem" minOccurs="0"/>
+				<element ref="account-elements:PrimeRate" minOccurs="0"/>
+				<element ref="account-elements:DebitInterestRate" minOccurs="0"/>
+				<element ref="account-elements:CreditInterestRate" minOccurs="0"/>
+				<element ref="account-elements:DayEndBalance" minOccurs="0"/>
+				<element ref="account-elements:ApprovedLimitCommitment" minOccurs="0"/>
+				<element ref="account-elements:InterestInSuspense" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="IntRateInfo">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:InterestRate1" minOccurs="0"/>
+				<element ref="account-elements:InterestRate2" minOccurs="0"/>
+				<element ref="account-elements:InterestLimit1" minOccurs="0"/>
+				<element ref="account-elements:InterestLimit2" minOccurs="0"/>
+				<element ref="account-elements:RateVariance1" minOccurs="0"/>
+				<element ref="account-elements:RateVariance2" minOccurs="0"/>
+				<element ref="account-elements:RateVarianceCode1" minOccurs="0"/>
+				<element ref="account-elements:RateVarianceCode2" minOccurs="0"/>
+				<element ref="account-elements:PercentOfAuthorisation1OnCommitment" minOccurs="0"/>
+				<element ref="account-elements:PercentOfAuthorisation2OnCommitment" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountOverDueDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:Month" minOccurs="0"/>
+				<element ref="account-elements:PastDuexDays" minOccurs="0"/>
+				<element ref="account-elements:PastDue30Days" minOccurs="0"/>
+				<element ref="account-elements:PastDue60Days" minOccurs="0"/>
+				<element ref="account-elements:PastDue90Days" minOccurs="0"/>
+				<element ref="account-elements:PastDue120Days" minOccurs="0"/>
+				<element ref="account-elements:PastDue150Days" minOccurs="0"/>
+				<element ref="account-elements:PastDue190Days" minOccurs="0"/>
+				<element ref="account-elements:PastDue210Days" minOccurs="0"/>
+				<element ref="account-elements:PastDueAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PaymentMerchantDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:TransactionDate" minOccurs="0"/>
+				<element ref="account-elements:TransactionTime" minOccurs="0"/>
+				<element ref="account-elements:TimeZone" minOccurs="0"/>
+				<element ref="account-elements:TransactionAmount" minOccurs="0"/>
+				<element ref="account-elements:CurrencyCode" minOccurs="0"/>
+				<element ref="account-elements:MerchantID" minOccurs="0"/>
+				<element ref="account-elements:SequenceNo" minOccurs="0"/>
+				<element ref="account-elements:TerminalLocation" minOccurs="0"/>
+				<element ref="account-elements:CountryCode" minOccurs="0"/>
+				<element ref="account-elements:AccountName" minOccurs="0"/>
+				<element ref="account-elements:ShortName" minOccurs="0"/>
+				<element ref="account-elements:Category" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PaymentGatewayDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:SequenceNo" minOccurs="0"/>
+				<element ref="account-elements:TransactionDate" minOccurs="0"/>
+				<element ref="account-elements:TransactionTime" minOccurs="0"/>
+				<element ref="account-elements:ValueDate" minOccurs="0"/>
+				<element ref="account-elements:TimeZone" minOccurs="0"/>
+				<element ref="account-elements:AdditionalRemarks" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountContributionDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:ContributionAmtNo" minOccurs="0"/>
+				<element ref="account-elements:ContributionDateAmt" minOccurs="0"/>
+				<element ref="account-elements:ContributionDueDate" minOccurs="0"/>
+				<element ref="account-elements:ContributionRenewalDate" minOccurs="0"/>
+				<element ref="account-elements:MaturityInstruction" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ThirdPartyAccountDetails">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:HardcopyStatementRequired" minOccurs="0"/>
+				<element ref="account-elements:Bank" minOccurs="0"/>
+				<element ref="account-elements:DepositAccountNo" minOccurs="0"/>
+				<element ref="account-elements:AccountName" minOccurs="0"/>
+				<element ref="account-elements:DDARefNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Added by Omair for ECPS Project 4th April 2010 -->
+	<element name="DepositAccountKeyDetail">
+
+		<!-- Search Key for Deposit Account details -->
+		<!-- For SOA Standardization -->
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AccountNo" minOccurs="0"/>
+				<element ref="account-elements:AccountType" minOccurs="0"/>
+				<element ref="account-elements:CurrencyType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Added by Omair for ECPS Project 10th April 2010 -->
+	<element name="AccountExcessRateDetail">
+
+		<!-- For SOA Standardization -->
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AccountExcessInterestRate" minOccurs="0"/>
+				<element ref="account-elements:AccountExcessInterestRateCode" minOccurs="0"/>
+				<element ref="account-elements:AccountExcessRateVariance" minOccurs="0"/>
+				<element ref="account-elements:AccountExcessRateVarianceCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Added by Omair for ECPS Project 10th April 2010 -->
+	<element name="DepositAccountTierDetail">
+
+		<!-- For SOA Standardization -->
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:SequenceNumber" minOccurs="0"/>
+				<element ref="account-elements:FacilityType" minOccurs="0"/>
+				<element ref="account-elements:InterestRateCode1" minOccurs="0"/>
+				<element ref="account-elements:InterestRateCode2" minOccurs="0"/>
+				<element ref="account-elements:InterestRate1" minOccurs="0"/>
+				<element ref="account-elements:InterestRate2" minOccurs="0"/>
+				<element ref="account-elements:DepositAccountRateVarianceCode1" minOccurs="0"/>
+				<element ref="account-elements:DepositAccountRateVarianceCode2" minOccurs="0"/>
+				<element ref="account-elements:DepositAccountRateVariance1" minOccurs="0"/>
+				<element ref="account-elements:DepositAccountRateVariance2" minOccurs="0"/>
+				<element ref="account-elements:ApprovedLimitCommitment" minOccurs="0"/>
+				<element ref="account-elements:ImplementedLimit" minOccurs="0"/>
+				<element ref="account-elements:ImplementedDate" minOccurs="0"/>
+				<element ref="account-elements:ReviewDate" minOccurs="0"/>
+				<element ref="account-elements:ExpiryDate" minOccurs="0"/>
+				<element ref="account-elements:Term" minOccurs="0"/>
+				<element ref="account-elements:TermCode" minOccurs="0"/>
+				<element ref="account-elements:PricingMethod" minOccurs="0"/>
+				<element ref="account-elements:UtilisationAmount1" minOccurs="0"/>
+				<element ref="account-elements:UtilisationAmount2" minOccurs="0"/>
+				<element ref="account-elements:PercentOfAuthorisation1OnCommitment" minOccurs="0"/>
+				<element ref="account-elements:PercentOfAuthorisation2OnCommitment" minOccurs="0"/>
+				<element ref="account-elements:PrioritySequence" minOccurs="0"/>
+				<element ref="account-elements:AccrualMethod" minOccurs="0"/>
+				<element ref="account-elements:ReductionLimit" minOccurs="0"/>
+				<element ref="account-elements:ReductionPercentage" minOccurs="0"/>
+				<element ref="account-elements:ReductionDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Added by Foong Fook Won for Blaze Project 18 May 2010 -->
+	<element name="LastAverageBalance">
+		<complexType>
+			<simpleContent>
+				<extension base="xsd:decimal">
+					<attribute name="Month" type="xsd:int"/>
+				</extension>
+			</simpleContent>
+		</complexType>
+	</element>
+	<element name="TotalBalance">
+		<complexType>
+			<simpleContent>
+				<extension base="xsd:decimal">
+					<attribute name="AccountType" type="xsd:string"/>
+				</extension>
+			</simpleContent>
+		</complexType>
+	</element>
+</schema>

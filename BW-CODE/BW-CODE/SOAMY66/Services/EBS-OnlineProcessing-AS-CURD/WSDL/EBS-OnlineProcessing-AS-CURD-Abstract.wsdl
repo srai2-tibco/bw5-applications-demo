@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:tns="http://schemas.ocbc.com/soa/WSDL/service/EBS-OnlineProcessing-AS-CURD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-OnlineProcessing-AS-CURD">
+    <import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" location="../Schemas/XML/EBS-OnlineProcessing-AS-CURD-ServiceEnvelope.xsd"/>
+    <message name="InquiryATMLimitReq">
+        <part name="InquiryATMLimitReq" element="ns:InquiryATMLimitReqEnvelope"/>
+    </message>
+    <message name="InquiryATMLimitResp">
+        <part name="InquiryATMLimitResp" element="ns:InquiryATMLimitResEnvelope"/>
+    </message>
+    <message name="FaultMessage">
+        <part name="fault" element="ns:FaultEnvelope"/>
+    </message>
+    <message name="UpdateATMLimitReq">
+        <part name="UpdateATMLimitReq" element="ns:UpdateATMLimitReqEnvelope"/>
+    </message>
+    <message name="UpdateATMLimitResp">
+        <part name="UpdateATMLimitResp" element="ns:UpdateATMLimitResEnvelope"/>
+    </message>
+    <portType name="PortType">
+        <operation name="InquiryATMLimit">
+            <input message="tns:InquiryATMLimitReq"/>
+            <output message="tns:InquiryATMLimitResp"/>
+            <fault name="fault1" message="tns:FaultMessage"/>
+        </operation>
+        <operation name="UpdateATMLimit">
+            <input message="tns:UpdateATMLimitReq"/>
+            <output message="tns:UpdateATMLimitResp"/>
+            <fault name="fault1" message="tns:FaultMessage"/>
+        </operation>
+    </portType>
+</definitions>

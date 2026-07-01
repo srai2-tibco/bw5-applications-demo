@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>IPM-IPMHeader</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>150</LineLength>
+        <OffsetString>IPM-REPLY-CODE(0,2)
+IPM-TRANS-CODE(2,4)
+IPM-USER-GROUP(4,7)
+IPM-USER-NUM(7,10)
+IPM-TERM-DEPT-CD-OF-POSTING(10,12)
+IPM-USER-LVL(12,13)
+IPM-TERM-ID(13,29)
+IPM-TERM-FI(29,33)
+IPM-TERM-FI-NO(33,34)
+IPM-TERM-RSC(34,36)
+IPM-TERM-BR(36,39)
+IPM-TERM-PFIT-CTRE-GRP(39,42)
+IPM-TERM-PFIT-CTRE(42,45)
+IPM-TERM-BUS-SECT(45,48)
+IPM-TERM-ACCT-OFFR(48,51)
+IPM-TERM-DEPT(51,53)
+IPM-TERM-COY-CD(53,57)
+IPM-BA-USER-ID(57,62)
+IPM-TERM-BUS-SEGMENT(62,63)
+IPM-FILLER(63,69)
+IPM-SV-SUCC-MSG(69,149)
+IPM-RECORD-TYPE(149,150)</OffsetString>
+        <DataFormat>
+            <xsd:element name="IPMHeader">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="IPM-REPLY-CODE" type="xsd:string"/>
+                        <xsd:element name="IPM-TRANS-CODE" type="xsd:string"/>
+                        <xsd:element name="IPM-USER-GROUP" type="xsd:string"/>
+                        <xsd:element name="IPM-USER-NUM" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-DEPT-CD-OF-POSTING" type="xsd:string"/>
+                        <xsd:element name="IPM-USER-LVL" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-ID" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-FI" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-FI-NO" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-RSC" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-BR" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-PFIT-CTRE-GRP" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-PFIT-CTRE" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-BUS-SECT" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-ACCT-OFFR" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-DEPT" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-COY-CD" type="xsd:string"/>
+                        <xsd:element name="IPM-BA-USER-ID" type="xsd:string"/>
+                        <xsd:element name="IPM-TERM-BUS-SEGMENT" type="xsd:string"/>
+                        <xsd:element name="IPM-FILLER" type="xsd:string"/>
+                        <xsd:element name="IPM-SV-SUCC-MSG" type="xsd:string"/>
+                        <xsd:element name="IPM-RECORD-TYPE" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

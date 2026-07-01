@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>RepeatingFieldsDataFormat</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>55</LineLength>
+        <OffsetString>ErrorDescription(0,30)
+ErrorOverideCode(30,31)
+ErrorLineNumbers(31,33)
+ErrorAppCode(33,34)
+AccountType(34,35)
+AccountNumber(35,52)
+ErrorCode(52,55)</OffsetString>
+        <DataFormat>
+            <xsd:element name="OverrideDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="ErrorDescription" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ErrorOverideCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ErrorLineNumbers" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ErrorAppCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ErrorCode" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

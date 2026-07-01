@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-auditlog="http://schemas.ocbc.com/soa/emf/common/auditlog"
+	 xmlns:emf-header="http://schemas.ocbc.com/soa/emf/common/header"
+	 xmlns:emf-body="http://schemas.ocbc.com/soa/emf/common/body"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/common/auditlog"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/header" schemaLocation="CommonHeader.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="CommonBody.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="CommonElements.xsd"/>
+	<element name="ErrorEnvelope">
+		<complexType>
+			<sequence>
+				<element ref="emf-auditlog:ErrorHeader"/>
+				<element ref="emf-auditlog:ErrorBody"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LogEnvelope">
+		<complexType>
+			<sequence>
+				<element ref="emf-auditlog:LogHeader"/>
+				<element ref="emf-auditlog:LogDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ErrorBody">
+		<complexType>
+			<sequence>
+				<element ref="emf-auditlog:BWProcessContext" minOccurs="0"/>
+				<element ref="emf-auditlog:Timestamp" minOccurs="0"/>
+				<element ref="emf-auditlog:TraceLevel" minOccurs="0"/>
+				<element ref="emf-body:ErrorDetail" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="emf-auditlog:ProcessPayload" minOccurs="0"/>
+				<element ref="emf-auditlog:RequestPayload" minOccurs="0"/>
+				<element ref="emf-auditlog:BizIDReference" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="emf-auditlog:LogDataInPersistantStore"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LogDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-auditlog:BWProcessContext" minOccurs="0"/>
+				<element ref="emf-auditlog:Timestamp" minOccurs="0"/>
+				<element ref="emf-auditlog:TraceLevel" minOccurs="0"/>
+				<element ref="emf-auditlog:NatureOfMessage" minOccurs="0"/>
+				<element ref="emf-auditlog:ProcessState" minOccurs="0"/>
+				<element ref="emf-auditlog:Payload" minOccurs="0"/>
+				<element ref="emf-auditlog:BizIDReference" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="emf-auditlog:LogDataInPersistantStore"/>
+				<element ref="emf-auditlog:PayloadType"/>
+			</sequence>
+		</complexType>
+	</element>
+	<complexType name="Header">
+		<sequence>
+			<element ref="emf-header:ServiceName" minOccurs="0"/>
+			<element ref="emf-header:ServiceVersion" minOccurs="0"/>
+			<element ref="emf-header:OperationCode" minOccurs="0"/>
+			<element ref="emf-header:OperationVersion" minOccurs="0"/>
+			<element ref="emf-header:RqUuid" minOccurs="0"/>
+			<element ref="emf-auditlog:ClientID" minOccurs="0"/>
+			<!--Requested by Chandra: Added two elements with reference to SIBS(MY) Master Lib on 4thJully2012-->
+			<element ref="emf-auditlog:CallingServiceName" minOccurs="0"/>
+			<element ref="emf-auditlog:ServerName" minOccurs="0"/>
+		</sequence>
+	</complexType>
+	<element name="LogHeader" type="emf-auditlog:Header"/>
+	<element name="ErrorHeader" type="emf-auditlog:Header"/>
+	<element name="PayloadType">
+		<simpleType>
+			<restriction base="xsd:string">
+				<enumeration value="XML"/>
+				<enumeration value="FIXED"/>
+				<enumeration value="OTHERS"/>
+			</restriction>
+		</simpleType>
+	</element>
+	<element name="ProcessPayload" type="xsd:string"/>
+	<element name="RequestPayload" type="xsd:string"/>
+	<element name="Payload" type="xsd:string"/>
+	<element name="TraceLevel" type="xsd:string"/>
+	<element name="NatureOfMessage">
+		<simpleType>
+			<restriction base="xsd:string">
+				<enumeration value="REQUEST"/>
+				<enumeration value="RESPONSE"/>
+				<enumeration value="OTHERS"/>
+			</restriction>
+		</simpleType>
+	</element>
+	<element name="BizIDReference">
+		<complexType>
+			<sequence>
+				<element ref="emf-auditlog:BizIDName"/>
+				<element ref="emf-auditlog:BizIDValue"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BWProcessContext">
+		<complexType>
+			<sequence>
+				<element name="TrackingID" type="xsd:string"/>
+				<element name="ProcessStack" type="xsd:string"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BizIDName" type="xsd:string"/>
+	<element name="BizIDValue" type="xsd:string"/>
+	<element name="Remarks" type="xsd:string"/>
+	<element name="LogDataInPersistantStore" type="xsd:boolean"/>
+	<element name="Timestamp" type="xsd:dateTime"/>
+	<element name="ProcessState" type="xsd:string"/>
+	<element name="ClientID" type="xsd:string"/>
+	<!--Requested by Chandra: Added two elements with reference to SIBS(MY) Master Lib on 4thJully2012-->
+	<element name="CallingServiceName" type="xsd:string"/>
+	<element name="ServerName" type="xsd:string"/>
+</schema>

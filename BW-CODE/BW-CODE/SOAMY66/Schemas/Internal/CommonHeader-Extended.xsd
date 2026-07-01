@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-header="http://schemas.ocbc.com/soa/emf/common/header-Extended"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-auditlog="http://schemas.ocbc.com/soa/emf/common/auditlog"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/common/header-Extended"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>Internal base schema for SOA common Header, should be used for any mapping or content use. 
+Extended to support SIBS-1</documentation>
+	</annotation>
+	<element name="ServiceName" type="xsd:string"/>
+	<element name="OperationCode" type="xsd:string"/>
+	<element name="EMFVersion" type="xsd:string"/>
+	<element name="ServiceVersion" type="xsd:string"/>
+	<element name="OperationVersion" type="xsd:string"/>
+	<element name="RqUuid" type="xsd:string"/>
+	<element name="RqDateTime" type="xsd:dateTime"/>
+	<element name="RsDateTime" type="xsd:dateTime"/>
+	<element name="RqExpiryTime" type="xsd:integer"/>
+	<element name="RsStatus" type="xsd:string"/>
+	<element name="RqNoOfRecords" type="xsd:integer"/>
+	<element name="MoreIndicator" type="xsd:string"/>
+	<element name="Cursor" type="xsd:string"/>
+	<element name="ID" type="xsd:string"/>
+	<element name="Organization" type="xsd:string"/>
+	<element name="Subsystem" type="xsd:string"/>
+	<element name="Channel" type="xsd:string"/>
+	<element name="CountryCode" type="xsd:string"/>
+	<element name="RegionCode" type="xsd:string"/>
+	<element name="UserId" type="xsd:string"/>
+	<element name="UserRole" type="xsd:string"/>
+	<element name="UserPassword" type="xsd:string"/>
+	<element name="RemarkType" type="xsd:string"/>
+	<element name="RemarkCode" type="xsd:string"/>
+	<element name="RemarkStatus" type="xsd:string"/>
+	<element name="RemarkDescription" type="xsd:string"/>
+	<element name="RemarkActor" type="xsd:string"/>
+	<element name="RqStatus" type="xsd:string"/>
+	<element name="MessageIntegrity" type="xsd:string"/>
+	<element name="AuthenticationId" type="xsd:string"/>
+	<element name="AuthenticationPassword" type="xsd:string"/>
+	<element name="SecurityToken" type="xsd:string"/>
+	<element name="TransactionRefNo" type="xsd:integer"/>
+	<element name="TransactionMode" type="xsd:string"/>
+	<element name="TransactionCode" type="xsd:string"/>
+	<element name="FixedRqString" type="xsd:string"/>
+	<element name="FixedRsString" type="xsd:string"/>
+	<element name="SecurityContext">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:AuthenticationId"/>
+				<element ref="emf-header:AuthenticationPassword"/>
+				<element ref="emf-header:SecurityToken"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SecurityDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:SecurityContext"/>
+				<element ref="emf-header:MessageIntegrity"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RemarkDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:RemarkType" minOccurs="0"/>
+				<element ref="emf-header:RemarkCode" minOccurs="0"/>
+				<element ref="emf-header:RemarkStatus" minOccurs="0"/>
+				<element ref="emf-header:RemarkDescription" minOccurs="0"/>
+				<element ref="emf-header:RemarkActor" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RqNature">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:TransactionCode" minOccurs="0"/>
+				<element ref="emf-header:TransactionRefNo"/>
+				<element ref="emf-header:TransactionMode"/>
+				<element ref="emf-header:RqStatus"/>
+				<element ref="emf-header:NextActionCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RsNature">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:RsResult" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RsResult">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:OperationCode" minOccurs="0"/>
+				<element ref="emf-header:TransactionRefNo" minOccurs="0"/>
+				<element ref="emf-header:RsStatus" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RegionDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:RegionCode"/>
+				<element ref="emf-header:CountryCode"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="UserDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:UserId"/>
+				<element ref="emf-header:UserRole"/>
+				<element ref="emf-header:UserPassword"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ClientDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:ID"/>
+				<element ref="emf-header:Organization"/>
+				<element ref="emf-header:Subsystem"/>
+				<element ref="emf-header:RegionDetail"/>
+				<element ref="emf-header:Channel" minOccurs="0"/>
+				<element ref="emf-header:UserDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ProviderDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:ID" minOccurs="0"/>
+				<element ref="emf-header:Organization" minOccurs="0"/>
+				<element ref="emf-header:Subsystem" minOccurs="0"/>
+				<element ref="emf-header:RegionDetail" minOccurs="0"/>
+				<element ref="emf-header:Channel" minOccurs="0"/>
+				<element ref="emf-header:UserDetail" minOccurs="0"/>
+				<element ref="emf-header:SPName" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ClientControl">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:RqNoOfRecords" minOccurs="0"/>
+				<element ref="emf-header:Cursor" minOccurs="0"/>
+				<element ref="emf-header:SoftLockReleaseKey" minOccurs="0"/>
+				<element ref="emf-header:SoftLockTimeStamp" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ProviderControl">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:MoreIndicator" minOccurs="0"/>
+				<element ref="emf-header:Cursor" minOccurs="0"/>
+				<element ref="emf-header:SoftLockReleaseKey" minOccurs="0"/>
+				<element ref="emf-header:SoftLockTimeStamp" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CommonDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:ServiceName"/>
+				<element ref="emf-header:OperationCode"/>
+				<element ref="emf-header:EMFVersion"/>
+				<element ref="emf-header:ServiceVersion"/>
+				<element ref="emf-header:OperationVersion"/>
+				<element ref="emf-header:RqUuid"/>
+				<choice>
+					<element ref="emf-header:RqDateTime"/>
+					<element ref="emf-header:RsDateTime"/>
+				</choice>
+				<element ref="emf-header:RqExpiryTime"/>
+				<element ref="emf-header:RecordControl" minOccurs="0"/>
+				<choice>
+					<element ref="emf-header:RqNature"/>
+					<element ref="emf-header:RsNature"/>
+				</choice>
+				<element ref="emf-header:RemarkDetail" minOccurs="0"/>
+				<element ref="emf-header:AdditionalInformation" minOccurs="0"/>
+				<element ref="emf-header:CallingServiceName" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RecordControl">
+		<complexType>
+			<choice>
+				<element ref="emf-header:ClientControl"/>
+				<element ref="emf-header:ProviderControl"/>
+			</choice>
+		</complexType>
+	</element>
+	<element name="ServiceHeader">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:CommonDetail"/>
+				<choice>
+					<element ref="emf-header:ClientDetail"/>
+					<element ref="emf-header:ProviderDetail"/>
+				</choice>
+				<element ref="emf-header:SecurityDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FixedRqDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:FixedRqString"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FixedRsDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:FixedRsString" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Start of Requested Elements By: SIBS-1 Project Team(SCC) 18th March 2010 -->
+	<element name="RefInfo">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:RefId" minOccurs="0"/>
+				<element ref="emf-header:RefType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RefType" type="xsd:string"/>
+	<element name="RefId" type="xsd:integer"/>
+	<element name="BankInfo">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:BankIdType"/>
+				<element ref="emf-header:BankId"/>
+				<element ref="emf-header:RefInfo"/>
+				<element ref="emf-header:Name"/>
+				<element ref="emf-header:BranchId"/>
+				<element ref="emf-header:BranchName"/>
+				<element ref="emf-header:City"/>
+				<element ref="emf-header:StateProv"/>
+				<element ref="emf-header:PostalCode"/>
+				<element ref="emf-header:Country"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BankIdType" type="xsd:string"/>
+	<element name="BankId" type="xsd:string"/>
+	<element name="Name" type="xsd:string"/>
+	<element name="BranchId" type="xsd:string"/>
+	<element name="BranchName" type="xsd:string"/>
+	<element name="City" type="xsd:string"/>
+	<element name="StateProv" type="xsd:string"/>
+	<element name="PostalCode" type="xsd:string"/>
+	<element name="Country" type="xsd:string"/>
+	<element name="AdditionalInformation">
+		<complexType>
+			<sequence>
+				<element ref="emf-header:BankInfo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- End of Requested Elements By: SIBS-1 Project Team(SCC) 18th March 2010 -->
+	<!-- Start of Requested Elements By: SIBS-1 Project Team(CTS) 18th March 2010 -->
+	<element name="SoftLockReleaseKey" type="xsd:string"/>
+	<element name="SoftLockTimeStamp" type="xsd:string"/>
+	<element name="NextActionCode" type="xsd:string"/>
+	<element name="SPName" type="xsd:string"/>
+	<element name="CallingServiceName" type="xsd:string"/>
+</schema>

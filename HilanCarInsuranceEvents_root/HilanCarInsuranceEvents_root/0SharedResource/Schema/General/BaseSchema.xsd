@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:hs="http://www.hadassah.org.il/BaseSchema.xsd"
+	 targetNamespace="http://www.hadassah.org.il/BaseSchema.xsd"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:complexType name="anyDataType">
+		<xs:sequence>
+			<xs:any namespace="##any" processContents="lax"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="headerBaseType">
+		<xs:sequence>
+			<xs:element name="MessageID" type="xs:string"/>
+			<xs:element name="InitiatorID" type="xs:string"/>
+			<xs:element name="BusinessObjectTypeID" type="xs:string"/>
+			<xs:element name="BusinessObjectID" type="xs:string"/>
+			<xs:element name="MessageInstanceID" type="xs:string" minOccurs="0"/>
+			<xs:element name="CorrelationID" type="xs:string" nillable="true" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="headerType">
+		<xs:complexContent>
+			<xs:extension base="hs:headerBaseType">
+				<xs:sequence>
+					<xs:element name="Timestamp" type="xs:string"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:simpleType name="resultType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="SUCCESS"/>
+			<xs:enumeration value="ERROR"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="bodyType">
+		<xs:sequence>
+			<xs:element name="Data" type="hs:anyDataType" nillable="true" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="bodyResponseType">
+		<xs:complexContent>
+			<xs:extension base="hs:bodyType">
+				<xs:sequence>
+					<xs:element name="Result" type="hs:resultType"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:simpleType name="sevirityLevelType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[0-5]"/>
+			<xs:maxLength value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="exceptionType">
+		<xs:sequence>
+			<xs:element name="SevirityLevel" type="hs:sevirityLevelType"/>
+			<xs:element name="ExecptionText" type="xs:string" minOccurs="0"/>
+			<xs:element name="ExecptionCode" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="faultType">
+		<xs:sequence>
+			<xs:element name="Exception" type="hs:exceptionType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="hadassahMessage"/>
+	<xs:complexType name="requestMessageBody">
+		<xs:complexContent>
+			<xs:extension base="hs:hadassahMessage">
+				<xs:sequence>
+					<xs:element name="MessageBody" type="hs:bodyType"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="requestMessageHeader">
+		<xs:complexContent>
+			<xs:extension base="hs:hadassahMessage">
+				<xs:sequence>
+					<xs:element name="MessageHeader" type="hs:headerBaseType"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="responseMessageHeader">
+		<xs:complexContent>
+			<xs:extension base="hs:hadassahMessage">
+				<xs:sequence>
+					<xs:element name="MessageHeader" type="hs:headerType"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="responseMessageBody">
+		<xs:complexContent>
+			<xs:extension base="hs:hadassahMessage">
+				<xs:sequence>
+					<xs:element name="MessageBody" type="hs:bodyResponseType"/>
+					<xs:element name="MessageFault" type="hs:faultType" minOccurs="0"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="requestMessageType">
+		<xs:sequence>
+			<xs:element name="MessageHeader" type="hs:headerBaseType"/>
+			<xs:element name="MessageBody" type="hs:bodyType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="responseMessageType">
+		<xs:sequence>
+			<xs:element name="MessageHeader" type="hs:headerType"/>
+			<xs:element name="MessageBody" type="hs:bodyResponseType"/>
+			<xs:element name="MessageFault" type="hs:faultType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="messageType">
+		<xs:sequence>
+			<xs:element name="MessageHeader" type="hs:headerType"/>
+			<xs:element name="MessageBody" type="hs:bodyType"/>
+			<xs:element name="MessageFault" type="hs:faultType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="HadassahMessage" type="hs:messageType"/>
+	<xs:element name="ReqMessageBody" type="hs:requestMessageBody"/>
+	<xs:element name="ReqMessageHeader" type="hs:requestMessageHeader"/>
+	<xs:element name="RespMessageBody" type="hs:responseMessageBody"/>
+	<xs:element name="RespMessageHeader" type="hs:responseMessageHeader"/>
+	<xs:complexType name="reqMessageType">
+		<xs:sequence>
+			<xs:element name="ReqMessageHeader" type="hs:headerBaseType"/>
+			<xs:element name="ReqMessageBody" type="hs:bodyType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="RequestMessage" type="hs:reqMessageType"/>
+	<xs:complexType name="respMessageType">
+		<xs:sequence>
+			<xs:element name="RespMessageHeader" type="hs:responseMessageHeader"/>
+			<xs:element name="RespMessageBody" type="hs:responseMessageBody"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="requestorIDType">
+		<xs:sequence>
+			<xs:element name="RequestorID" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="RespMessage" type="hs:respMessageType"/>
+	<xs:element name="GeneralMessageFault" type="hs:faultType"/>
+	<xs:complexType name="mailSendType">
+		<xs:sequence>
+			<xs:element name="From" type="xs:string"/>
+			<xs:element name="To" type="xs:string"/>
+			<xs:element name="Subject" type="xs:string"/>
+			<xs:element name="Cc" type="xs:string" nillable="true" minOccurs="0"/>
+			<xs:element name="Bcc" type="xs:string" nillable="true" minOccurs="0"/>
+			<xs:element name="ReplyTo" type="xs:string" nillable="true" minOccurs="0"/>
+			<xs:element name="Body" type="xs:string" nillable="true" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MailSendType">
+		<xs:sequence>
+			<xs:element name="Mail" type="hs:mailSendType" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

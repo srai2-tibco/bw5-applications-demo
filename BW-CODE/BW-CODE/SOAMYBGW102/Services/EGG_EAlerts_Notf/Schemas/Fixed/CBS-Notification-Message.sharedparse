@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>CBS-Notification-Message</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>2369</LineLength>
+        <OffsetString>AccountNo(0,19)
+ApplicationID(19,29)
+Priority(29,39)
+Title(39,59)
+Sender(59,69)
+ContactType(69,79)
+Contact(79,119)
+Subject(119,219)
+MessageBody(219,2219)
+TPOACode(2219,2269)
+Filler(2269,2369)</OffsetString>
+        <DataFormat>
+            <xsd:element name="Notification-Message">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="AccountNo" type="xsd:string"/>
+                        <xsd:element name="ApplicationID" type="xsd:string"/>
+                        <xsd:element name="Priority" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Title" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Sender" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ContactType" type="xsd:string"/>
+                        <xsd:element name="Contact" type="xsd:string"/>
+                        <xsd:element name="Subject" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MessageBody" type="xsd:string"/>
+                        <xsd:element name="TPOACode" type="xsd:string"/>
+                        <xsd:element name="Filler" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

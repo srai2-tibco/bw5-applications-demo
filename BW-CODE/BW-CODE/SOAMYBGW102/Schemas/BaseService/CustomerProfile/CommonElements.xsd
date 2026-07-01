@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/common/elements"
+	 version="1.2.02"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These elements comprises of content belonging to Customer related aggregates which  perform basic communication function such as Customer Profile, General Email and Customer services.</documentation>
+	</annotation>
+	<!-- End of Requested Elements By: SIBS-1 Project Team(HCL) 18th March 2010 -->
+	<element name="TransactionReferenceNo" type="xsd:integer"/>
+	<element name="CIFNo" type="xsd:integer"/>
+	<element name="IDNo" type="xsd:string"/>
+	<element name="IDType" type="xsd:string"/>
+	<element name="IDIssueCountry" type="xsd:string"/>
+	<element name="Salutation" type="xsd:string"/>
+	<element name="CustomerName" type="xsd:string"/>
+	<element name="CustomerType" type="xsd:string"/>
+	<element name="DateOfBirth" type="xsd:date"/>
+	<element name="DateOfEstablishment" type="xsd:date"/>
+	<element name="BankNumber" type="xsd:integer"/>
+	<element name="BranchNumber" type="xsd:integer"/>
+	<element name="BankBranch" type="xsd:string"/>
+	<element name="SelectionCriteria" type="xsd:string"/>
+	<element name="SelectionOption" type="xsd:string"/>
+	<element name="FilterIn" type="xsd:string"/>
+	<element name="FilterOut" type="xsd:string"/>
+	<element name="UpdateDate" type="xsd:date"/>
+	<element name="CreateDate" type="xsd:date"/>
+	<element name="UpdateTime" type="xsd:time"/>
+	<element name="NatureOfUpdate" type="xsd:string"/>
+	<element name="CreditCardCompany" type="xsd:string"/>
+	<element name="CreditCardNumber" type="xsd:string"/>
+	<element name="CreditCardLimit" type="xsd:integer"/>
+	<element name="CreditCardJoinedYear" type="xsd:integer"/>
+	<element name="TypeOfAccount" type="xsd:string"/>
+	<element name="AccountNumber" type="xsd:string"/>
+	<element name="UserID" type="xsd:string"/>
+	<element name="WorkstationName" type="xsd:string"/>
+	<element name="NumberOfYears" type="xsd:double"/>
+	<element name="EmploymentStartYear" type="xsd:integer"/>
+	<element name="EmployerCode" type="xsd:string"/>
+	<element name="JobDesignationCode" type="xsd:string"/>
+	<element name="OccupationCode" type="xsd:string"/>
+	<element name="EmployerName" type="xsd:string"/>
+	<element name="Remarks1" type="xsd:string"/>
+	<element name="Remarks2" type="xsd:string"/>
+	<element name="SequenceNumber" type="xsd:integer"/>
+	<element name="EducationLevel" type="xsd:string"/>
+	<element name="EducationInstitution" type="xsd:string"/>
+	<element name="EducationCourse" type="xsd:string"/>
+	<element name="EducationCountry" type="xsd:string"/>
+	<element name="GraduationYear" type="xsd:integer"/>
+	<element name="CompanyIDCode" type="xsd:string"/>
+	<element name="EmployeeDeptCode" type="xsd:string"/>
+	<element name="EmployeeID" type="xsd:string"/>
+	<element name="StaffCode" type="xsd:string"/>
+	<element name="InsiderCode" type="xsd:string"/>
+	<element name="AddressSequenceNo" type="xsd:integer"/>
+	<element name="AddressType" type="xsd:string"/>
+	<element name="AddressFormat" type="xsd:string"/>
+	<element name="BuildingNumber" type="xsd:string"/>
+	<element name="StoreyNumber" type="xsd:string"/>
+	<element name="UnitNumber" type="xsd:string"/>
+	<element name="StreetName" type="xsd:string"/>
+	<element name="BuildingName" type="xsd:string"/>
+	<element name="AdditionalName" type="xsd:string"/>
+	<element name="POBoxNo" type="xsd:string"/>
+	<element name="PostalCode" type="xsd:integer"/>
+	<element name="CityName" type="xsd:string"/>
+	<element name="StateName" type="xsd:string"/>
+	<element name="CountryCode" type="xsd:string"/>
+	<element name="UnstructuredLocalAddress" type="xsd:string"/>
+	<element name="AddressLine" type="xsd:string"/>
+	<element name="VerifyAddressIndicator" type="xsd:string"/>
+	<element name="PreferredAddressIndicator" type="xsd:string"/>
+	<element name="AddressPendingChangeindicator" type="xsd:string"/>
+	<element name="ForeignAddressIndicator" type="xsd:string"/>
+	<element name="InsufficientAddressIndicator" type="xsd:string"/>
+	<element name="MoreRecordIndicator" type="xsd:string"/>
+	<element name="ChosenCustomer" type="xsd:string"/>
+	<element name="CustomerStatus" type="xsd:string"/>
+	<element name="CreditRating" type="xsd:string"/>
+	<element name="ExistingCustomerFlag" type="xsd:string"/>
+	<element name="RMCode" type="xsd:string"/>
+	<element name="OfficerName" type="xsd:string"/>
+	<element name="Segment" type="xsd:string"/>
+	<element name="SubSegment" type="xsd:string"/>
+	<element name="LendingControlUnit" type="xsd:string"/>
+	<element name="PersonName" type="xsd:string"/>
+	<element name="PersonIDNumber" type="xsd:string"/>
+	<element name="RelationshipToCustomer" type="xsd:string"/>
+	<element name="RelationshipDescription" type="xsd:string"/>
+	<element name="RelationshipType" type="xsd:string"/>
+	<element name="PercentShare" type="xsd:string"/>
+	<element name="HomePhoneNo" type="xsd:string"/>
+	<element name="MobilePhoneNo" type="xsd:string"/>
+	<element name="PagerNo" type="xsd:string"/>
+	<element name="OfficePhoneNo" type="xsd:string"/>
+	<element name="EmailAddress" type="xsd:string"/>
+	<element name="FaxNo" type="xsd:string"/>
+	<element name="EmployerIndustry" type="xsd:decimal"/>
+	<element name="ShortName" type="xsd:string"/>
+	<element name="CitizenshipCountryCode" type="xsd:string"/>
+	<element name="IncorporatedCountryCode" type="xsd:string"/>
+	<element name="CountryofDomicile" type="xsd:string"/>
+	<element name="RaceCode" type="xsd:string"/>
+	<element name="MaritalStatusCode" type="xsd:string"/>
+	<element name="SexCode" type="xsd:string"/>
+	<element name="PROwnershipStatusCode" type="xsd:string"/>
+	<element name="MASOwnershipStatusCode" type="xsd:string"/>
+	<element name="CPFNumber" type="xsd:string"/>
+	<element name="CDPNumber" type="xsd:string"/>
+	<element name="BenefitCode" type="xsd:string"/>
+	<element name="BenefitApplicationDate" type="xsd:date"/>
+	<element name="BumiputraIndicator" type="xsd:string"/>
+	<element name="CountryOfMajorShareholder" type="xsd:string"/>
+	<element name="PercentageOfCapitalOwnedByMajorShareholder" type="xsd:string"/>
+	<element name="PRCountryCode" type="xsd:string"/>
+	<element name="UnitTrustApplicationTaxStatus" type="xsd:string"/>
+	<element name="YearOfResidence" type="xsd:integer"/>
+	<element name="EmploymentStatus" type="xsd:string"/>
+	<element name="AnnualIncome" type="xsd:integer"/>
+	<element name="OtherIncome" type="xsd:integer"/>
+	<element name="PrimaryIndustryCode" type="xsd:string"/>
+	<element name="SecondaryIndustryCode" type="xsd:string"/>
+	<element name="TertiaryIndustryCode" type="xsd:string"/>
+	<element name="PrimaryCountryOfExposure" type="xsd:string"/>
+	<element name="SecondaryCountryOfExposure" type="xsd:string"/>
+	<element name="ObligorRiskGrade" type="xsd:string"/>
+	<element name="BlacklistSourceType" type="xsd:string"/>
+	<element name="BlacklistReasonCode" type="xsd:string"/>
+	<element name="BlacklistReasonDescription" type="xsd:string"/>
+	<element name="AliasSequenceNumber" type="xsd:integer"/>
+	<element name="NameTypeCode" type="xsd:string"/>
+	<element name="CustomerAlias" type="xsd:string"/>
+	<element name="LifestyleCode" type="xsd:string"/>
+	<element name="UserCode" type="xsd:string"/>
+	<element name="ContactName" type="xsd:string"/>
+	<element name="ContactDepartmentName" type="xsd:string"/>
+	<element name="CreateUpdateStatus" type="xsd:string"/>
+	<element name="ContactDetailSequenceNumber" type="xsd:integer"/>
+	<element name="ContactType" type="xsd:string"/>
+	<element name="ReturnStatus" type="xsd:string"/>
+	<element name="SortSequence" type="xsd:string"/>
+
+	<!--For PSSG-->
+	<element name="TransactionSequenceNumber" type="xsd:string"/>
+	<element name="ResponseCode" type="xsd:string"/>
+	<element name="RandomNumber" type="xsd:string"/>
+	<element name="RandomID" type="xsd:string"/>
+	<element name="CIFKey" type="xsd:string"/>
+	<element name="LoginID" type="xsd:string"/>
+	<element name="FUID" type="xsd:string"/>
+	<element name="EncodingParameter" type="xsd:string"/>
+	<element name="ExtendedPinBlock" type="xsd:string"/>
+	<element name="PRIndicator" type="xsd:string"/>
+	<element name="NumberOfRecords" type="xsd:integer"/>
+	<element name="NIC-ID" type="xsd:string"/>
+	<element name="Status" type="xsd:string"/>
+	<element name="ServerMessage" type="xsd:string"/>
+	<element name="OtherRelationShipDesc" type="xsd:string"/>
+	<element name="BankID" type="xsd:string"/>
+	<element name="BranchName" type="xsd:string"/>
+	<element name="StatementDescription" type="xsd:string"/>
+	<element name="CINKey" type="xsd:string"/>
+	<element name="RequestID" type="xsd:string"/>
+	<element name="ErrorSubCode" type="xsd:string"/>
+	<element name="BrokerNumber" type="xsd:string"/>
+	<element name="ClientCode" type="xsd:string"/>
+	<element name="BrokerName" type="xsd:string"/>
+	<element name="BillingOrganizationCode" type="xsd:string"/>
+	<element name="BillingOrganizationName" type="xsd:string"/>
+	<element name="ContractNumber" type="xsd:string"/>
+	<element name="PayeeCode" type="xsd:string"/>
+	<element name="DebtorReferenceNumber" type="xsd:string"/>
+	<element name="IPOCounterCode" type="xsd:string"/>
+	<element name="IPOCounterName" type="xsd:string"/>
+	<element name="CIUTapeIndicator" type="xsd:string"/>
+	<element name="CIUFixedAppliedQTY" type="xsd:string"/>
+	<element name="CIUTenderAppliedQTY" type="xsd:string"/>
+	<element name="CIUFixedSuccessQTY" type="xsd:string"/>
+	<element name="CIUTenderSuccessQTY" type="xsd:string"/>
+	<element name="CIUFixedUnsuccessQTY" type="xsd:string"/>
+	<element name="CIUTenderUnsuccessQTY" type="xsd:string"/>
+	<element name="CashTapeIndicator" type="xsd:string"/>
+	<element name="CashFixedAppliedQTY" type="xsd:string"/>
+	<element name="CashTenderAppliedQTY" type="xsd:string"/>
+	<element name="CashFixedSuccessQTY" type="xsd:string"/>
+	<element name="CashTenderSuccessQTY" type="xsd:string"/>
+	<element name="CashFixedUnsuccessQTY" type="xsd:string"/>
+	<element name="CashTenderUnsuccessQTY" type="xsd:string"/>
+	<element name="ESAIndicator" type="xsd:string"/>
+	<element name="RelationshipCode" type="xsd:string"/>
+	<element name="BankName" type="xsd:string"/>
+	<element name="BillReferenceNumber" type="xsd:string"/>
+	<element name="TransactionSubType" type="xsd:string"/>
+
+	<!-- Following 1 elements created by Ramesh J while SICS_Make_CreditCardPointRedemp service	design -->
+	<element name="ReplyCode" type="xsd:string"/>
+
+	<!--Added By venkat for EBS on 20th April -->
+	<element name="Remarks" type="xsd:string"/>
+	<element name="ActionCode" type="xsd:string"/>
+
+	<!-- Change ends for venkat-->
+	<!--Added by Dharma-->
+	<element name="MULHeader28" type="xsd:string"/>
+	<element name="OrganizationId" type="xsd:string"/>
+	<element name="Acronym" type="xsd:string"/>
+	<element name="SystemCode" type="xsd:string"/>
+	<element name="ExerciseCode" type="xsd:string"/>
+	<element name="TransactionType" type="xsd:string"/>
+	<element name="TransactionCode" type="xsd:string"/>
+	<element name="AccessChannelCode" type="xsd:string"/>
+	<element name="BidderTypeIndicator" type="xsd:string"/>
+	<element name="BidderID" type="xsd:string"/>
+	<element name="Category" type="xsd:string"/>
+	<element name="BankTimestamp" type="xsd:string"/>
+	<element name="SubmitterFlag" type="xsd:string"/>
+	<element name="SubmitterId" type="xsd:string"/>
+	<element name="BidQuantity" type="xsd:string"/>
+	<element name="BidderName" type="xsd:string"/>
+	<element name="BatchIdentifier" type="xsd:string"/>
+	<element name="CustomerRefNo" type="xsd:string"/>
+	<element name="TransactionFee" type="xsd:string"/>
+	<element name="EarmarkReferenceNo" type="xsd:string"/>
+	<element name="OriginalTransactionCode" type="xsd:string"/>
+	<element name="AcknowledgementCode" type="xsd:string"/>
+	<element name="PATimeStamp" type="xsd:string"/>
+	<element name="PAAPITimeStamp" type="xsd:string"/>
+	<element name="LastUpdatedTimeStamp" type="xsd:string"/>
+	<element name="BankFlag" type="xsd:string"/>
+	<element name="NoOfRecInOccurence" type="xsd:integer"/>
+	<element name="Operation" type="xsd:string"/>
+	<element name="ServiceType" type="xsd:string"/>
+	<element name="ReferenceNo" type="xsd:string"/>
+	<element name="TransactionDateTime" type="xsd:string"/>
+	<element name="AlertIndicator" type="xsd:string"/>
+	<element name="Filler" type="xsd:string"/>
+	<element name="FieldPresence1" type="xsd:string"/>
+	<element name="FieldPresence2" type="xsd:string"/>
+	<element name="AuthorisedName" type="xsd:string"/>
+
+	<!-- Added By: Shirley Chin (13Jun2007) For PSMY PhaseII-->
+	<element name="LastTriggerDate" type="xsd:date"/>
+	<element name="ForeignAddress" type="xsd:string"/>
+	<element name="NoOfRemainingCheques" type="xsd:integer"/>
+	<element name="InsufficientAddress" type="xsd:string"/>
+	<element name="MailType" type="xsd:string"/>
+	<element name="NoOfChequeBooks" type="xsd:integer"/>
+	<element name="PersonalisedName" type="xsd:string"/>
+	<element name="PersonalisedAddress" type="xsd:string"/>
+	<element name="TriggerDate" type="xsd:date"/>
+	<element name="AuthorisedName1" type="xsd:string"/>
+	<element name="AuthorisedName2" type="xsd:string"/>
+	<element name="AddressLine1" type="xsd:string"/>
+	<element name="AddressLine2" type="xsd:string"/>
+	<element name="AddressLine3" type="xsd:string"/>
+	<element name="AddressLine4" type="xsd:string"/>
+	<element name="AddressLine5" type="xsd:string"/>
+	<element name="AddressLine6" type="xsd:string"/>
+	<element name="FeesCharge" type="xsd:decimal"/>
+	<element name="PostageCharge" type="xsd:decimal"/>
+	<element name="OldValue" type="xsd:string"/>
+
+	<!-- Added By: Shirley Chin (14Jun2007) For PSMY PhaseII-->
+	<element name="UpdateAddressStatus" type="xsd:string"/>
+	<element name="ChargesAmount" type="xsd:double"/>
+
+	<!-- Added By: Shirley Chin (15Jun2007) For PSMY PhaseII -->
+	<element name="OldICNumber" type="xsd:string"/>
+	<element name="NRICNo" type="xsd:string"/>
+	<element name="BusinessRegNo" type="xsd:string"/>
+	<element name="RequestType" type="xsd:string"/>
+	<element name="AssignedTo" type="xsd:string"/>
+	<element name="SubCategory" type="xsd:string"/>
+	<element name="SubStatus" type="xsd:string"/>
+	<element name="ServiceRequestNo" type="xsd:string"/>
+
+	<!-- Added By: Shirley Chin (22Jun2007) For PilotMigration -->
+	<element name="ChannelId" type="xsd:string"/>
+	<element name="TypeOfLimit" type="xsd:string"/>
+
+	<!-- Requested By: Abhishek (24July2007) For SecuredLending -->
+	<element name="StaffID" type="xsd:string"/>
+	<element name="StaffBranch" type="xsd:string"/>
+
+	<!-- Requested By: Abhishek (25July2007) For SecuredLending -->
+	<element name="FullName" type="xsd:string"/>
+	<element name="Nationality" type="xsd:string"/>
+	<element name="Qualification" type="xsd:string"/>
+	<element name="MaritalStatus" type="xsd:string"/>
+	<element name="JobTitle" type="xsd:string"/>
+	<element name="Company" type="xsd:string"/>
+
+	<!-- Requested By: Vikas (27July2007) For NPS-->
+	<element name="PostageIndicator" type="xsd:string"/>
+
+	<!-- Requested By: Abhishek (30July2007) For SecuredLending -->
+	<element name="RelationshipIndicator" type="xsd:string"/>
+
+	<!-- Requested By: Suresh Baburao Labde (04Oct2007) For SecuredLending -->
+	<element name="SGLimit" type="xsd:decimal"/>
+
+	<!-- Requested By: Suresh Baburao Labde (08Oct2007) For SecuredLending -->
+	<element name="Score" type="xsd:string"/>
+	<element name="ScoreID" type="xsd:string"/>
+	<element name="ScoreDate" type="xsd:date"/>
+
+	<!-- Requested By: Salahuddin (12Oct2007) For SecuredLending -->
+	<element name="CustomerAQI" type="xsd:decimal"/>
+
+	<!-- Requested By: Salahuddin (13Nov2007) For SecuredLending -->
+	<element name="RiskCategoryCode" type="xsd:string"/>
+
+	<!-- Requested By: Suresh Baburao Labde (21Nov2007) For SecuredLending  -->
+	<element name="NricNo" type="xsd:string"/>
+
+	<!-- Requested By: Veeraraju Merugumala (17Dec2007) For SecuredLending  -->
+	<element name="CustomerAlias1" type="xsd:string"/>
+	<element name="ElectronicAddressCode" type="xsd:string"/>
+	<element name="ElectronicAddressDescription" type="xsd:string"/>
+
+	<!-- Requested By: Ramesh Jonnalagadda (23 Jan 2008) For UT services (Finatiq .to Boleh) -->
+	<element name="UOM" type="xsd:string"/>
+
+	<!-- Requested By: Chitnis Prachi Prakash (27 March 2008) For Finatiq .to Boleh -->
+	<element name="RequestCode" type="xsd:string"/>
+	<element name="SubResponseCode" type="xsd:string"/>
+	<element name="ActivityCode" type="xsd:string"/>
+
+	<!-- Requested By: Suresh Baburao Labde (22 April 2008) For WebFITAS China  -->
+	<element name="PromotionalMailCode" type="xsd:string"/>
+	<element name="LastMaintenanceTime" type="xsd:time"/>
+	<element name="InternalBankerID" type="xsd:string"/>
+	<element name="SecurityVerificationCode" type="xsd:string"/>
+	<element name="ReferenceName" type="xsd:string"/>
+	<element name="ReferenceID" type="xsd:string"/>
+	<element name="ReferenceContactAdd" type="xsd:string"/>
+	<element name="ReferenceContactNo" type="xsd:string"/>
+	<element name="ReferencePager" type="xsd:string"/>
+	<element name="LastMaintainWorkstationID" type="xsd:string"/>
+	<element name="LastMaintainUserID" type="xsd:string"/>
+	<element name="MessageIndicator" type="xsd:string"/>
+
+	<!-- Requested By: Suresh Baburao Labde (28 April 2008) For WebFITAS China  -->
+	<element name="MoreAliasIndicator" type="xsd:string"/>
+	<element name="MoreCustIDIndicator" type="xsd:string"/>
+	<element name="MoreLifestyleIndicator" type="xsd:string"/>
+	<element name="MoreContactIndicator" type="xsd:string"/>
+
+	<!-- Requested By: Rince Samuel Kutty (11 August 2008) For eAlert Phase4  -->
+	<element name="MessageID" type="xsd:string"/>
+	<element name="ApplicationID" type="xsd:string"/>
+	<element name="Priority" type="xsd:string"/>
+	<element name="Contact" type="xsd:string"/>
+	<element name="SourceCode" type="xsd:string"/>
+	<element name="SourceID" type="xsd:string"/>
+	<element name="Title" type="xsd:string"/>
+	<element name="Subject" type="xsd:string"/>
+	<element name="Encoding" type="xsd:string"/>
+	<element name="Body" type="xsd:string"/>
+	<element name="Keyword" type="xsd:string"/>
+	<element name="Date" type="xsd:date"/>
+	<element name="Time" type="xsd:time"/>
+	<element name="Error_Message" type="xsd:string"/>
+
+	<!-- Requested By: Suresh Baburao Labde (14 Aug 2008) For Velocity China, Service-Interim Statements-->
+	<element name="TEXT1" type="xsd:string"/>
+	<element name="TEXT2" type="xsd:string"/>
+	<element name="TEXT3" type="xsd:string"/>
+	<element name="TEXT4" type="xsd:string"/>
+	<element name="TEXT5" type="xsd:string"/>
+	<element name="TEXT6" type="xsd:string"/>
+
+	<!-- Requested By: Suresh Baburao Labde (07 Oct 2008) For MINT Grp4-->
+	<element name="ChangeDate" type="xsd:string"/>
+
+	<!-- Requested By: Rince Samuel Kutty (09 Oct 2008) For MY WEBFITAS  -->
+	<element name="ApprovalUserID" type="xsd:string"/>
+
+	<!-- Requested By: Rince Samuel Kutty (13 Oct 2008) For MY WEBFITAS  -->
+	<element name="RL-TIME" type="xsd:string"/>
+	<element name="RL-DATE" type="xsd:string"/>
+
+	<!-- Requested By: Testing  -->
+	<element name="TODAYDATE" type="xsd:date"/>
+
+	<!-- Requested  By: Abhishek (19 March 2009) For Reach P3  -->
+	<element name="GradeType" type="xsd:string"/>
+	<element name="CIFType" type="xsd:string"/>
+	<element name="CreationDate" type="xsd:string"/>
+	<element name="FacilityNo" type="xsd:string"/>
+	<element name="RiskGrade" type="xsd:integer"/>
+	<element name="ScoreModel" type="xsd:string"/>
+	<element name="OGStatus" type="xsd:string"/>
+	<element name="FGStatus" type="xsd:string"/>
+	<element name="LatestFGStatus" type="xsd:string"/>
+	<element name="LatestOGStatus" type="xsd:string"/>
+	<element name="FileName" type="xsd:string"/>
+	<element name="GUID" type="xsd:string"/>
+	<element name="DocType" type="xsd:string"/>
+
+	<!-- Requested  By: Salahuddin (28 April 2009) For INB CN Ph2 -->
+	<element name="SICIndicators">
+		<complexType>
+			<complexContent>
+				<extension base="xsd:anyType">
+					<attribute name="SICIndicator1" type="xsd:string"/>
+					<attribute name="SICIndicators2" type="xsd:string"/>
+					<attribute name="SICIndicators3" type="xsd:string"/>
+					<attribute name="SICIndicators4" type="xsd:string"/>
+					<attribute name="SICIndicators5" type="xsd:string"/>
+					<attribute name="SICIndicators6" type="xsd:string"/>
+					<attribute name="SICIndicators7" type="xsd:string"/>
+					<attribute name="SICIndicators8" type="xsd:string"/>
+				</extension>
+			</complexContent>
+		</complexType>
+	</element>
+
+	<!-- Requested  By: Salahuddin (28 April 2009) For INB CN Ph2 -->
+	<element name="UICIndicators">
+		<complexType>
+			<complexContent>
+				<extension base="xsd:anyType">
+					<attribute name="UICIndicator1" type="xsd:string"/>
+					<attribute name="UICIndicator2" type="xsd:string"/>
+					<attribute name="UICIndicator3" type="xsd:string"/>
+					<attribute name="UICIndicator4" type="xsd:string"/>
+					<attribute name="UICIndicator5" type="xsd:string"/>
+					<attribute name="UICIndicator6" type="xsd:string"/>
+					<attribute name="UICIndicator7" type="xsd:string"/>
+					<attribute name="UICIndicator8" type="xsd:string"/>
+				</extension>
+			</complexContent>
+		</complexType>
+	</element>
+	<element name="PrimaryIndustryDescription" type="xsd:string"/>
+	<element name="JointCIFKey" type="xsd:string"/>
+	<element name="CustomerRiskRating" type="xsd:string"/>
+	<element name="CustomerRiskRatingReviewDate" type="xsd:date"/>
+	<element name="ForeignCorporate" type="xsd:string"/>
+	<element name="CorporateProperties" type="xsd:string"/>
+	<element name="ReservedDate1" type="xsd:date"/>
+	<element name="ReservedDate2" type="xsd:date"/>
+	<element name="ReservedIndicator1" type="xsd:string"/>
+	<element name="ReservedIndicator2" type="xsd:string"/>
+	<element name="ReservedFiller1" type="xsd:string"/>
+	<element name="ReservedFiller2" type="xsd:string"/>
+	<element name="ReservedAmount1" type="xsd:decimal"/>
+	<element name="ReservedAmount2" type="xsd:decimal"/>
+	<element name="ReservedCounter1" type="xsd:integer"/>
+	<element name="ReservedCounter2" type="xsd:integer"/>
+	<element name="MailingAddressIndicator" type="xsd:string"/>
+	<element name="BankruptcyNumber" type="xsd:string"/>
+	<element name="DateofDischarge" type="xsd:date"/>
+	<element name="ReasonDischarge" type="xsd:string"/>
+	<element name="DateofFiling" type="xsd:date"/>
+	<element name="LastMaintainUserName" type="xsd:string"/>
+
+	<!-- Requested By: Foong Fook Won (29 Mar 2010) For Telesales-->
+	<element name="SpouseName" type="xsd:string"/>
+
+	<!-- Requested By: Foong Fook Won (20 May 2010) for ECPS-->
+	<element name="CitizenshipDescription" type="xsd:string"/>
+	<element name="ClassificationDescription" type="xsd:string"/>
+	<element name="TextDescription" type="xsd:string"/>
+	<element name="BoardCode" type="xsd:string"/>
+	<element name="BoardDescription" type="xsd:string"/>
+	<element name="SchemeNumber" type="xsd:string"/>
+	<element name="SchemeName" type="xsd:string"/>
+	<element name="BookingAmount" type="xsd:decimal"/>
+
+	<!-- Requested By: Foong Fook Won (15 July 2010) for ECPS-->
+	<element name="MatchingIndicator" type="xsd:string"/>
+
+	<!-- Requested By: Foong Fook Won (21 July 2010) for China Wealth Management-->
+	<element name="ServiceRecoveryIndicator" type="xsd:string"/>
+	<element name="CombinedCycle" type="xsd:string"/>
+	<element name="IndustryRiskCode" type="xsd:integer"/>
+	<element name="Section29Indicator" type="xsd:string"/>
+	<element name="BlacklistedCustomerIndicator" type="xsd:string"/>
+	<element name="MoreEAddressIndicator" type="xsd:string"/>
+	<element name="MoreAddressIndicator" type="xsd:string"/>
+	<element name="MoreBlacklistIndicator" type="xsd:string"/>
+	<element name="AliasType" type="xsd:string"/>
+	<element name="ForeignInstDescription" type="xsd:string"/>
+	<element name="MASIndustryCode" type="xsd:string"/>
+	<element name="MASCode" type="xsd:string"/>
+	<element name="AuthorisedCapital" type="xsd:decimal"/>
+	<element name="AuthorisedCapitalCurrency" type="xsd:string"/>
+	<element name="SynopsisType" type="xsd:string"/>
+	<element name="IDIssuedAuthority" type="xsd:string"/>
+	<element name="CorporateModelCode" type="xsd:string"/>
+	<element name="ForeignCurrencyCenter" type="xsd:string"/>
+	<element name="StopCodeIndicator" type="xsd:string"/>
+
+	<!-- Requested By: Foong Fook Won (28 July 2010) for China Wealth Management-->
+	<element name="Settlement" type="xsd:integer"/>
+	<element name="Billing" type="xsd:integer"/>
+	<element name="TraceNumber" type="xsd:integer"/>
+	<element name="ConversionDate" type="xsd:date"/>
+	<element name="MerchantsType" type="xsd:integer"/>
+	<element name="InstitutionID" type="xsd:integer"/>
+	<element name="EntryModeCode" type="xsd:integer"/>
+	<element name="ConditionCode" type="xsd:integer"/>
+	<element name="Track2Data" type="xsd:string"/>
+	<element name="AuthorizationIDResponse" type="xsd:string"/>
+	<element name="TerminalID" type="xsd:string"/>
+	<element name="IDCode" type="xsd:string"/>
+	<element name="AdditionalResponseData" type="xsd:string"/>
+	<element name="Transaction" type="xsd:integer"/>
+	<element name="SecurityControlInfo" type="xsd:string"/>
+	<element name="NationalPOSGeographicData" type="xsd:string"/>
+	<element name="AdditionalPOSInformation" type="xsd:integer"/>
+	<element name="PaymentServiceFields" type="xsd:string"/>
+	<element name="ReceivingInstCtyCode" type="xsd:integer"/>
+	<element name="OriginalDataElements" type="xsd:string"/>
+	<element name="ReceivingInstID" type="xsd:integer"/>
+	<element name="ReservedISOE105" type="xsd:string"/>
+	<element name="AdditionalTraceData" type="xsd:string"/>
+	<element name="SettlementServiceData" type="xsd:string"/>
+
+	<!-- Requested By: Foong Fook Won (26 August 2010) for China Wealth Management-->
+	<element name="DefaultContactIndicator" type="xsd:string"/>
+
+	<!-- Start of Requested Elements By: SIBS-1 Project Team(HCL) 18th March 2011 -->
+	<element name="SourceTypeSearchInd" type="xsd:string"/>
+	<element name="BlacklistedCustName1" type="xsd:string"/>
+	<element name="BlacklistedCustName2" type="xsd:string"/>
+	<element name="PendingIndicator" type="xsd:string"/>
+	<element name="Class" type="xsd:string"/>
+	<element name="SubClass" type="xsd:string"/>
+	<element name="SSIC" type="xsd:string"/>
+	<element name="SecondarySSIC" type="xsd:string"/>
+	<element name="DiscloseInfo" type="xsd:string"/>
+	<element name="PremierCustDate" type="xsd:date"/>
+	<element name="MotherMaidenName" type="xsd:string"/>
+	<element name="ManagedbyCOD" type="xsd:string"/>
+	<element name="Field01" type="xsd:string"/>
+	<element name="ProfitabilityPRO" type="xsd:string"/>
+	<element name="ProfitabilityREV" type="xsd:string"/>
+	<element name="ProfitabilityCOS" type="xsd:string"/>
+	<element name="CorporateCodeDesc" type="xsd:string"/>
+	<element name="Deceased" type="xsd:string"/>
+	<element name="Car" type="xsd:string"/>
+	<element name="HomeOwnership" type="xsd:string"/>
+	<element name="InterestCode" type="xsd:string"/>
+	<element name="SectorialCode" type="xsd:string"/>
+	<element name="CustCounterpartyCode" type="xsd:string"/>
+	<element name="CountryofPrimaryExposure" type="xsd:string"/>
+	<element name="CountryOfSecondaryExposure" type="xsd:string"/>
+	<element name="Code" type="xsd:string"/>
+	<element name="Value" type="xsd:string"/>
+	<element name="ErrorLineNumbers" type="xsd:integer"/>
+	<element name="ErrorAppCode" type="xsd:string"/>
+
+	<!-- End  of Requested Elements By: SIBS-1 Project Team(HCL) 18th March 2011 -->
+</schema>

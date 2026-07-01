@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:pfx="http://www.hadassah.org.il/CarInsuranceEventsSchema.xsd">
+    <import namespace="http://www.hadassah.org.il/CarInsuranceEventsSchema.xsd" schemaLocation="/0SharedResource/Schema/General/CarInsuranceEventsSchema.xsd"/>
+    <name>CarInsuranceEventsFile212Format</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>&#xD;
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>49</LineLength>
+        <OffsetString>EventID(0,3)
+FactoryID(3,7)
+EmployeeNum(7,40)
+InsuranceStartDate(40,46)
+Code(46,47)</OffsetString>
+        <DataFormat ref="pfx:File212Line"/>
+    </config>
+</BWSharedResource>

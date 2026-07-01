@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-AddDeletePayee-AS-CD-Dataformat-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>231</LineLength>
+        <OffsetString>MessageID(0,8)
+BitMap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubType(50,52)
+FrontEndTraceNumber(52,54)
+SequenceNo(54,82)
+CIFKey(82,101)
+DataSize(101,105)
+CustomerReference1(105,135)
+CustomerReference2(135,165)
+BillingOrganizationCode(165,171)
+PaymentType(171,173)
+NickName(173,223)
+BillCode(223,231)</OffsetString>
+        <DataFormat>
+            <xsd:element name="RqDetail">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionSubType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DataSize" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CustomerReference1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CustomerReference2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillingOrganizationCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PaymentType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="NickName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillCode" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

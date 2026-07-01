@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>MINT-MintHeader</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>28</LineLength>
+        <OffsetString>RFK(0,16)
+MsgSender(16,24)
+MsgType(24,28)</OffsetString>
+        <DataFormat>
+            <xsd:element name="MintHeader">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="RFK" type="xsd:string"/>
+                        <xsd:element name="MsgSender" type="xsd:string"/>
+                        <xsd:element name="MsgType" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

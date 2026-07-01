@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx="http://www.hadassah.org.il/CyberArk.xsd" xmlns:pfx2="http://www.hadassah.org.il/BaseSchema.xsd" xmlns:ns="www.tibco.com/plugin/java/JavaMethodActivityInput" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://www.hadassah.org.il/CarInsuranceEventsSchema.xsd" xmlns:ns1="http://www.tibco.com/namespaces/tnt/plugins/file" xmlns:ns4="http://www.tibco.com/pe/EngineTypes" xmlns:ns3="http://www.tibco.com/pe/DeployedVarsType" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns5="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns12="http://www.tibco.com/namespaces/tnt/plugins/jms">
+    <xsd:import namespace="http://www.hadassah.org.il/CarInsuranceEventsSchema.xsd" schemaLocation="/0SharedResource/Schema/General/CarInsuranceEventsSchema.xsd"/>
+    <xsd:import namespace="http://www.hadassah.org.il/BaseSchema.xsd" schemaLocation="/0SharedResource/Schema/General/BaseSchema.xsd"/>
+    <pd:name>5AppLayer/CarInsuranceEvents/BuildFile212.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="Input">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="Rows">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element ref="ns2:SourceRecord" minOccurs="0" maxOccurs="unbounded"/>
+                            </xsd:sequence>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="DestFileName" type="xsd:string"/>
+                    <xsd:element name="DestFullFileName" type="xsd:string"/>
+                    <xsd:element name="SourceFile" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>66</pd:startX>
+    <pd:startY>64</pd:startY>
+    <pd:returnBindings>
+        <CID>
+            <xsl:value-of select="$GetNextCorrelationID/GetSequence/NextSequence"/>
+        </CID>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="CID" type="xsd:long"/>
+    </pd:endType>
+    <pd:endX>1356</pd:endX>
+    <pd:endY>174</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <File212Data>
+            <xsd:element name="Lines">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="Line" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </File212Data>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1530005638424</pd:targetNamespace>
+    <pd:activity name="CreateForArchive">
+        <pd:type>com.tibco.plugin.file.FileCreateActivity</pd:type>
+        <pd:resourceType>ae.activities.FileCreateActivity</pd:resourceType>
+        <pd:x>995</pd:x>
+        <pd:y>174</pd:y>
+        <config>
+            <overwrite>true</overwrite>
+        </config>
+        <pd:inputBindings>
+            <ns1:CreateActivityInputClass>
+                <fileName>
+                    <xsl:value-of select="concat(&#xA;&#x9;$_globalVariables/ns3:GlobalVariables/Application/Hilan/CarInsuranceEventsArchive, &#xA;&#x9;$_globalVariables/ns3:GlobalVariables/Application/Hilan/CarInsuranceEventsDestFileName212,&#xA;&#x9;&quot;_Sent_CID=&quot;,&#xA;&#x9;$GetNextCorrelationID/GetSequence/NextSequence,&#xA;&#x9;&quot;_&quot;,&#xA;&#x9;tib:format-dateTime($_globalVariables/ns3:GlobalVariables/Application/Hilan/CarInsuranceEventsDTFileFormat, current-dateTime()),&#xA;&#x9;&quot;.txt&quot;&#xA;)"/>
+                </fileName>
+            </ns1:CreateActivityInputClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="WriteToArchive">
+        <pd:type>com.tibco.plugin.file.FileWriteActivity</pd:type>
+        <pd:resourceType>ae.activities.FileWriteActivity</pd:resourceType>
+        <pd:x>1119</pd:x>
+        <pd:y>174</pd:y>
+        <config>
+            <encoding>text</encoding>
+            <compressFile>None</compressFile>
+        </config>
+        <pd:inputBindings>
+            <ns1:WriteActivityInputTextClass>
+                <fileName>
+                    <xsl:value-of select="$CreateForArchive/ns1:CreateActivityOutputClass/fileInfo/fullName"/>
+                </fileName>
+                <textContent>
+                    <xsl:value-of select="tib:concat-sequence($File212Data/Lines/Line)"/>
+                </textContent>
+            </ns1:WriteActivityInputTextClass>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:group name="LoopOn_SourceRecord">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>197</pd:x>
+        <pd:y>36</pd:y>
+        <pd:width>454</pd:width>
+        <pd:height>263</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>inputLoop</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+            <pd:over>$Start/Input/Rows/ns2:SourceRecord</pd:over>
+            <pd:iterationElementSlot>Iter_SourceRecord</pd:iterationElementSlot>
+            <pd:indexSlot>i</pd:indexSlot>
+            <pd:activityOutputName/>
+            <pd:accumulateOutput>false</pd:accumulateOutput>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>GetEmployeeNum</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>InsertLineToFile212</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>LogNoEmployeeNum</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Multiple Bends</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>RenderLine</pd:from>
+            <pd:to>InsertLineToFile212</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>GetEmployeeNum</pd:from>
+            <pd:to>RenderLine</pd:to>
+            <pd:xpathDescription>ReturnCode = 0</pd:xpathDescription>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16776961</pd:lineColor>
+            <pd:conditionType>xpath</pd:conditionType>
+            <pd:xpath>$GetEmployeeNum/Output/ReturnCode = 0</pd:xpath>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>GetEmployeeNum</pd:from>
+            <pd:to>LogNoEmployeeNum</pd:to>
+            <pd:lineType>Multiple Bends</pd:lineType>
+            <pd:lineColor>-13261</pd:lineColor>
+            <pd:conditionType>otherwise</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="RenderLine">
+            <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+            <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+            <pd:x>419</pd:x>
+            <pd:y>115</pd:y>
+            <config>
+                <ParseSharedConfig>/0SharedResource/DataFormats/CarInsuranceEventsFile212Format.sharedparse</ParseSharedConfig>
+            </config>
+            <pd:inputBindings>
+                <Rows>
+                    <ns2:File212Line>
+                        <ns2:EventID>
+                            <xsl:value-of select="&quot;212&quot;"/>
+                        </ns2:EventID>
+                        <ns2:FactoryID>
+                            <xsl:value-of select="&quot;2434&quot;"/>
+                        </ns2:FactoryID>
+                        <ns2:EmployeeNum>
+                            <xsl:value-of select="$GetEmployeeNum/Output/EmployeeNumber"/>
+                        </ns2:EmployeeNum>
+                        <ns2:InsuranceStartDate>
+                            <xsl:value-of select="tib:right(translate($Iter_SourceRecord/ns2:SourceRecord/ns2:InsuranceStartDate, '/', ''), 6)"/>
+                        </ns2:InsuranceStartDate>
+                        <ns2:Code>
+                            <xsl:value-of select="&quot;0&quot;"/>
+                        </ns2:Code>
+                    </ns2:File212Line>
+                </Rows>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="GetEmployeeNum">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>285</pd:x>
+            <pd:y>114</pd:y>
+            <config>
+                <processName>/5AppLayer/CarInsuranceEvents/GetEmployeeNum.process</processName>
+            </config>
+            <pd:inputBindings>
+                <Input>
+                    <EmployeeID>
+                        <xsl:value-of select="$Iter_SourceRecord/ns2:SourceRecord/ns2:InsuredID"/>
+                    </EmployeeID>
+                </Input>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="InsertLineToFile212">
+            <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+            <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+            <pd:x>521</pd:x>
+            <pd:y>114</pd:y>
+            <config>
+                <variableName>File212Data</variableName>
+            </config>
+            <pd:inputBindings>
+                <Lines>
+                    <xsl:copy-of select="$File212Data/Lines/Line"/>
+                    <Line>
+                        <xsl:value-of select="$RenderLine/Text"/>
+                    </Line>
+                </Lines>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="LogNoEmployeeNum">
+            <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+            <pd:resourceType>ae.activities.log</pd:resourceType>
+            <pd:x>423</pd:x>
+            <pd:y>224</pd:y>
+            <config>
+                <role>Error</role>
+            </config>
+            <pd:inputBindings>
+                <ns5:ActivityInput>
+                    <message>
+                        <xsl:value-of select="concat(&quot;No EmployeeNum for ID: &quot;, $Iter_SourceRecord/ns2:SourceRecord/ns2:InsuredID)"/>
+                    </message>
+                </ns5:ActivityInput>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:activity name="ZiroFile212">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>65</pd:x>
+        <pd:y>244</pd:y>
+        <config>
+            <variableName>File212Data</variableName>
+        </config>
+        <pd:inputBindings>
+            <Lines/>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>1236</pd:x>
+        <pd:y>304</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="LogError">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>1350</pd:x>
+        <pd:y>304</pd:y>
+        <config>
+            <role>Error</role>
+        </config>
+        <pd:inputBindings>
+            <ns5:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat(&quot;Error in Dest file: &quot;, $Start/Input/DestFileName, &quot;, StackTrace: &quot;, $_error/ns4:ErrorReport/StackTrace)"/>
+                </message>
+                <xsl:if test="$_error/ns4:ErrorReport/MsgCode">
+                    <msgCode>
+                        <xsl:value-of select="$_error/ns4:ErrorReport/MsgCode"/>
+                    </msgCode>
+                </xsl:if>
+            </ns5:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogExcelConveted">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>1237</pd:x>
+        <pd:y>174</pd:y>
+        <config>
+            <role>User</role>
+        </config>
+        <pd:inputBindings>
+            <ns5:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat(&quot;File: &quot;, $Start/Input/DestFullFileName, &quot; created, and written to archive on: &quot;, $CreateForArchive/ns1:CreateActivityOutputClass/fileInfo/fullName)"/>
+                </message>
+            </ns5:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="GetNextCorrelationID">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>733</pd:x>
+        <pd:y>174</pd:y>
+        <config>
+            <processName>/5AppLayer/GetNextCorrelationID.process</processName>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="PackAndSendToCA">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>878</pd:x>
+        <pd:y>246</pd:y>
+        <config>
+            <processName>/5AppLayer/PackAndSendToCA.process</processName>
+        </config>
+        <pd:inputBindings>
+            <Input>
+                <fileInfo>
+                    <FileName>
+                        <xsl:value-of select="$Start/Input/DestFileName"/>
+                    </FileName>
+                    <DestFullFileName>
+                        <xsl:value-of select="$Start/Input/DestFullFileName"/>
+                    </DestFullFileName>
+                    <FileContent>
+                        <xsl:value-of select="tib:concat-sequence($File212Data/Lines/Line)"/>
+                    </FileContent>
+                    <ConfigID>
+                        <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/Application/CA_ConfigIDs/File212"/>
+                    </ConfigID>
+                    <MessageID>
+                        <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/Application/ApplicationID/HILAN.FILE.CARINSURANCE"/>
+                    </MessageID>
+                </fileInfo>
+                <CorrelationID>
+                    <xsl:value-of select="$GetNextCorrelationID/GetSequence/NextSequence"/>
+                </CorrelationID>
+            </Input>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>CreateForArchive</pd:from>
+        <pd:to>WriteToArchive</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>ZiroFile212</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ZiroFile212</pd:from>
+        <pd:to>LoopOn_SourceRecord</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>LogError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogError</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogExcelConveted</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LoopOn_SourceRecord</pd:from>
+        <pd:to>GetNextCorrelationID</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>GetNextCorrelationID</pd:from>
+        <pd:to>CreateForArchive</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>PackAndSendToCA</pd:from>
+        <pd:to>CreateForArchive</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>WriteToArchive</pd:from>
+        <pd:to>LogExcelConveted</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

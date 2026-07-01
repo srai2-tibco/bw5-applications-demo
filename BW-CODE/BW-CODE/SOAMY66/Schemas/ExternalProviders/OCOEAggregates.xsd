@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:OCOE-Element="http://schemas.ocbc.com/soa/emf/OCOEElements"
+	 xmlns:OCOE-aggregates="http://schemas.ocbc.com/soa/emf/OCOE/aggregates"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/OCOE/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These complex/simple aggregate comprises of content belonging to COE Elements related messages sets, should be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/OCOEElements" schemaLocation="../ExternalProviders/OCOEElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="../BaseService/CustomerProfile/CommonElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/account/elements" schemaLocation="../BankingService/Account/AccountElements.xsd"/>
+	<xs:element name="BidderDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="OCOE-Element:BidderID"/>
+				<xs:element ref="OCOE-Element:BidderName" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:BidderTypeIndicator" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="BidDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="OCOE-Element:BidNumber" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:BidQuantity" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:BidStatus" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="BidTransactionDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:SubmitterFlag" minOccurs="0"/>
+				<xs:element ref="emf-elements:SubmitterId" minOccurs="0"/>
+				<xs:element ref="emf-elements:BankFlag" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:OriginalBidSubmissionTransCode" minOccurs="0"/>
+				<xs:element ref="emf-elements:LastUpdatedTimeStamp" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:BidNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:ReservePrice" minOccurs="0"/>
+				<xs:element ref="emf-elements:Category" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:CCP" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:Quota" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:NoOfBidsReceived" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:BidStatus" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:BidQuantity" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:InQuantity" minOccurs="0"/>
+				<xs:element ref="OCOE-Element:CCPTimeStamp" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

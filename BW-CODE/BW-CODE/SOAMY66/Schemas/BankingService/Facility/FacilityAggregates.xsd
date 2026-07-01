@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:facility-aggregates="http://schemas.ocbc.com/soa/emf/facility/aggregates"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:collateral-elements="http://schemas.ocbc.com/soa/emf/collateral/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:facility-elements="http://schemas.ocbc.com/soa/emf/facility/elements"
+	 xmlns:trade-elements="http://schemas.ocbc.com/soa/emf/trade/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/facility/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These complex/simple aggregate comprises of content belonging to Facility  Elements related messages sets.</documentation>
+	</annotation>
+
+	<!-- Deleted FacilityInformation as requested By: Salahuddin (30July2007) For Secured Lending Project-->
+	<import namespace="http://schemas.ocbc.com/soa/emf/collateral/elements"  schemaLocation="../Collateral/CollateralElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/account/elements"  schemaLocation="../Account/AccountElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/elements"  schemaLocation="../../BaseService/CustomerProfile/CommonElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/facility/elements"  schemaLocation="FacilityElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/trade/elements"  schemaLocation="../Trade/TradeElements.xsd"/>
+	<element name="FacilityKeyDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:ApplicationNo" minOccurs="0"/>
+				<element ref="facility-elements:FacilityCode" minOccurs="0"/>
+				<element ref="facility-elements:FacilitySequence" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ReductionScheduleDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:ReductionSequence" minOccurs="0"/>
+				<element ref="facility-elements:NoOfReduction"/>
+				<element ref="facility-elements:NoOfReductionMade" minOccurs="0"/>
+				<element ref="facility-elements:ReductionAmount"/>
+				<element ref="facility-elements:ReductionFrequency"/>
+				<element ref="facility-elements:ReductionFrequencyCode"/>
+				<element ref="facility-elements:StartDate"/>
+				<element ref="facility-elements:LastMaintenanceDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FacilityRelationshipDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFNo"/>
+				<element ref="emf-elements:ShortName" minOccurs="0"/>
+				<element ref="facility-elements:FormattedShortName" minOccurs="0"/>
+				<element ref="facility-elements:AccountRelationship"/>
+				<element ref="facility-elements:OwnerRelationship" minOccurs="0"/>
+				<element ref="facility-elements:GuaranteeAmount" minOccurs="0"/>
+				<element ref="facility-elements:GuaranteePercentage" minOccurs="0"/>
+				<element ref="facility-elements:ShareHolderPercentage" minOccurs="0"/>
+				<element ref="facility-elements:AddressSequenceNo"/>
+				<element ref="facility-elements:ReferenceNo" minOccurs="0"/>
+				<element ref="facility-elements:AliasSequenceNo" minOccurs="0"/>
+				<element ref="facility-elements:ReceiveMailCode" minOccurs="0"/>
+				<element ref="facility-elements:HoldMailCode" minOccurs="0"/>
+				<element ref="facility-elements:NameInFacilityOrder" minOccurs="0"/>
+				<element ref="facility-elements:NameConjunctionPosition" minOccurs="0"/>
+				<element ref="facility-elements:NameConjunction" minOccurs="0"/>
+				<element ref="facility-elements:ProfitRatio" minOccurs="0"/>
+				<element ref="facility-elements:DividendRatio" minOccurs="0"/>
+				<element ref="facility-elements:DateOfLastMaintenance" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CategoryLimitDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:CollateralCategory"/>
+				<element ref="facility-elements:CategoryLimit"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FacilityPrimaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-aggregates:FacilityKeyDetail" minOccurs="0"/>
+				<element ref="facility-elements:ApplicationCIFNo"/>
+				<element ref="emf-elements:BankNumber"/>
+				<element ref="emf-elements:BranchNumber"/>
+				<element ref="facility-elements:ApplicationDate" minOccurs="0"/>
+				<element ref="facility-elements:CurrencyType"/>
+				<element ref="facility-elements:FacilityCIFNo"/>
+				<element ref="facility-elements:DateEntered"/>
+				<element ref="facility-elements:FacilityApplicationDate"/>
+				<element ref="facility-elements:Purpose"/>
+				<element ref="facility-elements:FacilityExpiryDate" minOccurs="0"/>
+				<element ref="facility-elements:FacilityLastMaintenanceDate" minOccurs="0"/>
+				<element ref="facility-elements:MainFacility" minOccurs="0"/>
+				<element ref="facility-elements:MainFacilityAANo" minOccurs="0"/>
+				<element ref="facility-elements:MainFacilityCode" minOccurs="0"/>
+				<element ref="facility-elements:MainFacilitySeqNo" minOccurs="0"/>
+				<element ref="facility-elements:SharedLimitIndicator"/>
+				<element ref="facility-elements:Level" minOccurs="0"/>
+				<element ref="facility-elements:UnsecuredSecuredFacility" minOccurs="0"/>
+				<element ref="facility-elements:CreatingUserID"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FacilityAuxilliaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:ShortName" minOccurs="0"/>
+				<element ref="facility-elements:FormattedShortName" minOccurs="0"/>
+				<element ref="emf-elements:MaritalStatusCode" minOccurs="0"/>
+				<element ref="facility-elements:ReviewDate" minOccurs="0"/>
+				<element ref="facility-elements:RetentionYear"/>
+				<element ref="facility-elements:AASICCode"/>
+				<element ref="facility-elements:ApplicationLastMaintananceDate"/>
+				<element ref="facility-elements:WorkingExperience" minOccurs="0"/>
+				<element ref="facility-elements:RefinanceFrom" minOccurs="0"/>
+				<element ref="facility-elements:ReviewRemarks" minOccurs="0"/>
+				<element ref="facility-elements:CPNumber"/>
+				<element ref="facility-elements:CARCodeForSPCal"/>
+				<element ref="facility-elements:DateClassified" minOccurs="0"/>
+				<element ref="facility-elements:SpecificProvisionFlag"/>
+				<element ref="facility-elements:ACFNumber" minOccurs="0"/>
+				<element ref="facility-elements:DateApproved"/>
+				<element ref="facility-elements:ApprovedBy"/>
+				<element ref="facility-elements:TransferToNPAMU" minOccurs="0"/>
+				<element ref="facility-elements:DateTransferToNPAMU6" minOccurs="0"/>
+				<element ref="facility-elements:Officer" minOccurs="0"/>
+				<element ref="facility-elements:LimitStatus" minOccurs="0"/>
+				<element ref="facility-elements:FacilityStatus" minOccurs="0"/>
+				<element ref="facility-elements:DateSentForApproval" minOccurs="0"/>
+				<element ref="facility-elements:DateReceivedFromApprovalCenter" minOccurs="0"/>
+				<element ref="facility-elements:CollateralValueExcludeBOA"/>
+				<element ref="facility-elements:Computerised" minOccurs="0"/>
+				<element ref="facility-elements:SpecialProvision" minOccurs="0"/>
+				<element ref="facility-elements:Section35Ind"/>
+				<element ref="facility-elements:PercentageOfSection35" minOccurs="0"/>
+				<element ref="facility-elements:S35Commitment" minOccurs="0"/>
+				<element ref="facility-elements:MAS757"/>
+				<element ref="facility-elements:ReductionScheduleFlag" minOccurs="0"/>
+				<element ref="facility-elements:ReductionAmount" minOccurs="0"/>
+				<element ref="facility-elements:NextReductionDay" minOccurs="0"/>
+				<element ref="facility-elements:NextReductionDate" minOccurs="0"/>
+				<element ref="facility-elements:FirstExcessDate" minOccurs="0"/>
+				<element ref="facility-elements:OriginatingCentre" minOccurs="0"/>
+				<element ref="facility-elements:LastRevaluationDate" minOccurs="0"/>
+				<element ref="facility-elements:LastRevaluationTime" minOccurs="0"/>
+				<element ref="facility-elements:CollateralValue"/>
+				<element ref="facility-elements:ODOmnibusFlag" minOccurs="0"/>
+				<element ref="facility-elements:SmartLenderIndicator"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FacilityClassificationDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:ClassificationCode" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="facility-elements:PreviousClassificationCode" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="facility-elements:ClassificationAmount" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="facility-elements:DateClassified" minOccurs="0"/>
+				<element ref="facility-elements:PreviousDateClassified" minOccurs="0"/>
+				<element ref="facility-elements:ReasonOfClassification" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FacilityCommitmentDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:AmountApplied"/>
+				<element ref="facility-elements:OriginalCommitment"/>
+				<element ref="facility-elements:Commitment"/>
+				<element ref="facility-elements:AvailableLimit" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanInterestRateDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:InterestRate" minOccurs="0"/>
+				<element ref="facility-elements:RateNumber" minOccurs="0"/>
+				<element ref="facility-elements:RateVariance" minOccurs="0"/>
+				<element ref="facility-elements:RateVarianceCode" minOccurs="0"/>
+				<element ref="facility-elements:RateFloor" minOccurs="0"/>
+				<element ref="facility-elements:RateCeiling" minOccurs="0"/>
+				<element ref="facility-elements:RateReviewDate" minOccurs="0"/>
+				<element ref="facility-elements:RateReviewTerm" minOccurs="0"/>
+				<element ref="facility-elements:RateReviewTermCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanPaymentDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:PaymentAmount" minOccurs="0"/>
+				<element ref="facility-elements:FinalPaymentAmount" minOccurs="0"/>
+				<element ref="facility-elements:Term" minOccurs="0"/>
+				<element ref="facility-elements:TermCode" minOccurs="0"/>
+				<element ref="facility-elements:LateChargeType" minOccurs="0"/>
+				<element ref="facility-elements:PaymentCode" minOccurs="0"/>
+				<element ref="facility-elements:PaymentFrequency"/>
+				<element ref="facility-elements:PaymentFrequencyCode"/>
+				<element ref="facility-elements:InterestPaymentFrequency" minOccurs="0"/>
+				<element ref="facility-elements:InterestPaymentFrequencyCode" minOccurs="0"/>
+				<element ref="facility-elements:GracePeriod" minOccurs="0"/>
+				<element ref="facility-elements:GraceCode" minOccurs="0"/>
+				<element ref="facility-elements:RevolvingNon-Revolving"/>
+				<element ref="facility-elements:AvailableBalanceIndicator"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanFacilityDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:ProductType" minOccurs="0"/>
+				<element ref="facility-elements:CreditBureauPurpose"/>
+				<element ref="facility-elements:DateOfOffer" minOccurs="0"/>
+				<element ref="facility-elements:DateOfferAccepted" minOccurs="0"/>
+				<element ref="facility-elements:InterestBase" minOccurs="0"/>
+				<element ref="facility-elements:ModeOfInterest" minOccurs="0"/>
+				<element ref="facility-elements:YearBase" minOccurs="0"/>
+				<element ref="facility-elements:DealerNumber" minOccurs="0"/>
+				<element ref="facility-elements:PackageCode" minOccurs="0"/>
+				<element ref="facility-elements:AltSchedule" minOccurs="0"/>
+				<element ref="facility-aggregates:LoanInterestRateDetail"/>
+				<element ref="facility-aggregates:LoanPaymentDetail"/>
+
+				<!-- Added for ECPS Project 21-May 2010 -->
+				<element ref="facility-elements:ApprovedBy"/>
+				<element ref="facility-elements:DateApproved"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ODFacilityDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:CallReportCode" minOccurs="0"/>
+				<element ref="facility-elements:SharedLimitName" minOccurs="0"/>
+				<element ref="facility-elements:PricingSequenceNo"/>
+				<element ref="facility-elements:ODPricingMethod"/>
+				<element ref="facility-elements:ODAccrualMethod"/>
+				<element ref="facility-elements:Debt-SecurityRatio1ForHirer" minOccurs="0"/>
+				<element ref="facility-elements:Debt-SecurityRatio2ForGuarantor" minOccurs="0"/>
+				<element ref="facility-elements:Debt-SecurityRatio3ForFinal" minOccurs="0"/>
+				<element ref="facility-aggregates:ODTierPricingDetail" minOccurs="0" maxOccurs="6"/>
+				<element ref="facility-elements:MainODMultiCurrencyFlag" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ODTierPricingDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:TierNo"/>
+				<element ref="facility-elements:ODRate" minOccurs="0"/>
+				<element ref="facility-elements:ODRateNo" minOccurs="0"/>
+				<element ref="facility-elements:ODRateVariance" minOccurs="0"/>
+				<element ref="facility-elements:ODVarianceCode" minOccurs="0"/>
+				<element ref="facility-elements:TierUtilizedAmt" minOccurs="0"/>
+				<element ref="facility-elements:TierAuthorizedPercentage" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FacilityApplicantRelationshipDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFNo"/>
+				<element ref="facility-elements:RelationshipCode"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FacilityDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-aggregates:FacilityPrimaryDetail"/>
+				<element ref="facility-aggregates:FacilityApplicantRelationshipDetail" minOccurs="0" maxOccurs="10"/>
+				<element ref="facility-aggregates:FacilityCommitmentDetail" minOccurs="0"/>
+				<element ref="facility-aggregates:FacilityClassificationDetail" minOccurs="0"/>
+				<choice>
+					<element ref="facility-aggregates:LoanFacilityDetail"/>
+					<element ref="facility-aggregates:ODFacilityDetail"/>
+				</choice>
+				<element ref="facility-aggregates:FacilityAuxilliaryDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FacilityUtilisationDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-aggregates:FacilityKeyDetail"/>
+				<element ref="facility-elements:CurrencyType" minOccurs="0"/>
+				<element ref="facility-elements:ApprovedLimit" minOccurs="0"/>
+				<element ref="facility-elements:AvailableLimit" minOccurs="0"/>
+				<element ref="facility-elements:Utilisation" minOccurs="0"/>
+				<element ref="facility-elements:CreditBalance" minOccurs="0"/>
+				<element ref="facility-elements:EarmarkAmount" minOccurs="0"/>
+				<element ref="facility-elements:PendingDrawdownAmount" minOccurs="0"/>
+				<element ref="facility-elements:SpecificProvisionFlag" minOccurs="0"/>
+
+				<!-- Added for ECPS SG by Salaudding 25th May 2009 -->
+				<element ref="facility-elements:MainFacility" minOccurs="0"/>
+				<element ref="facility-elements:ParentApplicationNo" minOccurs="0"/>
+				<element ref="facility-elements:ParentFacilityCode" minOccurs="0"/>
+				<element ref="facility-elements:ParentFacilitySequence" minOccurs="0"/>
+				<element ref="facility-elements:ParentFacilityCurrency" minOccurs="0"/>
+				<element ref="facility-elements:ParentFacilityLevel" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FacilityAccountPrimaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:AccountNumber"/>
+				<element ref="facility-elements:AccountType"/>
+				<element ref="facility-elements:CurrencyType"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountUtilisationDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-aggregates:FacilityAccountPrimaryDetail"/>
+				<element ref="facility-elements:Utilisation" minOccurs="0"/>
+				<element ref="facility-elements:CreditBalance" minOccurs="0"/>
+				<element ref="facility-elements:AvailabilityDate" minOccurs="0"/>
+				<element ref="facility-elements:EarmarkAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ExposureDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:AvailableLimit" minOccurs="0"/>
+				<element ref="facility-elements:AvailableLimitCurrency" minOccurs="0"/>
+				<element ref="facility-elements:Utilisation" minOccurs="0"/>
+				<element ref="facility-elements:UtilisationAmountCurrency" minOccurs="0"/>
+				<element ref="facility-elements:EarmarkAmount" minOccurs="0"/>
+				<element ref="facility-elements:PendingDrawdownAmount" minOccurs="0"/>
+				<element ref="facility-elements:AvailableBalance" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="OutstandingBalanceDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:PrincipalAmount" minOccurs="0"/>
+				<element ref="facility-elements:TransactionAmount" minOccurs="0"/>
+				<element ref="account-elements:AccruedInterest" minOccurs="0"/>
+				<element ref="account-elements:AccruedPenaltyInt" minOccurs="0"/>
+				<element ref="account-elements:OtherCharges" minOccurs="0"/>
+				<element ref="account-elements:MiscCharges" minOccurs="0"/>
+				<element ref="account-elements:AccruedCommitFee" minOccurs="0"/>
+				<element ref="account-elements:AccruedLateCharge" minOccurs="0"/>
+				<element ref="facility-elements:CurrencyType" minOccurs="0"/>
+				<element ref="facility-aggregates:ExposureDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="OmnibusExposureDetail">
+		<complexType>
+			<sequence>
+				<choice>
+					<element ref="trade-elements:TradeFacilityID"/>
+					<element ref="facility-aggregates:FacilityKeyDetail"/>
+				</choice>
+				<element ref="facility-elements:FacilityDescription" minOccurs="0"/>
+				<element ref="facility-aggregates:ExposureDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ShareLineExposureDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:FacilityDescription" minOccurs="0"/>
+				<element ref="facility-aggregates:ExposureDetail"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PricingPackageDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:PackageCode" minOccurs="0"/>
+				<element ref="facility-elements:PackageSortingSequence"/>
+				<element ref="facility-elements:Term"/>
+				<element ref="facility-elements:TermCode"/>
+				<element ref="facility-aggregates:LoanInterestRateDetail"/>
+				<element ref="facility-elements:RateReviewDay"/>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

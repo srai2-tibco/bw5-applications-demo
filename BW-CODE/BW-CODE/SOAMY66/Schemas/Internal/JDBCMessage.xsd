@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-auditlog="http://schemas.ocbc.com/soa/emf/common/auditlog"
+	 xmlns:emf-header="http://schemas.ocbc.com/soa/emf/common/header"
+	 xmlns:jdbc-env="http://schemas.ocbc.com/soa/emf/jdbc/envelope"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/jdbc/envelope"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These elements comprises of content belonging to JDBC based transaction.  Elements, should not be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="../Internal/AuditLog.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/header" schemaLocation="../Internal/CommonHeader.xsd"/>
+
+	<!-- Added for enhanced error handling at JDBC GW -->
+	<xs:complexType name="JDBCBody">
+		<xs:sequence>
+			<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:anyAttribute namespace="##any" processContents="lax"/>
+	</xs:complexType>
+	<xs:element name="JDBCBody" type="jdbc-env:JDBCBody"/>
+	<xs:complexType name="JDBCHeader">
+		<xs:complexContent>
+			<xs:extension base="emf-auditlog:Header">
+				<xs:sequence>
+					<xs:element ref="emf-header:RqNoOfRecords" minOccurs="0"/>
+					<xs:choice>
+						<xs:element ref="emf-header:RqNature"/>
+						<xs:element ref="emf-header:RsNature"/>
+					</xs:choice>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="JDBCHeader" type="jdbc-env:JDBCHeader"/>
+	<xs:element name="JDBCMsg">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="jdbc-env:JDBCHeader"/>
+				<xs:element ref="jdbc-env:JDBCBody"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

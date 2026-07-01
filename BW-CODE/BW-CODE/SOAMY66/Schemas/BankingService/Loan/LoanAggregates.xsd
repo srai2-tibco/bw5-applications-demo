@@ -1,0 +1,1411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:loan-elements="http://schemas.ocbc.com/soa/emf/loan/elements"
+	 xmlns:facility-elements="http://schemas.ocbc.com/soa/emf/facility/elements"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:emf-aggregates="http://schemas.ocbc.com/soa/emf/common/aggregates"
+	 xmlns:loan-aggregates="http://schemas.ocbc.com/soa/emf/loan/aggregates"
+	 xmlns:subaccount-elements="http://schemas.ocbc.com/soa/emf/subaccount/elements"
+	 xmlns:collateral-elements="http://schemas.ocbc.com/soa/emf/collateral/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/loan/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>This complex/simple aggregate is used in messages related to Loan message set. It is generally used in the request/response messages</documentation>
+	</annotation>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/aggregates"  schemaLocation="../../BaseService/CustomerProfile/CommonAggregates.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/loan/elements"  schemaLocation="LoanElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/facility/elements" schemaLocation="../Facility/FacilityElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/account/elements"  schemaLocation="../Account/AccountElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/elements"  schemaLocation="../../BaseService/CustomerProfile/CommonElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/subaccount/elements"  schemaLocation="../Account/SubAccountElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/collateral/elements"  schemaLocation="../Collateral/CollateralElements.xsd"/>
+	<element name="AddressDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:AddressCIFNo" minOccurs="0"/>
+				<element ref="emf-elements:AddressSequenceNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BankInfo">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:BankNumber"/>
+				<element ref="emf-elements:ShortName" minOccurs="0"/>
+				<element ref="loan-elements:FacilityCode"/>
+				<element ref="emf-elements:CIFNo"/>
+				<element ref="emf-elements:SequenceNumber"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CancelationTerms">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:CancelFeeExprDrwSchd" minOccurs="0"/>
+				<element ref="loan-elements:CancelFeeEarlySett" minOccurs="0"/>
+				<element ref="loan-elements:AvailCfeePercOfUndrawn" minOccurs="0"/>
+				<element ref="loan-elements:AvailCfeePercUnexprDura" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CollateralDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:CollateralCode" minOccurs="0"/>
+				<element ref="loan-elements:LoantoCollateralRatio"/>
+				<element ref="loan-elements:LoantoCollateralRatio"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Limit">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:UndrawnLimit" minOccurs="0"/>
+				<element ref="loan-elements:PercOfTotalUndrawn" minOccurs="0"/>
+				<element ref="loan-elements:UndrawnLmtExcessRate" minOccurs="0"/>
+				<element ref="loan-elements:UndrawnPercIfAboveLmt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DisbersementDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:DisbOn-b4day-Instal" minOccurs="0"/>
+				<element ref="loan-elements:OrderofDisbursement" minOccurs="0"/>
+				<element ref="loan-elements:DrawndownSchd"/>
+				<element ref="loan-elements:Dayforauto1stPymt" minOccurs="0"/>
+				<element ref="loan-elements:DisbOn-b4day-Int" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BillingDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:Rebilling" minOccurs="0"/>
+				<element ref="loan-elements:RebillingGraceDay" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerCommunication">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:PrintBillingNotice"/>
+				<element ref="loan-elements:PrntConfirmationLetter" minOccurs="0"/>
+				<element ref="loan-elements:PrintCouponBookFlag" minOccurs="0"/>
+				<element ref="loan-elements:SpecialMessageFlag" minOccurs="0"/>
+				<element ref="loan-elements:ReminderCode" minOccurs="0"/>
+				<element ref="loan-elements:TitleStillNeededCode" minOccurs="0"/>
+				<element ref="loan-elements:CouponBookTerm" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="EarlySettlementTerms">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:EarlySettNotcTerm" minOccurs="0"/>
+				<element ref="loan-elements:EarlySettNotcTmCd" minOccurs="0"/>
+				<element ref="loan-elements:CmmnofEarlySettleInd" minOccurs="0"/>
+				<element ref="loan-elements:CmmnofE-SettDate" minOccurs="0"/>
+				<element ref="loan-elements:E-SettFlatAmt" minOccurs="0"/>
+				<element ref="loan-elements:E-SettPercOfAmtPrepaid" minOccurs="0"/>
+				<element ref="loan-elements:E-SettPercOfLoanAmount" minOccurs="0"/>
+				<element ref="loan-elements:E-SettPercUnexprPeriod" minOccurs="0"/>
+				<element ref="loan-elements:ESettCfeePercUnexprDura" minOccurs="0"/>
+				<element ref="loan-elements:E-S-PercOnInterestRebate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DealerDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:DealerRate" minOccurs="0"/>
+				<element ref="loan-elements:Sub-DealerNumber" minOccurs="0"/>
+				<element ref="loan-elements:DealerPaymDay"/>
+				<element ref="loan-elements:SubjtoDealerCommAmortization" minOccurs="0"/>
+				<element ref="loan-elements:SubjtoSub-DealerCommAmortization" minOccurs="0"/>
+				<element ref="loan-elements:Dealer-ParticipationNo" minOccurs="0"/>
+				<element ref="loan-elements:SubjecttoComm-Dealership" minOccurs="0"/>
+				<element ref="loan-elements:SubjtoSalesmanCommAmortization" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="MaturityDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:UpdateMatdt-Ratechg" minOccurs="0"/>
+				<element ref="loan-elements:UpdateMatdate-C-P" minOccurs="0"/>
+				<element ref="loan-elements:UpdateMatdate-Disb" minOccurs="0"/>
+				<element ref="loan-elements:MaturityDate"/>
+				<element ref="loan-elements:Autoextendmaturitydate" minOccurs="0"/>
+				<element ref="loan-elements:Rollovermethod" minOccurs="0"/>
+				<element ref="loan-elements:UpdateMatdt-Ratechg" minOccurs="0"/>
+				<element ref="loan-elements:UpdateMatdate-C-P" minOccurs="0"/>
+				<element ref="loan-elements:UpdateMatdate-Disb" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanAcctId">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AccountNo" minOccurs="0"/>
+				<element ref="loan-elements:A-ANo"/>
+				<element ref="loan-elements:CrLineAcctNum" minOccurs="0"/>
+				<element ref="loan-elements:CrLineSeqNo" minOccurs="0"/>
+				<element ref="loan-elements:DealNo" minOccurs="0"/>
+				<element ref="loan-elements:SeqNo"/>
+				<element ref="loan-elements:LoanAccountName" maxOccurs="2"/>
+				<element ref="loan-elements:CostCenter"/>
+				<element ref="loan-elements:GLBook" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="NPLDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:NPLDate" minOccurs="0"/>
+				<element ref="loan-elements:NPLFlag"/>
+				<element ref="loan-elements:NPLStatus" minOccurs="0"/>
+				<element ref="loan-elements:VariationNPLStatus" minOccurs="0"/>
+				<element ref="loan-elements:NPL-allocateIntfirst" minOccurs="0"/>
+				<element ref="loan-elements:TransfertoNPAMU" minOccurs="0"/>
+				<element ref="loan-elements:SpecProvFlag" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="NTUCDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:NTUC-LinkedInd" minOccurs="0"/>
+				<element ref="loan-elements:NTUCPoint" minOccurs="0"/>
+				<element ref="loan-elements:NTUC-MemberCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ParticipantAttributes">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:CareOf" minOccurs="0"/>
+				<element ref="loan-elements:CustomerEntityNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanCategory">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:LoanType"/>
+				<element ref="loan-elements:ShortDescription" minOccurs="0"/>
+				<element ref="loan-elements:TieredLoan" minOccurs="0"/>
+				<element ref="loan-elements:Demand-StudentLoanCode" minOccurs="0"/>
+				<element ref="loan-elements:ClassifiedAcctCode" minOccurs="0"/>
+				<element ref="loan-elements:MAS757"/>
+				<element ref="loan-elements:COMMCD" minOccurs="0"/>
+				<element ref="loan-elements:TieredLoan" minOccurs="0"/>
+				<element ref="loan-elements:DepartmentCode" minOccurs="0"/>
+				<element ref="loan-elements:MultiCCYLoanCode" minOccurs="0"/>
+				<element ref="loan-elements:Demand-StudentLoanCode" minOccurs="0"/>
+				<element ref="loan-elements:ClassifiedAcctCode" minOccurs="0"/>
+				<element ref="loan-elements:CommissionSchemeCode" minOccurs="0"/>
+				<element ref="loan-elements:AutoGenHPAFormA-B"/>
+				<element ref="loan-elements:GroupCode" minOccurs="0"/>
+				<element ref="loan-elements:LoanGroup" minOccurs="0"/>
+				<element ref="loan-elements:ALMType" minOccurs="0"/>
+				<element ref="loan-elements:Packagecode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanProductDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:ProductCode"/>
+				<element ref="loan-elements:AvailableLimit" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanCustomerProfileDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:CountryofPrimaryExposure"/>
+				<element ref="loan-elements:CountryofSecondaryExposure"/>
+				<element ref="loan-elements:AvailabilityStartDate" minOccurs="0"/>
+				<element ref="loan-elements:CountryofPrimaryExposurePerc" minOccurs="0"/>
+				<element ref="loan-elements:CountryofSecondaryExposurePerc" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanTerms">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:OriginalCommitment"/>
+				<element ref="loan-elements:Commitment" minOccurs="0"/>
+				<element ref="loan-elements:NextSchedPymtDate" minOccurs="0"/>
+				<element ref="loan-elements:FirstPymtDate" minOccurs="0"/>
+				<element ref="loan-elements:PymtDayOfMonth" minOccurs="0"/>
+				<element ref="loan-elements:AvailabilityDate" minOccurs="0"/>
+				<element ref="loan-elements:RateVarCeiling" minOccurs="0"/>
+				<element ref="loan-elements:RateVarFloor" minOccurs="0"/>
+				<element ref="loan-elements:MaxRollTerm" minOccurs="0"/>
+				<element ref="loan-elements:MaxRollTermCode" minOccurs="0"/>
+				<element ref="loan-elements:AutoReduction" minOccurs="0"/>
+				<element ref="loan-elements:MinUsageLimit" minOccurs="0"/>
+				<element ref="loan-elements:MinUsageLmtPercOfLnAm" minOccurs="0"/>
+				<element ref="loan-elements:InterestBase" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="InterestRateDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:Two-tierRate" minOccurs="0"/>
+				<element ref="loan-elements:RateTiedToAvgOfBks" minOccurs="0"/>
+				<element ref="loan-elements:AlternateRate" minOccurs="0"/>
+				<element ref="loan-elements:ARMInfoCode" minOccurs="0"/>
+				<element ref="loan-elements:CalRATEBaseondepacc" minOccurs="0"/>
+				<element ref="loan-elements:EffectiveRateIndicator" minOccurs="0"/>
+				<element ref="loan-elements:EffectiveRate" minOccurs="0"/>
+				<element ref="loan-elements:MaturityRate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Charges">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:CommitmentRate" minOccurs="0"/>
+				<element ref="loan-elements:CommitmentRateNo" minOccurs="0"/>
+				<element ref="loan-elements:LateChargeType" minOccurs="0"/>
+				<element ref="loan-elements:LateChargeRate" minOccurs="0"/>
+				<element ref="loan-elements:LateChgGracePeriod" minOccurs="0"/>
+				<element ref="loan-elements:LCAccrYearBase" minOccurs="0"/>
+				<element ref="loan-elements:ComFeeAccrYearBase" minOccurs="0"/>
+				<element ref="loan-elements:RateDuration" minOccurs="0"/>
+				<element ref="loan-elements:SubjtoIntInLieuOfNotice"/>
+				<element ref="loan-elements:TermCodefromL-ODate" minOccurs="0"/>
+				<element ref="loan-elements:TermfromL-ODate" minOccurs="0"/>
+				<element ref="loan-elements:SubjtoCancelFee" minOccurs="0"/>
+				<element ref="loan-elements:MinimumCharge" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanPaymentDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-aggregates:DisbursementDetail" minOccurs="0"/>
+				<element ref="loan-aggregates:RepaymentDetail" minOccurs="0"/>
+				<element ref="loan-elements:LoanTerm" minOccurs="0"/>
+				<element ref="loan-elements:LoanTermCode" minOccurs="0"/>
+				<element ref="loan-elements:PaymentFrequency" minOccurs="0"/>
+				<element ref="loan-elements:PaymentFreqCode" minOccurs="0"/>
+				<element ref="loan-elements:IntPaymentFrequency" minOccurs="0"/>
+				<element ref="loan-elements:IntPaymentFreqCode" minOccurs="0"/>
+				<element ref="loan-elements:Revolving" minOccurs="0"/>
+				<element ref="loan-elements:PaymentCode" minOccurs="0"/>
+				<element ref="loan-elements:InterestRate" minOccurs="0"/>
+				<element ref="loan-elements:InterestRateCode" minOccurs="0"/>
+				<element ref="loan-elements:BlockDiscountInd" minOccurs="0"/>
+				<element ref="loan-elements:MultiCurrencyLoanInd" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DisbursementDetail">
+		<complexType>
+			<sequence>
+				<element ref="facility-elements:PendingDrawdownAmount" minOccurs="0"/>
+				<element ref="loan-elements:ReleaseAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RepaymentDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:PartialPayment" minOccurs="0"/>
+				<element ref="loan-elements:AdvancePayment" minOccurs="0"/>
+				<element ref="loan-elements:PaymentAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanInfo">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:EscrowOrMortgageInfo" minOccurs="0"/>
+				<element ref="loan-elements:Split-MergeStatus" minOccurs="0"/>
+				<element ref="loan-elements:PurposeCode"/>
+				<element ref="loan-elements:HoldMailCode"/>
+				<element ref="loan-elements:IncludeonStmtCode"/>
+				<element ref="loan-elements:SendPastDueNotice"/>
+				<element ref="loan-elements:CloseOnZeroBalCode" minOccurs="0"/>
+				<element ref="loan-elements:IncludeescrowInpayoff" minOccurs="0"/>
+				<element ref="loan-elements:Requires1098" minOccurs="0"/>
+				<element ref="loan-elements:LoanSchemeCode" minOccurs="0"/>
+				<element ref="loan-elements:TaxableFlag" minOccurs="0"/>
+				<element ref="loan-elements:RefinanceFrom" minOccurs="0"/>
+				<element ref="loan-elements:RefinanceTo" minOccurs="0"/>
+				<element ref="loan-elements:AgreementDate" minOccurs="0"/>
+				<element ref="loan-elements:DateEntered" minOccurs="0"/>
+				<element ref="loan-elements:LetterofOfferDate" minOccurs="0"/>
+				<element ref="loan-elements:ParticipationCode"/>
+				<element ref="loan-elements:OriginalLoanDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PEGADetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:UserCode" minOccurs="0"/>
+				<element ref="loan-elements:SICCode" minOccurs="2" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="RemortiseDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:ReamortisewhenCP" minOccurs="0"/>
+				<element ref="loan-elements:ReamortiseUponDisburse" minOccurs="0"/>
+				<element ref="loan-elements:ReamortizeRatechgopt" minOccurs="0"/>
+				<element ref="loan-elements:ReamortizeCapRepopt" minOccurs="0"/>
+				<element ref="loan-elements:ReamortizeDisburseOpt" minOccurs="0"/>
+				<element ref="loan-elements:BoardAppliesY-N" minOccurs="0"/>
+				<element ref="loan-elements:RescheduleIndicator" minOccurs="0"/>
+				<element ref="loan-elements:ReamortizePaymentAmt" minOccurs="0"/>
+				<element ref="loan-elements:ReamortisePymtGrace" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="InstallmentDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:NoofadvanceInstlDue" minOccurs="0"/>
+				<element ref="loan-elements:Cal1stInstlDate" minOccurs="0"/>
+				<element ref="loan-elements:NumberMthGraceToSet1stPymtDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Section35Details">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:Section35Ind"/>
+				<element ref="loan-elements:PercOfSection35" minOccurs="0"/>
+				<element ref="loan-elements:S35Commitment" minOccurs="0"/>
+				<element ref="loan-elements:S35PendingCommitment" minOccurs="0"/>
+				<element ref="loan-elements:S35Outstanding" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PaymentTerms">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:PermanentNoMaturity"/>
+				<element ref="loan-elements:OriginalPaymentCode"/>
+				<element ref="loan-elements:AlternatePymtSched" minOccurs="0"/>
+				<element ref="loan-elements:Subsidizedby3rdparty" minOccurs="0"/>
+				<element ref="loan-elements:CPFflag" minOccurs="0"/>
+				<element ref="loan-elements:Giro" minOccurs="0"/>
+				<element ref="loan-elements:StandingInstCode" minOccurs="0"/>
+				<element ref="loan-elements:TuitionFees" minOccurs="0"/>
+				<element ref="loan-elements:PSB-EDB" minOccurs="0"/>
+				<element ref="loan-elements:CalcRebateClawbackifPOwithin" minOccurs="0"/>
+				<element ref="loan-elements:TieredPrepayment" minOccurs="0"/>
+				<element ref="loan-elements:InterestFreq" minOccurs="0"/>
+				<element ref="loan-elements:AutoupdatePymtcode" minOccurs="0"/>
+				<element ref="loan-elements:DefaultPymtcode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PrePaymentTerms">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:PartPrepaymNotcTerm" minOccurs="0"/>
+				<element ref="loan-elements:PartPrepaymNotcTmCd" minOccurs="0"/>
+				<element ref="loan-elements:CmmnofPrepymtPerInd" minOccurs="0"/>
+				<element ref="loan-elements:CmmnofPrepymtDate" minOccurs="0"/>
+				<element ref="loan-elements:EarlySettNotcTerm" minOccurs="0"/>
+				<element ref="loan-elements:EarlySettNotcTmCd" minOccurs="0"/>
+				<element ref="loan-elements:SubjtoPrepaymFee" minOccurs="0"/>
+				<element ref="loan-elements:CalcPFeeifCPwithin" minOccurs="0"/>
+				<element ref="loan-elements:CalcPFeeIffulpoffwithin" minOccurs="0"/>
+				<element ref="loan-elements:PrepaymentPenaltyCode" minOccurs="0"/>
+				<element ref="loan-elements:PFeePercOfAmtPrepaid" minOccurs="0"/>
+				<element ref="loan-elements:PFeePercOfLoanAmount" minOccurs="0"/>
+				<element ref="loan-elements:PFeePercUnexprPeriod" minOccurs="0"/>
+				<element ref="loan-elements:TieredPrepayment" minOccurs="0"/>
+				<element ref="loan-elements:PrepaymFeeFlatAmt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- added tarakesh, 08 Aug, 2006. -->
+	<!--start Opportunity-->
+	<element name="ListOfAgent">
+		<complexType>
+			<sequence>
+				<element ref="loan-aggregates:Agent" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Agent">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:AgencyName" minOccurs="0"/>
+				<element ref="loan-elements:AgentName" minOccurs="0"/>
+				<element ref="loan-elements:AgentNRIC" minOccurs="0"/>
+				<element ref="loan-elements:AgentIDType" minOccurs="0"/>
+				<element ref="emf-elements:MobilePhoneNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TotalBilledOverdue">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:BilledPrincipalOverdue" minOccurs="0"/>
+				<element ref="account-elements:BilledInterestOverdue" minOccurs="0"/>
+				<element ref="account-elements:BilledEscrowOverdue" minOccurs="0"/>
+				<element ref="account-elements:BilledLateChargeOverdue" minOccurs="0"/>
+				<element ref="account-elements:BilledOtherChargeOverdue" minOccurs="0"/>
+				<element ref="account-elements:BilledMiscCostOverdue" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="OSBilledDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:BilledDueDate" minOccurs="0"/>
+				<element ref="loan-elements:OSBilledTotal" minOccurs="0"/>
+				<element ref="loan-elements:OSBilledPrincipal" minOccurs="0"/>
+				<element ref="loan-elements:OSBilledInterest" minOccurs="0"/>
+				<element ref="loan-elements:OSBilledEscrow" minOccurs="0"/>
+				<element ref="loan-elements:OSBilledLateCharge" minOccurs="0"/>
+				<element ref="loan-elements:OSBilledOtherCharge" minOccurs="0"/>
+				<element ref="loan-elements:OSBilledMiscCharge" minOccurs="0"/>
+				<element ref="account-elements:BilledCreatedDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="InitialBilledDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:OriginalTotalAmtBilled" minOccurs="0"/>
+				<element ref="loan-elements:InitialPrincipalBilled" minOccurs="0"/>
+				<element ref="loan-elements:InitialInterestBilled" minOccurs="0"/>
+				<element ref="loan-elements:InitialBilledEscrow" minOccurs="0"/>
+				<element ref="loan-elements:InitialLateChargeBilled" minOccurs="0"/>
+				<element ref="loan-elements:InitialOtherChargeBilled" minOccurs="0"/>
+				<element ref="loan-elements:InitialMiscCharges" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SubsidyDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:SubsidizedAmount" minOccurs="0"/>
+				<element ref="emf-elements:EmployerCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="HPLoanDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:HPDealerPaymentDueDate" minOccurs="0"/>
+				<element ref="loan-elements:HPBilledInterest" minOccurs="0"/>
+				<element ref="loan-elements:HPBankDiscount" minOccurs="0"/>
+				<element ref="loan-elements:HPInterestRebate" minOccurs="0"/>
+				<element ref="loan-elements:HPCollateralName" minOccurs="0"/>
+				<element ref="loan-elements:ProductType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AcctBillingDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-aggregates:OSBilledDetail" minOccurs="0"/>
+				<element ref="loan-aggregates:InitialBilledDetail" minOccurs="0"/>
+				<element ref="loan-aggregates:SubsidyDetail" minOccurs="0"/>
+				<element ref="emf-aggregates:LastUpdateDetail" minOccurs="0"/>
+				<element ref="loan-aggregates:HPLoanDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanDateDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:DateOpened" minOccurs="0"/>
+				<element ref="loan-elements:FirstReleaseDate" minOccurs="0"/>
+				<element ref="loan-elements:FullReleaseDate" minOccurs="0"/>
+				<element ref="loan-elements:LastReleaseDate" minOccurs="0"/>
+				<element ref="loan-elements:FirstPaymentDate" minOccurs="0"/>
+				<element ref="loan-elements:MaturityDate" minOccurs="0"/>
+				<element ref="loan-elements:NextPaymentDueDate" minOccurs="0"/>
+				<element ref="loan-elements:NextSchedulePaymentDueDate" minOccurs="0"/>
+				<element ref="loan-elements:NextInterestPaymentDueDate" minOccurs="0"/>
+				<element ref="loan-elements:NextScheduleInteresttDueDate" minOccurs="0"/>
+				<element ref="loan-elements:RateReviewDate" minOccurs="0"/>
+				<element ref="loan-elements:RateUserManualReviewDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanLimitDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:OriginalCommitment" minOccurs="0"/>
+				<element ref="loan-elements:Commitment" minOccurs="0"/>
+				<element ref="loan-elements:EarmarkAmount" minOccurs="0"/>
+				<element ref="loan-elements:AvailableLimit" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SubAccountKeyDetail">
+		<complexType>
+			<sequence>
+				<element ref="subaccount-elements:SubAccountNumber" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountType" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountCurrencyType" minOccurs="0"/>
+				<element ref="subaccount-elements:MainAccountNumber" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountStatus" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SubAccountLoanCommitmentDetail">
+		<complexType>
+			<sequence>
+				<element ref="subaccount-elements:SubAccountOriginalCommitment" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountCommitmentAmount" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountAvailableLimit" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountEarmarkAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SubAccountLoanDetail">
+		<complexType>
+			<sequence>
+				<element ref="subaccount-elements:SubAccountPendingDrawdown" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountReleaseAmount" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountPartialPayment" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountAdvancePayment" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountPaymentAmount" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountTerm" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountTermCode" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountPaymentCode" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountInterestRate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountInterestRateCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SubAccountOutstandingPaymentDetail">
+		<complexType>
+			<sequence>
+				<element ref="subaccount-elements:SubAccountOSPrincipal" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccounAccruedInterest" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountAccruedLateCharge" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountAccruedCommitmentFee" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountOtherCharges" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountMiscCharges" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SubAccountHPLoanDetail">
+		<complexType>
+			<sequence>
+				<element ref="subaccount-elements:SubAccountHPCollateralName" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountHPDealerPaymentDueDate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountBankDiscount" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountInterestRebate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountHPBilledInterest" minOccurs="0"/>
+				<element ref="loan-elements:ProductType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SubAccountLoanDateDetail">
+		<complexType>
+			<sequence>
+				<element ref="subaccount-elements:SubAccountDateOpened" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountFirstReleaseDate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountFullReleaseDate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountLastReleaseDate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountFirstPaymentDate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountMaturityDate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountNextPaymentDueDate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountNextSchedulePaymentDueDate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountNextInterestPaymentDueDate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountNextScheduleInteresttDueDate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountRateReviewDate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountRateUserManualReviewDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SubAccountLoanPaymentDetails">
+		<complexType>
+			<sequence>
+				<element ref="subaccount-elements:SubAccountDisbursementDetail" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountRepaymentDetail" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountLoanTerm" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountLoanTermCode" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountPaymentFrequency" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountPaymentFreqCode" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountIntPaymentFrequency" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountIntPaymentFreqCode" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountRevolving" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountPaymentCode" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountInterestRate" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountInterestRateCode" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountBlockDiscountInd" minOccurs="0"/>
+				<element ref="subaccount-elements:SubAccountMultiCurrencyLoanInd" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TrancheDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-aggregates:SubAccountKeyDetail" minOccurs="0"/>
+				<element ref="loan-aggregates:SubAccountLoanCommitmentDetail" minOccurs="0"/>
+				<element ref="loan-aggregates:SubAccountLoanDetail" minOccurs="0"/>
+				<element ref="loan-aggregates:SubAccountOutstandingPaymentDetail" minOccurs="0"/>
+				<element ref="loan-aggregates:SubAccountLoanDateDetail" minOccurs="0"/>
+				<element ref="loan-aggregates:SubAccountHPLoanDetail" minOccurs="0"/>
+				<element ref="loan-aggregates:SubAccountLoanPaymentDetails" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!--added for loan inquiry-->
+	<element name="CustomerPrimaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFNo" minOccurs="0"/>
+				<element ref="loan-aggregates:CustomerID" minOccurs="0"/>
+				<element ref="emf-elements:Salutation" minOccurs="0"/>
+				<element ref="emf-elements:CustomerName" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="emf-elements:CustomerType" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CustomerID">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:IDNo" minOccurs="0"/>
+				<element ref="emf-elements:IDType" minOccurs="0"/>
+				<element ref="emf-elements:IDIssueCountry" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountStatusDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:AccountStatus" minOccurs="0"/>
+				<element ref="account-elements:CloseAccountCurrentStatus" minOccurs="0"/>
+				<element ref="account-elements:AccountClassification" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AccountAuxiliaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:BankNumber" minOccurs="0"/>
+				<element ref="emf-elements:BranchNumber" minOccurs="0"/>
+				<element ref="account-elements:ProductType" minOccurs="0"/>
+				<element ref="loan-elements:AccountOpenDate" minOccurs="0"/>
+				<element ref="loan-elements:AccountOfficer" minOccurs="0"/>
+				<element ref="account-elements:AccountName" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:NumberOfBorrower" minOccurs="0"/>
+				<element ref="account-elements:SigningCondition" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="OutstandingBalanceDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:OSPrincipal" minOccurs="0"/>
+				<element ref="account-elements:AccruedInterest" minOccurs="0"/>
+				<element ref="account-elements:AccruedLateCharge" minOccurs="0"/>
+				<element ref="loan-elements:AccrualBalance" minOccurs="0"/>
+				<element ref="loan-elements:AccruedCommFee" minOccurs="0"/>
+				<element ref="account-elements:OtherCharges" minOccurs="0"/>
+				<element ref="account-elements:MiscCharges" minOccurs="0"/>
+				<element ref="loan-elements:OSBalance" minOccurs="0"/>
+				<element ref="loan-elements:AccruedInterestDue" minOccurs="0"/>
+				<element ref="loan-elements:CurrentBalance" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DrawdowntDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:PendingDrawdown" minOccurs="0"/>
+				<element ref="loan-elements:ReleaseAmount" minOccurs="0"/>
+				<element ref="loan-elements:OrderofDisbursement" minOccurs="0"/>
+				<element ref="loan-elements:FirstReleaseDate" minOccurs="0"/>
+				<element ref="loan-elements:FullReleaseDate" minOccurs="0"/>
+				<element ref="loan-elements:LastreleaseDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanStatusDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:CPNumber" minOccurs="0"/>
+				<element ref="account-elements:AvailableBalance" minOccurs="0"/>
+				<element ref="loan-elements:PartialPayment" minOccurs="0"/>
+				<element ref="loan-elements:AdvancePayment" minOccurs="0"/>
+				<element ref="loan-elements:PaymentCode" minOccurs="0"/>
+				<element ref="loan-elements:PaymentCodeDesc" minOccurs="0"/>
+				<element ref="account-elements:PaymentAmount" minOccurs="0"/>
+				<element ref="loan-elements:LateCharge" minOccurs="0"/>
+				<element ref="loan-elements:PaymentFrequency" minOccurs="0"/>
+				<element ref="loan-elements:PaymentFreqCode" minOccurs="0"/>
+				<element ref="loan-elements:IntPaymentFrequency" minOccurs="0"/>
+				<element ref="loan-elements:IntPaymentFreqCode" minOccurs="0"/>
+				<element ref="loan-elements:PerDayAccrual" minOccurs="0"/>
+				<element ref="loan-elements:SecondaryAccrual" minOccurs="0"/>
+				<element ref="loan-elements:DealerAccrual" minOccurs="0"/>
+				<element ref="loan-elements:LateChargeCode" minOccurs="0"/>
+				<element ref="loan-elements:LateChargeRate" minOccurs="0"/>
+				<element ref="facility-elements:GracePeriod" minOccurs="0"/>
+				<element ref="loan-elements:GracePeriodcode" minOccurs="0"/>
+				<element ref="loan-elements:FirstPymtDate" minOccurs="0"/>
+				<element ref="loan-elements:NextPymtDueDate" minOccurs="0"/>
+				<element ref="loan-elements:NextPaymentDueDays" minOccurs="0"/>
+				<element ref="loan-elements:NextScheduledPmtDueDate" minOccurs="0"/>
+				<element ref="loan-elements:NextInterestDueDate" minOccurs="0"/>
+				<element ref="loan-elements:NextInterestDueDays" minOccurs="0"/>
+				<element ref="loan-elements:NextScheduleInterestDuedate" minOccurs="0"/>
+				<element ref="loan-elements:NextRestDate" minOccurs="0"/>
+				<element ref="loan-elements:LastRestDate" minOccurs="0"/>
+				<element ref="account-elements:AccountStatus" minOccurs="0"/>
+				<element ref="loan-elements:AccountStatusDate" minOccurs="0"/>
+				<element ref="facility-elements:PackageCode" minOccurs="0"/>
+				<element ref="loan-elements:NewPaymentAmt" minOccurs="0"/>
+				<element ref="loan-elements:NewPaymentEffectiveDate" minOccurs="0"/>
+				<element ref="loan-elements:BalloonPayment" minOccurs="0"/>
+				<element ref="loan-elements:LastPaymentAmt" minOccurs="0"/>
+				<element ref="loan-elements:LastPaymentDate" minOccurs="0"/>
+				<element ref="loan-elements:UpdateMaturityDate" minOccurs="0"/>
+				<element ref="loan-elements:LastStamentBalance" minOccurs="0"/>
+				<element ref="loan-elements:LastStatementDate" minOccurs="0"/>
+				<element ref="loan-elements:ExaminerClassCode" minOccurs="0"/>
+				<element ref="loan-elements:ExaminerClassDate" minOccurs="0"/>
+				<element ref="account-elements:LastMaintenanceDate" minOccurs="0"/>
+				<element ref="loan-elements:NextReviewDate" minOccurs="0"/>
+				<element ref="loan-elements:FirstExcessDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanTermDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:LoanTerm" minOccurs="0"/>
+				<element ref="loan-elements:LoanTermCode" minOccurs="0"/>
+				<element ref="loan-elements:YearBaseForLateCharge" minOccurs="0"/>
+				<element ref="loan-elements:PreviousRestBalance" minOccurs="0"/>
+				<element ref="loan-elements:YearBaseForRestLoan" minOccurs="0"/>
+				<element ref="loan-elements:OriginalLoanDate" minOccurs="0"/>
+				<element ref="loan-elements:DateEntered" minOccurs="0"/>
+				<element ref="loan-elements:OriginalMaturityDate" minOccurs="0"/>
+				<element ref="loan-elements:MaturityDate" minOccurs="0"/>
+				<element ref="loan-elements:AgreementDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="BilledChargeDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:BilledPrincipal" minOccurs="0"/>
+				<element ref="loan-elements:BilledInterest" minOccurs="0"/>
+				<element ref="loan-elements:BilledLateCharge" minOccurs="0"/>
+				<element ref="loan-elements:BilledOtherCharge" minOccurs="0"/>
+				<element ref="loan-elements:BilledMiscCharge" minOccurs="0"/>
+				<element ref="loan-elements:BilledEscrow" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="InterestDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:InterestBase" minOccurs="0"/>
+				<element ref="loan-elements:InterestRate" minOccurs="0"/>
+				<element ref="loan-elements:ThereafterRate" minOccurs="0"/>
+				<element ref="loan-elements:ThereafterRateNumber" minOccurs="0"/>
+				<element ref="loan-elements:ThereafterRateVariance" minOccurs="0"/>
+				<element ref="loan-elements:ThereafterRateVarianceCode" minOccurs="0"/>
+				<element ref="loan-elements:ThereafterRateCeiling" minOccurs="0"/>
+				<element ref="loan-elements:ThereafterRateFloor" minOccurs="0"/>
+				<element ref="loan-elements:DealerRate" minOccurs="0"/>
+				<element ref="loan-elements:MaturityRate" minOccurs="0"/>
+				<element ref="loan-elements:RateNumber" minOccurs="0"/>
+				<element ref="loan-elements:RateVariance" minOccurs="0"/>
+				<element ref="loan-elements:RateVarianceCode" minOccurs="0"/>
+				<element ref="loan-elements:VarianceFloor" minOccurs="0"/>
+				<element ref="loan-elements:VarianceCeiling" minOccurs="0"/>
+				<element ref="loan-elements:RateFloor" minOccurs="0"/>
+				<element ref="loan-elements:RateCeiling" minOccurs="0"/>
+				<element ref="loan-elements:RateReviewDate" minOccurs="0"/>
+				<element ref="loan-elements:RateReviewTerm" minOccurs="0"/>
+				<element ref="loan-elements:RateReviewDatetermcode" minOccurs="0"/>
+				<element ref="loan-elements:RateUserManualReviewDate" minOccurs="0"/>
+				<element ref="loan-elements:RateUserManualReviewTerm" minOccurs="0"/>
+				<element ref="loan-elements:RateUserManualReviewTermCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LODetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:LOTerm" minOccurs="0"/>
+				<element ref="loan-elements:LOCode" minOccurs="0"/>
+				<element ref="loan-elements:LODate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanAuxiliaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:EffectiveRateIndicator" minOccurs="0"/>
+				<element ref="loan-elements:GLGroupCode" minOccurs="0"/>
+				<element ref="loan-elements:CostCentreCode" minOccurs="0"/>
+				<element ref="account-elements:OfficerCode" minOccurs="0"/>
+				<element ref="emf-elements:Segment" minOccurs="0"/>
+				<element ref="loan-elements:DepartmentCode" minOccurs="0"/>
+				<element ref="loan-elements:PurposeCode" minOccurs="0"/>
+				<element ref="account-elements:ConstitutionCode" minOccurs="0"/>
+				<element ref="loan-elements:Revolving" minOccurs="0"/>
+				<element ref="loan-elements:DealerParticipationNumber" minOccurs="0"/>
+				<element ref="loan-elements:PartID" minOccurs="0"/>
+				<element ref="loan-elements:PartAccountNo" minOccurs="0"/>
+				<element ref="account-elements:HoldMail" minOccurs="0"/>
+				<element ref="facility-elements:MainFacility" minOccurs="0"/>
+				<element ref="loan-elements:CreditLineCode" minOccurs="0"/>
+				<element ref="loan-elements:CreditLineNo" minOccurs="0"/>
+				<element ref="loan-elements:AccountFacRiskGrade" minOccurs="0"/>
+				<element ref="loan-elements:MinimumCharge" minOccurs="0"/>
+				<element ref="loan-elements:FTPTrancheRef" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="NPLDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:NPLFlag" minOccurs="0"/>
+				<element ref="loan-elements:NPLStatus" minOccurs="0"/>
+				<element ref="loan-elements:NPLDate" minOccurs="0"/>
+				<element ref="loan-elements:TransferredToNPAMU" minOccurs="0"/>
+				<element ref="loan-elements:TransferDate" minOccurs="0"/>
+				<element ref="loan-elements:PreviousClassifiedDate" minOccurs="0"/>
+				<element ref="loan-elements:ReasonofClassification" minOccurs="0"/>
+				<element ref="loan-elements:TotalIntInSusp" minOccurs="0"/>
+				<element ref="loan-elements:RefinanceTo" minOccurs="0"/>
+				<element ref="loan-elements:RefinanceFrom" minOccurs="0"/>
+				<element ref="loan-elements:JudgementAmount" minOccurs="0"/>
+				<element ref="loan-elements:JudgementDate" minOccurs="0"/>
+				<element ref="loan-elements:JudgementAccrualIndicator" minOccurs="0"/>
+				<element ref="loan-elements:JudgementAccrualAmount" minOccurs="0"/>
+				<element ref="loan-elements:ClassifiedDate" minOccurs="0"/>
+				<element ref="loan-elements:ClassAccountCode" minOccurs="0"/>
+				<element ref="loan-elements:PreviousCAR" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LastMonthBalanceDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:Interest" minOccurs="0"/>
+				<element ref="loan-elements:AssessedLC" minOccurs="0"/>
+				<element ref="loan-elements:PaidLC" minOccurs="0"/>
+				<element ref="loan-elements:AccrueLC" minOccurs="0"/>
+				<element ref="account-elements:OtherCharges" minOccurs="0"/>
+				<element ref="account-elements:MiscCharges" minOccurs="0"/>
+				<element ref="loan-elements:CommFeeInt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TodayBalanceDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:Interest" minOccurs="0"/>
+				<element ref="loan-elements:LateCharge" minOccurs="0"/>
+				<element ref="loan-elements:CommFees" minOccurs="0"/>
+				<element ref="loan-elements:DealerAccrue" minOccurs="0"/>
+				<element ref="loan-elements:BankDiscount" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:InterestRebate" minOccurs="0"/>
+				<element ref="loan-elements:CapitalPrepay" minOccurs="0"/>
+				<element ref="loan-elements:ResidueValue" minOccurs="0"/>
+				<element ref="loan-elements:ResidueValueRate" minOccurs="0"/>
+				<element ref="loan-elements:DAR" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:DARRebate" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:NoOfPaymentInAdvToCollect" minOccurs="0"/>
+				<element ref="loan-elements:AdvanceMarginDSR" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CapitalPrepaymentDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:FixedAmount" minOccurs="0"/>
+				<element ref="loan-elements:PcntofAmountPrepaid" minOccurs="0"/>
+				<element ref="loan-elements:PcntOfLoanAmount" minOccurs="0"/>
+				<element ref="loan-elements:PcntBasedOnUnexprDuration" minOccurs="0"/>
+				<element ref="loan-elements:CalculatePrepaymentIfCapitalPrepaymentWithinmonths" minOccurs="0"/>
+				<element ref="loan-elements:CommencementOfPrepaymentPeriodIndicator" minOccurs="0"/>
+				<element ref="loan-elements:CommencementOfPrepaymentPeriodDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="EarlySetlementDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:FixedAmount" minOccurs="0"/>
+				<element ref="loan-elements:PcntOfLoanAmount" minOccurs="0"/>
+				<element ref="loan-elements:CalculatePrepaymentIfEarlySettlementWithinmonths" minOccurs="0"/>
+				<element ref="loan-elements:CommencementOfEarlySettlementPeriodIndicator" minOccurs="0"/>
+				<element ref="loan-elements:CommencementOfEarlySettlementPeriodDate" minOccurs="0"/>
+				<element ref="loan-elements:PcntofAmountSettled" minOccurs="0"/>
+				<element ref="loan-elements:PcntOnUnexpiredPeriod" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="UnutilisedDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:SubjectToCancellationFeeIndicator" minOccurs="0"/>
+				<element ref="loan-elements:PcntOnUnutilisedWhenSchduledExpired" minOccurs="0"/>
+				<element ref="loan-elements:PcntOnUnutilisedUponPayoff" minOccurs="0"/>
+				<element ref="loan-elements:PcntOnUnutilisedonUnexpiredDurationUponPayoff" minOccurs="0"/>
+				<element ref="loan-elements:PcntOnUnutilisedWhenAvailabilityExpired" minOccurs="0"/>
+				<element ref="loan-elements:PcntOnUnutilisedonUnexpiredDurationWhenAvailabilityExpired" minOccurs="0"/>
+				<element ref="loan-elements:CommitmentFeeRateNumber" minOccurs="0"/>
+				<element ref="loan-elements:UndrawnLimit" minOccurs="0"/>
+				<element ref="loan-elements:UndrawnLmtExcessRate" minOccurs="0"/>
+				<element ref="loan-elements:MinUsageLimit" minOccurs="0"/>
+				<element ref="loan-elements:YearBaseForCommFee" minOccurs="0"/>
+				<element ref="loan-elements:CommitmentFeeRate" minOccurs="0"/>
+				<element ref="loan-elements:PcntOfTotalUndrawn" minOccurs="0"/>
+				<element ref="loan-elements:UndrawnRateIfAboveLmt" minOccurs="0"/>
+				<element ref="loan-elements:MinUsgLmtPcntOfLnAmt" minOccurs="0"/>
+				<element ref="loan-elements:AvailabilityStartDate" minOccurs="0"/>
+				<element ref="loan-elements:AvailabilityExpiryDate" minOccurs="0"/>
+				<element ref="loan-elements:SubjecttoReplacementCostind" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ReplacementCostDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:FixedAmount" minOccurs="0"/>
+				<element ref="loan-elements:PcntofAmountPrepaidOnUnexpiredDuration" minOccurs="0"/>
+				<element ref="loan-elements:PcntOfLoanAmountOnUnexpiredDuration" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="UnexpiredDurationDetail">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:FixedAmount" minOccurs="0"/>
+				<element ref="loan-elements:PcntOfAmountSettledOnUnexpiredDuration" minOccurs="0"/>
+				<element ref="loan-elements:PcntOfLoanAmountOnUnexpiredDuration" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="PaymentMethodDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:PaymentThroughCPFIndicator" minOccurs="0"/>
+				<element ref="loan-elements:AutomaticFundTransfer-SI" minOccurs="0"/>
+				<element ref="loan-elements:PmtThroughInter-BankGiro" minOccurs="0"/>
+				<element ref="loan-elements:SIC" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:AFTIBGAcctNo" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:AFTIBGAccttype" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:AFTDebitstatus" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:LoantoCollateralRatio" minOccurs="0"/>
+				<element ref="loan-elements:UserCode" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimePastDueYTDDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:TimesPastDue1029" minOccurs="0"/>
+				<element ref="loan-elements:TimesPastDue3059" minOccurs="0"/>
+				<element ref="loan-elements:TimesPastDue6089" minOccurs="0"/>
+				<element ref="loan-elements:TimesPastDue90" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimePastDuePREDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:TimesPastDue1029" minOccurs="0"/>
+				<element ref="loan-elements:TimesPastDue3059" minOccurs="0"/>
+				<element ref="loan-elements:TimesPastDue6089" minOccurs="0"/>
+				<element ref="loan-elements:TimesPastDue90" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TimePastDueLTDDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:TimesPastDue1029" minOccurs="0"/>
+				<element ref="loan-elements:TimesPastDue3059" minOccurs="0"/>
+				<element ref="loan-elements:TimesPastDue6089" minOccurs="0"/>
+				<element ref="loan-elements:TimesPastDue90" minOccurs="0"/>
+				<element ref="loan-elements:PastDueNoticeflag06" minOccurs="0"/>
+				<element ref="loan-elements:LastExtensionDate" minOccurs="0"/>
+				<element ref="loan-elements:LastVariationDate" minOccurs="0"/>
+				<element ref="loan-elements:LastReschedulingDate" minOccurs="0"/>
+				<element ref="loan-elements:NoOfExtensionsYTD" minOccurs="0"/>
+				<element ref="loan-elements:NoOfVariationsYTD" minOccurs="0"/>
+				<element ref="loan-elements:NoOfReschedulingYTD" minOccurs="0"/>
+				<element ref="loan-elements:ExtensionFeesYTD" minOccurs="0"/>
+				<element ref="loan-elements:ExtensionFeesLTD" minOccurs="0"/>
+				<element ref="loan-elements:NoOfExtensionsPRE" minOccurs="0"/>
+				<element ref="loan-elements:NoOfVariationsPRE" minOccurs="0"/>
+				<element ref="loan-elements:NoOfReschedulingPRE" minOccurs="0"/>
+				<element ref="loan-elements:NoOfExtensionsLTD" minOccurs="0"/>
+				<element ref="loan-elements:NoOfVariationsLTD" minOccurs="0"/>
+				<element ref="loan-elements:NoOfReschedulingLTD" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="MTDDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:PaymentsReceived" minOccurs="0"/>
+				<element ref="loan-elements:Release" minOccurs="0"/>
+				<element ref="loan-elements:AccruedInterestDebit" minOccurs="0"/>
+				<element ref="loan-elements:LateChargeDebit" minOccurs="0"/>
+				<element ref="loan-elements:MiscChargeDebit" minOccurs="0"/>
+				<element ref="loan-elements:OtherChargeDebit" minOccurs="0"/>
+				<element ref="loan-elements:CapPrepymt-Redemption" minOccurs="0"/>
+				<element ref="loan-elements:PrincipalPaid" minOccurs="0"/>
+				<element ref="loan-elements:InterestPaid-Earned" minOccurs="0"/>
+				<element ref="loan-elements:LateChargePaid" minOccurs="0"/>
+				<element ref="loan-elements:MiscChargePaid" minOccurs="0"/>
+				<element ref="loan-elements:OtherChargePaid" minOccurs="0"/>
+				<element ref="loan-elements:InterestIncome" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LTDDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:PaymentsReceived" minOccurs="0"/>
+				<element ref="loan-elements:Release" minOccurs="0"/>
+				<element ref="loan-elements:AccruedInterestDebit" minOccurs="0"/>
+				<element ref="loan-elements:LateChargeDebit" minOccurs="0"/>
+				<element ref="loan-elements:MiscChargeDebit" minOccurs="0"/>
+				<element ref="loan-elements:OtherChargeDebit" minOccurs="0"/>
+				<element ref="loan-elements:CapPrepymt-Redemption" minOccurs="0"/>
+				<element ref="loan-elements:PrincipalPaid" minOccurs="0"/>
+				<element ref="loan-elements:InterestPaid-Earned" minOccurs="0"/>
+				<element ref="loan-elements:LateChargePaid" minOccurs="0"/>
+				<element ref="loan-elements:MiscChargePaid" minOccurs="0"/>
+				<element ref="loan-elements:OtherChargePaid" minOccurs="0"/>
+				<element ref="loan-elements:InterestIncome" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CPFPaymentDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:CPFARPSNumber" minOccurs="0"/>
+				<element ref="loan-elements:CPFTotalApprovedAmount" minOccurs="0"/>
+				<element ref="loan-elements:StampDutyAndLegalFees" minOccurs="0"/>
+				<element ref="loan-elements:CPFApportionAmount" minOccurs="0"/>
+				<element ref="loan-elements:CPFUtilisation" minOccurs="0"/>
+				<element ref="loan-elements:CPFUtilisationAfterAsAtDt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LatePaymentCurrentMonthDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:NoLatePmt" minOccurs="0"/>
+				<element ref="account-elements:DPDxDays" minOccurs="0"/>
+				<element ref="account-elements:DPD30Days" minOccurs="0"/>
+				<element ref="account-elements:DPD60Days" minOccurs="0"/>
+				<element ref="account-elements:DPD90days" minOccurs="0"/>
+				<element ref="account-elements:DPD120Days" minOccurs="0"/>
+				<element ref="account-elements:DPD150Days" minOccurs="0"/>
+				<element ref="account-elements:DPD180Days" minOccurs="0"/>
+				<element ref="account-elements:DPD210Days" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LatePaymentHistoryDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:NoLatePmt" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-aggregates:DaysPastDue" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="DaysPastDue">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:DayspastduexdaysPastNMonth" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:Dayspastdue30daysPastNMonth" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:Dayspastdue60daysPastNMonth" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:Dayspastdue90daysPastNMonth" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:Dayspastdue120daysPastNMonth" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:Dayspastdue150daysPastNMonth" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:Dayspastdue180daysPastNMonth" minOccurs="0" maxOccurs="unbounded"/>
+				<element ref="loan-elements:Dayspastdue210daysPastNMonth" minOccurs="0" maxOccurs="unbounded"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="HPDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:AutoGenHPAFormA-B" minOccurs="0"/>
+				<element ref="loan-elements:RescheduleIndicator" minOccurs="0"/>
+				<element ref="loan-elements:E-S-PercOnInterestRebate" minOccurs="0"/>
+				<element ref="loan-elements:CalcRebateClawbackifPOwith" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AdditionalInfo">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:DelinquentRestructured" minOccurs="0"/>
+				<element ref="loan-elements:SecureunsecureFlagUSP" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="InsurenceDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:MRTAInsCoNo" minOccurs="0"/>
+				<element ref="loan-elements:MRTAPremium" minOccurs="0"/>
+				<element ref="loan-elements:MRTALoanExpiringDate" minOccurs="0"/>
+				<element ref="loan-elements:MRTAPremiumRebate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanAmountDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:PrintBillingNoticeIndicator" minOccurs="0"/>
+				<element ref="loan-elements:SendPastDueNoticeIndicator" minOccurs="0"/>
+				<element ref="loan-elements:SendConfirmationLetterIndicator" minOccurs="0"/>
+				<element ref="loan-elements:CalcSpecProvisionIndicator" minOccurs="0"/>
+				<element ref="loan-elements:ReLeaseAccountIndicator" minOccurs="0"/>
+				<element ref="loan-elements:CloseOnZeroBalanceIndicator" minOccurs="0"/>
+				<element ref="loan-elements:ReminderCodeIndicator" minOccurs="0"/>
+				<element ref="loan-elements:IncludeOnCombinedStamentIndicator" minOccurs="0"/>
+				<element ref="loan-elements:CalcRateBasedonFDRateIndicator" minOccurs="0"/>
+				<element ref="loan-elements:NPLAllocToInterestFirstIndicator" minOccurs="0"/>
+				<element ref="loan-elements:CalcFirsttPaymDateOnFirstReleaseIndicator" minOccurs="0"/>
+				<element ref="loan-elements:CalcFirstIntDateIndicator" minOccurs="0"/>
+				<element ref="loan-elements:CalcFirstIntDatePerDay" minOccurs="0"/>
+				<element ref="loan-elements:CalcFirstIntDatePerMonth" minOccurs="0"/>
+				<element ref="loan-elements:CalcFirstPaymDateIndicator" minOccurs="0"/>
+				<element ref="loan-elements:CalcFirstPaymDatePerDay" minOccurs="0"/>
+				<element ref="loan-elements:CalcFirstPaymDatePerMonth" minOccurs="0"/>
+				<element ref="loan-elements:AutoUpdPymCd-Def" minOccurs="0"/>
+				<element ref="loan-elements:AutoUpdPymcd-DefIndicator" minOccurs="0"/>
+				<element ref="loan-elements:NoOfMthGraceToSetFirstPaymentDate" minOccurs="0"/>
+				<element ref="loan-elements:UpdPymCdIfXRel" minOccurs="0"/>
+				<element ref="loan-elements:ReamorPmtAmtUponRateChgIndicator" minOccurs="0"/>
+				<element ref="loan-elements:ReamorPmtAmtUponRateChgOpt" minOccurs="0"/>
+				<element ref="loan-elements:ReamorPmtAmtUponCapRepmt" minOccurs="0"/>
+				<element ref="loan-elements:ReamorPmtAmtUponCapRepmtOpt" minOccurs="0"/>
+				<element ref="loan-elements:ReamorPmtAmtUponDisbursement" minOccurs="0"/>
+				<element ref="loan-elements:ReamorPmtAmtUponDisbursementOpt" minOccurs="0"/>
+				<element ref="loan-elements:ReamorPaymentGrace-PmtFreq" minOccurs="0"/>
+				<element ref="loan-elements:AutoExtendMaturityDateInd" minOccurs="0"/>
+				<element ref="loan-elements:UpdMatDateUponRateChgInd" minOccurs="0"/>
+				<element ref="loan-elements:UpdMatDateUponCapRepmtInd" minOccurs="0"/>
+				<element ref="loan-elements:RebillingIndicator" minOccurs="0"/>
+				<element ref="loan-elements:GraceDays" minOccurs="0"/>
+				<element ref="loan-elements:SubjToIntInLieuOfNoticeInd" minOccurs="0"/>
+				<element ref="loan-elements:CapitalPrepaymNotTerm" minOccurs="0"/>
+				<element ref="loan-elements:CapitalPrepaymNotTermCode" minOccurs="0"/>
+				<element ref="loan-elements:EarlySettNoticeTerm" minOccurs="0"/>
+				<element ref="loan-elements:EarlySettNoticeTermCode" minOccurs="0"/>
+				<element ref="loan-elements:SubjecttoPrepaymentFee" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CommissionGroupDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:SubjtoDealerCommAmortization" minOccurs="0"/>
+				<element ref="loan-elements:SubjtoSub-DealerCommAmortization" minOccurs="0"/>
+				<element ref="loan-elements:SubjtoSalesmanCommAmortization" minOccurs="0"/>
+				<element ref="loan-elements:SubjtoCashBackAmortization" minOccurs="0"/>
+				<element ref="loan-elements:CommCalcMethod" minOccurs="0"/>
+				<element ref="loan-elements:SubjecttoComm-Dealership" minOccurs="0"/>
+				<element ref="loan-elements:CommissionSchemeCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="AntiAttritionDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:AntiattritionAmount" minOccurs="0"/>
+				<element ref="loan-elements:AntiattritionRebate" minOccurs="0"/>
+				<element ref="loan-elements:AntiattritionPaidAmt" minOccurs="0"/>
+				<element ref="loan-elements:AntiattrStartDate" minOccurs="0"/>
+				<element ref="loan-elements:AntiAttrAmorPeriod" minOccurs="0"/>
+				<element ref="loan-elements:AntiAttrAmorPeriodTmCd" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SubDealerDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:DealerCommPaid" minOccurs="0"/>
+				<element ref="loan-elements:PartialUpfrontCommission" minOccurs="0"/>
+				<element ref="loan-elements:DealerCommission" minOccurs="0"/>
+				<element ref="loan-elements:DealerCommRebate" minOccurs="0"/>
+				<element ref="loan-elements:SubDealerNumber" minOccurs="0"/>
+				<element ref="loan-elements:SubDealerCommission" minOccurs="0"/>
+				<element ref="loan-elements:SubDealerCommRebate" minOccurs="0"/>
+				<element ref="loan-elements:SubDealerCommPaid" minOccurs="0"/>
+				<element ref="loan-elements:SalesmanCommission" minOccurs="0"/>
+				<element ref="loan-elements:SalesmanCommRebate" minOccurs="0"/>
+				<element ref="loan-elements:SalesmanCommPaid" minOccurs="0"/>
+				<element ref="loan-elements:CommissionGSTPayable" minOccurs="0"/>
+				<element ref="loan-elements:DlrCommAmorPeriod" minOccurs="0"/>
+				<element ref="loan-elements:DlrCommAmorPeriodTermCd" minOccurs="0"/>
+				<element ref="loan-elements:SubDlrCommAmorPeriod" minOccurs="0"/>
+				<element ref="loan-elements:SubDlrCommAmorPrdTmCd" minOccurs="0"/>
+				<element ref="loan-elements:SalesmanCommAmorPeriod" minOccurs="0"/>
+				<element ref="loan-elements:SalesmanCommAmorPrdTmCd" minOccurs="0"/>
+				<element ref="loan-elements:MTDDealerCommPaid" minOccurs="0"/>
+				<element ref="loan-elements:MTDSDealerCommPaid" minOccurs="0"/>
+				<element ref="loan-elements:YTDDealerCommPaid" minOccurs="0"/>
+				<element ref="loan-elements:YTDSDealerCommPaid" minOccurs="0"/>
+				<element ref="loan-elements:LastyearDealerRebate" minOccurs="0"/>
+				<element ref="loan-elements:LastyearSubDealerRebate" minOccurs="0"/>
+				<element ref="loan-elements:LastyearSalesmanRebate" minOccurs="0"/>
+				<element ref="loan-elements:DealerPaymDay" minOccurs="0"/>
+				<element ref="loan-elements:LateChargeGraceDay" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="CashBackDetails">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:CashBackAmount" minOccurs="0"/>
+				<element ref="loan-elements:CashBackRebate" minOccurs="0"/>
+				<element ref="loan-elements:CashBackPaid" minOccurs="0"/>
+				<element ref="loan-elements:AntiattritionSchemeCode" minOccurs="0"/>
+				<element ref="loan-elements:CashBackAmorPeriod" minOccurs="0"/>
+				<element ref="loan-elements:CashBackAmorPeriodTmCd" minOccurs="0"/>
+				<element ref="loan-elements:SubjtoAntiAttritionAmortizati" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LoanApplicationStatus">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:AANoString" minOccurs="0"/>
+				<element ref="loan-elements:DateReceived" minOccurs="0"/>
+				<element ref="loan-elements:ProductType" minOccurs="0"/>
+				<element ref="loan-elements:AppliedAmount" minOccurs="0"/>
+				<element ref="loan-elements:ApprovedAmount" minOccurs="0"/>
+				<element ref="loan-elements:ApplicationStatus" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Jyothi (24Sept2007) For SecuredLending-->
+	<element name="LoanAccountMessage">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:SequenceNumber" minOccurs="0"/>
+				<element ref="account-elements:Message" minOccurs="0"/>
+				<element ref="collateral-elements:ExpirationDate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Sriharsha Janga(15 May 2008) For Siebel CRM-AccIn Detail K1-->
+	<element name="CPFPaymentDetailK1">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:CPFARPSNumber" minOccurs="0"/>
+				<element ref="loan-elements:CPFTotalApprovedAmount" minOccurs="0"/>
+				<element ref="loan-elements:StampDutyandlegalfees" minOccurs="0"/>
+				<element ref="loan-elements:MonthlyCPFMaximum" minOccurs="0"/>
+				<element ref="loan-elements:InitialLumpSum" minOccurs="0"/>
+				<element ref="loan-elements:CPFMonthlyexpamount" minOccurs="0"/>
+				<element ref="loan-elements:CPFPriorityCode" minOccurs="0"/>
+				<element ref="loan-elements:CPFApportionAmount" minOccurs="0"/>
+				<element ref="loan-elements:CPFOSBalance" minOccurs="0"/>
+				<element ref="loan-elements:CPFShortfallPaidbyCustomer" minOccurs="0"/>
+				<element ref="loan-elements:CPFShortfall" minOccurs="0"/>
+				<element ref="loan-elements:CPFPaymentFrequency" minOccurs="0"/>
+				<element ref="loan-elements:CPFPaymentFrequencyCode" minOccurs="0"/>
+				<element ref="loan-elements:CPFFirstPaymentDueDate" minOccurs="0"/>
+				<element ref="loan-elements:CPFNextPaymentDueDays" minOccurs="0"/>
+				<element ref="loan-elements:CPFNextPaymentDueDate" minOccurs="0"/>
+				<element ref="loan-elements:CPFNextScheduleDueDate" minOccurs="0"/>
+				<element ref="loan-elements:CPFLastMaintenanceDate" minOccurs="0"/>
+				<element ref="loan-elements:CPFLastPaymentDate" minOccurs="0"/>
+				<element ref="loan-elements:CPFMTDPayment" minOccurs="0"/>
+				<element ref="loan-elements:CPFYTDPayment" minOccurs="0"/>
+				<element ref="loan-elements:CPFLTDPayment" minOccurs="0"/>
+				<element ref="loan-elements:CPFMTDPaidbyCustomer" minOccurs="0"/>
+				<element ref="loan-elements:CPFYTDPaidbyCustomer" minOccurs="0"/>
+				<element ref="loan-elements:CPFLTDPaidbyCustomer" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="YesterdayBalances">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:Interest" minOccurs="0"/>
+				<element ref="loan-elements:AssessedLC" minOccurs="0"/>
+				<element ref="loan-elements:PaidLC" minOccurs="0"/>
+				<element ref="loan-elements:AccrueLC" minOccurs="0"/>
+				<element ref="account-elements:OtherCharges" minOccurs="0"/>
+				<element ref="account-elements:MiscCharges" minOccurs="0"/>
+				<element ref="loan-elements:CommFeeInt" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="YTDDetail">
+		<complexType>
+			<sequence>
+				<element ref="loan-elements:PaymentsReceived" minOccurs="0"/>
+				<element ref="loan-elements:Release" minOccurs="0"/>
+				<element ref="loan-elements:AccruedInterestDebit" minOccurs="0"/>
+				<element ref="loan-elements:LateChargeDebit" minOccurs="0"/>
+				<element ref="loan-elements:MiscChargeDebit" minOccurs="0"/>
+				<element ref="loan-elements:OtherChargeDebit" minOccurs="0"/>
+				<element ref="loan-elements:CapPrepymt-Redemption" minOccurs="0"/>
+				<element ref="loan-elements:PrincipalPaid" minOccurs="0"/>
+				<element ref="loan-elements:InterestPaid-Earned" minOccurs="0"/>
+				<element ref="loan-elements:LateChargePaid" minOccurs="0"/>
+				<element ref="loan-elements:MiscChargePaid" minOccurs="0"/>
+				<element ref="loan-elements:OtherChargePaid" minOccurs="0"/>
+				<element ref="loan-elements:InterestIncome" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="LastTransferDate">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:Bank" minOccurs="0"/>
+				<element ref="account-elements:Branch" minOccurs="0"/>
+				<element ref="loan-elements:CostCenter" minOccurs="0"/>
+				<element ref="loan-elements:ProductCode" minOccurs="0"/>
+				<element ref="loan-elements:IOC" minOccurs="0"/>
+				<element ref="loan-elements:GLGroup" minOccurs="0"/>
+				<element ref="loan-elements:GLBook" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="Yesterday">
+		<complexType>
+			<sequence>
+				<element ref="account-elements:Bank" minOccurs="0"/>
+				<element ref="account-elements:Branch" minOccurs="0"/>
+				<element ref="loan-elements:CostCenter" minOccurs="0"/>
+				<element ref="loan-elements:ProductCode" minOccurs="0"/>
+				<element ref="loan-elements:IOC" minOccurs="0"/>
+				<element ref="loan-elements:ACStatus" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:notification-aggregates="http://schemas.ocbc.com/soa/emf/notification/aggregates"
+	 xmlns:notification-elements="http://schemas.ocbc.com/soa/emf/notification/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/notification/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These complex/simple aggregate comprises of content belonging to Notification Elements related messages sets, should be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/notification/elements" schemaLocation="NotificationElements.xsd"/>
+	<xs:element name="CreateDocEntryRequest">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="notification-aggregates:ServiceHeader" minOccurs="0"/>
+				<xs:element ref="notification-aggregates:RequestData" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ServiceHeader">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="notification-elements:MessageID" minOccurs="0"/>
+				<xs:element ref="notification-elements:SourceID" minOccurs="0"/>
+				<xs:element ref="notification-elements:TargetID" minOccurs="0"/>
+				<xs:element ref="notification-elements:Version" minOccurs="0"/>
+				<xs:element ref="notification-elements:DateTimeStamp" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RequestData">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="notification-aggregates:Document" maxOccurs="unbounded"/>
+				<xs:element ref="notification-elements:ObjectStore" minOccurs="0"/>
+				<xs:element ref="notification-elements:CaseID" minOccurs="0"/>
+				<xs:element ref="notification-elements:ExternalRefNo" minOccurs="0"/>
+				<xs:element ref="notification-elements:CountryID" minOccurs="0"/>
+				<xs:element ref="notification-elements:CustomerNo" minOccurs="0"/>
+				<xs:element ref="notification-elements:AccountNo" minOccurs="0"/>
+
+				<!-- Requested By: Salahuddin (28 Feb 2008) For Project WFI_SVS -->
+				<xs:element ref="notification-elements:BankCode" minOccurs="0"/>
+				<xs:element ref="notification-elements:WFIStatus" minOccurs="0"/>
+				<xs:element ref="notification-elements:Remark" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Documents">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="notification-aggregates:Document" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Document">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="notification-elements:DocumentID" minOccurs="0"/>
+				<xs:element ref="notification-elements:DocumentDesc" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ResponseData">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="notification-elements:ResponseCode" minOccurs="0"/>
+				<xs:element ref="notification-elements:ResponseType" minOccurs="0"/>
+				<xs:element ref="notification-elements:ResponseMsg" minOccurs="0"/>
+
+				<!-- Requested By: Salahuddin (04 March 2008) For Project WFI_SVS -->
+				<xs:element ref="notification-elements:AISRefNo" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreateDocEntryResponse">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="notification-aggregates:ServiceHeader" minOccurs="0"/>
+				<xs:element ref="notification-aggregates:ResponseData" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

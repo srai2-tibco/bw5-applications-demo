@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Created by TIBCO WSDL-->
+<wsdl:definitions xmlns:jms="http://www.tibco.com/namespaces/ws/2004/soap/binding/JMS" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:jndi="http://www.tibco.com/namespaces/ws/2004/soap/apis/jndi" xmlns:tns="http://www.hadassah.org.il/LogAndAuditTNS" xmlns:ns0="http://www.hadassah.org.il/LogAndAudit.xsd" xmlns:ns1="http://www.hadassah.org.il/BaseTypesSchema.xsd" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap1="http://schemas.xmlsoap.org/wsdl/soap12/" name="Untitled" targetNamespace="http://www.hadassah.org.il/LogAndAuditTNS">
+    <wsdl:types>
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.hadassah.org.il/BaseTypesSchema.xsd">
+            <xs:import namespace="http://www.hadassah.org.il/LogAndAudit.xsd"/>
+            <xs:simpleType name="NullableSexType">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="(MALE|FEMALE|ז|נ|ב)?"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="apgar5Type">
+                <xs:restriction base="xs:integer">
+                    <xs:minInclusive value="0"/>
+                    <xs:maxInclusive value="10"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="birthType">
+                <xs:restriction base="xs:string">
+                    <xs:enumeration value="EMPRESS"/>
+                    <xs:enumeration value="OTHER"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="charFlag">
+                <xs:restriction base="xs:string">
+                    <xs:maxLength value="1"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="colourType">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en">1=Tumor - Red , 2=Joint - Yellow, 3=Children - Green, 4=Back  - White, 5=Hand - Blue, 6= Foot - Blue, 7=Shoulder - Blue, 8=KNEES - Green  </xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:minLength value="0"/>
+                    <xs:maxLength value="1"/>
+                    <xs:pattern value="([1-8])*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="date">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="(((0[0-9])|([12][0-9])|(3[01]))/((0[0-9])|(1[012]))/((000[1-9])|(00[1-9][0-9])|(0[1-9][0-9]{2})|([1-9][0-9]{3})))*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="dateTime">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="(((0[0-9])|([12][0-9])|(3[01]))/((0[0-9])|(1[012]))/((000[1-9])|(00[1-9][0-9])|(0[1-9][0-9]{2})|([1-9][0-9]{3})) (([01][0-9])|(2[0-3]))(:[0-5][0-9]){2}(\.[0-9]{2}[037])?)*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="dateTimeTimeNotMust">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="(((0[0-9])|([12][0-9])|(3[01]))/((0[1-9])|(1[012]))/((000[0-9])|(00[1-9][0-9])|(0[1-9][0-9]{2})|([1-9][0-9]{3})) (([01][0-9])|(2[0-3]))(:[0-5][0-9]){2}(\.[0-9]{2}[037])?)|(((0[1-9])|([12][0-9])|(3[01]))/((0[1-9])|(1[012]))/((000[1-9])|(00[1-9][0-9])|(0[1-9][0-9]{2})|([1-9][0-9]{3})))*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="emptyableDate">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="^$|(((0[0-9])|([12][0-9])|(3[01]))/((0[0-9])|(1[012]))/((000[1-9])|(00[1-9][0-9])|(0[1-9][0-9]{2})|([1-9][0-9]{3})))*"/>
+                    <xs:minLength value="0"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="emptyableDateTime">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="^$|(((0[1-9])|([12][0-9])|(3[01]))/((0[1-9])|(1[012]))/((000[1-9])|(00[1-9][0-9])|(0[1-9][0-9]{2})|([1-9][0-9]{3})) (([01][0-9])|(2[0-3]))(:[0-5][0-9]){2}(\.[0-9]{2}[037])?)*"/>
+                    <xs:minLength value="0"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="firstNameType">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en">base definition for first name field </xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:minLength value="1"/>
+                    <xs:maxLength value="30"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="iCD9Type">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en">base defintion for ICD9 code </xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:minLength value="2"/>
+                    <xs:maxLength value="10"/>
+                    <xs:pattern value="^(V\d{2}(\.\d{1,2})?(\.\d{1,2})?|\d{1,3}(\.\d{1,2})?(\.\d{1,2})?|E\d{3}(\.\d)?(\.\d{1,2})?|T\d{3}(\.\d)?)?"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="lastNameType">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en">base definition for last name field  </xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:minLength value="1"/>
+                    <xs:maxLength value="30"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="longDateTime">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="(((000[0-9])|(00[1-9][0-9])|(0[0-9][0-9]{2})|([1-9][0-9]{3}))-((0[1-9])|(1[012]))-((0[1-9])|([12][0-9])|(3[01]))T(([01][0-9])|(2[0-3]))(:[0-5][0-9]){2}(\.[0-9]{0,3})?)*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="longDateTimeNoMili">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="(((0[0-9])|([12][0-9])|(3[01]))/((0[0-9])|(1[012]))/((000[1-9])|(00[1-9][0-9])|(0[1-9][0-9]{2})|([1-9][0-9]{3})) (([01][0-9])|(2[0-3]))(:[0-5][0-9]){2})*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="longDateTimeNoMiliPermitNoTime">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="(((0[0-9])|([12][0-9])|(3[01]))/((0[0-9])|(1[012]))/((000[1-9])|(00[1-9][0-9])|(0[1-9][0-9]{2})|([1-9][0-9]{3}))( (([01][0-9])|(2[0-3]))(:[0-5][0-9]){2})?)*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="maritalStatusType">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en">1=merrid, 2=divorced, 3=single, 4=Widow, 5=Not Known  </xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:minLength value="0"/>
+                    <xs:maxLength value="1"/>
+                    <xs:pattern value="([0-5])*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="movementTypeType">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en">        		1=Release from hospitalization, 
+		2=Release from emergancy, 
+		3= emergancy to hosptalization, 
+		6=From unit to unit,
+		4=Vacation,
+		5=From vacation
+      
+					</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:length value="1"/>
+                    <xs:pattern value="([0-6])"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="nationalityType">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en">1=Israel, 2=Turist, 3=Palestine,9=Not Known </xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:minLength value="0"/>
+                    <xs:maxLength value="1"/>
+                    <xs:pattern value="([1-3,9])*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="number1">
+                <xs:restriction base="xs:integer">
+                    <xs:minInclusive value="0"/>
+                    <xs:maxInclusive value="9"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="number10">
+                <xs:restriction base="xs:integer">
+                    <xs:minInclusive value="0"/>
+                    <xs:maxInclusive value="999999999"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="number1AndNeg">
+                <xs:restriction base="xs:integer">
+                    <xs:maxInclusive value="9"/>
+                    <xs:minInclusive value="-9"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="number5">
+                <xs:restriction base="xs:integer">
+                    <xs:minInclusive value="0"/>
+                    <xs:maxInclusive value="99999"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="orderIDType">
+                <xs:annotation>
+                    <xs:documentation xml:lang="he">מספר הפניה	
+			  
+					</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:minLength value="1"/>
+                    <xs:maxLength value="9"/>
+                    <xs:pattern value="([0-9])*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="recTypeType">
+                <xs:restriction base="xs:string">
+                    <xs:enumeration value="א"/>
+                    <xs:enumeration value="ז"/>
+                    <xs:enumeration value="ר"/>
+                    <xs:enumeration value=""/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="religionType">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en">1=Jewish, 2=Muslim, 3=Christian, 4=other, 5=Not Known, 6=Druse  </xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:length value="1"/>
+                    <xs:pattern value="([0-6])"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="sexType">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="MALE|FEMALE|ז|נ|ב"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="smallDateTime">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="(((0[0-9])|([12][0-9])|(3[01]))/((0[0-9])|(1[012]))/((000[1-9])|(00[1-9][0-9])|(0[1-9][0-9]{2})|([1-9][0-9]{3})) (([01][0-9])|(2[0-3]))(:[0-5][0-9]))*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="surgeryStatusCodeType">
+                <xs:annotation>
+                    <xs:documentation xml:lang="he">1	=	 נמצא בבירור	
+				3	=	 מבוטל
+				4	=	 מוזמן לניתוח
+				8	=	 אישור מחלקה	
+				9	=	 אישור מנהל חדר ניתוח
+				10	=	 בוצע
+				12	=	 בחדר ניתוח
+				13	=	 בוצע דיווח סיעודי נפרד
+				14	=	 נדחה בחדר ניתוח	
+			  
+					</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:length value="1"/>
+                    <xs:pattern value="([1,3,4,8,9,10,12,13,14])*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="surgeryTypeType">
+                <xs:annotation>
+                    <xs:documentation xml:lang="he">1	=	אשפוז מיידי
+				2	=	אלקטיבי 
+			  
+					</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:length value="1"/>
+                    <xs:pattern value="([1,2])*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="unitType">
+                <xs:restriction base="xs:string">
+                    <xs:minLength value="0"/>
+                    <xs:maxLength value="6"/>
+                    <xs:pattern value="([0-9])*"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="yNHebType">
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="([ כל10])*"/>
+                    <xs:minLength value="0"/>
+                    <xs:maxLength value="1"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:schema>
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.hadassah.org.il/LogAndAudit.xsd">
+            <xs:import namespace="http://www.hadassah.org.il/BaseTypesSchema.xsd"/>
+            <xs:import namespace="http://www.hadassah.org.il/BaseTypesSchema.xsd"/>
+            <xs:complexType name="attributeType">
+                <xs:sequence>
+                    <xs:element name="Name" type="xs:string"/>
+                    <xs:element minOccurs="0" name="Type" type="xs:string"/>
+                    <xs:element minOccurs="0" name="Value" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="attributesType">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="Attribute" type="ns0:attributeType"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="auditBaseType">
+                <xs:sequence>
+                    <xs:element name="Timestamp" type="xs:dateTime"/>
+                    <xs:element minOccurs="0" name="CorrelationID" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="MessageID" type="xs:string"/>
+                    <xs:element name="AuditCreatorID" type="xs:string"/>
+                    <xs:element name="LogType" type="ns0:logTypeType"/>
+                    <xs:element name="BusinessObjectTypeID" type="xs:string"/>
+                    <xs:element name="BusinessObjectID" type="xs:string"/>
+                    <xs:element minOccurs="0" name="Attribuses" type="ns0:attributesType"/>
+                    <xs:element name="Message" type="xs:string"/>
+                    <xs:element minOccurs="0" name="MediationMessageInstanceID" type="xs:string"/>
+                    <xs:element name="InitiatorID" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="auditType">
+                <xs:complexContent>
+                    <xs:extension base="ns0:auditBaseType">
+                        <xs:sequence>
+                            <xs:element name="GuID" type="ns0:guidType"/>
+                            <xs:element minOccurs="0" name="InsertTimestamp" type="xs:dateTime"/>
+                        </xs:sequence>
+                    </xs:extension>
+                </xs:complexContent>
+            </xs:complexType>
+            <xs:complexType name="eventType">
+                <xs:sequence>
+                    <xs:element name="EventMsgCode" type="xs:string"/>
+                    <xs:element name="EventDateTime" type="xs:dateTime"/>
+                    <xs:element minOccurs="0" name="EventMsg" type="xs:string"/>
+                    <xs:element minOccurs="0" name="Attribuses" type="ns0:attributesType"/>
+                    <xs:element name="LogContext" type="ns0:logContextType"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="exceptionType">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="ApplicationName" type="xs:string"/>
+                    <xs:element minOccurs="0" name="ProcessName" type="xs:string"/>
+                    <xs:element minOccurs="0" name="MessageID" type="xs:string"/>
+                    <xs:element minOccurs="0" name="MessageRequest" type="xs:string"/>
+                    <xs:element minOccurs="0" name="MessageReposnse" type="xs:string"/>
+                    <xs:element minOccurs="0" name="ExceptionData" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:simpleType name="guidType">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en">        The representation of a GUID, generally the id of an element.
+      
+					</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                    <xs:pattern value="[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="integrationModelType">
+                <xs:restriction base="xs:string">
+                    <xs:enumeration value="REQUESTRESPONSE"/>
+                    <xs:enumeration value="PUBLISH"/>
+                    <xs:enumeration value=""/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:complexType name="logContextType">
+                <xs:sequence>
+                    <xs:element name="MessageInstanceID" type="xs:string"/>
+                    <xs:element minOccurs="0" name="CorrelationID" type="xs:string"/>
+                    <xs:element minOccurs="0" name="ParentID" type="xs:string"/>
+                    <xs:element minOccurs="0" name="ExternalID" type="xs:string"/>
+                    <xs:element minOccurs="0" name="QueueName" type="xs:string"/>
+                    <xs:element minOccurs="0" name="BusinessService" type="xs:string"/>
+                    <xs:element minOccurs="0" name="BusinessObject" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="logTableType">
+                <xs:sequence>
+                    <xs:element name="NAME" type="ns0:logTypeType"/>
+                    <xs:element minOccurs="0" name="ID" type="xs:int"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:simpleType name="logTypeType">
+                <xs:restriction base="xs:string">
+                    <xs:enumeration value="APPDEBUG"/>
+                    <xs:enumeration value="APPEXCEPTION"/>
+                    <xs:enumeration value="APPINFO"/>
+                    <xs:enumeration value="APPFATAL"/>
+                    <xs:enumeration value="MEDIATORDEBUG"/>
+                    <xs:enumeration value="MEDIATORINFO"/>
+                    <xs:enumeration value="MEDIATOREXCEPTION"/>
+                    <xs:enumeration value="MEDIATORFATAL"/>
+                    <xs:enumeration value="INTEGPROCDEBUG"/>
+                    <xs:enumeration value="INTEGPROCINFO"/>
+                    <xs:enumeration value="INTEGPROCEXCEPTION"/>
+                    <xs:enumeration value="INTEGPROCFATAL"/>
+                    <xs:enumeration value="INTEGPROCWARNING"/>
+                    <xs:enumeration value="APPCLOSENOTIFY"/>
+                    <xs:enumeration value="MEDIATIONCLOSENOTIFY"/>
+                    <xs:enumeration value="INTEGCLOSENOTIFY"/>
+                </xs:restriction>
+            </xs:simpleType>
+            <xs:complexType name="mediationAuditType">
+                <xs:complexContent>
+                    <xs:extension base="ns0:auditType">
+                        <xs:sequence>
+                            <xs:element minOccurs="0" name="IntegrationModel" type="ns0:integrationModelType"/>
+                            <xs:element minOccurs="0" name="IsResponse" type="xs:string"/>
+                            <xs:element minOccurs="0" name="RequestMessageInstanceID" type="xs:string"/>
+                            <xs:element minOccurs="0" name="ResponseMessageInstanceID" type="xs:string"/>
+                            <xs:element minOccurs="0" name="ResponseTimestamp" nillable="true" type="ns1:dateTime"/>
+                            <xs:element minOccurs="0" name="TargetApplicationID" type="xs:string"/>
+                            <xs:element minOccurs="0" name="TargetMessageID" type="xs:string"/>
+                            <xs:element minOccurs="0" name="TargetLocation" type="xs:string"/>
+                        </xs:sequence>
+                    </xs:extension>
+                </xs:complexContent>
+            </xs:complexType>
+            <xs:complexType name="requestAuditMessage">
+                <xs:sequence>
+                    <xs:element name="AuditRecord" type="ns0:auditBaseType"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:element name="LogTableType">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" name="Record" type="ns0:logTableType"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="RequestAuditMessage" type="ns0:requestAuditMessage"/>
+        </xs:schema>
+    </wsdl:types>
+    <wsdl:service name="LogAndAuditWSDL">
+        <wsdl:port binding="tns:LogAndAuditPortTypeEndpoint2Binding" name="LogAndAuditPortTypeEndpoint2">
+            <soap:address location="http://localhost:9090/5AppLayer/LogAndAudit/LogAndAuditWSDL.serviceagent/LogAndAuditPortTypeEndpoint2"/>
+        </wsdl:port>
+        <wsdl:port binding="tns:LogAndAuditPortTypeEndpoint1Binding" name="LogAndAuditPortTypeEndpoint1">
+            <soap:address location=""/>
+            <jms:connectionFactory>MediationQueueConnectionFactory</jms:connectionFactory>
+            <jms:targetAddress destination="queue">Hadassah.Mediation.Queue.audit</jms:targetAddress>
+        </wsdl:port>
+    </wsdl:service>
+    <wsdl:portType name="LogAndAuditPortType">
+        <wsdl:operation name="AuditOperation">
+            <wsdl:input message="tns:RequestMessage"/>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="LogAndAuditPortTypeEndpoint2Binding" type="tns:LogAndAuditPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="AuditOperation">
+            <soap:operation soapAction="/5AppLayer/LogAndAudit/LogAndAuditWSDL.serviceagent/LogAndAuditPortTypeEndpoint2/AuditOperation" style="document"/>
+            <wsdl:input>
+                <soap:body parts="part1" use="literal"/>
+            </wsdl:input>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:binding name="LogAndAuditPortTypeEndpoint1Binding" type="tns:LogAndAuditPortType">
+        <soap:binding style="document" transport="http://www.tibco.com/namespaces/ws/2004/soap/binding/JMS"/>
+        <jms:binding messageFormat="Text"/>
+        <wsdl:operation name="AuditOperation">
+            <soap:operation soapAction="/5AppLayer/LogAndAudit/LogAndAuditWSDL.serviceagent/LogAndAuditPortTypeEndpoint1/AuditOperation" style="document"/>
+            <wsdl:input>
+                <soap:body parts="part1" use="literal"/>
+            </wsdl:input>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:message name="RequestMessage">
+        <wsdl:part element="ns0:RequestAuditMessage" name="part1"/>
+    </wsdl:message>
+</wsdl:definitions>

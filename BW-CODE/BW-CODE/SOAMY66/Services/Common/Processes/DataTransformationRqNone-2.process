@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://schemas.ocbc.com/soa/emf/service/CBS-CustLookup-I" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/service/CBS-CustToCustRship-I" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/service/CBS-CustProfile-I" xmlns:pfx4="http://schemas.ocbc.com/soa/emf/common/body" xmlns:pfx5="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustLookup-I" schemaLocation="/Services/CBS-CustLookup-I/Schemas/CBS-CustLookup-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustProfile-I"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustToCustRship-I"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <pd:name>Services/Common/Processes/DataTransformationRqNone-2.process</pd:name>
+    <pd:description>Data Transformation of Request by SOA Platform. Data tree is stil in the form of XML
+</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType ref="pfx5:ServiceEnvelope"/>
+    <pd:startX>147</pd:startX>
+    <pd:startY>64</pd:startY>
+    <pd:returnBindings>
+        <xsl:copy-of select="$Start/pfx5:ServiceEnvelope"/>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType ref="pfx5:ServiceEnvelope"/>
+    <pd:endX>449</pd:endX>
+    <pd:endY>64</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1315203739523</pd:targetNamespace>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

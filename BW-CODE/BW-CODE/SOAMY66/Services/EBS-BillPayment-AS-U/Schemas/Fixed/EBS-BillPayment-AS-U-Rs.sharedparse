@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-BillPayment-AS-U-Rs</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>3657</LineLength>
+        <OffsetString>Messagetype(0,4)
+PrimaryAccountnumber(4,24)
+ProcessingCode(24,32)
+TransactionAmount(32,44)
+SettlementAmount(44,56)
+BillingAmount(56,68)
+TransactionDateTime(68,82)
+ConvRateSettlement(82,90)
+ConvRateCardholderBillg(90,98)
+SystemAuditTraceNumber(98,104)
+LocalTransactionTime(104,110)
+LocalTransactionDate(110,118)
+ExpiryDate(118,122)
+SettlementDate(122,130)
+ConversionDate(130,138)
+MerchantsType(138,142)
+AcquiringCountryCode(142,145)
+ExtendedPANCountryCode(145,148)
+ForwardingInstitutionID1(148,151)
+POSEntryModeCode(151,155)
+POSConditionCode1(155,157)
+POSConditionCode2(157,159)
+TransactionFeeAmount(159,168)
+AcquirerInstIdentification(168,179)
+ForwardingInstitutionID2(179,190)
+Track2Data(190,227)
+RetrievalReferenceNo(227,249)
+AuthorizationIDResponse(249,255)
+ResponseCode(255,260)
+CardAcceptorTerminalID(260,276)
+CardAcceptorIDCode(276,291)
+CardAcceptorNameLoc(291,331)
+AdditionalResponseData(331,356)
+PrivateFields(336,1316)
+CurrencyCodeTransaction(1316,1319)
+CurrencyCodeSettlement(1319,1322)
+CurrencyCodeBilling(1322,1325)
+PINBlock(1325,1341)
+SecurityControlInfo(1341,1357)
+AdditionalAmounts(1357,1477)
+ReservedISOE55(1477,1491)
+ReservedISOE56(1491,1497)
+PaymentServiceFields(1497,1556)
+PrivateFieldsE63(1556,1811)
+ReceivingInstCtyCode(1811,1814)
+OriginalDataElements(1814,1856)
+ReceivingInstID(1856,1867)
+AccountIdentification1(1867,1895)
+AccountIdentification2(1895,1923)
+ReservedISOE105(1923,2178)
+AdditionalTraceData1(2178,2202)
+SettlementServiceData(2202,2457)
+PrivateField(2457,3657)</OffsetString>
+        <DataFormat>
+            <xsd:element name="RsDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="Messagetype" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PrimaryAccountnumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ProcessingCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SettlementAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BillingAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionDateTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ConvRateSettlement" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ConvRateCardholderBillg" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SystemAuditTraceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LocalTransactionTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="LocalTransactionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ExpiryDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SettlementDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ConversionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="MerchantsType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AcquiringCountryCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ExtendedPANCountryCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ForwardingInstitutionID1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="POSEntryModeCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="POSConditionCode1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="POSConditionCode2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionFeeAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AcquirerInstIdentification" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ForwardingInstitutionID2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Track2Data" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RetrievalReferenceNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AuthorizationIDResponse" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ResponseCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardAcceptorTerminalID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardAcceptorIDCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardAcceptorNameLoc" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AdditionalResponseData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PrivateFields" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CurrencyCodeTransaction" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CurrencyCodeSettlement" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CurrencyCodeBilling" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PINBlock" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SecurityControlInfo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AdditionalAmounts" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ReservedISOE55" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ReservedISOE56" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PaymentServiceFields" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PrivateFieldsE63" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ReceivingInstCtyCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="OriginalDataElements" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ReceivingInstID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountIdentification1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccountIdentification2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ReservedISOE105" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AdditionalTraceData1" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SettlementServiceData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PrivateField" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

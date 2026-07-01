@@ -1,0 +1,1573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:ns="http://schemas.ocbc.com/soa/emf/creditcard/elements" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="##targetNamespace" xmlns:ns1="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:ns4="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:ns3="http://schemas.ocbc.com/soa/emf/service/EBS-PhoneInquiry-AS-I" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns5="http://schemas.ocbc.com/soa/emf/common/header" xmlns:emf9="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:emf51="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:emf4="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:emf52="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:emf3="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:emf2="http://schemas.ocbc.com/soa/emf/common/body" xmlns:emf50="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:emf1="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:emf53="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:emf13="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:emf14="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:SOAUtilities="java://SOAUtilities" xmlns:tib4="http://www.tibco.com/pe/DeployedVarsType" xmlns:tib1="http://www.tibco.com/bw/xslt/custom-functions" xmlns:tib2="http://www.tibco.com/pe/EngineTypes" xmlns:ns24="http://schemas.ocbc.com/soa/emf/service/SM5016" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:tib6="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-PhoneInquiry-AS-I" schemaLocation="/Services/EBS-PhoneInquiry-AS-I/Schemas/XML/EBS-PhoneInquiry-AS-I.xsd"/>
+    <pd:name>Services/EBS-PhoneInquiry-AS-I/Version1.0/Operations/000/SemanticTransformationRq.process</pd:name>
+    <pd:description>Converts the EMF XML message to backend specific message format
+The current process is for AS400 Delimited text</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType ref="emf1:ServiceBody"/>
+    <pd:startX>27</pd:startX>
+    <pd:startY>36</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <FixedRqBody>
+                <xsl:value-of select="$RenderRequest/Text"/>
+            </FixedRqBody>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRqBody" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>312</pd:endX>
+    <pd:endY>53</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="emf4:ErrorBody"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1283461589323</pd:targetNamespace>
+    <pd:activity name="Generate Error">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>212</pd:x>
+        <pd:y>252</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <tib6:ActivityInput>
+                <data>
+                    <root>
+                        <emf4:ErrorBody>
+                            <emf4:BWProcessContext>
+                                <emf4:TrackingID>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/TrackingInfo[1]"/>
+                                </emf4:TrackingID>
+                                <emf4:ProcessStack>
+                                    <xsl:value-of select="$_error/tib2:ErrorReport/ProcessStack"/>
+                                </emf4:ProcessStack>
+                            </emf4:BWProcessContext>
+                            <emf4:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </emf4:Timestamp>
+                            <emf4:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </emf4:TraceLevel>
+                            <emf2:ErrorDetail>
+                                <emf2:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </emf2:ErrorType>
+                                <emf2:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                </emf2:ErrorCode>
+                                <emf2:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </emf2:ErrorStatus>
+                                <emf2:ErrorDescription>
+                                    <xsl:value-of select="'General Error'"/>
+                                </emf2:ErrorDescription>
+                            </emf2:ErrorDetail>
+                            <emf4:ProcessPayload>
+                                <xsl:value-of select="'Services/EBS-PhoneInquiry-AS-I/Version1.0/Operations/000/SemanticTransformationRq-SOA'"/>
+                            </emf4:ProcessPayload>
+                            <emf4:RequestPayload>
+                                <xsl:value-of select="tib1:render-xml($Start/emf1:ServiceBody/*[1],false(), true())"/>
+                            </emf4:RequestPayload>
+                            <emf4:LogDataInPersistantStore>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/LogDataInPersistantStore"/>
+                            </emf4:LogDataInPersistantStore>
+                        </emf4:ErrorBody>
+                    </root>
+                </data>
+            </tib6:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="RenderRequest">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>169</pd:x>
+        <pd:y>79</pd:y>
+        <config>
+            <ParseSharedConfig>/Services/EBS-PhoneInquiry-AS-I/Schemas/Fixed/EBS-PhoneInquiry-AS-I-DataFormat-Rq.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:coercions>
+            <pd:coercion xpath="$Start/emf1:ServiceBody/*" element="ns3:RqDetail" cardinality="?"/>
+        </pd:coercions>
+        <pd:inputBindings>
+            <Rows>
+                <xsl:for-each select="$Start/emf1:ServiceBody/ns3:RqDetail">
+                    <RqDetail>
+                        <CardNumber>
+                            <xsl:value-of select="emf9:CardNo"/>
+                        </CardNumber>
+                        <Member>
+                            <xsl:value-of select="emf9:MemberIndicator"/>
+                        </Member>
+                        <VerbalID>
+                            <xsl:value-of select="emf9:VerbalID"/>
+                        </VerbalID>
+                        <CardStatus>
+                            <xsl:value-of select="emf9:ATMCardStatus"/>
+                        </CardStatus>
+                        <EffectiveDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:EffectiveDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </EffectiveDate>
+                        <ExpiryDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:ExpiryDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </ExpiryDate>
+                        <PINCardGenIndicator>
+                            <xsl:value-of select="ns3:PINCardGenIndicator"/>
+                        </PINCardGenIndicator>
+                        <CardIndicator>
+                            <xsl:value-of select="ns:CardIndicator"/>
+                        </CardIndicator>
+                        <AccountIndicator>
+                            <xsl:value-of select="ns1:ReLeaseAccountIndicator"/>
+                        </AccountIndicator>
+                        <CardType>
+                            <xsl:value-of select="emf9:ATMCardType"/>
+                        </CardType>
+                        <CardGenerationRule>
+                            <xsl:value-of select="emf9:CardGenerationRule"/>
+                        </CardGenerationRule>
+                        <CardFace>
+                            <xsl:value-of select="emf9:CardFace"/>
+                        </CardFace>
+                        <LanguageCode>
+                            <xsl:value-of select="emf9:Languagecode"/>
+                        </LanguageCode>
+                        <BankNumber>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:BankNumber, 2, 0)"/>
+                        </BankNumber>
+                        <HotReason>
+                            <xsl:value-of select="ns4:Reason"/>
+                        </HotReason>
+                        <ServiceName1>
+                            <xsl:value-of select="ns3:ServiceDetails[1]/ns5:ServiceName"/>
+                        </ServiceName1>
+                        <ServiceStatus1>
+                            <xsl:value-of select="ns3:ServiceDetails[1]/emf9:ServiceStatus"/>
+                        </ServiceStatus1>
+                        <ServiceName2>
+                            <xsl:value-of select="ns3:ServiceDetails[2]/ns5:ServiceName"/>
+                        </ServiceName2>
+                        <ServiceStatus2>
+                            <xsl:value-of select="ns3:ServiceDetails[2]/emf9:ServiceStatus"/>
+                        </ServiceStatus2>
+                        <ServiceName3>
+                            <xsl:value-of select="ns3:ServiceDetails[3]/ns5:ServiceName"/>
+                        </ServiceName3>
+                        <ServiceStatus3>
+                            <xsl:value-of select="ns3:ServiceDetails[3]/emf9:ServiceStatus"/>
+                        </ServiceStatus3>
+                        <ServiceName4>
+                            <xsl:value-of select="ns3:ServiceDetails[4]/emf9:ServiceStatus"/>
+                        </ServiceName4>
+                        <ServiceStatus4>
+                            <xsl:value-of select="ns3:ServiceDetails[4]/emf9:ServiceStatus"/>
+                        </ServiceStatus4>
+                        <Account1>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[1]/emf9:AccountNo, 19, 0)"/>
+                        </Account1>
+                        <AccountType1>
+                            <xsl:value-of select="ns3:AccountDetails[1]/emf9:AccountType"/>
+                        </AccountType1>
+                        <AccountCategory1>
+                            <xsl:value-of select="ns3:AccountDetails[1]/emf9:Category"/>
+                        </AccountCategory1>
+                        <AccountCurrency1>
+                            <xsl:value-of select="ns3:AccountDetails[1]/ns4:AccountCurrency"/>
+                        </AccountCurrency1>
+                        <Account1Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[1]/emf9:BranchNumber, 3, 0)"/>
+                        </Account1Branch>
+                        <Account1Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[1]/emf3:BankNumber, 2, 0)"/>
+                        </Account1Bank>
+                        <Account2>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[2]/emf9:AccountNo, 19, 0)"/>
+                        </Account2>
+                        <AccountType2>
+                            <xsl:value-of select="ns3:AccountDetails[2]/emf9:AccountType"/>
+                        </AccountType2>
+                        <AccountCategory2>
+                            <xsl:value-of select="ns3:AccountDetails[2]/emf9:Category"/>
+                        </AccountCategory2>
+                        <AccountCurrency2>
+                            <xsl:value-of select="ns3:AccountDetails[2]/ns4:AccountCurrency"/>
+                        </AccountCurrency2>
+                        <Account2Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[2]/emf9:BranchNumber, 3, 0)"/>
+                        </Account2Branch>
+                        <Account2Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[2]/emf3:BankNumber, 2, 0)"/>
+                        </Account2Bank>
+                        <Account3>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[3]/emf9:AccountNo, 19, 0)"/>
+                        </Account3>
+                        <AccountType3>
+                            <xsl:value-of select="ns3:AccountDetails[3]/emf9:AccountType"/>
+                        </AccountType3>
+                        <AccountCategory3>
+                            <xsl:value-of select="ns3:AccountDetails[3]/emf9:Category"/>
+                        </AccountCategory3>
+                        <AccountCurrency3>
+                            <xsl:value-of select="ns3:AccountDetails[3]/emf9:Category"/>
+                        </AccountCurrency3>
+                        <Account3Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[3]/emf9:BranchNumber, 3, 0)"/>
+                        </Account3Branch>
+                        <Account3Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[3]/emf3:BankNumber, 2, 0)"/>
+                        </Account3Bank>
+                        <Account4>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[4]/emf9:AccountNo, 19, 0)"/>
+                        </Account4>
+                        <AccountType4>
+                            <xsl:value-of select="ns3:AccountDetails[4]/emf9:AccountType"/>
+                        </AccountType4>
+                        <AccountCategory4>
+                            <xsl:value-of select="ns3:AccountDetails[4]/emf9:Category"/>
+                        </AccountCategory4>
+                        <AccountCurrency4>
+                            <xsl:value-of select="ns3:AccountDetails[4]/ns4:AccountCurrency"/>
+                        </AccountCurrency4>
+                        <Account4Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[4]/emf9:BranchNumber, 3, 0)"/>
+                        </Account4Branch>
+                        <Account4Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[4]/emf3:BankNumber, 2, 0)"/>
+                        </Account4Bank>
+                        <Account5>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[5]/emf9:AccountNo, 19, 0)"/>
+                        </Account5>
+                        <AccountType5>
+                            <xsl:value-of select="ns3:AccountDetails[5]/emf9:AccountType"/>
+                        </AccountType5>
+                        <AccountCategory5>
+                            <xsl:value-of select="ns3:AccountDetails[5]/emf9:Category"/>
+                        </AccountCategory5>
+                        <AccountCurrency5>
+                            <xsl:value-of select="ns3:AccountDetails[5]/ns4:AccountCurrency"/>
+                        </AccountCurrency5>
+                        <Account5Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[5]/emf9:BranchNumber, 3, 0)"/>
+                        </Account5Branch>
+                        <Account5Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[5]/emf3:BankNumber, 2, 0)"/>
+                        </Account5Bank>
+                        <Account6>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[6]/emf9:AccountNo, 19, 0)"/>
+                        </Account6>
+                        <AccountType6>
+                            <xsl:value-of select="ns3:AccountDetails[6]/emf9:AccountType"/>
+                        </AccountType6>
+                        <AccountCategory6>
+                            <xsl:value-of select="ns3:AccountDetails[6]/emf9:Category"/>
+                        </AccountCategory6>
+                        <AccountCurrency6>
+                            <xsl:value-of select="ns3:AccountDetails[6]/ns4:AccountCurrency"/>
+                        </AccountCurrency6>
+                        <Account6Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[6]/emf9:BranchNumber, 3, 0)"/>
+                        </Account6Branch>
+                        <Account6Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[6]/emf3:BankNumber, 2, 0)"/>
+                        </Account6Bank>
+                        <Account7>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[7]/emf9:AccountNo, 19, 0)"/>
+                        </Account7>
+                        <AccountType7>
+                            <xsl:value-of select="ns3:AccountDetails[7]/emf9:AccountType"/>
+                        </AccountType7>
+                        <AccountCategory7>
+                            <xsl:value-of select="ns3:AccountDetails[7]/emf9:Category"/>
+                        </AccountCategory7>
+                        <AccountCurrency7>
+                            <xsl:value-of select="ns3:AccountDetails[7]/ns4:AccountCurrency"/>
+                        </AccountCurrency7>
+                        <Account7Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[7]/emf9:BranchNumber, 3, 0)"/>
+                        </Account7Branch>
+                        <Account7Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[7]/emf3:BankNumber, 2, 0)"/>
+                        </Account7Bank>
+                        <Account8>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[8]/emf9:AccountNo, 19, 0)"/>
+                        </Account8>
+                        <AccountType8>
+                            <xsl:value-of select="ns3:AccountDetails[8]/emf9:AccountType"/>
+                        </AccountType8>
+                        <AccountCategory8>
+                            <xsl:value-of select="ns3:AccountDetails[8]/emf9:Category"/>
+                        </AccountCategory8>
+                        <AccountCurrency8>
+                            <xsl:value-of select="ns3:AccountDetails[8]/ns4:AccountCurrency"/>
+                        </AccountCurrency8>
+                        <Account8Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[8]/emf9:BranchNumber, 3, 0)"/>
+                        </Account8Branch>
+                        <Account8Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[8]/emf3:BankNumber, 2, 0)"/>
+                        </Account8Bank>
+                        <Account9>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[9]/emf9:AccountNo, 19, 0)"/>
+                        </Account9>
+                        <AccountType9>
+                            <xsl:value-of select="ns3:AccountDetails[9]/emf9:AccountType"/>
+                        </AccountType9>
+                        <AccountCategory9>
+                            <xsl:value-of select="ns3:AccountDetails[9]/emf9:Category"/>
+                        </AccountCategory9>
+                        <AccountCurrency9>
+                            <xsl:value-of select="ns3:AccountDetails[9]/ns4:AccountCurrency"/>
+                        </AccountCurrency9>
+                        <Account9Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[9]/emf9:BranchNumber, 3, 0)"/>
+                        </Account9Branch>
+                        <Account9Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[9]/emf3:BankNumber, 2, 0)"/>
+                        </Account9Bank>
+                        <Account10>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[10]/emf9:AccountNo, 19, 0)"/>
+                        </Account10>
+                        <AccountType10>
+                            <xsl:value-of select="ns3:AccountDetails[10]/emf9:AccountType"/>
+                        </AccountType10>
+                        <AccountCategory10>
+                            <xsl:value-of select="ns3:AccountDetails[10]/emf9:Category"/>
+                        </AccountCategory10>
+                        <AccountCurrency10>
+                            <xsl:value-of select="ns3:AccountDetails[10]/ns4:AccountCurrency"/>
+                        </AccountCurrency10>
+                        <Account10Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[10]/emf9:BranchNumber, 3, 0)"/>
+                        </Account10Branch>
+                        <Account10Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[10]/emf3:BankNumber, 2, 0)"/>
+                        </Account10Bank>
+                        <Account11>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[11]/emf9:AccountNo, 19, 0)"/>
+                        </Account11>
+                        <AccountType11>
+                            <xsl:value-of select="ns3:AccountDetails[11]/emf9:AccountType"/>
+                        </AccountType11>
+                        <AccountCategory11>
+                            <xsl:value-of select="ns3:AccountDetails[11]/emf9:Category"/>
+                        </AccountCategory11>
+                        <AccountCurrency11>
+                            <xsl:value-of select="ns3:AccountDetails[11]/ns4:AccountCurrency"/>
+                        </AccountCurrency11>
+                        <Account11Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[11]/emf9:BranchNumber, 3, 0)"/>
+                        </Account11Branch>
+                        <Account11Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[11]/emf3:BankNumber, 2, 0)"/>
+                        </Account11Bank>
+                        <Account12>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[12]/emf9:AccountNo, 19, 0)"/>
+                        </Account12>
+                        <AccountType12>
+                            <xsl:value-of select="ns3:AccountDetails[12]/emf9:AccountType"/>
+                        </AccountType12>
+                        <AccountCategory12>
+                            <xsl:value-of select="ns3:AccountDetails[12]/emf9:Category"/>
+                        </AccountCategory12>
+                        <AccountCurrency12>
+                            <xsl:value-of select="ns3:AccountDetails[12]/ns4:AccountCurrency"/>
+                        </AccountCurrency12>
+                        <Account12Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[12]/emf9:BranchNumber, 3, 0)"/>
+                        </Account12Branch>
+                        <Account12Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[12]/emf3:BankNumber, 2, 0)"/>
+                        </Account12Bank>
+                        <Account13>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[13]/emf9:AccountNo, 19, 0)"/>
+                        </Account13>
+                        <AccountType13>
+                            <xsl:value-of select="ns3:AccountDetails[13]/emf9:AccountType"/>
+                        </AccountType13>
+                        <AccountCategory13>
+                            <xsl:value-of select="ns3:AccountDetails[13]/emf9:Category"/>
+                        </AccountCategory13>
+                        <AccountCurrency13>
+                            <xsl:value-of select="ns3:AccountDetails[13]/ns4:AccountCurrency"/>
+                        </AccountCurrency13>
+                        <Account13Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[13]/emf9:BranchNumber, 3, 0)"/>
+                        </Account13Branch>
+                        <Account13Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[13]/emf3:BankNumber, 2, 0)"/>
+                        </Account13Bank>
+                        <Account14>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[14]/emf9:AccountNo, 19, 0)"/>
+                        </Account14>
+                        <AccountType14>
+                            <xsl:value-of select="ns3:AccountDetails[14]/emf9:AccountType"/>
+                        </AccountType14>
+                        <AccountCategory14>
+                            <xsl:value-of select="ns3:AccountDetails[14]/emf9:Category"/>
+                        </AccountCategory14>
+                        <AccountCurrency14>
+                            <xsl:value-of select="ns3:AccountDetails[14]/ns4:AccountCurrency"/>
+                        </AccountCurrency14>
+                        <Account14Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[14]/emf9:BranchNumber, 3, 0)"/>
+                        </Account14Branch>
+                        <Account14Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[14]/emf3:BankNumber, 2, 0)"/>
+                        </Account14Bank>
+                        <Account15>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[15]/emf9:AccountNo, 19, 0)"/>
+                        </Account15>
+                        <AccountType15>
+                            <xsl:value-of select="ns3:AccountDetails[15]/emf9:AccountType"/>
+                        </AccountType15>
+                        <AccountCategory15>
+                            <xsl:value-of select="ns3:AccountDetails[15]/emf9:Category"/>
+                        </AccountCategory15>
+                        <AccountCurrency15>
+                            <xsl:value-of select="ns3:AccountDetails[15]/ns4:AccountCurrency"/>
+                        </AccountCurrency15>
+                        <Account15Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[15]/emf9:BranchNumber, 3, 0)"/>
+                        </Account15Branch>
+                        <Account15Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[15]/emf3:BankNumber, 2, 0)"/>
+                        </Account15Bank>
+                        <Account16>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[16]/emf9:AccountNo, 19, 0)"/>
+                        </Account16>
+                        <AccountType16>
+                            <xsl:value-of select="ns3:AccountDetails[16]/emf9:AccountType"/>
+                        </AccountType16>
+                        <AccountCategory16>
+                            <xsl:value-of select="ns3:AccountDetails[16]/emf9:Category"/>
+                        </AccountCategory16>
+                        <AccountCurrency16>
+                            <xsl:value-of select="ns3:AccountDetails[16]/ns4:AccountCurrency"/>
+                        </AccountCurrency16>
+                        <Account16Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[16]/emf9:BranchNumber, 3, 0)"/>
+                        </Account16Branch>
+                        <Account16Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[16]/emf3:BankNumber, 2, 0)"/>
+                        </Account16Bank>
+                        <Account17>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[17]/emf9:AccountNo, 19, 0)"/>
+                        </Account17>
+                        <AccountType17>
+                            <xsl:value-of select="ns3:AccountDetails[17]/emf9:AccountType"/>
+                        </AccountType17>
+                        <AccountCategory17>
+                            <xsl:value-of select="ns3:AccountDetails[17]/emf9:Category"/>
+                        </AccountCategory17>
+                        <AccountCurrency17>
+                            <xsl:value-of select="ns3:AccountDetails[17]/ns4:AccountCurrency"/>
+                        </AccountCurrency17>
+                        <Account17Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[17]/emf9:BranchNumber, 3, 0)"/>
+                        </Account17Branch>
+                        <Account17Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[17]/emf3:BankNumber, 2, 0)"/>
+                        </Account17Bank>
+                        <Account18>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[18]/emf9:AccountNo, 19, 0)"/>
+                        </Account18>
+                        <AccountType18>
+                            <xsl:value-of select="ns3:AccountDetails[18]/emf9:AccountType"/>
+                        </AccountType18>
+                        <AccountCategory18>
+                            <xsl:value-of select="ns3:AccountDetails[18]/emf9:Category"/>
+                        </AccountCategory18>
+                        <AccountCurrency18>
+                            <xsl:value-of select="ns3:AccountDetails[18]/ns4:AccountCurrency"/>
+                        </AccountCurrency18>
+                        <Account18Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[18]/emf9:BranchNumber, 3, 0)"/>
+                        </Account18Branch>
+                        <Account18Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[18]/emf3:BankNumber, 2, 0)"/>
+                        </Account18Bank>
+                        <Account19>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[19]/emf9:AccountNo, 19, 0)"/>
+                        </Account19>
+                        <AccountType19>
+                            <xsl:value-of select="ns3:AccountDetails[19]/emf9:AccountType"/>
+                        </AccountType19>
+                        <AccountCategory19>
+                            <xsl:value-of select="ns3:AccountDetails[19]/emf9:Category"/>
+                        </AccountCategory19>
+                        <AccountCurrency19>
+                            <xsl:value-of select="ns3:AccountDetails[19]/ns4:AccountCurrency"/>
+                        </AccountCurrency19>
+                        <Account19Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[19]/emf9:BranchNumber, 3, 0)"/>
+                        </Account19Branch>
+                        <Account19Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[19]/emf3:BankNumber, 2, 0)"/>
+                        </Account19Bank>
+                        <Account20>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[20]/emf9:AccountNo, 19, 0)"/>
+                        </Account20>
+                        <AccountType20>
+                            <xsl:value-of select="ns3:AccountDetails[20]/emf9:AccountType"/>
+                        </AccountType20>
+                        <AccountCategory20>
+                            <xsl:value-of select="ns3:AccountDetails[20]/emf9:Category"/>
+                        </AccountCategory20>
+                        <AccountCurrency20>
+                            <xsl:value-of select="ns3:AccountDetails[20]/ns4:AccountCurrency"/>
+                        </AccountCurrency20>
+                        <Account20Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[20]/emf9:BranchNumber, 3, 0)"/>
+                        </Account20Branch>
+                        <Account20Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[20]/emf3:BankNumber, 2, 0)"/>
+                        </Account20Bank>
+                        <Account21>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[21]/emf9:AccountNo, 19, 0)"/>
+                        </Account21>
+                        <AccountType21>
+                            <xsl:value-of select="ns3:AccountDetails[21]/emf9:AccountType"/>
+                        </AccountType21>
+                        <AccountCategory21>
+                            <xsl:value-of select="ns3:AccountDetails[21]/emf9:Category"/>
+                        </AccountCategory21>
+                        <AccountCurrency21>
+                            <xsl:value-of select="ns3:AccountDetails[21]/ns4:AccountCurrency"/>
+                        </AccountCurrency21>
+                        <Account21Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[21]/emf9:BranchNumber, 3, 0)"/>
+                        </Account21Branch>
+                        <Account21Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[21]/emf3:BankNumber, 2, 0)"/>
+                        </Account21Bank>
+                        <Account22>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[22]/emf9:AccountNo, 19, 0)"/>
+                        </Account22>
+                        <AccountType22>
+                            <xsl:value-of select="ns3:AccountDetails[22]/emf9:AccountType"/>
+                        </AccountType22>
+                        <AccountCategory22>
+                            <xsl:value-of select="ns3:AccountDetails[22]/emf9:Category"/>
+                        </AccountCategory22>
+                        <AccountCurrency22>
+                            <xsl:value-of select="ns3:AccountDetails[22]/ns4:AccountCurrency"/>
+                        </AccountCurrency22>
+                        <Account22Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[22]/emf9:BranchNumber, 3, 0)"/>
+                        </Account22Branch>
+                        <Account22Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[22]/emf3:BankNumber, 2, 0)"/>
+                        </Account22Bank>
+                        <Account23>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[23]/emf9:AccountNo, 19, 0)"/>
+                        </Account23>
+                        <AccountType23>
+                            <xsl:value-of select="ns3:AccountDetails[23]/emf9:AccountType"/>
+                        </AccountType23>
+                        <AccountCategory23>
+                            <xsl:value-of select="ns3:AccountDetails[23]/emf9:Category"/>
+                        </AccountCategory23>
+                        <AccountCurrency23>
+                            <xsl:value-of select="ns3:AccountDetails[23]/ns4:AccountCurrency"/>
+                        </AccountCurrency23>
+                        <Account23Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[23]/emf9:BranchNumber, 3, 0)"/>
+                        </Account23Branch>
+                        <Account23Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[23]/emf3:BankNumber, 2, 0)"/>
+                        </Account23Bank>
+                        <Account24>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[24]/emf9:AccountNo, 19, 0)"/>
+                        </Account24>
+                        <AccountType24>
+                            <xsl:value-of select="ns3:AccountDetails[24]/emf9:AccountType"/>
+                        </AccountType24>
+                        <AccountCategory24>
+                            <xsl:value-of select="ns3:AccountDetails[24]/emf9:Category"/>
+                        </AccountCategory24>
+                        <AccountCurrency24>
+                            <xsl:value-of select="ns3:AccountDetails[24]/ns4:AccountCurrency"/>
+                        </AccountCurrency24>
+                        <Account24Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[24]/emf9:BranchNumber, 3, 0)"/>
+                        </Account24Branch>
+                        <Account24Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[24]/emf3:BankNumber, 2, 0)"/>
+                        </Account24Bank>
+                        <Account25>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[25]/emf9:AccountNo, 19, 0)"/>
+                        </Account25>
+                        <AccountType25>
+                            <xsl:value-of select="ns3:AccountDetails[25]/emf9:AccountType"/>
+                        </AccountType25>
+                        <AccountCategory25>
+                            <xsl:value-of select="ns3:AccountDetails[25]/emf9:Category"/>
+                        </AccountCategory25>
+                        <AccountCurrency25>
+                            <xsl:value-of select="ns3:AccountDetails[25]/ns4:AccountCurrency"/>
+                        </AccountCurrency25>
+                        <Account25Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[25]/emf9:BranchNumber, 3, 0)"/>
+                        </Account25Branch>
+                        <Account25Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[25]/emf3:BankNumber, 2, 0)"/>
+                        </Account25Bank>
+                        <Account26>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[26]/emf9:AccountNo, 19, 0)"/>
+                        </Account26>
+                        <AccountType26>
+                            <xsl:value-of select="ns3:AccountDetails[26]/emf9:AccountType"/>
+                        </AccountType26>
+                        <AccountCategory26>
+                            <xsl:value-of select="ns3:AccountDetails[26]/emf9:Category"/>
+                        </AccountCategory26>
+                        <AccountCurrency26>
+                            <xsl:value-of select="ns3:AccountDetails[26]/ns4:AccountCurrency"/>
+                        </AccountCurrency26>
+                        <Account26Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[26]/emf9:BranchNumber, 3, 0)"/>
+                        </Account26Branch>
+                        <Account26Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[26]/emf3:BankNumber, 2, 0)"/>
+                        </Account26Bank>
+                        <Account27>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[27]/emf9:AccountNo, 19, 0)"/>
+                        </Account27>
+                        <AccountType27>
+                            <xsl:value-of select="ns3:AccountDetails[27]/emf9:AccountType"/>
+                        </AccountType27>
+                        <AccountCategory27>
+                            <xsl:value-of select="ns3:AccountDetails[27]/emf9:Category"/>
+                        </AccountCategory27>
+                        <AccountCurrency27>
+                            <xsl:value-of select="ns3:AccountDetails[27]/ns4:AccountCurrency"/>
+                        </AccountCurrency27>
+                        <Account27Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[27]/emf9:BranchNumber, 3, 0)"/>
+                        </Account27Branch>
+                        <Account27Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[27]/emf3:BankNumber, 2, 0)"/>
+                        </Account27Bank>
+                        <Account28>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[28]/emf9:AccountNo, 19, 0)"/>
+                        </Account28>
+                        <AccountType28>
+                            <xsl:value-of select="ns3:AccountDetails[28]/emf9:AccountType"/>
+                        </AccountType28>
+                        <AccountCategory28>
+                            <xsl:value-of select="ns3:AccountDetails[28]/emf9:Category"/>
+                        </AccountCategory28>
+                        <AccountCurrency28>
+                            <xsl:value-of select="ns3:AccountDetails[28]/ns4:AccountCurrency"/>
+                        </AccountCurrency28>
+                        <Account28Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[28]/emf9:BranchNumber, 3, 0)"/>
+                        </Account28Branch>
+                        <Account28Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[28]/emf3:BankNumber, 2, 0)"/>
+                        </Account28Bank>
+                        <Account29>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[29]/emf9:AccountNo, 19, 0)"/>
+                        </Account29>
+                        <AccountType29>
+                            <xsl:value-of select="ns3:AccountDetails[29]/emf9:AccountType"/>
+                        </AccountType29>
+                        <AccountCategory29>
+                            <xsl:value-of select="ns3:AccountDetails[29]/emf9:Category"/>
+                        </AccountCategory29>
+                        <AccountCurrency29>
+                            <xsl:value-of select="ns3:AccountDetails[29]/ns4:AccountCurrency"/>
+                        </AccountCurrency29>
+                        <Account29Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[29]/emf9:BranchNumber, 3, 0)"/>
+                        </Account29Branch>
+                        <Account29Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[29]/emf3:BankNumber, 2, 0)"/>
+                        </Account29Bank>
+                        <Account30>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[30]/emf9:AccountNo, 19, 0)"/>
+                        </Account30>
+                        <AccountType30>
+                            <xsl:value-of select="ns3:AccountDetails[30]/emf9:AccountType"/>
+                        </AccountType30>
+                        <AccountCategory30>
+                            <xsl:value-of select="ns3:AccountDetails[30]/emf9:Category"/>
+                        </AccountCategory30>
+                        <AccountCurrency30>
+                            <xsl:value-of select="ns3:AccountDetails[30]/ns4:AccountCurrency"/>
+                        </AccountCurrency30>
+                        <Account30Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[30]/emf9:BranchNumber, 3, 0)"/>
+                        </Account30Branch>
+                        <Account30Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[30]/emf3:BankNumber, 2, 0)"/>
+                        </Account30Bank>
+                        <Account31>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[31]/emf9:AccountNo, 19, 0)"/>
+                        </Account31>
+                        <AccountType31>
+                            <xsl:value-of select="ns3:AccountDetails[31]/emf9:AccountType"/>
+                        </AccountType31>
+                        <AccountCategory31>
+                            <xsl:value-of select="ns3:AccountDetails[31]/emf9:Category"/>
+                        </AccountCategory31>
+                        <AccountCurrency31>
+                            <xsl:value-of select="ns3:AccountDetails[31]/ns4:AccountCurrency"/>
+                        </AccountCurrency31>
+                        <Account31Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[31]/emf9:BranchNumber, 3, 0)"/>
+                        </Account31Branch>
+                        <Account31Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[31]/emf3:BankNumber, 2, 0)"/>
+                        </Account31Bank>
+                        <Account32>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[32]/emf9:AccountNo, 19, 0)"/>
+                        </Account32>
+                        <AccountType32>
+                            <xsl:value-of select="ns3:AccountDetails[32]/emf9:AccountType"/>
+                        </AccountType32>
+                        <AccountCategory32>
+                            <xsl:value-of select="ns3:AccountDetails[32]/emf9:Category"/>
+                        </AccountCategory32>
+                        <AccountCurrency32>
+                            <xsl:value-of select="ns3:AccountDetails[32]/ns4:AccountCurrency"/>
+                        </AccountCurrency32>
+                        <Account32Branch>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[32]/emf9:BranchNumber, 3, 0)"/>
+                        </Account32Branch>
+                        <Account32Bank>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:AccountDetails[32]/emf3:BankNumber, 2, 0)"/>
+                        </Account32Bank>
+                        <ChipCardCAN>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:ChipCardCanNo, 19, 0)"/>
+                        </ChipCardCAN>
+                        <CCSerialNumber>
+                            <xsl:value-of select="emf13:SerialNumber"/>
+                        </CCSerialNumber>
+                        <CANStatus>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:Status, 2, 0)"/>
+                        </CANStatus>
+                        <CCStatusDate>
+                            <xsl:value-of select="ns1:AccountStatusDate"/>
+                        </CCStatusDate>
+                        <CCIssueDate>
+                            <xsl:value-of select="ns3:CCIssueDate/emf9:IssueDate"/>
+                        </CCIssueDate>
+                        <CCSaleDate>
+                            <xsl:value-of select="emf9:SaleDate"/>
+                        </CCSaleDate>
+                        <CCTransactionCode>
+                            <xsl:value-of select="emf3:TransactionCode"/>
+                        </CCTransactionCode>
+                        <CCLastTransactionDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(ns3:CCLastTransactionDate/emf9:LastTransactionDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </CCLastTransactionDate>
+                        <CCLastTransactionAmount>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:LastTransactionAmt, 15, 2)"/>
+                        </CCLastTransactionAmount>
+                        <CCCurrentBalance>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:CCCurrentBal/emf9:CashCardCurrentBal, 15, 2)"/>
+                        </CCCurrentBalance>
+                        <CCMaximumCardAmount>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:MaxCardAmount, 15, 2)"/>
+                        </CCMaximumCardAmount>
+                        <CCDepositedAmount>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:DepositAmount, 15, 2)"/>
+                        </CCDepositedAmount>
+                        <CCOrignalDepositedAmount>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:OrignalDepositedAmt/emf9:DepositAmount, 15, 2)"/>
+                        </CCOrignalDepositedAmount>
+                        <CCDebitAmount>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:DebitAmount, 15, 2)"/>
+                        </CCDebitAmount>
+                        <CCCreditAmount>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:CreditAmount, 15, 2)"/>
+                        </CCCreditAmount>
+                        <CCLastDebitDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:LastDebitDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </CCLastDebitDate>
+                        <CCLastTransacionAmount>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:CCLastTransactionAmt/emf9:LastTransactionAmt, 15, 2)"/>
+                        </CCLastTransacionAmount>
+                        <CCTransactionLimit>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:TransactionLimit, 15, 2)"/>
+                        </CCTransactionLimit>
+                        <CCTransactionCount>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:TransactionCount, 7, 0)"/>
+                        </CCTransactionCount>
+                        <PreviousCCStatus>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:PreviousCCStatus, 7, 0)"/>
+                        </PreviousCCStatus>
+                        <PrevouisCCBalance>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:PreviousCCBalance, 15, 2)"/>
+                        </PrevouisCCBalance>
+                        <CCKeySetIndex>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:KeySetIndex, 2, 0)"/>
+                        </CCKeySetIndex>
+                        <CCChipUpdateIndicator>
+                            <xsl:value-of select="emf9:ChipUpdateInd"/>
+                        </CCChipUpdateIndicator>
+                        <CashCardCurrentBalance>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:CashCardCurrentBal, 15, 2)"/>
+                        </CashCardCurrentBalance>
+                        <ExpireDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(ns3:CCExpiryDate/emf9:ExpiryDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </ExpireDate>
+                        <xsl:element namespace="" name="1stUsageDate" tib1:malformed="true">
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:FisrtUsageDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </xsl:element>
+                        <CardPINOffset>
+                            <xsl:value-of select="emf9:CardPINOffset"/>
+                        </CardPINOffset>
+                        <ChipPINOffset>
+                            <xsl:value-of select="emf9:ChipPINOffset"/>
+                        </ChipPINOffset>
+                        <CVVOffset>
+                            <xsl:value-of select="emf9:CVVOffset"/>
+                        </CVVOffset>
+                        <PVKIndex>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:PVKIndex, 2, 0)"/>
+                        </PVKIndex>
+                        <CVKIndex>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:CVKIndex, 2, 0)"/>
+                        </CVKIndex>
+                        <PINTypePinPad>
+                            <xsl:value-of select="emf9:PINType"/>
+                        </PINTypePinPad>
+                        <PINStatus>
+                            <xsl:value-of select="emf9:PINStatus"/>
+                        </PINStatus>
+                        <PINRetry>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:PINRetry, 2, 0)"/>
+                        </PINRetry>
+                        <PINGenerationDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:PINGenerationDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </PINGenerationDate>
+                        <DateLastPINChange>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:LastPINChangeDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </DateLastPINChange>
+                        <DateLastPINre-issue>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:LastPINReIssuedate, 'ddMMyyyy', '9999-12-31')"/>
+                        </DateLastPINre-issue>
+                        <PINAcknowledgementDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:PINAcknowldegementDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </PINAcknowledgementDate>
+                        <CardAcknowlegmentDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:CardAcknowldegementDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </CardAcknowlegmentDate>
+                        <IssueBranch>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:BranchNumber, 3, 0)"/>
+                        </IssueBranch>
+                        <IssueDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:IssueDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </IssueDate>
+                        <NumberofCardIssued>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:NumberOfCards, 2, 0)"/>
+                        </NumberofCardIssued>
+                        <LastReactivatedDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(ns3:LastReactivatedDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </LastReactivatedDate>
+                        <DateLastTerminated>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:LastTerminatedDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </DateLastTerminated>
+                        <LastHotlistedDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:LastHotListedDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </LastHotlistedDate>
+                        <StatusChangeDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf3:ChangeDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </StatusChangeDate>
+                        <PreviousStatus>
+                            <xsl:value-of select="emf9:PreviousStatus"/>
+                        </PreviousStatus>
+                        <CIFNumber>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf3:CIFNo, 19, 0)"/>
+                        </CIFNumber>
+                        <IDNumber1>
+                            <xsl:value-of select="ns3:IDDetails[1]/emf9:PrimaryHolderIDNumber"/>
+                        </IDNumber1>
+                        <IDType1>
+                            <xsl:value-of select="ns3:IDDetails[1]/emf9:PrimaryHolderIDType"/>
+                        </IDType1>
+                        <ID1IssCtry>
+                            <xsl:value-of select="ns3:IDDetails[1]/emf9:PrimaryHolderIDIssuedCountry"/>
+                        </ID1IssCtry>
+                        <IDNumber2>
+                            <xsl:value-of select="ns3:IDDetails[2]/emf9:PrimaryHolderIDNumber"/>
+                        </IDNumber2>
+                        <IDType2>
+                            <xsl:value-of select="ns3:IDDetails[2]/emf9:PrimaryHolderIDType"/>
+                        </IDType2>
+                        <ID2IssCtry>
+                            <xsl:value-of select="ns3:IDDetails[2]/emf9:PrimaryHolderIDIssuedCountry"/>
+                        </ID2IssCtry>
+                        <ShortName>
+                            <xsl:value-of select="emf9:ShortName"/>
+                        </ShortName>
+                        <EmbossingName>
+                            <xsl:value-of select="ns:EmbossedName"/>
+                        </EmbossingName>
+                        <CustomerName1>
+                            <xsl:value-of select="emf9:CustomerName"/>
+                        </CustomerName1>
+                        <CustomerName2>
+                            <xsl:value-of select="emf9:CustomerName2"/>
+                        </CustomerName2>
+                        <HoldMailIndicator>
+                            <xsl:value-of select="emf9:HoldCodeIndicator"/>
+                        </HoldMailIndicator>
+                        <AddressSequenceNumber>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:AddressSequenceNumber, 3, 0)"/>
+                        </AddressSequenceNumber>
+                        <AddressLine1>
+                            <xsl:value-of select="emf3:AddressLine1"/>
+                        </AddressLine1>
+                        <AddressLine2>
+                            <xsl:value-of select="emf3:AddressLine2"/>
+                        </AddressLine2>
+                        <AddressLine3>
+                            <xsl:value-of select="emf3:AddressLine3"/>
+                        </AddressLine3>
+                        <AddressLine4>
+                            <xsl:value-of select="emf3:AddressLine4"/>
+                        </AddressLine4>
+                        <HouseTelephoneNumber>
+                            <xsl:value-of select="emf3:HomePhoneNo"/>
+                        </HouseTelephoneNumber>
+                        <OfficeTelephoneNumber>
+                            <xsl:value-of select="emf3:OfficePhoneNo"/>
+                        </OfficeTelephoneNumber>
+                        <InterchangeTransactionIndicator>
+                            <xsl:value-of select="emf9:InterchangeTransactionInd"/>
+                        </InterchangeTransactionIndicator>
+                        <DisputeNo>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:DisputeNo, 4, 0)"/>
+                        </DisputeNo>
+                        <Remark1>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:Remarks1, 40, 0)"/>
+                        </Remark1>
+                        <Remark2>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:Remarks2, 40,0)"/>
+                        </Remark2>
+                        <LastSharedATMTrxDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:LastSharedATMTrxDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </LastSharedATMTrxDate>
+                        <SharedATMTrxCount>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:SharedATMTrxCount, 3, 0)"/>
+                        </SharedATMTrxCount>
+                        <Filler>
+                            <xsl:value-of select="emf9:Filler"/>
+                        </Filler>
+                        <MonthlyLogonCount>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:MonthlyLogonCount, 3, 0)"/>
+                        </MonthlyLogonCount>
+                        <LastAdminAction>
+                            <xsl:value-of select="emf9:LastAdminAction"/>
+                        </LastAdminAction>
+                        <LastAdminDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:LastAdminDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </LastAdminDate>
+                        <LastAdminTime>
+                            <xsl:value-of select="SOAUtilities:time2fix(emf9:LastAdminTime)"/>
+                        </LastAdminTime>
+                        <LastTransactionDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:LastTransactionDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </LastTransactionDate>
+                        <LastTransactionTime>
+                            <xsl:value-of select="SOAUtilities:time2fix(emf9:LastTransactionTime)"/>
+                        </LastTransactionTime>
+                        <OperatorID>
+                            <xsl:value-of select="emf9:OperatorID"/>
+                        </OperatorID>
+                        <EmployeeCIFNumber>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:EmployeeCIFNumber, 19, 0)"/>
+                        </EmployeeCIFNumber>
+                        <EmployeeName>
+                            <xsl:value-of select="emf9:EmployeeName"/>
+                        </EmployeeName>
+                        <EmployeeNumber>
+                            <xsl:value-of select="emf9:EmployeeNumber"/>
+                        </EmployeeNumber>
+                        <EmployeeLegalID>
+                            <xsl:value-of select="emf3:EmployeeID"/>
+                        </EmployeeLegalID>
+                        <EmployeeIDtype>
+                            <xsl:value-of select="emf9:EmployeeIDType"/>
+                        </EmployeeIDtype>
+                        <IssueCountryCode>
+                            <xsl:value-of select="emf13:RegisteredOwnerIDIssueCountry"/>
+                        </IssueCountryCode>
+                        <TerminalID>
+                            <xsl:value-of select="emf3:TerminalID"/>
+                        </TerminalID>
+                        <DateCardRetained>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:DatecardRetained, 'ddMMyyyy', '9999-12-31')"/>
+                        </DateCardRetained>
+                        <TimeCardRetained>
+                            <xsl:value-of select="SOAUtilities:time2fix(emf9:TimeCardRetained)"/>
+                        </TimeCardRetained>
+                        <CardCollectionDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(ns:CardCollectionDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </CardCollectionDate>
+                        <Location>
+                            <xsl:value-of select="emf9:TerminalLocation"/>
+                        </Location>
+                        <ReasonCode>
+                            <xsl:value-of select="emf9:ReasonCode"/>
+                        </ReasonCode>
+                        <DamageYN>
+                            <xsl:value-of select="emf9:DamageIndicator"/>
+                        </DamageYN>
+                        <DateMailReturned>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:DateMailReturned, 'ddMMyyyy', '9999-12-31')"/>
+                        </DateMailReturned>
+                        <DateCardMailed>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf9:DateCardMailed, 'ddMMyyyy', '9999-12-31')"/>
+                        </DateCardMailed>
+                        <ServiceType>
+                            <xsl:value-of select="emf3:ServiceType"/>
+                        </ServiceType>
+                        <StatusCode>
+                            <xsl:value-of select="ns4:StatusCode"/>
+                        </StatusCode>
+                        <PersonalizedCardNumber>
+                            <xsl:value-of select="emf9:ATMCardNumber"/>
+                        </PersonalizedCardNumber>
+                        <ExpirationDate>
+                            <xsl:value-of select="SOAUtilities:date2fix(emf13:ExpirationDate, 'ddMMyyyy', '9999-12-31')"/>
+                        </ExpirationDate>
+                        <AllowPersonalizedLimit>
+                            <xsl:value-of select="emf9:AllowPersonalizedLimit"/>
+                        </AllowPersonalizedLimit>
+                        <LimitCheckingGroup1>
+                            <xsl:value-of select="ns3:GroupDetails[1]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup1>
+                        <Index1>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[1]/emf9:Index, 2, 0)"/>
+                        </Index1>
+                        <DailyLimit1>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[1]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit1>
+                        <DailyCount1>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[1]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount1>
+                        <MonthlyLimit1>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[1]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit1>
+                        <MonthlyCount1>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[1]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount1>
+                        <LimitCheckingGroup2>
+                            <xsl:value-of select="ns3:GroupDetails[2]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup2>
+                        <Index2>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[2]/emf9:Index, 2, 0)"/>
+                        </Index2>
+                        <DailyLimit2>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[2]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit2>
+                        <DailyCount2>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[2]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount2>
+                        <MonthlyLimit2>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[2]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit2>
+                        <MonthlyCount2>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[2]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount2>
+                        <LimitCheckingGroup3>
+                            <xsl:value-of select="ns3:GroupDetails[3]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup3>
+                        <Index3>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[3]/emf9:Index, 2, 0)"/>
+                        </Index3>
+                        <DailyLimit3>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[3]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit3>
+                        <DailyCount3>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[3]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount3>
+                        <MonthlyLimit3>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[3]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit3>
+                        <MonthlyCount3>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[3]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount3>
+                        <LimitCheckingGroup4>
+                            <xsl:value-of select="ns3:GroupDetails[4]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup4>
+                        <Index4>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[4]/emf9:Index, 2, 0)"/>
+                        </Index4>
+                        <DailyLimit4>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[4]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit4>
+                        <DailyCount4>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[4]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount4>
+                        <MonthlyLimit4>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[4]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit4>
+                        <MonthlyCount4>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[4]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount4>
+                        <LimitCheckingGroup5>
+                            <xsl:value-of select="ns3:GroupDetails[5]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup5>
+                        <Index5>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[5]/emf9:Index, 2, 0)"/>
+                        </Index5>
+                        <DailyLimit5>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[5]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit5>
+                        <DailyCount5>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[5]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount5>
+                        <MonthlyLimit5>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[5]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit5>
+                        <MonthlyCount5>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[5]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount5>
+                        <LimitCheckingGroup6>
+                            <xsl:value-of select="ns3:GroupDetails[6]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup6>
+                        <Index6>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[6]/emf9:Index, 2, 0)"/>
+                        </Index6>
+                        <DailyLimit6>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[6]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit6>
+                        <DailyCount6>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[6]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount6>
+                        <MonthlyLimit6>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[6]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit6>
+                        <MonthlyCount6>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[6]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount6>
+                        <LimitCheckingGroup7>
+                            <xsl:value-of select="ns3:GroupDetails[7]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup7>
+                        <Index7>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[7]/emf9:Index, 2, 0)"/>
+                        </Index7>
+                        <DailyLimit7>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[7]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit7>
+                        <DailyCount7>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[7]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount7>
+                        <MonthlyLimit7>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[7]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit7>
+                        <MonthlyCount7>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[7]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount7>
+                        <LimitCheckingGroup8>
+                            <xsl:value-of select="ns3:GroupDetails[8]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup8>
+                        <Index8>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[8]/emf9:Index, 2, 0)"/>
+                        </Index8>
+                        <DailyLimit8>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[8]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit8>
+                        <DailyCount8>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[8]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount8>
+                        <MonthlyLimit8>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[8]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit8>
+                        <MonthlyCount8>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[8]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount8>
+                        <LimitCheckingGroup9>
+                            <xsl:value-of select="ns3:GroupDetails[9]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup9>
+                        <Index9>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[9]/emf9:Index, 2, 0)"/>
+                        </Index9>
+                        <DailyLimit9>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[9]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit9>
+                        <DailyCount9>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[9]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount9>
+                        <MonthlyLimit9>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[9]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit9>
+                        <MonthlyCount9>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[9]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount9>
+                        <LimitCheckingGroup10>
+                            <xsl:value-of select="ns3:GroupDetails[10]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup10>
+                        <Index10>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[10]/emf9:Index, 2, 0)"/>
+                        </Index10>
+                        <DailyLimit10>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[10]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit10>
+                        <DailyCount10>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[10]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount10>
+                        <MonthlyLimit10>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[10]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit10>
+                        <MonthlyCount10>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[10]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount10>
+                        <LimitCheckingGroup11>
+                            <xsl:value-of select="ns3:GroupDetails[11]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup11>
+                        <Index11>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[11]/emf9:Index, 2, 0)"/>
+                        </Index11>
+                        <DailyLimit11>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[11]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit11>
+                        <DailyCount11>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[11]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount11>
+                        <MonthlyLimit11>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[11]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit11>
+                        <MonthlyCount11>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[11]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount11>
+                        <LimitCheckingGroup12>
+                            <xsl:value-of select="ns3:GroupDetails[12]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup12>
+                        <Index12>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[12]/emf9:Index, 2, 0)"/>
+                        </Index12>
+                        <DailyLimit12>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[12]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit12>
+                        <DailyCount12>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[12]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount12>
+                        <MonthlyLimit12>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[12]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit12>
+                        <MonthlyCount12>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[12]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount12>
+                        <LimitCheckingGroup13>
+                            <xsl:value-of select="ns3:GroupDetails[13]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup13>
+                        <Index13>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[13]/emf9:Index, 2, 0)"/>
+                        </Index13>
+                        <DailyLimit13>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[13]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit13>
+                        <DailyCount13>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[13]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount13>
+                        <MonthlyLimit13>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[13]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit13>
+                        <MonthlyCount13>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[13]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount13>
+                        <LimitCheckingGroup14>
+                            <xsl:value-of select="ns3:GroupDetails[14]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup14>
+                        <Index14>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[14]/emf9:Index, 2, 0)"/>
+                        </Index14>
+                        <DailyLimit14>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[14]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit14>
+                        <DailyCount14>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[14]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount14>
+                        <MonthlyLimit14>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[14]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit14>
+                        <MonthlyCount14>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[14]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount14>
+                        <LimitCheckingGroup15>
+                            <xsl:value-of select="ns3:GroupDetails[15]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup15>
+                        <Index15>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[15]/emf9:Index, 2, 0)"/>
+                        </Index15>
+                        <DailyLimit15>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[15]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit15>
+                        <DailyCount15>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[15]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount15>
+                        <MonthlyLimit15>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[15]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit15>
+                        <MonthlyCount15>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[15]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount15>
+                        <LimitCheckingGroup16>
+                            <xsl:value-of select="ns3:GroupDetails[16]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup16>
+                        <Index16>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[16]/emf9:Index, 2, 0)"/>
+                        </Index16>
+                        <DailyLimit16>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[16]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit16>
+                        <DailyCount16>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[16]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount16>
+                        <MonthlyLimit16>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[16]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit16>
+                        <MonthlyCount16>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[16]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount16>
+                        <LimitCheckingGroup17>
+                            <xsl:value-of select="ns3:GroupDetails[17]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup17>
+                        <Index17>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[17]/emf9:Index, 2, 0)"/>
+                        </Index17>
+                        <DailyLimit17>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[17]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit17>
+                        <DailyCount17>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[17]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount17>
+                        <MonthlyLimit17>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[17]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit17>
+                        <MonthlyCount17>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[17]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount17>
+                        <LimitCheckingGroup18>
+                            <xsl:value-of select="ns3:GroupDetails[18]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup18>
+                        <Index18>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[18]/emf9:Index, 2, 0)"/>
+                        </Index18>
+                        <DailyLimit18>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[18]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit18>
+                        <DailyCount18>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[18]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount18>
+                        <MonthlyLimit18>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[18]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit18>
+                        <MonthlyCount18>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[18]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount18>
+                        <LimitCheckingGroup19>
+                            <xsl:value-of select="ns3:GroupDetails[19]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup19>
+                        <Index19>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[19]/emf9:Index, 2, 0)"/>
+                        </Index19>
+                        <DailyLimit19>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[19]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit19>
+                        <DailyCount19>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[19]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount19>
+                        <MonthlyLimit19>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[19]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit19>
+                        <MonthlyCount19>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[19]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount19>
+                        <LimitCheckingGroup20>
+                            <xsl:value-of select="ns3:GroupDetails[20]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup20>
+                        <Index20>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[20]/emf9:Index, 2, 0)"/>
+                        </Index20>
+                        <DailyLimit20>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[20]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit20>
+                        <DailyCount20>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[20]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount20>
+                        <MonthlyLimit20>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[20]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit20>
+                        <MonthlyCount20>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[20]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount20>
+                        <LimitCheckingGroup21>
+                            <xsl:value-of select="ns3:GroupDetails[21]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup21>
+                        <Index21>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[21]/emf9:Index, 2, 0)"/>
+                        </Index21>
+                        <DailyLimit21>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[21]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit21>
+                        <DailyCount21>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[21]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount21>
+                        <MonthlyLimit21>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[21]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit21>
+                        <MonthlyCount21>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[21]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount21>
+                        <LimitCheckingGroup22>
+                            <xsl:value-of select="ns3:GroupDetails[22]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup22>
+                        <Index22>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[22]/emf9:Index, 2, 0)"/>
+                        </Index22>
+                        <DailyLimit22>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[22]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit22>
+                        <DailyCount22>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[22]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount22>
+                        <MonthlyLimit22>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[22]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit22>
+                        <MonthlyCount22>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[22]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount22>
+                        <LimitCheckingGroup23>
+                            <xsl:value-of select="ns3:GroupDetails[23]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup23>
+                        <Index23>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[23]/emf9:Index, 2, 0)"/>
+                        </Index23>
+                        <DailyLimit23>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[23]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit23>
+                        <DailyCount23>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[23]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount23>
+                        <MonthlyLimit23>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[23]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit23>
+                        <MonthlyCount23>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[23]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount23>
+                        <LimitCheckingGroup24>
+                            <xsl:value-of select="ns3:GroupDetails[24]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup24>
+                        <Index24>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[24]/emf9:Index, 2, 0)"/>
+                        </Index24>
+                        <DailyLimit24>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[24]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit24>
+                        <DailyCount24>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[24]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount24>
+                        <MonthlyLimit24>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[24]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit24>
+                        <MonthlyCount24>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[24]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount24>
+                        <LimitCheckingGroup25>
+                            <xsl:value-of select="ns3:GroupDetails[25]/emf9:LimitCheckingGroup"/>
+                        </LimitCheckingGroup25>
+                        <Index25>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[25]/emf9:Index, 2, 0)"/>
+                        </Index25>
+                        <DailyLimit25>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[25]/emf9:DailyLimit, 15, 2)"/>
+                        </DailyLimit25>
+                        <DailyCount25>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[25]/emf9:DailyUsedCount,6, 0)"/>
+                        </DailyCount25>
+                        <MonthlyLimit25>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[25]/emf9:MonthlyLimit, 17, 2)"/>
+                        </MonthlyLimit25>
+                        <MonthlyCount25>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:GroupDetails[25]/emf9:MonthlyUsedCount, 6, 0)"/>
+                        </MonthlyCount25>
+                        <ChannelID>
+                            <xsl:value-of select="emf3:ChannelId"/>
+                        </ChannelID>
+                        <CCType>
+                            <xsl:value-of select="ns:CreditCardType"/>
+                        </CCType>
+                        <BSKSI>
+                            <xsl:value-of select="SOAUtilities:number2fix(emf9:BSKSI, 2, 0)"/>
+                        </BSKSI>
+                        <CCPinRetry>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns3:PINRetry1/emf9:PINRetry, 2, 0)"/>
+                        </CCPinRetry>
+                        <DispatchIndicator>
+                            <xsl:value-of select="emf9:DispatchIndicator"/>
+                        </DispatchIndicator>
+                        <InternetID>
+                            <xsl:value-of select="emf9:InternetIndicator"/>
+                        </InternetID>
+                        <xsl:if test="ns4:Filler1">
+                            <Filler1>
+                                <xsl:value-of select="ns4:Filler1"/>
+                            </Filler1>
+                        </xsl:if>
+                        <CustomerSegmentCode>
+                            <xsl:value-of select="emf9:SegmentCode"/>
+                        </CustomerSegmentCode>
+                        <MailerReferenceNumber>
+                            <xsl:value-of select="emf3:ReferenceNo"/>
+                        </MailerReferenceNumber>
+                        <PinVerificationMethod>
+                            <xsl:value-of select="ns3:PinVerificationMethod"/>
+                        </PinVerificationMethod>
+                        <StatusChangeTime>
+                            <xsl:value-of select="SOAUtilities:time2fix(ns4:ChangeTime)"/>
+                        </StatusChangeTime>
+                    </RqDetail>
+                </xsl:for-each>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>RenderRequest</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderRequest</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderRequest</pd:from>
+        <pd:to>Generate Error</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/common/header" xmlns:pfx4="http://www.tibco.com/pe/DeployedVarsType" xmlns:pfx5="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://www.tibco.com/pe/EngineTypes" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/body">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/XML/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <pd:name>Services/EBS-ATMDebitCardVerfication-AS-I/Version1.0/Operations/000/BusinessOperation.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx:ServiceEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>27</pd:startX>
+    <pd:startY>85</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <pfx:ServiceEnvelope>
+                <xsl:copy-of select="$MapFinalResponse/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                <xsl:copy-of select="$MapFinalResponse/pfx:ServiceEnvelope/pfx:ServiceBody"/>
+            </pfx:ServiceEnvelope>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx:ServiceEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>414</pd:endX>
+    <pd:endY>86</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1280823046812</pd:targetNamespace>
+    <pd:activity name="CallExecuteOperation">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:description>This process calls the actual business transformation process for the service being called. In case of composite service, this process (BusinessOperation) may have multiple such CallOperation processes and in each process header values like "OperationCode", "ServiceName" etc may differ. So, take care of changing those mapping as per the desired operation.</pd:description>
+        <pd:x>148</pd:x>
+        <pd:y>84</pd:y>
+        <config>
+            <processName>/Services/EBS-ATMDebitCardVerfication-AS-I/Version1.0/Operations/000/ExecuteOperation.process</processName>
+            <processNameXPath/>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <pfx:ServiceEnvelope>
+                    <xsl:for-each select="$Start/root/pfx:ServiceEnvelope/pfx:ServiceHeader">
+                        <pfx:ServiceHeader>
+                            <xsl:for-each select="pfx3:CommonDetail">
+                                <pfx3:CommonDetail>
+                                    <pfx3:ServiceName>
+                                        <xsl:value-of select="pfx3:ServiceName"/>
+                                    </pfx3:ServiceName>
+                                    <pfx3:OperationCode>
+                                        <xsl:value-of select="pfx3:OperationCode"/>
+                                    </pfx3:OperationCode>
+                                    <pfx3:EMFVersion>
+                                        <xsl:value-of select="pfx3:EMFVersion"/>
+                                    </pfx3:EMFVersion>
+                                    <pfx3:ServiceVersion>
+                                        <xsl:value-of select="pfx3:ServiceVersion"/>
+                                    </pfx3:ServiceVersion>
+                                    <pfx3:OperationVersion>
+                                        <xsl:value-of select="pfx3:OperationVersion"/>
+                                    </pfx3:OperationVersion>
+                                    <pfx3:RqUuid>
+                                        <xsl:value-of select="pfx3:RqUuid"/>
+                                    </pfx3:RqUuid>
+                                    <pfx3:RqDateTime>
+                                        <xsl:value-of select="pfx3:RqDateTime"/>
+                                    </pfx3:RqDateTime>
+                                    <pfx3:RqExpiryTime>
+                                        <xsl:value-of select="pfx3:RqExpiryTime"/>
+                                    </pfx3:RqExpiryTime>
+                                    <pfx3:RecordControl>
+                                        <pfx3:ClientControl>
+                                            <xsl:if test="pfx3:RecordControl/pfx3:ClientControl/pfx3:RqNoOfRecords">
+                                                <pfx3:RqNoOfRecords>
+                                                    <xsl:value-of select="pfx3:RecordControl/pfx3:ClientControl/pfx3:RqNoOfRecords"/>
+                                                </pfx3:RqNoOfRecords>
+                                            </xsl:if>
+                                            <xsl:if test="pfx3:RecordControl/pfx3:ClientControl/pfx3:Cursor">
+                                                <pfx3:Cursor>
+                                                    <xsl:value-of select="pfx3:RecordControl/pfx3:ClientControl/pfx3:Cursor"/>
+                                                </pfx3:Cursor>
+                                            </xsl:if>
+                                        </pfx3:ClientControl>
+                                    </pfx3:RecordControl>
+                                    <pfx3:RqNature>
+                                        <xsl:if test="pfx3:RqNature/pfx3:TransactionCode">
+                                            <pfx3:TransactionCode>
+                                                <xsl:value-of select="pfx3:RqNature/pfx3:TransactionCode"/>
+                                            </pfx3:TransactionCode>
+                                        </xsl:if>
+                                        <pfx3:TransactionRefNo>
+                                            <xsl:value-of select="if (string-length(current()/pfx3:RqNature/pfx3:TransactionRefNo)!=9) then &#xA;concat(current()/pfx3:RqNature/pfx3:TransactionRefNo, '01')&#xA;else &#xA;current()/pfx3:RqNature/pfx3:TransactionRefNo"/>
+                                        </pfx3:TransactionRefNo>
+                                        <pfx3:TransactionMode>
+                                            <xsl:value-of select="pfx3:RqNature/pfx3:TransactionMode"/>
+                                        </pfx3:TransactionMode>
+                                        <pfx3:RqStatus>
+                                            <xsl:value-of select="pfx3:RqNature/pfx3:RqStatus"/>
+                                        </pfx3:RqStatus>
+                                    </pfx3:RqNature>
+                                    <xsl:for-each select="pfx3:RemarkDetail">
+                                        <pfx3:RemarkDetail>
+                                            <xsl:if test="pfx3:RemarkType">
+                                                <pfx3:RemarkType>
+                                                    <xsl:value-of select="pfx3:RemarkType"/>
+                                                </pfx3:RemarkType>
+                                            </xsl:if>
+                                            <xsl:if test="pfx3:RemarkCode">
+                                                <pfx3:RemarkCode>
+                                                    <xsl:value-of select="pfx3:RemarkCode"/>
+                                                </pfx3:RemarkCode>
+                                            </xsl:if>
+                                            <xsl:if test="pfx3:RemarkStatus">
+                                                <pfx3:RemarkStatus>
+                                                    <xsl:value-of select="pfx3:RemarkStatus"/>
+                                                </pfx3:RemarkStatus>
+                                            </xsl:if>
+                                            <xsl:if test="pfx3:RemarkDescription">
+                                                <pfx3:RemarkDescription>
+                                                    <xsl:value-of select="pfx3:RemarkDescription"/>
+                                                </pfx3:RemarkDescription>
+                                            </xsl:if>
+                                            <xsl:if test="pfx3:RemarkActor">
+                                                <pfx3:RemarkActor>
+                                                    <xsl:value-of select="pfx3:RemarkActor"/>
+                                                </pfx3:RemarkActor>
+                                            </xsl:if>
+                                        </pfx3:RemarkDetail>
+                                    </xsl:for-each>
+                                    <pfx3:CallingServiceName>
+                                        <xsl:value-of select="pfx3:ServiceName"/>
+                                    </pfx3:CallingServiceName>
+                                </pfx3:CommonDetail>
+                            </xsl:for-each>
+                            <xsl:for-each select="pfx3:ClientDetail">
+                                <pfx3:ClientDetail>
+                                    <pfx3:ID>
+                                        <xsl:value-of select="pfx3:ID"/>
+                                    </pfx3:ID>
+                                    <pfx3:Organization>
+                                        <xsl:value-of select="pfx3:Organization"/>
+                                    </pfx3:Organization>
+                                    <pfx3:Subsystem>
+                                        <xsl:value-of select="pfx3:Subsystem"/>
+                                    </pfx3:Subsystem>
+                                    <xsl:for-each select="pfx3:RegionDetail">
+                                        <pfx3:RegionDetail>
+                                            <pfx3:RegionCode>
+                                                <xsl:value-of select="pfx3:RegionCode"/>
+                                            </pfx3:RegionCode>
+                                            <pfx3:CountryCode>
+                                                <xsl:value-of select="pfx3:CountryCode"/>
+                                            </pfx3:CountryCode>
+                                        </pfx3:RegionDetail>
+                                    </xsl:for-each>
+                                    <xsl:if test="pfx3:Channel">
+                                        <pfx3:Channel>
+                                            <xsl:value-of select="pfx3:Channel"/>
+                                        </pfx3:Channel>
+                                    </xsl:if>
+                                    <xsl:for-each select="pfx3:UserDetail">
+                                        <pfx3:UserDetail>
+                                            <pfx3:UserId>
+                                                <xsl:value-of select="pfx3:UserId"/>
+                                            </pfx3:UserId>
+                                            <pfx3:UserRole>
+                                                <xsl:value-of select="pfx3:UserRole"/>
+                                            </pfx3:UserRole>
+                                            <pfx3:UserPassword>
+                                                <xsl:value-of select="pfx3:UserPassword"/>
+                                            </pfx3:UserPassword>
+                                        </pfx3:UserDetail>
+                                    </xsl:for-each>
+                                </pfx3:ClientDetail>
+                            </xsl:for-each>
+                            <xsl:for-each select="pfx3:SecurityDetail">
+                                <pfx3:SecurityDetail>
+                                    <xsl:for-each select="pfx3:SecurityContext">
+                                        <pfx3:SecurityContext>
+                                            <pfx3:AuthenticationId>
+                                                <xsl:value-of select="pfx3:AuthenticationId"/>
+                                            </pfx3:AuthenticationId>
+                                            <pfx3:AuthenticationPassword>
+                                                <xsl:value-of select="pfx3:AuthenticationPassword"/>
+                                            </pfx3:AuthenticationPassword>
+                                            <pfx3:SecurityToken>
+                                                <xsl:value-of select="pfx3:SecurityToken"/>
+                                            </pfx3:SecurityToken>
+                                        </pfx3:SecurityContext>
+                                    </xsl:for-each>
+                                    <pfx3:MessageIntegrity>
+                                        <xsl:value-of select="pfx3:MessageIntegrity"/>
+                                    </pfx3:MessageIntegrity>
+                                </pfx3:SecurityDetail>
+                            </xsl:for-each>
+                        </pfx:ServiceHeader>
+                    </xsl:for-each>
+                    <xsl:copy-of select="$Start/root/pfx:ServiceEnvelope/pfx:ServiceBody"/>
+                </pfx:ServiceEnvelope>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="MapFinalResponse">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>276</pd:x>
+        <pd:y>87</pd:y>
+        <config>
+            <element ref="pfx:ServiceEnvelope"/>
+        </config>
+        <pd:inputBindings>
+            <xsl:choose>
+                <xsl:when test="exists($_error)">
+                    <xsl:copy-of select="$HandleError/root/pfx:ServiceEnvelope"/>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:copy-of select="$CallExecuteOperation/root/pfx:ServiceEnvelope"/>
+                </xsl:otherwise>
+            </xsl:choose>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="HandleError">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>147</pd:x>
+        <pd:y>215</pd:y>
+        <config>
+            <processName>/Services/Common/ExceptionProcesses/HandleError.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xsl:choose>
+                    <xsl:when test="exists($_error_CallExecuteOperation/root/pfx5:ErrorBody/ns1:ErrorDetail)">
+                        <xsl:copy-of select="$_error_CallExecuteOperation/root/pfx5:ErrorBody"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <pfx5:ErrorBody>
+                            <pfx5:BWProcessContext>
+                                <pfx5:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns2:ProcessContext/TrackingInfo[1]"/>
+                                </pfx5:TrackingID>
+                                <pfx5:ProcessStack>
+                                    <xsl:value-of select="$_error/ns2:ErrorReport/ProcessStack"/>
+                                </pfx5:ProcessStack>
+                            </pfx5:BWProcessContext>
+                            <pfx5:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </pfx5:Timestamp>
+                            <pfx5:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/pfx4:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </pfx5:TraceLevel>
+                            <ns1:ErrorDetail>
+                                <ns1:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/pfx4:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </ns1:ErrorType>
+                                <ns1:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/pfx4:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                </ns1:ErrorCode>
+                                <ns1:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/pfx4:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </ns1:ErrorStatus>
+                                <ns1:ErrorDescription>
+                                    <xsl:value-of select="$_error/ns2:ErrorReport/StackTrace"/>
+                                </ns1:ErrorDescription>
+                            </ns1:ErrorDetail>
+                            <pfx5:RequestPayload>
+                                <xsl:value-of select="tib:render-xml($Start/root/pfx:ServiceEnvelope, false(), true())"/>
+                            </pfx5:RequestPayload>
+                            <pfx5:LogDataInPersistantStore>
+                                <xsl:value-of select="1"/>
+                            </pfx5:LogDataInPersistantStore>
+                        </pfx5:ErrorBody>
+                    </xsl:otherwise>
+                </xsl:choose>
+                <xsl:for-each select="$Start/root/pfx:ServiceEnvelope/pfx:ServiceHeader">
+                    <pfx:ServiceHeader>
+                        <xsl:for-each select="pfx3:CommonDetail">
+                            <pfx3:CommonDetail>
+                                <pfx3:ServiceName>
+                                    <xsl:value-of select="pfx3:ServiceName"/>
+                                </pfx3:ServiceName>
+                                <pfx3:OperationCode>
+                                    <xsl:value-of select="pfx3:OperationCode"/>
+                                </pfx3:OperationCode>
+                                <pfx3:EMFVersion>
+                                    <xsl:value-of select="pfx3:EMFVersion"/>
+                                </pfx3:EMFVersion>
+                                <pfx3:ServiceVersion>
+                                    <xsl:value-of select="pfx3:ServiceVersion"/>
+                                </pfx3:ServiceVersion>
+                                <pfx3:OperationVersion>
+                                    <xsl:value-of select="pfx3:OperationVersion"/>
+                                </pfx3:OperationVersion>
+                                <pfx3:RqUuid>
+                                    <xsl:value-of select="pfx3:RqUuid"/>
+                                </pfx3:RqUuid>
+                                <pfx3:RqDateTime>
+                                    <xsl:value-of select="pfx3:RqDateTime"/>
+                                </pfx3:RqDateTime>
+                                <pfx3:RqExpiryTime>
+                                    <xsl:value-of select="pfx3:RqExpiryTime"/>
+                                </pfx3:RqExpiryTime>
+                                <pfx3:RecordControl>
+                                    <pfx3:ClientControl>
+                                        <xsl:if test="pfx3:RecordControl/pfx3:ClientControl/pfx3:RqNoOfRecords">
+                                            <pfx3:RqNoOfRecords>
+                                                <xsl:value-of select="pfx3:RecordControl/pfx3:ClientControl/pfx3:RqNoOfRecords"/>
+                                            </pfx3:RqNoOfRecords>
+                                        </xsl:if>
+                                        <xsl:if test="pfx3:RecordControl/pfx3:ClientControl/pfx3:Cursor">
+                                            <pfx3:Cursor>
+                                                <xsl:value-of select="pfx3:RecordControl/pfx3:ClientControl/pfx3:Cursor"/>
+                                            </pfx3:Cursor>
+                                        </xsl:if>
+                                    </pfx3:ClientControl>
+                                </pfx3:RecordControl>
+                                <pfx3:RqNature>
+                                    <pfx3:TransactionRefNo>
+                                        <xsl:value-of select="if (string-length(current()/pfx3:RqNature/pfx3:TransactionRefNo)!=9) then &#xA;concat(current()/pfx3:RqNature/pfx3:TransactionRefNo, '01')&#xA;else &#xA;current()/pfx3:RqNature/pfx3:TransactionRefNo"/>
+                                    </pfx3:TransactionRefNo>
+                                    <pfx3:TransactionMode>
+                                        <xsl:value-of select="pfx3:RqNature/pfx3:TransactionMode"/>
+                                    </pfx3:TransactionMode>
+                                    <pfx3:RqStatus>
+                                        <xsl:value-of select="pfx3:RqNature/pfx3:RqStatus"/>
+                                    </pfx3:RqStatus>
+                                </pfx3:RqNature>
+                                <xsl:for-each select="pfx3:RemarkDetail">
+                                    <pfx3:RemarkDetail>
+                                        <xsl:if test="pfx3:RemarkType">
+                                            <pfx3:RemarkType>
+                                                <xsl:value-of select="pfx3:RemarkType"/>
+                                            </pfx3:RemarkType>
+                                        </xsl:if>
+                                        <xsl:if test="pfx3:RemarkCode">
+                                            <pfx3:RemarkCode>
+                                                <xsl:value-of select="pfx3:RemarkCode"/>
+                                            </pfx3:RemarkCode>
+                                        </xsl:if>
+                                        <xsl:if test="pfx3:RemarkStatus">
+                                            <pfx3:RemarkStatus>
+                                                <xsl:value-of select="pfx3:RemarkStatus"/>
+                                            </pfx3:RemarkStatus>
+                                        </xsl:if>
+                                        <xsl:if test="pfx3:RemarkDescription">
+                                            <pfx3:RemarkDescription>
+                                                <xsl:value-of select="pfx3:RemarkDescription"/>
+                                            </pfx3:RemarkDescription>
+                                        </xsl:if>
+                                        <xsl:if test="pfx3:RemarkActor">
+                                            <pfx3:RemarkActor>
+                                                <xsl:value-of select="pfx3:RemarkActor"/>
+                                            </pfx3:RemarkActor>
+                                        </xsl:if>
+                                    </pfx3:RemarkDetail>
+                                </xsl:for-each>
+                            </pfx3:CommonDetail>
+                        </xsl:for-each>
+                        <xsl:for-each select="pfx3:ClientDetail">
+                            <pfx3:ClientDetail>
+                                <pfx3:ID>
+                                    <xsl:value-of select="pfx3:ID"/>
+                                </pfx3:ID>
+                                <pfx3:Organization>
+                                    <xsl:value-of select="pfx3:Organization"/>
+                                </pfx3:Organization>
+                                <pfx3:Subsystem>
+                                    <xsl:value-of select="pfx3:Subsystem"/>
+                                </pfx3:Subsystem>
+                                <xsl:for-each select="pfx3:RegionDetail">
+                                    <pfx3:RegionDetail>
+                                        <pfx3:RegionCode>
+                                            <xsl:value-of select="pfx3:RegionCode"/>
+                                        </pfx3:RegionCode>
+                                        <pfx3:CountryCode>
+                                            <xsl:value-of select="pfx3:CountryCode"/>
+                                        </pfx3:CountryCode>
+                                    </pfx3:RegionDetail>
+                                </xsl:for-each>
+                                <xsl:if test="pfx3:Channel">
+                                    <pfx3:Channel>
+                                        <xsl:value-of select="pfx3:Channel"/>
+                                    </pfx3:Channel>
+                                </xsl:if>
+                                <xsl:for-each select="pfx3:UserDetail">
+                                    <pfx3:UserDetail>
+                                        <pfx3:UserId>
+                                            <xsl:value-of select="pfx3:UserId"/>
+                                        </pfx3:UserId>
+                                        <pfx3:UserRole>
+                                            <xsl:value-of select="pfx3:UserRole"/>
+                                        </pfx3:UserRole>
+                                        <pfx3:UserPassword>
+                                            <xsl:value-of select="pfx3:UserPassword"/>
+                                        </pfx3:UserPassword>
+                                    </pfx3:UserDetail>
+                                </xsl:for-each>
+                            </pfx3:ClientDetail>
+                        </xsl:for-each>
+                        <xsl:for-each select="pfx3:SecurityDetail">
+                            <pfx3:SecurityDetail>
+                                <xsl:for-each select="pfx3:SecurityContext">
+                                    <pfx3:SecurityContext>
+                                        <pfx3:AuthenticationId>
+                                            <xsl:value-of select="pfx3:AuthenticationId"/>
+                                        </pfx3:AuthenticationId>
+                                        <pfx3:AuthenticationPassword>
+                                            <xsl:value-of select="pfx3:AuthenticationPassword"/>
+                                        </pfx3:AuthenticationPassword>
+                                        <pfx3:SecurityToken>
+                                            <xsl:value-of select="pfx3:SecurityToken"/>
+                                        </pfx3:SecurityToken>
+                                    </pfx3:SecurityContext>
+                                </xsl:for-each>
+                                <pfx3:MessageIntegrity>
+                                    <xsl:value-of select="pfx3:MessageIntegrity"/>
+                                </pfx3:MessageIntegrity>
+                            </pfx3:SecurityDetail>
+                        </xsl:for-each>
+                    </pfx:ServiceHeader>
+                </xsl:for-each>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>CallExecuteOperation</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CallExecuteOperation</pd:from>
+        <pd:to>MapFinalResponse</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MapFinalResponse</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CallExecuteOperation</pd:from>
+        <pd:to>HandleError</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>HandleError</pd:from>
+        <pd:to>MapFinalResponse</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

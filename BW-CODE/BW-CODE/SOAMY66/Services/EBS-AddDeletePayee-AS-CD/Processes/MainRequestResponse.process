@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx6="http://xmlns.example.com/1294926621669" xmlns:pfx7="http://xmlns.example.com/1297079395053" xmlns:pfx8="http://schemas.ocbc.com/soa/emf/service/GetRandomID-I" xmlns:pfx9="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/service/SDB-BoxHistryInqsfi-AS-I" xmlns:ns="http://schemas.ocbc.com/soa/WSDL/service/SDB-BoxHistryInqsfi-AS-I" xmlns:pfx3="http://schemas.ocbc.com/soa/WSDL/service/EBS-AddDeletePayee-AS-CD" xmlns:pfx4="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:pfx5="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="##targetNamespace" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/header" xmlns:ns4="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:ns3="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns6="http://www.tibco.com/pe/EngineTypes" xmlns:ns5="http://schemas.ocbc.com/soa/emf/trade/elements" xmlns:ns8="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns7="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns13="http://schemas.ocbc.com/soa/emf/xfer/elments" xmlns:ns9="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:ns12="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns10="http://schemas.ocbc.com/soa/emf/common/envelope-Extended" xmlns:ns17="http://schemas.ocbc.com/soa/webservice/service/retrieve" xmlns:ns16="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:ns15="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:ns14="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:ns18="http://schemas.ocbc.com/soa/emf/service/retrieve" xmlns:SOAUtilities="java://SOAUtilities" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns23="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:ns22="http://schemas.ocbc.com/soa/emf/common/body" xmlns:pfx11="http://schemas.ocbc.com/soa/WSDL/service/EBS-AddDelBeneficir-AS-CD" xmlns:ns26="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:pfx10="http://schemas.ocbc.com/soa/emf/service/EBS-AddDeletePayee-AS-CD">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/retrieve" schemaLocation="/Services/RetrieveCustomerATMList_AtomicServices/Schemas/XML/retrieve.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/Internal/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-AddDeletePayee-AS-CD" schemaLocation="/Services/EBS-AddDeletePayee-AS-CD/Schemas/XML/EBS-AddDeletePayee-AS-CD.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <wsdl:import namespace="http://xmlns.example.com/1294926621669" location="/Services/SM5016/WSDL/Abstract/RetrieveCustomerATMList.wsdl"/>
+    <wsdl:import namespace="http://xmlns.example.com/1297079395053" location="/Services/SM5016/WSDL/Abstract/SM5016.wsdl"/>
+    <wsdl:import namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-AddDeletePayee-AS-CD"/>
+    <wsdl:import namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-AddDelBeneficir-AS-CD"/>
+    <wsdl:import namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-AddDelBeneficir-AS-CD" location="/Services/EBS-AddDelBeneficir-AS-CD/WSDL/EBS-AddDelBeneficir-AS-CD-Abstract.wsdl"/>
+    <wsdl:import namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-AddDeletePayee-AS-CD" location="/Services/EBS-AddDeletePayee-AS-CD/WSDL/EBS-AddDeletePayee-AS-CD-Abstract.wsdl"/>
+    <pd:name>Services/EBS-AddDeletePayee-AS-CD/Processes/MainRequestResponse.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType wsMsgRef="pfx3:InputMessage"/>
+    <pd:startX>28</pd:startX>
+    <pd:startY>98</pd:startY>
+    <pd:returnCoercions>
+        <pd:coercion xpath="$HandleInvocationError/root/pfx:ServiceEnvelope/pfx:ServiceBody/*" element="ns12:ErrorBody"/>
+        <pd:coercion xpath="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/*" element="ns12:ErrorBody" cardinality="?"/>
+        <pd:coercion xpath="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/*" element="pfx10:RsDetail" cardinality=""/>
+    </pd:returnCoercions>
+    <pd:returnBindings>
+        <pfx3:OutputMessage>
+            <output>
+                <xsl:choose>
+                    <xsl:when test="string-length($HandleInvocationError/root/pfx:ServiceEnvelope)>0">
+                        <pfx:ServiceEnvelope>
+                            <xsl:copy-of select="$HandleInvocationError/root/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                            <pfx:ServiceBody>
+                                <ns22:Error>
+                                    <xsl:copy-of select="$HandleInvocationError/root/pfx:ServiceEnvelope/pfx:ServiceBody/ns12:ErrorBody/ns22:ErrorDetail"/>
+                                </ns22:Error>
+                            </pfx:ServiceBody>
+                        </pfx:ServiceEnvelope>
+                    </xsl:when>
+                    <xsl:when test="string-length($Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/ns12:ErrorBody)>0">
+                        <pfx:ServiceEnvelope>
+                            <xsl:copy-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                            <pfx:ServiceBody>
+                                <ns22:Error>
+                                    <xsl:copy-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/ns12:ErrorBody/ns22:ErrorDetail"/>
+                                </ns22:Error>
+                            </pfx:ServiceBody>
+                        </pfx:ServiceEnvelope>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <pfx:ServiceEnvelope>
+                            <xsl:copy-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                            <pfx:ServiceBody>
+                                <pfx10:RsDetail>
+                                    <ns15:MessageID>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/pfx10:RsDetail/ns15:MessageID"/>
+                                    </ns15:MessageID>
+                                    <pfx10:BitMap>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/pfx10:RsDetail/pfx10:BitMap"/>
+                                    </pfx10:BitMap>
+                                    <pfx10:FrontEndTraceNumber>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/pfx10:RsDetail/pfx10:FrontEndTraceNumber"/>
+                                    </pfx10:FrontEndTraceNumber>
+                                    <ns3:SequenceNo>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/pfx10:RsDetail/ns3:SequenceNo"/>
+                                    </ns3:SequenceNo>
+                                    <ns3:TransactionTime>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/pfx10:RsDetail/ns3:TransactionTime"/>
+                                    </ns3:TransactionTime>
+                                    <pfx10:TransactionDate>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/pfx10:RsDetail/pfx10:TransactionDate"/>
+                                    </pfx10:TransactionDate>
+                                    <ns15:ResponseCode>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/pfx10:RsDetail/ns15:ResponseCode"/>
+                                    </ns15:ResponseCode>
+                                    <xsl:copy-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/pfx10:RsDetail/ns8:ApplicationHeader"/>
+                                </pfx10:RsDetail>
+                            </pfx:ServiceBody>
+                        </pfx:ServiceEnvelope>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </output>
+        </pfx3:OutputMessage>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType wsMsgRef="pfx3:OutputMessage"/>
+    <pd:endX>670</pd:endX>
+    <pd:endY>99</pd:endY>
+    <pd:errorSchemas>
+        <Error wsMsgRef="pfx3:FaultMessage"/>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1282060019572</pd:targetNamespace>
+    <pd:activity name="HandleInvocationError">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>341</pd:x>
+        <pd:y>269</pd:y>
+        <config>
+            <processName>/Services/Common/ExceptionProcesses/HandleError.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xsl:choose>
+                    <xsl:when test="exists($_error_Call-Process/root/ns12:ErrorBody)">
+                        <xsl:copy-of select="$_error_Call-Process/root/ns12:ErrorBody"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <ns12:ErrorBody>
+                            <ns12:BWProcessContext>
+                                <ns12:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/TrackingInfo[1]"/>
+                                </ns12:TrackingID>
+                                <ns12:ProcessStack>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/EngineName"/>
+                                </ns12:ProcessStack>
+                            </ns12:BWProcessContext>
+                            <ns12:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns12:Timestamp>
+                            <ns12:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </ns12:TraceLevel>
+                            <ns22:ErrorDetail>
+                                <ns22:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </ns22:ErrorType>
+                                <ns22:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/ErrorCodes/ServiceOrOperationNotAvailable"/>
+                                </ns22:ErrorCode>
+                                <ns22:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </ns22:ErrorStatus>
+                                <ns22:ErrorDescription>
+                                    <xsl:value-of select="'Error in Main Business Process'"/>
+                                </ns22:ErrorDescription>
+                            </ns22:ErrorDetail>
+                            <ns12:ProcessPayload>
+                                <xsl:value-of select="concat('/Services/', $Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName, '/Version', $Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceVersion, '/Operations/', $Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationCode, '/MainBusinessProcess.process')"/>
+                            </ns12:ProcessPayload>
+                            <ns12:LogDataInPersistantStore>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/LogDataInPersistantStore"/>
+                            </ns12:LogDataInPersistantStore>
+                        </ns12:ErrorBody>
+                    </xsl:otherwise>
+                </xsl:choose>
+                <xsl:copy-of select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:group name="Group">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>109</pd:x>
+        <pd:y>7</pd:y>
+        <pd:width>458</pd:width>
+        <pd:height>166</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>simpleGroup</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>Log Receipt Of Request</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Log Response Generated</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Log Receipt Of Request</pd:from>
+            <pd:to>Call Process</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Call Process</pd:from>
+            <pd:to>Log Response Generated</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="Call Process">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>325</pd:x>
+            <pd:y>98</pd:y>
+            <config>
+                <processName>/Services/EBS-AddDeletePayee-AS-CD/Version1.0/Operations/000/BusinessOperation.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <pfx:ServiceEnvelope>
+                        <xsl:copy-of select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                        <pfx:ServiceBody>
+                            <xsl:copy-of select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceBody/pfx10:RqDetail"/>
+                        </pfx:ServiceBody>
+                    </pfx:ServiceEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Log Receipt Of Request">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>200</pd:x>
+            <pd:y>106</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+                <spawn>true</spawn>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ns12:LogEnvelope>
+                        <ns12:LogHeader>
+                            <ns1:ServiceName>
+                                <xsl:value-of select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName"/>
+                            </ns1:ServiceName>
+                            <ns1:ServiceVersion>
+                                <xsl:value-of select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceVersion"/>
+                            </ns1:ServiceVersion>
+                            <ns1:OperationCode>
+                                <xsl:value-of select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationCode"/>
+                            </ns1:OperationCode>
+                            <ns1:OperationVersion>
+                                <xsl:value-of select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationVersion"/>
+                            </ns1:OperationVersion>
+                            <ns1:RqUuid>
+                                <xsl:value-of select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:RqUuid"/>
+                            </ns1:RqUuid>
+                            <ns12:ClientID>
+                                <xsl:value-of select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:ClientDetail/ns1:ID"/>
+                            </ns12:ClientID>
+                            <xsl:if test="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:CallingServiceName">
+                                <ns12:CallingServiceName>
+                                    <xsl:value-of select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:CallingServiceName"/>
+                                </ns12:CallingServiceName>
+                            </xsl:if>
+                        </ns12:LogHeader>
+                        <ns12:LogDetail>
+                            <ns12:BWProcessContext>
+                                <ns12:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/TrackingInfo[1]"/>
+                                </ns12:TrackingID>
+                                <ns12:ProcessStack>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/EngineName"/>
+                                </ns12:ProcessStack>
+                            </ns12:BWProcessContext>
+                            <ns12:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns12:Timestamp>
+                            <ns12:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </ns12:TraceLevel>
+                            <ns12:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/MessageTypes/Request"/>
+                            </ns12:NatureOfMessage>
+                            <ns12:ProcessState>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/ProcessStatesForLogging/AS_ReceivedRequestFromBSService"/>
+                            </ns12:ProcessState>
+                            <ns12:Payload>
+                                <xsl:value-of select="tib:render-xml($Start/pfx3:InputMessage/input/pfx:ServiceEnvelope, false(), false())"/>
+                            </ns12:Payload>
+                            <xsl:variable name="var" select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName"/>
+                            <ns12:LogDataInPersistantStore>
+                                <xsl:value-of select="if(substring($_globalVariables/ns7:GlobalVariables/*[local-name()=$var]/TraceOptions/LogPersistenceIndicators, 1,1) = '1')&#xA;then &#xA;'1'&#xA;else&#xA;'0'"/>
+                            </ns12:LogDataInPersistantStore>
+                            <ns12:PayloadType>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                            </ns12:PayloadType>
+                        </ns12:LogDetail>
+                    </ns12:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Log Response Generated">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>447</pd:x>
+            <pd:y>107</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+                <spawn>true</spawn>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ns12:LogEnvelope>
+                        <ns12:LogHeader>
+                            <ns1:ServiceName>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName"/>
+                            </ns1:ServiceName>
+                            <ns1:ServiceVersion>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceVersion"/>
+                            </ns1:ServiceVersion>
+                            <ns1:OperationCode>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationCode"/>
+                            </ns1:OperationCode>
+                            <ns1:OperationVersion>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationVersion"/>
+                            </ns1:OperationVersion>
+                            <ns1:RqUuid>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:RqUuid"/>
+                            </ns1:RqUuid>
+                            <ns12:ClientID>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:ProviderDetail/ns1:ID"/>
+                            </ns12:ClientID>
+                            <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:CallingServiceName">
+                                <ns12:CallingServiceName>
+                                    <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:CallingServiceName"/>
+                                </ns12:CallingServiceName>
+                            </xsl:if>
+                        </ns12:LogHeader>
+                        <ns12:LogDetail>
+                            <ns12:BWProcessContext>
+                                <ns12:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/TrackingInfo[1]"/>
+                                </ns12:TrackingID>
+                                <ns12:ProcessStack>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/EngineName"/>
+                                </ns12:ProcessStack>
+                            </ns12:BWProcessContext>
+                            <ns12:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns12:Timestamp>
+                            <ns12:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </ns12:TraceLevel>
+                            <ns12:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/MessageTypes/Response"/>
+                            </ns12:NatureOfMessage>
+                            <ns12:ProcessState>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/ProcessStatesForLogging/AS_SentResponseToBSService"/>
+                            </ns12:ProcessState>
+                            <ns12:Payload>
+                                <xsl:value-of select="tib:render-xml($Call-Process/root/pfx:ServiceEnvelope, false(),false())"/>
+                            </ns12:Payload>
+                            <xsl:variable name="var" select="$Start/pfx3:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName"/>
+                            <ns12:LogDataInPersistantStore>
+                                <xsl:value-of select="if(substring($_globalVariables/ns7:GlobalVariables/*[local-name()=$var]/TraceOptions/LogPersistenceIndicators, 4,1) = '1')&#xA;then &#xA;'1'&#xA;else&#xA;'0'"/>
+                            </ns12:LogDataInPersistantStore>
+                            <ns12:PayloadType>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                            </ns12:PayloadType>
+                        </ns12:LogDetail>
+                    </ns12:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:transition>
+        <pd:from>HandleInvocationError</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>HandleInvocationError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Group</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>HandleInvocationError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-52429</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

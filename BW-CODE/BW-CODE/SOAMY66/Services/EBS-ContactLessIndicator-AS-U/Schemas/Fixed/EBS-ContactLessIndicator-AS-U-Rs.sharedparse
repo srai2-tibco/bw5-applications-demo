@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-ContactLessIndicator-AS-U-Rs</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>597</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+FrontEndTraceNumber(24,26)
+SequenceNumber(26,54)
+CIFKey(54,73)
+TransactionTime(73,79)
+TransactionDate(79,83)
+ResponseCode(83,85)
+SizeOfData(85,89)
+ContactLessServiceName(89,97)
+Filler(97,597)</OffsetString>
+        <DataFormat>
+            <xsd:element name="FixedRsDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string"/>
+                        <xsd:element name="TransactionTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ResponseCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SizeOfData" type="xsd:string"/>
+                        <xsd:element name="ContactLessServiceName" type="xsd:string"/>
+                        <xsd:element name="Filler" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

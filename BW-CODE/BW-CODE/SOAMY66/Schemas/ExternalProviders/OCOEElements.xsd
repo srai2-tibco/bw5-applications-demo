@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:OCOE-Element="http://schemas.ocbc.com/soa/emf/OCOEElements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/OCOEElements"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These elements comprises of content belonging to COE Elements related messages sets, should be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+	<xs:element name="BidderTypeIndicator" type="xs:string"/>
+	<xs:element name="BidderID" type="xs:string"/>
+	<xs:element name="BidQuantity" type="xs:string"/>
+	<xs:element name="BidderName" type="xs:string"/>
+	<xs:element name="BidNumber" type="xs:string"/>
+	<xs:element name="AckBidNumFlag" type="xs:string"/>
+	<xs:element name="LostBidTransactionCode" type="xs:string"/>
+	<xs:element name="LostBidBankTimestamp" type="xs:string"/>
+	<xs:element name="BidStatus" type="xs:string"/>
+	<xs:element name="NoOfBidOccurrances" type="xs:integer"/>
+	<xs:element name="OriginalBidSubmissionTransCode" type="xs:string"/>
+	<xs:element name="LostBidResponseCode" type="xs:string"/>
+	<xs:element name="InQuantity" type="xs:integer"/>
+	<xs:element name="NoOfBidsReceived" type="xs:integer"/>
+	<xs:element name="CCP" type="xs:integer"/>
+	<xs:element name="Quota" type="xs:integer"/>
+	<xs:element name="CCPTimeStamp" type="xs:string"/>
+	<xs:element name="NextBidNumber" type="xs:string"/>
+	<xs:element name="ReservePrice" type="xs:string"/>
+</xs:schema>

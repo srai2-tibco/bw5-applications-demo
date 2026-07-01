@@ -1,0 +1,751 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx="http://schemas.ocbc.com/soa/emf/service/CBS-CustToCustRship-I" xmlns:pfx2="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns="http://www.tibco.com/pe/EngineTypes" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/service/CBS-CustLookup-I" xmlns:pfx4="http://schemas.ocbc.com/soa/emf/common/body" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://www.tibco.com/namespaces/tnt/plugins/file" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/header" xmlns:ns4="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:ns3="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns6="http://xmlns.example.com/unique/default/namespace/CBS-CustFacilityUtilisation-I" xmlns:ns5="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns8="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:ns7="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:ns13="http://www.tibco.com/ns/no_namespace_schema_location/Services/LNS_Create_OpenLoanAcc/Schemas/Fixed/LNS_Create_OpenLoanAcc-Rq.sharedparse" xmlns:ns9="http://schemas.ocbc.com/soa/emf/service/CBS-CustFacilityUtilisation-I" xmlns:ns12="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:ns11="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:ns10="http://schemas.ocbc.com/soa/emf/service/CBS-CAODPCAccountStaticDetails-I" xmlns:ns17="http://schemas.ocbc.com/soa/emf/loan/aggregates" xmlns:ns16="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:ns15="http://schemas.ocbc.com/soa/emf/service/LNS_Create_OpenLoanAcc" xmlns:ns14="http://schemas.ocbc.com/soa/emf/service/LN-BillPayment-I" xmlns:SOAUtilities="java://SOAUtilities" xmlns:pd="http://xmlns.tibco.com/bw/process/2003">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/XML/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/Internal/CommonBody.xsd"/>
+    <pd:name>Services/EBS-GetEChannelFacilityList-AS-I/Version1.0/Operations/000/RequestResponse.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="FixedRqElements">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRqMULHeader" type="xsd:string"/>
+                    <xsd:element name="FixedRqDSPHeader" type="xsd:string"/>
+                    <xsd:element name="FixedRqApplicationHeader" type="xsd:string"/>
+                    <xsd:element name="FixedRqHeader" type="xsd:string"/>
+                    <xsd:element name="FixedRqData" type="xsd:string"/>
+                    <xsd:element ref="ns5:LogHeader"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>30</pd:startX>
+    <pd:startY>167</pd:startY>
+    <pd:returnBindings>
+        <FixedRs>
+            <xsl:for-each select="$AccumulatedFixedRsOutput/AccumulatedOutput/root/FixedRs">
+                <FixedRs>
+                    <xsl:value-of select="."/>
+                </FixedRs>
+            </xsl:for-each>
+        </FixedRs>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endDescription>This subprocess is responsible to pass the request to the subprocess calling actual RR service of technical adapter. But, in few cases, the response received may not be complete and hence may require multiple calls to RR service to get complete output. Hence, this process solves this issue by calling the service multiple times. Everytime, it stores the response on output of "MapOutputData" activity whose values are getting accumulated and the loop is again run with new values till the loop-termintaion condition is satisfied. Finally, as output of "End" activity, different Responses are passed as a repeating element that can be that merged into a single XML schema during sementic transformations.</pd:endDescription>
+    <pd:endType>
+        <xsd:element name="FixedRs">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRs" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>997</pd:endX>
+    <pd:endY>170</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="ns5:ErrorBody" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables>
+        <Cursor ref="pfx4:CursorDetail"/>
+        <HostReqForMoreRecs>
+            <xsd:element name="RemainingRecsToRetrieve" type="xsd:int"/>
+        </HostReqForMoreRecs>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1281693130897</pd:targetNamespace>
+    <pd:group name="IterateForMoreRecords">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:description>This group helps in making multiple backend calls and accumulate response.The condition for iteration will change based on whether "more" is allowed or not, which is defined as a global variable for the service.</pd:description>
+        <pd:x>84</pd:x>
+        <pd:y>1</pd:y>
+        <pd:width>778</pd:width>
+        <pd:height>314</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>repeat</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+            <pd:indexSlot>iteration</pd:indexSlot>
+            <pd:outSlot>AccumulatedFixedRsOutput</pd:outSlot>
+            <pd:activityOutputName>MapOutputData</pd:activityOutputName>
+            <pd:repeatCondition>$Cursor/pfx4:CursorDetail/ns4:MoreRecordIndicator ="N"
+or
+$iteration=$_globalVariables/pfx2:GlobalVariables/EBS-GetEChannelFacilityList-AS-I/Op000-MaxLoopValueForBackendCalls
+or
+$HostReqForMoreRecs/RemainingRecsToRetrieve&lt;=0
+
+{--The recurrence logic to retrieve more than 4KB data from Host system, has been implemented in this process. Once any of the mentioned conditions is satisfied, this process consolidates the entire retrieved Fixed Data and pass it to calling process for conversion into XML message.--}</pd:repeatCondition>
+            <pd:accumulateOutput>true</pd:accumulateOutput>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>ParseApplicationHeadersData</pd:to>
+            <pd:lineType>Multiple Bends</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Assign-Cursor</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>One Bend</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>MapOutputData</pd:from>
+            <pd:to>Assign-CalcRemainingRecsToRetrieve</pd:to>
+            <pd:lineType>One Bend</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>LogFixedRequestData</pd:from>
+            <pd:to>Call MQAdapterProcess</pd:to>
+            <pd:lineType>Multiple Bends</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Call MQAdapterProcess</pd:from>
+            <pd:to>LogFixedResponseData</pd:to>
+            <pd:xpathDescription>Log 3rd point</pd:xpathDescription>
+            <pd:lineType>Multiple Bends</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>xpath</pd:conditionType>
+            <pd:xpath>substring($_globalVariables/pfx2:GlobalVariables/*[local-name()=$Start/FixedRqElements/ns5:LogHeader/ns1:ServiceName]/TraceOptions/LogPointIndicators, 3,1)="1"</pd:xpath>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>HandleProviderErrors</pd:from>
+            <pd:to>GenerateProviderError</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Call MQAdapterProcess</pd:from>
+            <pd:to>GenerateProviderError</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-65536</pd:lineColor>
+            <pd:conditionType>error</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>LogFixedResponseData</pd:from>
+            <pd:to>Null-1</pd:to>
+            <pd:xpathDescription/>
+            <pd:lineType>Multiple Bends</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Call MQAdapterProcess</pd:from>
+            <pd:to>Null-1</pd:to>
+            <pd:xpathDescription>By-pass logging</pd:xpathDescription>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>otherwise</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Null-1</pd:from>
+            <pd:to>MapOutputData</pd:to>
+            <pd:xpathDescription/>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>otherwise</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Null-1</pd:from>
+            <pd:to>HandleProviderErrors</pd:to>
+            <pd:xpathDescription>Provider Error</pd:xpathDescription>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-52378</pd:lineColor>
+            <pd:conditionType>xpath</pd:conditionType>
+            <pd:xpath>substring($Call-MQAdapterProcess/FixedRs, 534, 2) !='AA'
+{--The above xpath condition is to check whether the response received from MQ System contains ERRORs. If the condition is satisfied, then HandleProviderError process will be executed and it populates the Provider Errors and also populates RsStatus as ERROR in the ServiceHeader. Otherwise it proceeds with semantic transformation of ServiceBody and Header to convert fixed length format to XML message. --}</pd:xpath>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Null</pd:from>
+            <pd:to>LogFixedRequestData</pd:to>
+            <pd:xpathDescription>Log 2nd point</pd:xpathDescription>
+            <pd:lineType>Multiple Bends</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>xpath</pd:conditionType>
+            <pd:xpath>substring($_globalVariables/pfx2:GlobalVariables/*[local-name()=$Start/FixedRqElements/ns5:LogHeader/ns1:ServiceName]/TraceOptions/LogPointIndicators, 2,1)="1"</pd:xpath>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Null</pd:from>
+            <pd:to>Call MQAdapterProcess</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>otherwise</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>ParseApplicationHeadersData</pd:from>
+            <pd:to>RenderApplicationHeadersData</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>RenderApplicationHeadersData</pd:from>
+            <pd:to>Null</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Assign-CalcRemainingRecsToRetrieve</pd:from>
+            <pd:to>Assign-Cursor</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="Call MQAdapterProcess">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>444</pd:x>
+            <pd:y>66</pd:y>
+            <config>
+                <processName>/MQRequestResponseServices/EBS_ReqRes_INQ/Call_MQ_RequestResponse_INQ.process</processName>
+                <processNameXPath/>
+            </config>
+            <pd:inputBindings>
+                <FixedRq>
+                    <xsl:value-of select="concat($Start/FixedRqElements/FixedRqMULHeader,$Start/FixedRqElements/FixedRqDSPHeader, $RenderApplicationHeadersData/Text,&#xA;$Start/FixedRqElements/FixedRqData)"/>
+                </FixedRq>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="MapOutputData">
+            <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+            <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+            <pd:x>784</pd:x>
+            <pd:y>72</pd:y>
+            <config>
+                <element>
+                    <xsd:element name="root">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="FixedRs" type="xsd:string" minOccurs="0"/>
+                            </xsd:sequence>
+                        </xsd:complexType>
+                    </xsd:element>
+                </element>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <FixedRs>
+                        <xsl:value-of select="$Call-MQAdapterProcess/FixedRs[1]"/>
+                    </FixedRs>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Assign-Cursor">
+            <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+            <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+            <pd:x>792</pd:x>
+            <pd:y>261</pd:y>
+            <config>
+                <variableName>Cursor</variableName>
+            </config>
+            <pd:inputBindings>
+                <pfx4:CursorDetail>
+                    <ns1:Cursor>
+                        <xsl:value-of select="substring($Call-MQAdapterProcess/FixedRs, 676, 100)"/>
+                    </ns1:Cursor>
+                    <ns4:MoreRecordIndicator>
+                        <xsl:value-of select="substring($Call-MQAdapterProcess/FixedRs, 674, 1)"/>
+                    </ns4:MoreRecordIndicator>
+                    <pfx4:ServiceCursorDetail/>
+                </pfx4:CursorDetail>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="LogFixedRequestData">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>303</pd:x>
+            <pd:y>142</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ns5:LogEnvelope>
+                        <xsl:copy-of select="$Start/FixedRqElements/ns5:LogHeader"/>
+                        <ns5:LogDetail>
+                            <ns5:BWProcessContext>
+                                <ns5:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns:ProcessContext/TrackingInfo[1]"/>
+                                </ns5:TrackingID>
+                                <ns5:ProcessStack>
+                                    <xsl:value-of select="$_processContext/ns:ProcessContext/EngineName"/>
+                                </ns5:ProcessStack>
+                            </ns5:BWProcessContext>
+                            <ns5:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns5:Timestamp>
+                            <ns5:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </ns5:TraceLevel>
+                            <ns5:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/MessageTypes/Request"/>
+                            </ns5:NatureOfMessage>
+                            <ns5:ProcessState>
+                                <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/ProcessStatesForLogging/BW_PublishingFixedRequestToAdapter"/>
+                            </ns5:ProcessState>
+                            <ns5:Payload>
+                                <xsl:value-of select="concat($Start/FixedRqElements/FixedRqMULHeader, $Start/FixedRqElements/FixedRqDSPHeader, $RenderApplicationHeadersData/Text, $Start/FixedRqElements/FixedRqData)"/>
+                            </ns5:Payload>
+                            <ns5:LogDataInPersistantStore>
+                                <xsl:value-of select="substring($_globalVariables/pfx2:GlobalVariables/*[local-name()=$Start/FixedRqElements/ns5:LogHeader/ns1:ServiceName]/TraceOptions/LogPersistenceIndicators, 2,1)"/>
+                            </ns5:LogDataInPersistantStore>
+                            <ns5:PayloadType>
+                                <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/PayloadTypes/FIXED"/>
+                            </ns5:PayloadType>
+                        </ns5:LogDetail>
+                    </ns5:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="LogFixedResponseData">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>555</pd:x>
+            <pd:y>131</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ns5:LogEnvelope>
+                        <xsl:copy-of select="$Start/FixedRqElements/ns5:LogHeader"/>
+                        <ns5:LogDetail>
+                            <ns5:BWProcessContext>
+                                <ns5:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns:ProcessContext/TrackingInfo[1]"/>
+                                </ns5:TrackingID>
+                                <ns5:ProcessStack>
+                                    <xsl:value-of select="$_processContext/ns:ProcessContext/EngineName"/>
+                                </ns5:ProcessStack>
+                            </ns5:BWProcessContext>
+                            <ns5:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns5:Timestamp>
+                            <ns5:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </ns5:TraceLevel>
+                            <ns5:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/MessageTypes/Response"/>
+                            </ns5:NatureOfMessage>
+                            <ns5:ProcessState>
+                                <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/ProcessStatesForLogging/BW_ReceivedFixedResponseFromAdapter"/>
+                            </ns5:ProcessState>
+                            <ns5:Payload>
+                                <xsl:value-of select="$Call-MQAdapterProcess/FixedRs"/>
+                            </ns5:Payload>
+                            <ns5:LogDataInPersistantStore>
+                                <xsl:value-of select="substring($_globalVariables/pfx2:GlobalVariables/*[local-name()=$Start/FixedRqElements/ns5:LogHeader/ns1:ServiceName]/TraceOptions/LogPersistenceIndicators, 3,1)"/>
+                            </ns5:LogDataInPersistantStore>
+                            <ns5:PayloadType>
+                                <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/PayloadTypes/FIXED"/>
+                            </ns5:PayloadType>
+                        </ns5:LogDetail>
+                    </ns5:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="HandleProviderErrors">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>672</pd:x>
+            <pd:y>218</pd:y>
+            <config>
+                <processName>/Services/Common/ExceptionProcesses/HandleProviderErrors.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <FixedRsData>
+                        <xsl:value-of select="$Call-MQAdapterProcess/FixedRs"/>
+                    </FixedRsData>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="GenerateProviderError">
+            <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+            <pd:resourceType>ae.activities.throw</pd:resourceType>
+            <pd:x>449</pd:x>
+            <pd:y>220</pd:y>
+            <config>
+                <faultName>Error</faultName>
+            </config>
+            <pd:inputBindings>
+                <ns3:ActivityInput>
+                    <xsl:if test="$_error/ns:ErrorReport/Msg">
+                        <message>
+                            <xsl:value-of select="$_error/ns:ErrorReport/Msg"/>
+                        </message>
+                    </xsl:if>
+                    <xsl:if test="$_error/ns:ErrorReport/MsgCode">
+                        <messageCode>
+                            <xsl:value-of select="$_error/ns:ErrorReport/MsgCode"/>
+                        </messageCode>
+                    </xsl:if>
+                    <data>
+                        <root>
+                            <xsl:choose>
+                                <xsl:when test="string-length($HandleProviderErrors/root/ns5:ErrorBody)>0">
+                                    <xsl:copy-of select="$HandleProviderErrors/root/ns5:ErrorBody"/>
+                                </xsl:when>
+                                <xsl:when test="string-length($_error_Call-MQAdapterProcess/root/ns5:ErrorBody)">
+                                    <xsl:copy-of select="$_error_Call-MQAdapterProcess/root/ns5:ErrorBody"/>
+                                </xsl:when>
+                            </xsl:choose>
+                        </root>
+                    </data>
+                </ns3:ActivityInput>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Null-1">
+            <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+            <pd:resourceType>ae.activities.null</pd:resourceType>
+            <pd:x>674</pd:x>
+            <pd:y>67</pd:y>
+            <config/>
+            <pd:inputBindings/>
+        </pd:activity>
+        <pd:activity name="Null">
+            <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+            <pd:resourceType>ae.activities.null</pd:resourceType>
+            <pd:x>186</pd:x>
+            <pd:y>69</pd:y>
+            <config/>
+            <pd:inputBindings/>
+        </pd:activity>
+        <pd:activity name="RenderApplicationHeadersData">
+            <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+            <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+            <pd:x>188</pd:x>
+            <pd:y>165</pd:y>
+            <config>
+                <ParseSharedConfig>/Schemas/Fixed/CBS-ApplicationHeader.sharedparse</ParseSharedConfig>
+            </config>
+            <pd:inputBindings>
+                <Rows>
+                    <xsl:for-each select="$ParseApplicationHeadersData/Output/Rows/ApplicationHeader">
+                        <ApplicationHeader>
+                            <ResponseResultCode>
+                                <xsl:value-of select="ResponseResultCode"/>
+                            </ResponseResultCode>
+                            <SourceID>
+                                <xsl:value-of select="SourceID"/>
+                            </SourceID>
+                            <DestinationID>
+                                <xsl:value-of select="DestinationID"/>
+                            </DestinationID>
+                            <ReturnDataQueueName>
+                                <xsl:value-of select="ReturnDataQueueName"/>
+                            </ReturnDataQueueName>
+                            <ReturnDataQueueLibraryName>
+                                <xsl:value-of select="ReturnDataQueueLibraryName"/>
+                            </ReturnDataQueueLibraryName>
+                            <TerminalID>
+                                <xsl:value-of select="TerminalID"/>
+                            </TerminalID>
+                            <BankNumber>
+                                <xsl:value-of select="BankNumber"/>
+                            </BankNumber>
+                            <BranchNumber>
+                                <xsl:value-of select="BranchNumber"/>
+                            </BranchNumber>
+                            <Teller-UserID>
+                                <xsl:value-of select="Teller-UserID"/>
+                            </Teller-UserID>
+                            <LocalReviewSupervisorID>
+                                <xsl:value-of select="LocalReviewSupervisorID"/>
+                            </LocalReviewSupervisorID>
+                            <LocalOverride-TransmitSupervisorID>
+                                <xsl:value-of select="LocalOverride-TransmitSupervisorID"/>
+                            </LocalOverride-TransmitSupervisorID>
+                            <HostOverrideSupervisorID>
+                                <xsl:value-of select="HostOverrideSupervisorID"/>
+                            </HostOverrideSupervisorID>
+                            <TransactionCode>
+                                <xsl:value-of select="TransactionCode"/>
+                            </TransactionCode>
+                            <ActionCode>
+                                <xsl:value-of select="ActionCode"/>
+                            </ActionCode>
+                            <TransactionMode>
+                                <xsl:value-of select="TransactionMode"/>
+                            </TransactionMode>
+                            <RequestorReferenceNumber>
+                                <xsl:value-of select="RequestorReferenceNumber"/>
+                            </RequestorReferenceNumber>
+                            <ServerReferenceNumber>
+                                <xsl:value-of select="ServerReferenceNumber"/>
+                            </ServerReferenceNumber>
+                            <ReconciliationKey>
+                                <xsl:value-of select="ReconciliationKey"/>
+                            </ReconciliationKey>
+                            <xsl:choose>
+                                <xsl:when test="$iteration>1">
+                                    <NoOfRecordsToRetrieve>
+                                        <xsl:value-of select="tib:pad-front($HostReqForMoreRecs/RemainingRecsToRetrieve,3,0)"/>
+                                    </NoOfRecordsToRetrieve>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <NoOfRecordsToRetrieve>
+                                        <xsl:value-of select="tib:pad-front(NoOfRecordsToRetrieve,3,0)"/>
+                                    </NoOfRecordsToRetrieve>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                            <xsl:choose>
+                                <xsl:when test="$iteration>1">
+                                    <MoreRecordsIndicator>
+                                        <xsl:value-of select="$Cursor/pfx4:CursorDetail/ns4:MoreRecordIndicator"/>
+                                    </MoreRecordsIndicator>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <MoreRecordsIndicator>
+                                        <xsl:value-of select="MoreRecordsIndicator"/>
+                                    </MoreRecordsIndicator>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                            <xsl:choose>
+                                <xsl:when test="$iteration>1">
+                                    <SearchMethod>
+                                        <xsl:value-of select="'F'"/>
+                                    </SearchMethod>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <SearchMethod>
+                                        <xsl:value-of select="SearchMethod"/>
+                                    </SearchMethod>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                            <xsl:choose>
+                                <xsl:when test="$iteration>1">
+                                    <SearchKey>
+                                        <xsl:value-of select="$Cursor/pfx4:CursorDetail/ns1:Cursor"/>
+                                    </SearchKey>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <SearchKey>
+                                        <xsl:value-of select="SearchKey"/>
+                                    </SearchKey>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                            <ResponseCode1>
+                                <xsl:value-of select="ResponseCode1"/>
+                            </ResponseCode1>
+                            <ResponseDescription1>
+                                <xsl:value-of select="ResponseDescription1"/>
+                            </ResponseDescription1>
+                            <ResponseCode2>
+                                <xsl:value-of select="ResponseCode2"/>
+                            </ResponseCode2>
+                            <ResponseDescription2>
+                                <xsl:value-of select="ResponseDescription2"/>
+                            </ResponseDescription2>
+                            <ResponseCode3>
+                                <xsl:value-of select="ResponseCode3"/>
+                            </ResponseCode3>
+                            <ResponseDescription3>
+                                <xsl:value-of select="ResponseDescription3"/>
+                            </ResponseDescription3>
+                            <ResponseCode4>
+                                <xsl:value-of select="ResponseCode4"/>
+                            </ResponseCode4>
+                            <ResponseDescription4>
+                                <xsl:value-of select="ResponseDescription4"/>
+                            </ResponseDescription4>
+                            <ResponseCode5>
+                                <xsl:value-of select="ResponseCode5"/>
+                            </ResponseCode5>
+                            <ResponseDescription5>
+                                <xsl:value-of select="ResponseDescription5"/>
+                            </ResponseDescription5>
+                            <DateInFromClient>
+                                <xsl:value-of select="DateInFromClient"/>
+                            </DateInFromClient>
+                            <TimeInFromClient>
+                                <xsl:value-of select="TimeInFromClient"/>
+                            </TimeInFromClient>
+                            <TransactionType>
+                                <xsl:value-of select="TransactionType"/>
+                            </TransactionType>
+                        </ApplicationHeader>
+                    </xsl:for-each>
+                </Rows>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="ParseApplicationHeadersData">
+            <pd:type>com.tibco.plugin.parse.ParseActivity</pd:type>
+            <pd:resourceType>ae.activities.ParseActivity</pd:resourceType>
+            <pd:x>186</pd:x>
+            <pd:y>255</pd:y>
+            <config>
+                <InputType>String</InputType>
+                <Encoding>ASCII</Encoding>
+                <ParseSharedConfig>/Schemas/Fixed/CBS-ApplicationHeader.sharedparse</ParseSharedConfig>
+            </config>
+            <pd:inputBindings>
+                <Input>
+                    <text>
+                        <xsl:value-of select="$Start/FixedRqElements/FixedRqApplicationHeader"/>
+                    </text>
+                    <noOfRecords>
+                        <xsl:value-of select="-1"/>
+                    </noOfRecords>
+                </Input>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Assign-CalcRemainingRecsToRetrieve">
+            <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+            <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+            <pd:x>788</pd:x>
+            <pd:y>173</pd:y>
+            <config>
+                <variableName>HostReqForMoreRecs</variableName>
+            </config>
+            <pd:inputBindings>
+                <RemainingRecsToRetrieve>
+                    <xsl:value-of select="($ParseApplicationHeadersData/Output/Rows/ApplicationHeader[1]/NoOfRecordsToRetrieve) - ($_globalVariables/pfx2:GlobalVariables/EBS-GetEChannelFacilityList-AS-I/Op000-MaxRecsPerIteration * $iteration)&#xA;&#xA;{--This xpath expression determines the number of remaning records to retrieve from Host System and the same value is populated in &quot;RenderApplicationHeadersData&quot; field with same value.--}"/>
+                </RemainingRecsToRetrieve>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:activity name="GenerateError">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>917</pd:x>
+        <pd:y>292</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <ns3:ActivityInput>
+                <message>
+                    <xsl:value-of select="$_error/ns:ErrorReport/Msg"/>
+                </message>
+                <xsl:if test="$_error/ns:ErrorReport/MsgCode">
+                    <messageCode>
+                        <xsl:value-of select="$_error/ns:ErrorReport/MsgCode"/>
+                    </messageCode>
+                </xsl:if>
+                <data>
+                    <root>
+                        <xsl:choose>
+                            <xsl:when test="exists($_error_GenerateProviderError/root/ns5:ErrorBody)">
+                                <xsl:copy-of select="$_error_GenerateProviderError/root/ns5:ErrorBody"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <ns5:ErrorBody>
+                                    <ns5:BWProcessContext>
+                                        <ns5:TrackingID>
+                                            <xsl:value-of select="$_processContext/ns:ProcessContext/TrackingInfo[1]"/>
+                                        </ns5:TrackingID>
+                                        <ns5:ProcessStack>
+                                            <xsl:value-of select="$_error/ns:ErrorReport/ProcessStack"/>
+                                        </ns5:ProcessStack>
+                                    </ns5:BWProcessContext>
+                                    <ns5:Timestamp>
+                                        <xsl:value-of select="current-dateTime()"/>
+                                    </ns5:Timestamp>
+                                    <ns5:TraceLevel>
+                                        <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                                    </ns5:TraceLevel>
+                                    <pfx4:ErrorDetail>
+                                        <pfx4:ErrorType>
+                                            <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                        </pfx4:ErrorType>
+                                        <pfx4:ErrorCode>
+                                            <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                        </pfx4:ErrorCode>
+                                        <pfx4:ErrorStatus>
+                                            <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                        </pfx4:ErrorStatus>
+                                        <pfx4:ErrorDescription>
+                                            <xsl:value-of select="concat('General Error - ',$_error/ns:ErrorReport/Msg)"/>
+                                        </pfx4:ErrorDescription>
+                                    </pfx4:ErrorDetail>
+                                    <ns5:ProcessPayload>
+                                        <xsl:value-of select="&quot;/Services/EBS-FromAcctListing-AS-I/Version1.0/Operations/000/RequestResponse.Process&quot;"/>
+                                    </ns5:ProcessPayload>
+                                    <ns5:RequestPayload>
+                                        <xsl:value-of select="tib:render-xml($Start/FixedRqElements, false(),true())"/>
+                                    </ns5:RequestPayload>
+                                    <ns5:LogDataInPersistantStore>
+                                        <xsl:value-of select="$_globalVariables/pfx2:GlobalVariables/LogDataInPersistantStore"/>
+                                    </ns5:LogDataInPersistantStore>
+                                </ns5:ErrorBody>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </root>
+                </data>
+            </ns3:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>IterateForMoreRecords</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>IterateForMoreRecords</pd:from>
+        <pd:to>GenerateError</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>IterateForMoreRecords</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:label>
+        <pd:name>Label</pd:name>
+        <pd:description>Process Name: RequestResponse
+
+Business Logic: The recurrence logic to retrieve more than 4KB data from Host system, has been implemented in this process. The recurence logic is based on the following conditions.
+i) When MoreIndicator value is N in the Host response, OR
+ii) When configurable number of backend calls allowed is reached, OR
+iii) When the retrieved records are equivalent to requested number of records by Client.
+
+Once any of the above condition is satisfied, this process consolidates the entire retrieved Fixed Data and pass it to calling process for conversion into XML message.
+
+The transitions from Null-1 activity has condition to check whether the response received from MQ System contains any errors.
+This is done through the following condition in the transition..
+
+substring($Call-MQAdapterProcess/FixedRs, 134, 2) !='AA'
+
+If there are any errors, it populates the related errors in the Service-Header through HandleProviderError exception sub process and also populates RsStatus as ERROR.
+
+GenerateError Activities catches exceptions rised in this process and populates them to callaing Process.
+
+Assign-CalcRemainingRecsToRetrieve activity determines the number of remaning records to retrieve from Host System and the same value is populated in "RenderApplicationHeadersData" field with same value.</pd:description>
+        <pd:x>331</pd:x>
+        <pd:y>565</pd:y>
+        <pd:width>658</pd:width>
+        <pd:height>279</pd:height>
+        <pd:fontName>Dialog.plain-plain-10</pd:fontName>
+        <pd:fontColor>-16763905</pd:fontColor>
+        <pd:color>-3342337</pd:color>
+        <pd:type>solid</pd:type>
+        <pd:thickness>1</pd:thickness>
+        <pd:fade>true</pd:fade>
+    </pd:label>
+</pd:ProcessDefinition>

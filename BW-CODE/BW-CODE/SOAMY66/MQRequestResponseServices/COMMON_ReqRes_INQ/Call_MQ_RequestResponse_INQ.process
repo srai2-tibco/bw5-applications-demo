@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/body" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/common/mqmessage" xmlns:ns="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns1="http://www.tibco.com/pe/EngineTypes" xmlns:ns3="http://www.tibco.com/pe/DeployedVarsType" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/XML/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/mqmessage" schemaLocation="/Schemas/XML/MQMessage.xsd"/>
+    <pd:name>MQRequestResponseServices/COMMON_ReqRes_INQ/Call_MQ_RequestResponse_INQ.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="FixedRq" type="xsd:string"/>
+    </pd:startType>
+    <pd:startX>150</pd:startX>
+    <pd:startY>75</pd:startY>
+    <pd:returnBindings>
+        <FixedRs>
+            <xsl:value-of select="$JMS-Queue-Requestor/ns:ActivityOutput/Body/pfx2:MQResponseBody/pfx2:MQResponse"/>
+        </FixedRs>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="FixedRs" type="xsd:string"/>
+    </pd:endType>
+    <pd:endX>520</pd:endX>
+    <pd:endY>75</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="pfx3:ErrorBody"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1446628373408</pd:targetNamespace>
+    <pd:activity name="JMS Queue Requestor">
+        <pd:type>com.tibco.plugin.jms.JMSQueueRequestReplyActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueRequestReplyActivity</pd:resourceType>
+        <pd:x>331</pd:x>
+        <pd:y>83</pd:y>
+        <config>
+            <PermittedMessageType>XML Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+                <destination>%%MQServices/EMSQueuePrefix%%.%%CommonVariables/CountryCode%%.%%CommonVariables/Env%%.%%MQServices/COMMON_ReqRes_INQ/EMSQueueSuffix%%</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>%%MQServices/COMMON_ReqRes_INQ/EMSDeliveryMode%%</JMSDeliveryMode>
+                <JMSExpiration>%%MQServices/COMMON_ReqRes_INQ/EMSReplyExpiration%%</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/Channels/EMS/EMSConnection.sharedjmscon</ConnectionReference>
+            <InDataxsdString>
+                <xsd:element name="Body" type="xsd:string"/>
+            </InDataxsdString>
+            <OutDataxsdString ref="pfx2:MQResponseBody"/>
+        </config>
+        <pd:inputBindings>
+            <ns:ActivityInput>
+                <requestTimeout>
+                    <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/MQServices/MQRRClientTimeout"/>
+                </requestTimeout>
+                <Body>
+                    <Body>
+                        <xsl:value-of select="$Start/FixedRq"/>
+                    </Body>
+                </Body>
+            </ns:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="GenerateMQError">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>210</pd:x>
+        <pd:y>229</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInput>
+                <data>
+                    <root>
+                        <xsl:copy-of select="$JMS-Queue-Requestor/ns:ActivityOutput/Body/pfx2:MQResponseBody/pfx3:ErrorBody"/>
+                    </root>
+                </data>
+            </ns2:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="GenerateJMSError">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>435</pd:x>
+        <pd:y>229</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <ns2:ActivityInput>
+                <data>
+                    <root>
+                        <pfx3:ErrorBody>
+                            <pfx3:BWProcessContext>
+                                <pfx3:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns1:ProcessContext/TrackingInfo[1]"/>
+                                </pfx3:TrackingID>
+                                <pfx3:ProcessStack>
+                                    <xsl:value-of select="$_error/ns1:ErrorReport/StackTrace"/>
+                                </pfx3:ProcessStack>
+                            </pfx3:BWProcessContext>
+                            <pfx3:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </pfx3:Timestamp>
+                            <pfx3:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </pfx3:TraceLevel>
+                            <pfx:ErrorDetail>
+                                <pfx:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </pfx:ErrorType>
+                                <pfx:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                </pfx:ErrorCode>
+                                <pfx:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/ns3:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </pfx:ErrorStatus>
+                                <pfx:ErrorDescription>
+                                    <xsl:value-of select="tib:render-xml($_error_JMS-Queue-Requestor/ActivityErrors)"/>
+                                </pfx:ErrorDescription>
+                            </pfx:ErrorDetail>
+                            <pfx3:LogDataInPersistantStore>
+                                <xsl:value-of select="1"/>
+                            </pfx3:LogDataInPersistantStore>
+                        </pfx3:ErrorBody>
+                    </root>
+                </data>
+            </ns2:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>JMS Queue Requestor</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>JMS Queue Requestor</pd:from>
+        <pd:to>End</pd:to>
+        <pd:xpathDescription>Success</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>otherwise</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>JMS Queue Requestor</pd:from>
+        <pd:to>GenerateMQError</pd:to>
+        <pd:xpathDescription>MQ Error</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>exists($JMS-Queue-Requestor/ns:ActivityOutput/Body/pfx2:MQResponseBody/pfx3:ErrorBody)</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>JMS Queue Requestor</pd:from>
+        <pd:to>GenerateJMSError</pd:to>
+        <pd:xpathDescription>JMS Error</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-52429</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

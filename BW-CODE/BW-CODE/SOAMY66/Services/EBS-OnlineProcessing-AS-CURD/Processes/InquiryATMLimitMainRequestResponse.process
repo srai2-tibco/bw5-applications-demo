@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx="http://www.tibco.com/pe/DeployedVarsType" xmlns:Pfx="http://schemas.ocbc.com/soa/WSDL/service/EBS-OnlineProcessing-AS-CURD" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://schemas.ocbc.com/soa/emf/common/header" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns1="http://www.tibco.com/pe/EngineTypes" xmlns:ns4="http://schemas.ocbc.com/soa/emf/common/envelope-Extended" xmlns:ns3="http://schemas.ocbc.com/soa/emf/service/EBS-OnlineProcessing-AS-CURD" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns13="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:BW="java://com.tibco.pe.core.JavaCustomXPATHFunctions" xmlns:ns23="http://schemas.ocbc.com/soa/WSDL/service/SICS-OnlineProcessing-AS-CURD" xmlns:ns12="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns22="http://schemas.ocbc.com/soa/emf/common/body">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/Internal/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-OnlineProcessing-AS-CURD" schemaLocation="/Services/EBS-OnlineProcessing-AS-CURD/Schemas/XML/EBS-OnlineProcessing-AS-CURD.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <wsdl:import namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-OnlineProcessing-AS-CURD" location="/Services/EBS-OnlineProcessing-AS-CURD/WSDL/EBS-OnlineProcessing-AS-CURD-Abstract.wsdl"/>
+    <pd:name>Services/EBS-OnlineProcessing-AS-CURD/Processes/InquiryATMLimitMainRequestResponse.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType wsMsgRef="Pfx:InquiryATMLimitReq"/>
+    <pd:startX>98</pd:startX>
+    <pd:startY>107</pd:startY>
+    <pd:returnCoercions>
+        <pd:coercion xpath="$HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceBody/*" element="ns22:Error" cardinality=""/>
+    </pd:returnCoercions>
+    <pd:returnBindings>
+        <Pfx:InquiryATMLimitResp>
+            <InquiryATMLimitResp>
+                <xsl:choose>
+                    <xsl:when test="string-length($HandleIncorrectOperation/root/ns:ServiceEnvelope)>0">
+                        <ns:InquiryATMLimitResEnvelope>
+                            <xsl:copy-of select="$HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceHeader"/>
+                            <ServiceBody>
+                                <ns22:Error>
+                                    <xsl:copy-of select="$HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceBody/ns22:Error/ns22:ErrorDetail"/>
+                                </ns22:Error>
+                            </ServiceBody>
+                        </ns:InquiryATMLimitResEnvelope>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <ns:InquiryATMLimitResEnvelope>
+                            <xsl:copy-of select="$CallBusinessOperation/root/ns:InquiryATMLimitResEnvelope/ns:ServiceHeader"/>
+                            <xsl:choose>
+                                <xsl:when test="string-length($CallBusinessOperation/root/ns:InquiryATMLimitResEnvelope/ServiceBody/ns22:Error/ns22:ErrorDetail)>0">
+                                    <ServiceBody>
+                                        <ns22:Error>
+                                            <xsl:copy-of select="$CallBusinessOperation/root/ns:InquiryATMLimitResEnvelope/ServiceBody/ns22:Error/ns22:ErrorDetail"/>
+                                        </ns22:Error>
+                                    </ServiceBody>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <ServiceBody>
+                                        <xsl:copy-of select="$CallBusinessOperation/root/ns:InquiryATMLimitResEnvelope/ServiceBody/ns3:InquiryATMLimitResponse"/>
+                                    </ServiceBody>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                        </ns:InquiryATMLimitResEnvelope>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </InquiryATMLimitResp>
+        </Pfx:InquiryATMLimitResp>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType wsMsgRef="Pfx:InquiryATMLimitResp"/>
+    <pd:endX>896</pd:endX>
+    <pd:endY>107</pd:endY>
+    <pd:errorSchemas>
+        <Error wsMsgRef="Pfx:FaultMessage"/>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1450147637258</pd:targetNamespace>
+    <pd:activity name="CallBusinessOperation">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>445</pd:x>
+        <pd:y>107</pd:y>
+        <config>
+            <processName>/Services/EBS-OnlineProcessing-AS-CURD/Operations/EBS-ATMLimit-AS-I/Version1.0/000/BusinessOperation.process</processName>
+            <processNameXPath/>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xsl:copy-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope"/>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>417</pd:x>
+        <pd:y>370</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Generate Error">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>577</pd:x>
+        <pd:y>370</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <ns13:ActivityInput>
+                <data>
+                    <Pfx:FaultMessage>
+                        <fault>
+                            <xsl:choose>
+                                <xsl:when test="tib:substring-after-last($_error/ns1:ErrorReport/ProcessStack, '/') = 'Start'">
+                                    <ns:FaultEnvelope>
+                                        <ServiceBody>
+                                            <ns22:Error>
+                                                <ns22:ErrorDetail>
+                                                    <ns22:ErrorType>
+                                                        <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                                    </ns22:ErrorType>
+                                                    <ns22:ErrorCode>
+                                                        <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/ErrorCodes/RequestInvalid"/>
+                                                    </ns22:ErrorCode>
+                                                    <ns22:ErrorStatus>
+                                                        <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                                    </ns22:ErrorStatus>
+                                                    <ns22:ErrorDescription>
+                                                        <xsl:value-of select="&quot;Request Invalid&#x9;&quot;"/>
+                                                    </ns22:ErrorDescription>
+                                                </ns22:ErrorDetail>
+                                            </ns22:Error>
+                                        </ServiceBody>
+                                    </ns:FaultEnvelope>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <ns:FaultEnvelope>
+                                        <ServiceHeader>
+                                            <ns2:CommonDetail>
+                                                <ns2:ServiceName>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceName"/>
+                                                </ns2:ServiceName>
+                                                <ns2:OperationCode>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:OperationCode"/>
+                                                </ns2:OperationCode>
+                                                <ns2:EMFVersion>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:EMFVersion"/>
+                                                </ns2:EMFVersion>
+                                                <ns2:ServiceVersion>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceVersion"/>
+                                                </ns2:ServiceVersion>
+                                                <ns2:OperationVersion>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:OperationVersion"/>
+                                                </ns2:OperationVersion>
+                                                <ns2:RqUuid>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:RqUuid"/>
+                                                </ns2:RqUuid>
+                                                <ns2:RqDateTime>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:RqDateTime"/>
+                                                </ns2:RqDateTime>
+                                                <ns2:RqExpiryTime>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:RqExpiryTime"/>
+                                                </ns2:RqExpiryTime>
+                                                <ns2:RqNature>
+                                                    <ns2:TransactionCode>
+                                                        <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:RqNature/ns2:TransactionCode"/>
+                                                    </ns2:TransactionCode>
+                                                    <ns2:TransactionRefNo>
+                                                        <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:RqNature/ns2:TransactionRefNo"/>
+                                                    </ns2:TransactionRefNo>
+                                                    <ns2:TransactionMode>
+                                                        <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:RqNature/ns2:TransactionMode"/>
+                                                    </ns2:TransactionMode>
+                                                    <ns2:RqStatus>
+                                                        <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:RqNature/ns2:RqStatus"/>
+                                                    </ns2:RqStatus>
+                                                </ns2:RqNature>
+                                            </ns2:CommonDetail>
+                                            <ns2:ClientDetail>
+                                                <ns2:ID>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:ID"/>
+                                                </ns2:ID>
+                                                <ns2:Organization>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:Organization"/>
+                                                </ns2:Organization>
+                                                <ns2:Subsystem>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:Subsystem"/>
+                                                </ns2:Subsystem>
+                                                <ns2:RegionDetail>
+                                                    <ns2:RegionCode>
+                                                        <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:RegionDetail/ns2:RegionCode"/>
+                                                    </ns2:RegionCode>
+                                                    <ns2:CountryCode>
+                                                        <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:RegionDetail/ns2:CountryCode"/>
+                                                    </ns2:CountryCode>
+                                                </ns2:RegionDetail>
+                                                <ns2:Channel>
+                                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:Channel"/>
+                                                </ns2:Channel>
+                                            </ns2:ClientDetail>
+                                        </ServiceHeader>
+                                        <ServiceBody>
+                                            <ns22:Error>
+                                                <ns22:ErrorDetail>
+                                                    <ns22:ErrorType>
+                                                        <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                                    </ns22:ErrorType>
+                                                    <ns22:ErrorCode>
+                                                        <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                                    </ns22:ErrorCode>
+                                                    <ns22:ErrorStatus>
+                                                        <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                                    </ns22:ErrorStatus>
+                                                    <ns22:ErrorDescription>
+                                                        <xsl:value-of select="&quot;GeneralError&quot;"/>
+                                                    </ns22:ErrorDescription>
+                                                </ns22:ErrorDetail>
+                                            </ns22:Error>
+                                        </ServiceBody>
+                                    </ns:FaultEnvelope>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                        </fault>
+                    </Pfx:FaultMessage>
+                </data>
+            </ns13:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="HandleIncorrectOperation">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>440</pd:x>
+        <pd:y>222</pd:y>
+        <config>
+            <processName>/Services/Common/ExceptionProcesses/HandleError.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ns12:ErrorBody>
+                    <ns12:BWProcessContext>
+                        <ns12:TrackingID>
+                            <xsl:value-of select="$_processContext/ns1:ProcessContext/TrackingInfo[1]"/>
+                        </ns12:TrackingID>
+                        <ns12:ProcessStack>
+                            <xsl:value-of select="$_processContext/ns1:ProcessContext/EngineName"/>
+                        </ns12:ProcessStack>
+                    </ns12:BWProcessContext>
+                    <ns12:Timestamp>
+                        <xsl:value-of select="current-dateTime()"/>
+                    </ns12:Timestamp>
+                    <ns12:TraceLevel>
+                        <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                    </ns12:TraceLevel>
+                    <ns22:ErrorDetail>
+                        <ns22:ErrorType>
+                            <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                        </ns22:ErrorType>
+                        <ns22:ErrorCode>
+                            <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/ErrorCodes/ServiceOrOperationNotAvailable"/>
+                        </ns22:ErrorCode>
+                        <ns22:ErrorStatus>
+                            <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                        </ns22:ErrorStatus>
+                        <ns22:ErrorDescription>
+                            <xsl:value-of select="'Either Service or OperationCode called doesnot exists'"/>
+                        </ns22:ErrorDescription>
+                    </ns22:ErrorDetail>
+                    <ns12:ProcessPayload>
+                        <xsl:value-of select="tib:render-xml($Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq, true(), true())"/>
+                    </ns12:ProcessPayload>
+                    <ns12:RequestPayload>
+                        <xsl:value-of select="tib:render-xml($Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope, true(), true())"/>
+                    </ns12:RequestPayload>
+                    <ns12:LogDataInPersistantStore>
+                        <xsl:value-of select="1"/>
+                    </ns12:LogDataInPersistantStore>
+                </ns12:ErrorBody>
+                <xsl:copy-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader"/>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogReceiptOfRequest">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>254</pd:x>
+        <pd:y>222</pd:y>
+        <config>
+            <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ns12:LogEnvelope>
+                    <ns12:LogHeader>
+                        <ns2:ServiceName>
+                            <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceName"/>
+                        </ns2:ServiceName>
+                        <ns2:ServiceVersion>
+                            <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceVersion"/>
+                        </ns2:ServiceVersion>
+                        <ns2:OperationCode>
+                            <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:OperationCode"/>
+                        </ns2:OperationCode>
+                        <ns2:OperationVersion>
+                            <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:OperationVersion"/>
+                        </ns2:OperationVersion>
+                        <ns2:RqUuid>
+                            <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:RqUuid"/>
+                        </ns2:RqUuid>
+                        <ns12:ClientID>
+                            <xsl:value-of select="if(contains($Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:ID, &quot;|&quot;))&#xA;then&#xA;tib:tokenize($Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:ID, &quot;|&quot;)[1]&#xA;else &#xA;$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:ID"/>
+                        </ns12:ClientID>
+                        <ns12:CallingServiceName>
+                            <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:CallingServiceName"/>
+                        </ns12:CallingServiceName>
+                        <ns12:ServerName>
+                            <xsl:value-of select="BW:getHostName()"/>
+                        </ns12:ServerName>
+                    </ns12:LogHeader>
+                    <ns12:LogDetail>
+                        <ns12:BWProcessContext>
+                            <ns12:TrackingID>
+                                <xsl:value-of select="$_processContext/ns1:ProcessContext/TrackingInfo[1]"/>
+                            </ns12:TrackingID>
+                            <ns12:ProcessStack>
+                                <xsl:value-of select="$_processContext/ns1:ProcessContext/EngineName"/>
+                            </ns12:ProcessStack>
+                        </ns12:BWProcessContext>
+                        <ns12:Timestamp>
+                            <xsl:value-of select="current-dateTime()"/>
+                        </ns12:Timestamp>
+                        <ns12:TraceLevel>
+                            <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                        </ns12:TraceLevel>
+                        <ns12:NatureOfMessage>
+                            <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/MessageTypes/Request"/>
+                        </ns12:NatureOfMessage>
+                        <ns12:ProcessState>
+                            <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/ProcessStatesForLogging/AS_ReceivedRequestFromBSService"/>
+                        </ns12:ProcessState>
+                        <ns12:Payload>
+                            <xsl:value-of select="tib:render-xml($Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq, true(), true())"/>
+                        </ns12:Payload>
+                        <xsl:variable xmlns:xsl="http://www.w3.org/1999/XSL/Transform" name="var" select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceName"/>
+                        <ns12:LogDataInPersistantStore>
+                            <xsl:value-of select="substring($_globalVariables/pfx:GlobalVariables/EBS-OnlineProcessing-AS-CURD/TraceOptions/LogPersistenceIndicators, 1,1) = '1'"/>
+                        </ns12:LogDataInPersistantStore>
+                        <ns12:PayloadType>
+                            <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                        </ns12:PayloadType>
+                    </ns12:LogDetail>
+                </ns12:LogEnvelope>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogResponseGenerated">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>776</pd:x>
+        <pd:y>222</pd:y>
+        <config>
+            <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xsl:choose xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+                    <xsl:when test="string-length($HandleIncorrectOperation/root/ns:ServiceEnvelope)>0">
+                        <ns12:LogEnvelope>
+                            <ns12:LogHeader>
+                                <ns2:ServiceName>
+                                    <xsl:value-of select="$HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceName"/>
+                                </ns2:ServiceName>
+                                <ns2:ServiceVersion>
+                                    <xsl:value-of select="$HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceVersion"/>
+                                </ns2:ServiceVersion>
+                                <ns2:OperationCode>
+                                    <xsl:value-of select="$HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:OperationCode"/>
+                                </ns2:OperationCode>
+                                <ns2:OperationVersion>
+                                    <xsl:value-of select="$HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:OperationVersion"/>
+                                </ns2:OperationVersion>
+                                <ns2:RqUuid>
+                                    <xsl:value-of select="$HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:RqUuid"/>
+                                </ns2:RqUuid>
+                                <ns12:ClientID>
+                                    <xsl:value-of select="if(contains($HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:ID, &quot;|&quot;))&#xA;then&#xA;tib:tokenize($HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:ID, &quot;|&quot;)[1]&#xA;else &#xA;$HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:ID"/>
+                                </ns12:ClientID>
+                                <ns12:CallingServiceName>
+                                    <xsl:value-of select="$HandleIncorrectOperation/root/ns:ServiceEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:CallingServiceName"/>
+                                </ns12:CallingServiceName>
+                                <ns12:ServerName>
+                                    <xsl:value-of select="BW:getHostName()"/>
+                                </ns12:ServerName>
+                            </ns12:LogHeader>
+                            <ns12:LogDetail>
+                                <ns12:BWProcessContext>
+                                    <ns12:TrackingID>
+                                        <xsl:value-of select="$_processContext/ns1:ProcessContext/TrackingInfo[1]"/>
+                                    </ns12:TrackingID>
+                                    <ns12:ProcessStack>
+                                        <xsl:value-of select="$_processContext/ns1:ProcessContext/EngineName"/>
+                                    </ns12:ProcessStack>
+                                </ns12:BWProcessContext>
+                                <ns12:Timestamp>
+                                    <xsl:value-of select="current-dateTime()"/>
+                                </ns12:Timestamp>
+                                <ns12:TraceLevel>
+                                    <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                                </ns12:TraceLevel>
+                                <ns12:NatureOfMessage>
+                                    <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/MessageTypes/Response"/>
+                                </ns12:NatureOfMessage>
+                                <ns12:ProcessState>
+                                    <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/ProcessStatesForLogging/AS_SentResponseToBSService"/>
+                                </ns12:ProcessState>
+                                <ns12:Payload>
+                                    <xsl:value-of select="tib:render-xml($HandleIncorrectOperation/root/ns:ServiceEnvelope, false(), true())"/>
+                                </ns12:Payload>
+                                <xsl:variable name="var" select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceName"/>
+                                <xsl:variable name="var3" select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceName"/>
+                                <ns12:LogDataInPersistantStore>
+                                    <xsl:value-of select="substring($_globalVariables/pfx:GlobalVariables/EBS-OnlineProcessing-AS-CURD/TraceOptions/LogPersistenceIndicators, 4,1) = '1'"/>
+                                </ns12:LogDataInPersistantStore>
+                                <ns12:PayloadType>
+                                    <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                                </ns12:PayloadType>
+                            </ns12:LogDetail>
+                        </ns12:LogEnvelope>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <ns12:LogEnvelope>
+                            <ns12:LogHeader>
+                                <ns2:ServiceName>
+                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceName"/>
+                                </ns2:ServiceName>
+                                <ns2:ServiceVersion>
+                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceVersion"/>
+                                </ns2:ServiceVersion>
+                                <ns2:OperationCode>
+                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:OperationCode"/>
+                                </ns2:OperationCode>
+                                <ns2:OperationVersion>
+                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:OperationVersion"/>
+                                </ns2:OperationVersion>
+                                <ns2:RqUuid>
+                                    <xsl:value-of select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:RqUuid"/>
+                                </ns2:RqUuid>
+                                <ns12:ClientID>
+                                    <xsl:value-of select="if(contains($Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:ID, &quot;|&quot;))&#xA;then&#xA;tib:tokenize($Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:ID, &quot;|&quot;)[1]&#xA;else &#xA;$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:ClientDetail/ns2:ID"/>
+                                </ns12:ClientID>
+                            </ns12:LogHeader>
+                            <ns12:LogDetail>
+                                <ns12:BWProcessContext>
+                                    <ns12:TrackingID>
+                                        <xsl:value-of select="$_processContext/ns1:ProcessContext/TrackingInfo[1]"/>
+                                    </ns12:TrackingID>
+                                    <ns12:ProcessStack>
+                                        <xsl:value-of select="$_processContext/ns1:ProcessContext/EngineName"/>
+                                    </ns12:ProcessStack>
+                                </ns12:BWProcessContext>
+                                <ns12:Timestamp>
+                                    <xsl:value-of select="current-dateTime()"/>
+                                </ns12:Timestamp>
+                                <ns12:TraceLevel>
+                                    <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                                </ns12:TraceLevel>
+                                <ns12:NatureOfMessage>
+                                    <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/MessageTypes/Response"/>
+                                </ns12:NatureOfMessage>
+                                <ns12:ProcessState>
+                                    <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/ProcessStatesForLogging/AS_SentResponseToBSService"/>
+                                </ns12:ProcessState>
+                                <ns12:Payload>
+                                    <xsl:value-of select="tib:render-xml($CallBusinessOperation/root/ns:InquiryATMLimitResEnvelope, false(), true())"/>
+                                </ns12:Payload>
+                                <xsl:variable name="var2" select="$Start/Pfx:InquiryATMLimitReq/InquiryATMLimitReq/ns:InquiryATMLimitReqEnvelope/ns:ServiceHeader/ns2:CommonDetail/ns2:ServiceName"/>
+                                <ns12:LogDataInPersistantStore>
+                                    <xsl:value-of select="1"/>
+                                </ns12:LogDataInPersistantStore>
+                                <ns12:PayloadType>
+                                    <xsl:value-of select="$_globalVariables/pfx:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                                </ns12:PayloadType>
+                            </ns12:LogDetail>
+                        </ns12:LogEnvelope>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Merge">
+        <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+        <pd:resourceType>ae.activities.null</pd:resourceType>
+        <pd:x>619</pd:x>
+        <pd:y>107</pd:y>
+        <config/>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>CallBusinessOperation</pd:to>
+        <pd:xpathDescription>By pass Logging</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>otherwise</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>LogReceiptOfRequest</pd:to>
+        <pd:xpathDescription>Log 1st Point</pd:xpathDescription>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>substring($_globalVariables/pfx:GlobalVariables/EBS-OnlineProcessing-AS-CURD/TraceOptions/LogPointIndicators,1,1) = '1'</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogReceiptOfRequest</pd:from>
+        <pd:to>CallBusinessOperation</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CallBusinessOperation</pd:from>
+        <pd:to>HandleIncorrectOperation</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CallBusinessOperation</pd:from>
+        <pd:to>Merge</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>HandleIncorrectOperation</pd:from>
+        <pd:to>Merge</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Merge</pd:from>
+        <pd:to>LogResponseGenerated</pd:to>
+        <pd:xpathDescription>Log 4th Point</pd:xpathDescription>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>substring($_globalVariables/pfx:GlobalVariables/EBS-OnlineProcessing-AS-CURD/TraceOptions/LogPointIndicators,4,1) = '1'</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Merge</pd:from>
+        <pd:to>End</pd:to>
+        <pd:xpathDescription>By pass Logging</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>otherwise</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogResponseGenerated</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>Generate Error</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

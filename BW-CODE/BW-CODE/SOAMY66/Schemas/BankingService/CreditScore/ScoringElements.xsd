@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:Scoring-elements="http://schemas.ocbc.com/soa/emf/ScoringF/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/Scoring/elements"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These elements comprises of content belonging to Score related messages sets, should be used for any mapping or content use. Unless approved by SCC team</documentation>
+	</annotation>
+
+	<!-- Requested By: Rince Samuel Kutty (28Nov2007) For ScoreWare -->
+	<element name="OverLimitAmount" type="xsd:decimal"/>
+	<element name="FinalTranNotifier" type="xsd:string"/>
+	<element name="PrifixNotifier" type="xsd:string"/>
+	<element name="KeyGroupValue" type="xsd:string"/>
+	<element name="KeyInquiryId" type="xsd:string"/>
+	<element name="RelCbNumber" type="xsd:string"/>
+	<element name="BusinessUnit" type="xsd:string"/>
+	<element name="InquiryIndicator" type="xsd:string"/>
+	<element name="JointAppIndicator" type="xsd:string"/>
+	<element name="Tenor" type="xsd:string"/>
+	<element name="Age" type="xsd:string"/>
+	<element name="NoOfDependants" type="xsd:string"/>
+	<element name="HighestAcademicQualification" type="xsd:string"/>
+	<element name="ResidentialStatus" type="xsd:string"/>
+	<element name="LengthOfStay" type="xsd:string"/>
+	<element name="BusinessNature" type="xsd:string"/>
+	<element name="YearsOfService1" type="xsd:string"/>
+	<element name="PreviousOccupation" type="xsd:string"/>
+	<element name="YearsOfService2" type="xsd:string"/>
+	<element name="BasicIncome" type="xsd:string"/>
+	<element name="OwnCar" type="xsd:string"/>
+	<element name="OwnCreditCard" type="xsd:string"/>
+	<element name="NoOfExposure" type="xsd:string"/>
+	<element name="NoOfCreditCard" type="xsd:string"/>
+	<element name="DebtRatio" type="xsd:string"/>
+	<element name="DebtRatioSign" type="xsd:string"/>
+	<element name="MonthlyCommitment" type="xsd:string"/>
+	<element name="ConductCode" type="xsd:string"/>
+	<element name="BasicExpenses" type="xsd:string"/>
+	<element name="DebtServicingAbility" type="xsd:string"/>
+	<element name="DebtServicingAbilityRatio" type="xsd:string"/>
+	<element name="DebtServicingAbilityRatioSign" type="xsd:string"/>
+	<element name="NetRepaymentAbility" type="xsd:string"/>
+	<element name="LastSysRecommendedResult" type="xsd:string"/>
+	<element name="LastTotalScore" type="xsd:string"/>
+	<element name="TierValue" type="xsd:string"/>
+	<element name="BypassMissDataCheck" type="xsd:string"/>
+	<element name="ScoringType" type="xsd:string"/>
+	<element name="DualScoreSw" type="xsd:string"/>
+	<element name="NumberPrincipals" type="xsd:string"/>
+	<element name="CoSizeInd" type="xsd:string"/>
+	<element name="SicCd" type="xsd:string"/>
+	<element name="CashNEquiv" type="xsd:string"/>
+	<element name="NetTradeRecv" type="xsd:string"/>
+	<element name="TotalCurrLiability" type="xsd:string"/>
+	<element name="TotalLiability" type="xsd:string"/>
+	<element name="TangNetWorth" type="xsd:string"/>
+	<element name="ScorecardId" type="xsd:string"/>
+	<element name="BizBureauHit" type="xsd:string"/>
+	<element name="PreferredBureau" type="xsd:string"/>
+	<element name="ConsumerHit" type="xsd:string"/>
+	<element name="ScoreStatus" type="xsd:string"/>
+	<element name="AppScore" type="xsd:string"/>
+	<element name="ScorecardNumber" type="xsd:string"/>
+	<element name="ScorecardStatus" type="xsd:string"/>
+	<element name="NbrBlankScoredChars" type="xsd:string"/>
+	<element name="FinalCutoff" type="xsd:string"/>
+	<element name="UpperCutoff" type="xsd:string"/>
+	<element name="LowerCutoff" type="xsd:string"/>
+	<element name="SysRecommend" type="xsd:string"/>
+	<element name="RecommAction" type="xsd:string"/>
+	<element name="StarategyId" type="xsd:string"/>
+	<element name="SampDigits" type="xsd:string"/>
+	<element name="CBWorstRating" type="xsd:string"/>
+	<element name="BureauInqPast6Months" type="xsd:string"/>
+	<element name="TotalNewAppEnqLast6Months" type="xsd:string"/>
+	<element name="FlagEver30DpdLast12Months" type="xsd:string"/>
+	<element name="NbrMonthsCardsNotPaidLast3Months" type="xsd:string"/>
+	<element name="NbrMonthCCAdvLast3Months" type="xsd:string"/>
+	<element name="MonthlyBookOpenAcct" type="xsd:string"/>
+	<element name="AvgDepBankLast3Months" type="xsd:string"/>
+	<element name="WorstCharId" type="xsd:string"/>
+	<element name="WorstAdvActCd" type="xsd:string"/>
+	<element name="CharId" type="xsd:string"/>
+	<element name="ScoreForValueExt" type="xsd:string"/>
+	<element name="AdvActCd" type="xsd:string"/>
+</schema>

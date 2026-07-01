@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>CBS-ApplicationHeader-Consolidated</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>379</LineLength>
+        <OffsetString>Filler1(0,112)
+ServerReferenceNumber(112,121)
+Filler2(121,137)
+NoOfRecordsToRetrieve(137,140)
+MoreRecordsIndicator(140,141)
+Filler3(141,142)
+SearchKey(142,242)
+Filler4(242,379)</OffsetString>
+        <DataFormat>
+            <xsd:element name="ApplicationHeader">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="Filler1" type="xsd:string"/>
+                        <xsd:element name="ServerReferenceNumber" type="xsd:string"/>
+                        <xsd:element name="Filler2" type="xsd:string"/>
+                        <xsd:element name="NoOfRecordsToRetrieve" type="xsd:string"/>
+                        <xsd:element name="MoreRecordsIndicator" type="xsd:string"/>
+                        <xsd:element name="Filler3" type="xsd:string"/>
+                        <xsd:element name="SearchKey" type="xsd:string"/>
+                        <xsd:element name="Filler4" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx="http://schemas.ocbc.com/soa/emf/envelope/" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/common/header" xmlns:ns="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:pfx4="http://schemas.ocbc.com/soa/webservice/service/eTeller_LoanInquiry" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns1="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns4="http://schemas.ocbc.com/soa/emf/common/body" xmlns:ns3="http://www.tibco.com/pe/EngineTypes" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns12="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/header" schemaLocation="/Schemas/Internal/CommonHeader.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body/" schemaLocation="/Schemas/Internal/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <pd:name>Services/Common/Processes/BusinessProcess.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx3:ServiceEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>34</pd:startX>
+    <pd:startY>153</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <pfx3:ServiceEnvelope>
+                <xsl:copy-of select="$CallOperation/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader"/>
+                <xsl:copy-of select="$CallOperation/root/pfx3:ServiceEnvelope/pfx3:ServiceBody"/>
+            </pfx3:ServiceEnvelope>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx3:ServiceEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>971</pd:endX>
+    <pd:endY>158</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="ns2:ErrorBody"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1281425424125</pd:targetNamespace>
+    <pd:group name="Group">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>162</pd:x>
+        <pd:y>10</pd:y>
+        <pd:width>680</pd:width>
+        <pd:height>284</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>simpleGroup</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>CheckIfOperationProcessExists</pd:to>
+            <pd:xpathDescription/>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>HandleIncorrectOperation</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>CallOperation</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>CheckIfOperationProcessExists</pd:from>
+            <pd:to>CallOperation</pd:to>
+            <pd:xpathDescription>OperationExists</pd:xpathDescription>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>xpath</pd:conditionType>
+            <pd:xpath>$CheckIfOperationProcessExists/root/ProcessExists = "true"</pd:xpath>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>CheckIfOperationProcessExists</pd:from>
+            <pd:to>HandleIncorrectOperation</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>otherwise</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="CallOperation">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>510</pd:x>
+            <pd:y>80</pd:y>
+            <config>
+                <processName>/Services/Common/Processes/OperationNone-1.process</processName>
+                <processNameXPath>concat('/Services/', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:ServiceName, '/Version', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:ServiceVersion, '/Operations/', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:OperationCode, '/BusinessOperation.process')</processNameXPath>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <xsl:copy-of select="$Start/root/pfx3:ServiceEnvelope"/>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="CheckIfOperationProcessExists">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>300</pd:x>
+            <pd:y>158</pd:y>
+            <config>
+                <processName>/Services/Common/Processes/CheckProcessExistence.process</processName>
+                <processNameXPath/>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ProcessName>
+                        <xsl:value-of select="concat('/Services/', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:ServiceName, '/Version', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:ServiceVersion, '/Operations/', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:OperationCode, '/BusinessOperation.process')"/>
+                    </ProcessName>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="HandleIncorrectOperation">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>520</pd:x>
+            <pd:y>195</pd:y>
+            <config>
+                <processName>/Services/Common/ExceptionProcesses/HandleError.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ns2:ErrorBody>
+                        <ns2:BWProcessContext>
+                            <ns2:TrackingID>
+                                <xsl:value-of select="$_processContext/ns3:ProcessContext/TrackingInfo[1]"/>
+                            </ns2:TrackingID>
+                            <ns2:ProcessStack>
+                                <xsl:value-of select="$_processContext/ns3:ProcessContext/EngineName"/>
+                            </ns2:ProcessStack>
+                        </ns2:BWProcessContext>
+                        <ns2:Timestamp>
+                            <xsl:value-of select="current-dateTime()"/>
+                        </ns2:Timestamp>
+                        <ns2:TraceLevel>
+                            <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                        </ns2:TraceLevel>
+                        <ns4:ErrorDetail>
+                            <ns4:ErrorType>
+                                <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                            </ns4:ErrorType>
+                            <ns4:ErrorCode>
+                                <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/AuditGlobalVariables/ErrorCodes/ServiceOrOperationNotAvailable"/>
+                            </ns4:ErrorCode>
+                            <ns4:ErrorStatus>
+                                <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                            </ns4:ErrorStatus>
+                            <ns4:ErrorDescription>
+                                <xsl:value-of select="'Either Service or OperationCode called doesnot exists'"/>
+                            </ns4:ErrorDescription>
+                        </ns4:ErrorDetail>
+                        <ns2:ProcessPayload>
+                            <xsl:value-of select="concat('Services/', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:ServiceName, '/Version', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:ServiceVersion, '/Operations/', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:OperationCode, '/BusinessOperation.process')"/>
+                        </ns2:ProcessPayload>
+                        <ns2:RequestPayload>
+                            <xsl:value-of select="tib:render-xml($Start/root/pfx3:ServiceEnvelope, true(), false())"/>
+                        </ns2:RequestPayload>
+                        <ns2:LogDataInPersistantStore>
+                            <xsl:value-of select="1"/>
+                        </ns2:LogDataInPersistantStore>
+                    </ns2:ErrorBody>
+                    <xsl:copy-of select="$Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader"/>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:activity name="GenerateError">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>509</pd:x>
+        <pd:y>371</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <ns12:ActivityInput>
+                <data>
+                    <root>
+                        <ns2:ErrorBody>
+                            <ns2:BWProcessContext>
+                                <ns2:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns3:ProcessContext/TrackingInfo[1]"/>
+                                </ns2:TrackingID>
+                                <ns2:ProcessStack>
+                                    <xsl:value-of select="$_error/ns3:ErrorReport/ProcessStack"/>
+                                </ns2:ProcessStack>
+                            </ns2:BWProcessContext>
+                            <ns2:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns2:Timestamp>
+                            <ns2:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </ns2:TraceLevel>
+                            <ns4:ErrorDetail>
+                                <ns4:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </ns4:ErrorType>
+                                <ns4:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                </ns4:ErrorCode>
+                                <ns4:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </ns4:ErrorStatus>
+                                <ns4:ErrorDescription>
+                                    <xsl:value-of select="concat('Error occured in BusinessProcess. The Stack Trace of the error is: ',$_error/ns3:ErrorReport/StackTrace)"/>
+                                </ns4:ErrorDescription>
+                            </ns4:ErrorDetail>
+                            <ns2:ProcessPayload>
+                                <xsl:value-of select="concat('Services/', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:ServiceName, '/Version', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:ServiceVersion, '/Operations/', $Start/root/pfx3:ServiceEnvelope/pfx3:ServiceHeader/pfx2:CommonDetail/pfx2:OperationCode, '/BusinessOperation.process')"/>
+                            </ns2:ProcessPayload>
+                            <ns2:RequestPayload>
+                                <xsl:value-of select="tib:render-xml($Start/root/pfx3:ServiceEnvelope, false(),true())"/>
+                            </ns2:RequestPayload>
+                            <ns2:LogDataInPersistantStore>
+                                <xsl:value-of select="1"/>
+                            </ns2:LogDataInPersistantStore>
+                        </ns2:ErrorBody>
+                    </root>
+                </data>
+            </ns12:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Group</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>GenerateError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-PINAuthType-AS-I-DataFormat-Rs</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>260</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+AdditionalTraceData(24,26)
+SequenceNumber(26,54)
+CIFNo(54,73)
+TransactionTime(73,79)
+ClassifiedDate(79,83)
+ResponseCode(83,85)
+SizeData(85,89)
+IDNo(89,104)
+IDType(104,106)
+IDIssueCountry(106,109)
+ShortName(109,129)
+CustomerName(129,169)
+CustomerName2(169,209)
+Salutation(209,234)
+Title(234,259)
+Indicator3D(259,260)</OffsetString>
+        <DataFormat>
+            <xsd:element name="RsDetail">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AdditionalTraceData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ClassifiedDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ResponseCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SizeData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="IDNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="IDType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="IDIssueCountry" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ShortName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CustomerName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CustomerName2" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Salutation" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Title" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Indicator3D" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

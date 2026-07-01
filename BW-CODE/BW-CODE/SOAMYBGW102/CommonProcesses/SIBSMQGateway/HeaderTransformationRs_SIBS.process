@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/header" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/body">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/XML/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/XML/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <pd:name>CommonProcesses/SIBSMQGateway/HeaderTransformationRs_SIBS.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx:ServiceEnvelope"/>
+                    <xsd:element name="FixedHeaderRq" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>28</pd:startX>
+    <pd:startY>134</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <FixedHeaderRs>
+                <xsl:value-of select="concat($RenderMULHeader/Text, $RenderDSPHeader/Text, $RenderAppHeader/Text)"/>
+            </FixedHeaderRs>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedHeaderRs" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>642</pd:endX>
+    <pd:endY>136</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1308912486869</pd:targetNamespace>
+    <pd:activity name="ParseAppHeader">
+        <pd:type>com.tibco.plugin.parse.ParseActivity</pd:type>
+        <pd:resourceType>ae.activities.ParseActivity</pd:resourceType>
+        <pd:x>152</pd:x>
+        <pd:y>234</pd:y>
+        <config>
+            <InputType>String</InputType>
+            <Encoding>ASCII</Encoding>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-ApplicationHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Input>
+                <text>
+                    <xsl:value-of select="substring($Start/root/FixedHeaderRq, 534,379)"/>
+                </text>
+                <noOfRecords>
+                    <xsl:value-of select="1"/>
+                </noOfRecords>
+            </Input>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ParseDSPHeader">
+        <pd:type>com.tibco.plugin.parse.ParseActivity</pd:type>
+        <pd:resourceType>ae.activities.ParseActivity</pd:resourceType>
+        <pd:x>153</pd:x>
+        <pd:y>135</pd:y>
+        <config>
+            <InputType>String</InputType>
+            <Encoding>ASCII</Encoding>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-DSPHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Input>
+                <text>
+                    <xsl:value-of select="substring($Start/root/FixedHeaderRq, 222, 312)"/>
+                </text>
+                <noOfRecords>
+                    <xsl:value-of select="1"/>
+                </noOfRecords>
+            </Input>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ParseMULHeader">
+        <pd:type>com.tibco.plugin.parse.ParseActivity</pd:type>
+        <pd:resourceType>ae.activities.ParseActivity</pd:resourceType>
+        <pd:x>153</pd:x>
+        <pd:y>44</pd:y>
+        <config>
+            <InputType>String</InputType>
+            <Encoding>ASCII</Encoding>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-MULHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Input>
+                <text>
+                    <xsl:value-of select="tib:left($Start/root/FixedHeaderRq,221)"/>
+                </text>
+                <noOfRecords>
+                    <xsl:value-of select="1"/>
+                </noOfRecords>
+            </Input>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Null">
+        <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+        <pd:resourceType>ae.activities.null</pd:resourceType>
+        <pd:x>241</pd:x>
+        <pd:y>137</pd:y>
+        <config/>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="RenderMULHeader">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>412</pd:x>
+        <pd:y>48</pd:y>
+        <config>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-MULHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Rows>
+                <group>
+                    <MULHeader>
+                        <xsl:value-of select="$ParseMULHeader/Output/Rows/group[1]/MULHeader"/>
+                    </MULHeader>
+                </group>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="RenderAppHeader">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>415</pd:x>
+        <pd:y>233</pd:y>
+        <config>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-ApplicationHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:coercions>
+            <pd:coercion xpath="$Start/root/pfx:ServiceEnvelope/pfx:ServiceBody/*" element="ns1:Error"/>
+        </pd:coercions>
+        <pd:inputBindings>
+            <Rows>
+                <xsl:for-each select="$ParseAppHeader/Output/Rows/ApplicationHeader">
+                    <ApplicationHeader>
+                        <xsl:choose>
+                            <xsl:when test="exists($Start/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns:CommonDetail/ns:RsNature/ns:RsResult[1]/ns:RsStatus) and upper-case(tib:trim($Start/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns:CommonDetail/ns:RsNature/ns:RsResult[1]/ns:RsStatus)) !='SUCCESS'">
+                                <ResponseResultCode>
+                                    <xsl:value-of select="'AB'"/>
+                                </ResponseResultCode>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <ResponseResultCode>
+                                    <xsl:value-of select="'AA'"/>
+                                </ResponseResultCode>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                        <SourceID>
+                            <xsl:value-of select="SourceID"/>
+                        </SourceID>
+                        <DestinationID>
+                            <xsl:value-of select="DestinationID"/>
+                        </DestinationID>
+                        <ReturnDataQueueName>
+                            <xsl:value-of select="ReturnDataQueueName"/>
+                        </ReturnDataQueueName>
+                        <ReturnDataQueueLibraryName>
+                            <xsl:value-of select="ReturnDataQueueLibraryName"/>
+                        </ReturnDataQueueLibraryName>
+                        <TerminalID>
+                            <xsl:value-of select="TerminalID"/>
+                        </TerminalID>
+                        <BankNumber>
+                            <xsl:value-of select="BankNumber"/>
+                        </BankNumber>
+                        <BranchNumber>
+                            <xsl:value-of select="BranchNumber"/>
+                        </BranchNumber>
+                        <Teller-UserID>
+                            <xsl:value-of select="Teller-UserID"/>
+                        </Teller-UserID>
+                        <LocalReviewSupervisorID>
+                            <xsl:value-of select="LocalReviewSupervisorID"/>
+                        </LocalReviewSupervisorID>
+                        <LocalOverride-TransmitSupervisorID>
+                            <xsl:value-of select="LocalOverride-TransmitSupervisorID"/>
+                        </LocalOverride-TransmitSupervisorID>
+                        <HostOverrideSupervisorID>
+                            <xsl:value-of select="HostOverrideSupervisorID"/>
+                        </HostOverrideSupervisorID>
+                        <TransactionCode>
+                            <xsl:value-of select="TransactionCode"/>
+                        </TransactionCode>
+                        <ActionCode>
+                            <xsl:value-of select="ActionCode"/>
+                        </ActionCode>
+                        <TransactionMode>
+                            <xsl:value-of select="TransactionMode"/>
+                        </TransactionMode>
+                        <RequestorReferenceNumber>
+                            <xsl:value-of select="RequestorReferenceNumber"/>
+                        </RequestorReferenceNumber>
+                        <ServerReferenceNumber>
+                            <xsl:value-of select="ServerReferenceNumber"/>
+                        </ServerReferenceNumber>
+                        <ReconciliationKey>
+                            <xsl:value-of select="ReconciliationKey"/>
+                        </ReconciliationKey>
+                        <NoOfRecordsToRetrieve>
+                            <xsl:value-of select="NoOfRecordsToRetrieve"/>
+                        </NoOfRecordsToRetrieve>
+                        <MoreRecordsIndicator>
+                            <xsl:value-of select="MoreRecordsIndicator"/>
+                        </MoreRecordsIndicator>
+                        <SearchMethod>
+                            <xsl:value-of select="SearchMethod"/>
+                        </SearchMethod>
+                        <SearchKey>
+                            <xsl:value-of select="SearchKey"/>
+                        </SearchKey>
+                        <xsl:choose>
+                            <xsl:when test="exists($Start/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns:CommonDetail/ns:RsNature/ns:RsResult[1]/ns:RsStatus) and upper-case(tib:trim($Start/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns:CommonDetail/ns:RsNature/ns:RsResult[1]/ns:RsStatus)) !='SUCCESS'">
+                                <ResponseCode1>
+                                    <xsl:value-of select="substring($Start/root/pfx:ServiceEnvelope/pfx:ServiceBody/ns1:Error[1]/ns1:ErrorDetail[1]/ns1:ErrorCode,2)"/>
+                                </ResponseCode1>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <ResponseCode1>
+                                    <xsl:value-of select="ResponseCode1"/>
+                                </ResponseCode1>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                        <ResponseDescription1>
+                            <xsl:value-of select="$Start/root/pfx:ServiceEnvelope/pfx:ServiceBody/ns1:Error[1]/ns1:ErrorDetail[1]/ns1:ErrorDescription"/>
+                        </ResponseDescription1>
+                        <ResponseCode2>
+                            <xsl:value-of select="ResponseCode2"/>
+                        </ResponseCode2>
+                        <ResponseDescription2>
+                            <xsl:value-of select="ResponseDescription2"/>
+                        </ResponseDescription2>
+                        <ResponseCode3>
+                            <xsl:value-of select="ResponseCode3"/>
+                        </ResponseCode3>
+                        <ResponseDescription3>
+                            <xsl:value-of select="ResponseDescription3"/>
+                        </ResponseDescription3>
+                        <ResponseCode4>
+                            <xsl:value-of select="ResponseCode4"/>
+                        </ResponseCode4>
+                        <ResponseDescription4>
+                            <xsl:value-of select="ResponseDescription4"/>
+                        </ResponseDescription4>
+                        <ResponseCode5>
+                            <xsl:value-of select="ResponseCode5"/>
+                        </ResponseCode5>
+                        <ResponseDescription5>
+                            <xsl:value-of select="ResponseDescription5"/>
+                        </ResponseDescription5>
+                        <DateInFromClient>
+                            <xsl:value-of select="DateInFromClient"/>
+                        </DateInFromClient>
+                        <TimeInFromClient>
+                            <xsl:value-of select="TimeInFromClient"/>
+                        </TimeInFromClient>
+                        <TransactionType>
+                            <xsl:value-of select="TransactionType"/>
+                        </TransactionType>
+                    </ApplicationHeader>
+                </xsl:for-each>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="RenderDSPHeader">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:description>Message Status is changed to Spaces</pd:description>
+        <pd:x>411</pd:x>
+        <pd:y>136</pd:y>
+        <config>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-DSPHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <xsl:for-each select="$ParseDSPHeader/Output/Rows">
+                <Rows>
+                    <xsl:for-each select="DSPHeader">
+                        <DSPHeader>
+                            <RFK>
+                                <xsl:value-of select="RFK"/>
+                            </RFK>
+                            <Comserv>
+                                <xsl:value-of select="Comserv"/>
+                            </Comserv>
+                            <MsgType>
+                                <xsl:value-of select="MsgType"/>
+                            </MsgType>
+                            <SocketHeaderFiller>
+                                <xsl:value-of select="SocketHeaderFiller"/>
+                            </SocketHeaderFiller>
+                            <HeaderLength>
+                                <xsl:value-of select="HeaderLength"/>
+                            </HeaderLength>
+                            <MessageLength>
+                                <xsl:value-of select="MessageLength"/>
+                            </MessageLength>
+                            <VersionNumber>
+                                <xsl:value-of select="VersionNumber"/>
+                            </VersionNumber>
+                            <HeaderFormatID>
+                                <xsl:value-of select="HeaderFormatID"/>
+                            </HeaderFormatID>
+                            <DataFormatID>
+                                <xsl:value-of select="DataFormatID"/>
+                            </DataFormatID>
+                            <SourceID>
+                                <xsl:value-of select="SourceID"/>
+                            </SourceID>
+                            <DestinationID>
+                                <xsl:value-of select="DestinationID"/>
+                            </DestinationID>
+                            <RoutingNumber>
+                                <xsl:value-of select="RoutingNumber"/>
+                            </RoutingNumber>
+                            <MessageStatus>
+                                <xsl:value-of select="&quot;@SNDONLY&quot;"/>
+                            </MessageStatus>
+                            <BankIDNumber>
+                                <xsl:value-of select="BankIDNumber"/>
+                            </BankIDNumber>
+                            <Node>
+                                <xsl:value-of select="Node"/>
+                            </Node>
+                            <ExchangeID>
+                                <xsl:value-of select="ExchangeID"/>
+                            </ExchangeID>
+                            <ScenarioNumber>
+                                <xsl:value-of select="ScenarioNumber"/>
+                            </ScenarioNumber>
+                            <TransactionCode>
+                                <xsl:value-of select="TransactionCode"/>
+                            </TransactionCode>
+                            <RetrievalReferenceNumber>
+                                <xsl:value-of select="RetrievalReferenceNumber"/>
+                            </RetrievalReferenceNumber>
+                            <AcquirerReferenceNumber>
+                                <xsl:value-of select="AcquirerReferenceNumber"/>
+                            </AcquirerReferenceNumber>
+                            <TransmissionNumber>
+                                <xsl:value-of select="TransmissionNumber"/>
+                            </TransmissionNumber>
+                            <NumberOfRecordsToBeLoaded>
+                                <xsl:value-of select="NumberOfRecordsToBeLoaded"/>
+                            </NumberOfRecordsToBeLoaded>
+                            <NumberOfErrorsToBeLoaded>
+                                <xsl:value-of select="NumberOfErrorsToBeLoaded"/>
+                            </NumberOfErrorsToBeLoaded>
+                            <UserID>
+                                <xsl:value-of select="UserID"/>
+                            </UserID>
+                            <TerminalID>
+                                <xsl:value-of select="TerminalID"/>
+                            </TerminalID>
+                            <SupervisorID>
+                                <xsl:value-of select="SupervisorID"/>
+                            </SupervisorID>
+                            <MoreRecordIndicator>
+                                <xsl:value-of select="MoreRecordIndicator"/>
+                            </MoreRecordIndicator>
+                            <CutOffIndicator>
+                                <xsl:value-of select="CutOffIndicator"/>
+                            </CutOffIndicator>
+                            <UserData>
+                                <xsl:value-of select="UserData"/>
+                            </UserData>
+                            <SystemData>
+                                <xsl:value-of select="SystemData"/>
+                            </SystemData>
+                            <TransactionType>
+                                <xsl:value-of select="TransactionType"/>
+                            </TransactionType>
+                            <ReconciliationMessageFormat>
+                                <xsl:value-of select="ReconciliationMessageFormat"/>
+                            </ReconciliationMessageFormat>
+                            <ReconciliationNumber>
+                                <xsl:value-of select="ReconciliationNumber"/>
+                            </ReconciliationNumber>
+                        </DSPHeader>
+                    </xsl:for-each>
+                </Rows>
+            </xsl:for-each>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Merge">
+        <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+        <pd:resourceType>ae.activities.null</pd:resourceType>
+        <pd:x>511</pd:x>
+        <pd:y>137</pd:y>
+        <config/>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>ParseAppHeader</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>ParseMULHeader</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>ParseDSPHeader</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ParseMULHeader</pd:from>
+        <pd:to>Null</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ParseAppHeader</pd:from>
+        <pd:to>Null</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ParseDSPHeader</pd:from>
+        <pd:to>Null</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Null</pd:from>
+        <pd:to>RenderMULHeader</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Null</pd:from>
+        <pd:to>RenderDSPHeader</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Null</pd:from>
+        <pd:to>RenderAppHeader</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderMULHeader</pd:from>
+        <pd:to>Merge</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderDSPHeader</pd:from>
+        <pd:to>Merge</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderAppHeader</pd:from>
+        <pd:to>Merge</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Merge</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx6="http://schemas.ocbc.com/soa/emf/service/CBS-ChequeStatusByRange-AS-I" xmlns:pfx7="http://schemas.ocbc.com/soa/emf/service/CBS-ChequeStatusByRange-I" xmlns:pfx="http://schemas.ocbc.com/soa/emf/service/CBS-CustLookup-I" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/service/CBS-CustToCustRship-I" xmlns:ns="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/service/CBS-CustProfile-I" xmlns:pfx4="http://schemas.ocbc.com/soa/emf/common/body" xmlns:pfx5="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:ns1="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:ns3="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pd="http://xmlns.tibco.com/bw/process/2003">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustLookup-I" schemaLocation="/Services/CBS-CustLookup-I/Schemas/CBS-CustLookup-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustProfile-I"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustToCustRship-I"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-ChequeStatusByRange-I" schemaLocation="/Services/CBS-ChequeStatusByRange-I/Schemas/XML/CBS-ChequeStatusByRange-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-ChequeStatusByRange-AS-I" schemaLocation="/Services/CBS-ChequeStatusByRange-I/Schemas/XML/CBS-ChequeStatusByRange-AS-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <pd:name>Services/Common/Processes/DataTransformationRsNone-2.process</pd:name>
+    <pd:description>Data Transformation of Request by SOA Platform. Data tree is stil in the form of XML
+</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType ref="pfx5:ServiceEnvelope"/>
+    <pd:startX>146</pd:startX>
+    <pd:startY>64</pd:startY>
+    <pd:returnBindings>
+        <xsl:copy-of select="$Start/pfx5:ServiceEnvelope"/>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType ref="pfx5:ServiceEnvelope"/>
+    <pd:endX>449</pd:endX>
+    <pd:endY>64</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1313743434321</pd:targetNamespace>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

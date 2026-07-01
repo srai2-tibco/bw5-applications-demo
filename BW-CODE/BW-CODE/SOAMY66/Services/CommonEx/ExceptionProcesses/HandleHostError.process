@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/auditlog-Extended" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/header" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/jdbc/envelope" xmlns:emf1x="http://schemas.ocbc.com/soa/emf/common/envelope-Extended" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://www.tibco.com/pe/EngineTypes" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns4="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns3="http://schemas.ocbc.com/soa/emf/common/body-Extended" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns5="http://schemas.ocbc.com/soa/emf/common/header-Extended" xmlns:ns13="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:BW="java://com.tibco.pe.core.JavaCustomXPATHFunctions" xmlns:ns12="http://www.tibco.com/namespaces/tnt/plugins/jms">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope-Extended" schemaLocation="/Schemas/Internal/ServiceEnvelope-Extended.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog-Extended" schemaLocation="/Schemas/Internal/AuditLog-Extended.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/header-Extended" schemaLocation="/Schemas/Internal/CommonHeader-Extended.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/jdbc/envelope" schemaLocation="/Schemas/Internal/JDBCMessage.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body-Extended" schemaLocation="/Schemas/Internal/CommonBody-Extended.xsd"/>
+    <pd:name>Services/CommonEx/ExceptionProcesses/HandleHostError.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx:ErrorBody"/>
+                    <xsd:element ref="pfx3:JDBCHeader"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>27</pd:startX>
+    <pd:startY>35</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <xsl:copy-of select="$MapErrorResponse/root/pfx3:JDBCMsg"/>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx3:JDBCMsg"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>508</pd:endX>
+    <pd:endY>35</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1285135486368</pd:targetNamespace>
+    <pd:activity name="MapErrorResponse">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>127</pd:x>
+        <pd:y>35</pd:y>
+        <config>
+            <element>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element ref="pfx3:JDBCMsg"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </element>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <pfx3:JDBCMsg>
+                    <xsl:copy-of select="$Start/root/pfx3:JDBCHeader"/>
+                    <pfx3:JDBCBody>
+                        <ns3:Error>
+                            <xsl:for-each select="$Start/root/pfx:ErrorBody/ns3:ErrorDetail">
+                                <ns3:ErrorDetail>
+                                    <ns3:ErrorType>
+                                        <xsl:value-of select="ns3:ErrorType"/>
+                                    </ns3:ErrorType>
+                                    <ns3:ErrorCode>
+                                        <xsl:value-of select="ns3:ErrorCode"/>
+                                    </ns3:ErrorCode>
+                                    <ns3:ErrorStatus>
+                                        <xsl:value-of select="ns3:ErrorStatus"/>
+                                    </ns3:ErrorStatus>
+                                    <xsl:if test="ns3:ErrorDescription">
+                                        <ns3:ErrorDescription>
+                                            <xsl:value-of select="ns3:ErrorDescription"/>
+                                        </ns3:ErrorDescription>
+                                    </xsl:if>
+                                    <xsl:if test="ns3:ErrorActor">
+                                        <ns3:ErrorActor>
+                                            <xsl:value-of select="ns3:ErrorActor"/>
+                                        </ns3:ErrorActor>
+                                    </xsl:if>
+                                    <xsl:for-each select="ns3:ProviderError">
+                                        <ns3:ProviderError>
+                                            <xsl:if test="ns3:ProviderErrorCode">
+                                                <ns3:ProviderErrorCode>
+                                                    <xsl:value-of select="ns3:ProviderErrorCode"/>
+                                                </ns3:ProviderErrorCode>
+                                            </xsl:if>
+                                            <xsl:if test="ns3:ProviderErrorDetail">
+                                                <ns3:ProviderErrorDetail>
+                                                    <xsl:value-of select="ns3:ProviderErrorDetail"/>
+                                                </ns3:ProviderErrorDetail>
+                                            </xsl:if>
+                                        </ns3:ProviderError>
+                                    </xsl:for-each>
+                                </ns3:ErrorDetail>
+                            </xsl:for-each>
+                        </ns3:Error>
+                    </pfx3:JDBCBody>
+                </pfx3:JDBCMsg>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="SendErrorEnvelop">
+        <pd:type>com.tibco.plugin.jms.JMSQueueSendActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueSendActivity</pd:resourceType>
+        <pd:x>371</pd:x>
+        <pd:y>35</pd:y>
+        <config>
+            <PermittedMessageType>Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+                <destination>%%EMSVariables/EMSAuditQueuePrefix%%.%%CommonVariables/CountryCode%%.%%CommonVariables/Env%%.%%EMSVariables/ErrorQueueSuffix%%</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>%%EMSVariables/DeliveryMode%%</JMSDeliveryMode>
+                <JMSExpiration>%%EMSVariables/JMSExpiration%%</JMSExpiration>
+                <JMSPriority>%%EMSVariables/JMSPriority%%</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/Channels/EMS/EMSConnection-Logging.sharedjmscon</ConnectionReference>
+        </config>
+        <pd:inputBindings>
+            <ns12:ActivityInput>
+                <JMSExpiration>
+                    <xsl:value-of select="$_globalVariables/ns4:GlobalVariables/EMSVariables/JMSExpiration"/>
+                </JMSExpiration>
+                <JMSPriority>
+                    <xsl:value-of select="$_globalVariables/ns4:GlobalVariables/EMSVariables/JMSPriority"/>
+                </JMSPriority>
+                <JMSDeliveryMode>
+                    <xsl:value-of select="$_globalVariables/ns4:GlobalVariables/EMSVariables/DeliveryMode"/>
+                </JMSDeliveryMode>
+                <Body>
+                    <xsl:value-of select="tib:render-xml($MapErrorEnvelop/pfx:ErrorEnvelope, false(), true())"/>
+                </Body>
+            </ns12:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ErrorLog">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>378</pd:x>
+        <pd:y>165</pd:y>
+        <config>
+            <role>Error</role>
+        </config>
+        <pd:inputBindings>
+            <ns13:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat('Fail to send the LogEnvelop to EMS: the error message --- [' ,&#xA;$_error/ns2:ErrorReport/Msg,&#xA;'], the message --- ['&#xA;,tib:render-xml($MapErrorEnvelop/pfx:ErrorEnvelope, false(), true()),&#xA;']'&#xA;)"/>
+                </message>
+            </ns13:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="MapErrorEnvelop">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>246</pd:x>
+        <pd:y>35</pd:y>
+        <config>
+            <element ref="pfx:ErrorEnvelope"/>
+        </config>
+        <pd:inputBindings>
+            <pfx:ErrorEnvelope>
+                <pfx:ErrorHeader>
+                    <ns5:ServiceName>
+                        <xsl:value-of select="$MapErrorResponse/root/pfx3:JDBCMsg/pfx3:JDBCHeader/ns5:ServiceName"/>
+                    </ns5:ServiceName>
+                    <ns5:ServiceVersion>
+                        <xsl:value-of select="$MapErrorResponse/root/pfx3:JDBCMsg/pfx3:JDBCHeader/ns5:ServiceVersion"/>
+                    </ns5:ServiceVersion>
+                    <ns5:OperationCode>
+                        <xsl:value-of select="$MapErrorResponse/root/pfx3:JDBCMsg/pfx3:JDBCHeader/ns5:OperationCode"/>
+                    </ns5:OperationCode>
+                    <ns5:OperationVersion>
+                        <xsl:value-of select="$MapErrorResponse/root/pfx3:JDBCMsg/pfx3:JDBCHeader/ns5:OperationVersion"/>
+                    </ns5:OperationVersion>
+                    <ns5:RqUuid>
+                        <xsl:value-of select="$MapErrorResponse/root/pfx3:JDBCMsg/pfx3:JDBCHeader/ns5:RqUuid"/>
+                    </ns5:RqUuid>
+                    <pfx:ClientID>
+                        <xsl:value-of select="$MapErrorResponse/root/pfx3:JDBCMsg/pfx3:JDBCHeader/pfx:ClientID"/>
+                    </pfx:ClientID>
+                    <xsl:if test="$MapErrorResponse/root/pfx3:JDBCMsg/pfx3:JDBCHeader/ns1:CallingServiceName">
+                        <pfx:CallingServiceName>
+                            <xsl:value-of select="$MapErrorResponse/root/pfx3:JDBCMsg/pfx3:JDBCHeader/ns1:CallingServiceName"/>
+                        </pfx:CallingServiceName>
+                    </xsl:if>
+                    <pfx:ServerName>
+                        <xsl:value-of select="BW:getHostName()"/>
+                    </pfx:ServerName>
+                </pfx:ErrorHeader>
+                <pfx:ErrorBody>
+                    <xsl:copy-of select="$Start/root/pfx:ErrorBody/pfx:BWProcessContext"/>
+                    <xsl:if test="$Start/root/pfx:ErrorBody/pfx:Timestamp">
+                        <pfx:Timestamp>
+                            <xsl:value-of select="$Start/root/pfx:ErrorBody/pfx:Timestamp"/>
+                        </pfx:Timestamp>
+                    </xsl:if>
+                    <xsl:if test="$Start/root/pfx:ErrorBody/pfx:TraceLevel">
+                        <pfx:TraceLevel>
+                            <xsl:value-of select="$Start/root/pfx:ErrorBody/pfx:TraceLevel"/>
+                        </pfx:TraceLevel>
+                    </xsl:if>
+                    <xsl:copy-of select="$Start/root/pfx:ErrorBody/ns3:ErrorDetail[1]"/>
+                    <xsl:if test="$Start/root/pfx:ErrorBody/pfx:ProcessPayload">
+                        <pfx:ProcessPayload>
+                            <xsl:value-of select="$Start/root/pfx:ErrorBody/pfx:ProcessPayload"/>
+                        </pfx:ProcessPayload>
+                    </xsl:if>
+                    <xsl:if test="$Start/root/pfx:ErrorBody/pfx:RequestPayload">
+                        <pfx:RequestPayload>
+                            <xsl:value-of select="$Start/root/pfx:ErrorBody/pfx:RequestPayload"/>
+                        </pfx:RequestPayload>
+                    </xsl:if>
+                    <xsl:copy-of select="$Start/root/pfx:ErrorBody/pfx:BizIDReference"/>
+                    <pfx:LogDataInPersistantStore>
+                        <xsl:value-of select="$Start/root/pfx:ErrorBody/pfx:LogDataInPersistantStore"/>
+                    </pfx:LogDataInPersistantStore>
+                </pfx:ErrorBody>
+            </pfx:ErrorEnvelope>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>MapErrorResponse</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MapErrorResponse</pd:from>
+        <pd:to>MapErrorEnvelop</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>SendErrorEnvelop</pd:from>
+        <pd:to>ErrorLog</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-52480</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ErrorLog</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>SendErrorEnvelop</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MapErrorEnvelop</pd:from>
+        <pd:to>SendErrorEnvelop</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

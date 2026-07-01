@@ -1,0 +1,45 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<repository xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns = "http://www.tibco.com/xmlns/repo/types/2002">
+	<globalVariables>
+		<globalVariable>
+			<name>GeneralError</name>
+			<value>0100</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1728036329185</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>ProviderError</name>
+			<value>0120</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1728036329185</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>ProviderNotAvailable</name>
+			<value>0110</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1728036329185</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>RequestInvalid</name>
+			<value>0300</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1728036329185</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>ServiceOrOperationNotAvailable</name>
+			<value>0200</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1728036329185</modTime>
+		</globalVariable>
+	</globalVariables>
+</repository>

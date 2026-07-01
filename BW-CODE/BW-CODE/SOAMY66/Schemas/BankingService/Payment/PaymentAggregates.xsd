@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:payment-aggregates="http://schemas.ocbc.com/soa/emf/payment/aggregates"
+	 xmlns:payment-elements="http://schemas.ocbc.com/soa/emf/payment/elements"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/payment/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation xml:lang="en">These complex/simple aggregate comprises of content belonging to Payments Elements related messages sets, should be used for any mapping or content use. Unless approved by SCC team
+		</xs:documentation>
+	</xs:annotation>
+
+	<!-- For Payment domain added by Sumit for RBK_Update_BISMDS Service-->
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/payment/elements" schemaLocation="PaymentElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/account/elements" schemaLocation="../Account/AccountElements.xsd"/>
+
+	<xs:complexType name="TransactionDetails">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				Type definition for the transaction details applicable for all IBAS services.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="payment-elements:TransactionType"/>
+			<xs:element ref="payment-elements:BankRefNo"/>
+			<xs:element ref="payment-elements:ClientRefNo"/>
+			<xs:element ref="payment-elements:CustRefNo"/>
+			<xs:element ref="payment-elements:ValueDate"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DealerInfo">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				Type definition for the information about dealer of the transactions made.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="payment-elements:DealerCode"/>
+			<xs:element ref="payment-elements:DealerName"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AccountInfo">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				Type definition representing account information.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="payment-elements:AccountCurrency"/>
+			<xs:element ref="payment-elements:AccountNo"/>
+			<xs:element ref="payment-elements:AccountName" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IFTBillPaymentSCRq">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				Type definition for the message structure to invoke Internal Fund transfer, Bill payment and Stop cheque. All the elements are mandatory as required by service provider.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TransactionDetails" type="payment-aggregates:TransactionDetails"/>
+			<xs:element ref="payment-elements:TransferAmt"/>
+			<xs:element ref="payment-elements:TransferCurrency"/>
+			<xs:element name="DebitAccountInfo" type="payment-aggregates:AccountInfo"/>
+			<xs:element name="CreditAccountInfo" type="payment-aggregates:AccountInfo"/>
+			<xs:element name="FxDetail">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element ref="payment-elements:ExchangeRateType"/>
+						<xs:element ref="payment-elements:ExchangeRate"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="DealerInfo" type="payment-aggregates:DealerInfo"/>
+			<xs:element ref="payment-elements:DealRefNo"/>
+			<xs:element ref="payment-elements:PaymentDetails" maxOccurs="4"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IBASResponse">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				Type definition for the message structure as response from Internal Fund transfer, Bill payment, Stop cheque and Telegraphic transfer, Cashier order, Demand draft and MEPS services. Services can extend this group if their service(s) return more elements in their message.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="payment-elements:TransactionType"/>
+			<xs:element ref="payment-elements:BankRefNo"/>
+			<xs:element ref="payment-elements:ClientRefNo"/>
+			<xs:element ref="payment-elements:StatusCode"/>
+			<xs:element ref="payment-elements:Remarks"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="BankDetail">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				Type definition for the Bank type. Aggregates can define Bank details of this type.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="payment-elements:SwiftCode"/>
+			<xs:element ref="payment-elements:Name"/>
+			<xs:element ref="payment-elements:CountryCode"/>
+			<xs:element ref="payment-elements:CityCode"/>
+			<xs:element ref="payment-elements:Address" minOccurs="0" maxOccurs="3"/>
+			<xs:element ref="payment-elements:ClearingSys"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TTCODDMEPSRq">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">
+				Request message structure to invoke Telegraphic transfer, Cashier order, Demand draft and MEPS services. All the elements are mandatory as required by service provider IBAS.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="TransactionDetails" type="payment-aggregates:TransactionDetails"/>
+			<xs:element ref="payment-elements:RemitCurrency"/>
+			<xs:element ref="payment-elements:RemitAmt"/>
+			<xs:element ref="payment-elements:ModeOfContract"/>
+			<xs:element ref="payment-elements:FxRate"/>
+			<xs:element name="DealerInfo" type="payment-aggregates:DealerInfo"/>
+			<xs:element name="ContractDetail">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element ref="payment-elements:ContractNo" minOccurs="0" maxOccurs="5"/>
+						<xs:element ref="payment-elements:ContractBuyCurrency"/>
+						<xs:element name="BuyAmtList">
+							<xs:complexType>
+								<xs:sequence minOccurs="0" maxOccurs="5">
+									<xs:element ref="payment-elements:BuyAmt"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="DebitAccountInfo" type="payment-aggregates:AccountInfo"/>
+			<xs:element name="BeneficiaryDetail">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element ref="payment-elements:Name"/>
+						<xs:element ref="payment-elements:AccountNo"/>
+						<xs:element ref="payment-elements:Address" maxOccurs="3"/>
+						<xs:element name="BeneficiaryBankDetail" type="payment-aggregates:BankDetail"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="IntermediaryBankDetail" type="payment-aggregates:BankDetail"/>
+			<xs:element ref="payment-elements:PaymentDetails" maxOccurs="4"/>
+			<xs:element name="SenderRecieverInfo">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element ref="payment-elements:BeneficiaryInstructions" maxOccurs="6"/>
+						<xs:element ref="payment-elements:IntermediaryInstructions" maxOccurs="6"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element ref="payment-elements:DetailsOfCharge"/>
+			<xs:element ref="payment-elements:PreAdviceIndicator"/>
+			<xs:element ref="payment-elements:NetCharges"/>
+			<xs:element ref="payment-elements:DeliveryMode"/>
+			<xs:element ref="payment-elements:PayableCountry"/>
+			<xs:element name="OrderingCustomerDetail">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element ref="payment-elements:Name"/>
+						<xs:element ref="payment-elements:Address" maxOccurs="6"/>
+						<xs:element ref="payment-elements:TelephoneNo" minOccurs="0"/>
+						<xs:element ref="payment-elements:FaxNo" minOccurs="0"/>
+						<xs:element ref="payment-elements:Email" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element ref="payment-elements:InvoiceDeliveryMode"/>
+			<xs:element ref="payment-elements:InstructionCode" maxOccurs="4"/>
+			<xs:element ref="payment-elements:OCBCMemo" maxOccurs="6"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="OtherAccountBalances">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:PassbookBalance" minOccurs="0"/>
+				<xs:element ref="payment-elements:CreditIntAmount" minOccurs="0"/>
+				<xs:element ref="payment-elements:DebitIntAmount" minOccurs="0"/>
+				<xs:element ref="payment-elements:CreditIntRate" minOccurs="0"/>
+				<xs:element ref="payment-elements:DebitIntRate" minOccurs="0"/>
+				<xs:element ref="payment-elements:AverageBalance" minOccurs="0"/>
+				<xs:element ref="payment-elements:TootAmount" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="MiscellaneousDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:NBFCount" minOccurs="0"/>
+				<xs:element ref="payment-elements:ExcessTimes" minOccurs="0"/>
+				<xs:element ref="payment-elements:ChqReturnTimes" minOccurs="0"/>
+				<xs:element ref="payment-elements:DepartmentReturnTimes" minOccurs="0"/>
+				<xs:element ref="payment-elements:SchemaType" minOccurs="0"/>
+				<xs:element ref="payment-elements:Commission" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="AccountKeyDetail">
+		<xs:sequence>
+			<xs:element ref="payment-elements:AccountNo"/>
+			<xs:element ref="payment-elements:CurrencyType"/>
+			<xs:element ref="payment-elements:AccountType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="AccountInfoDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:AccountName"/>
+				<xs:element ref="payment-elements:JointAccountName1" minOccurs="0"/>
+				<xs:element ref="payment-elements:JointAccountName2" minOccurs="0"/>
+				<xs:element ref="payment-elements:JointAccountName3" minOccurs="0"/>
+
+				<!-- Balance Info will include various account balances eg:Ledger, Exp Hold, Non Exphold, fixeg hold,  balnaces-->
+				<xs:element name="Balances">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Balance" type="payment-aggregates:BalanceDetailType" minOccurs="0" maxOccurs="unbounded"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element ref="payment-elements:Branch" minOccurs="0"/>
+				<xs:element ref="payment-elements:AccountOfficer" minOccurs="0"/>
+				<xs:element ref="payment-elements:AccountDept"/>
+				<xs:element ref="payment-elements:AccountOpeningDate" minOccurs="0"/>
+				<xs:element ref="payment-elements:AccountType" minOccurs="0"/>
+				<xs:element ref="payment-elements:StaffIndicator" minOccurs="0"/>
+				<xs:element ref="payment-elements:BillIndicator" minOccurs="0"/>
+				<xs:element name="OverDraftInfo" type="payment-aggregates:OverdraftInfo"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="OverdraftInfo">
+		<xs:sequence>
+
+			<!--Place holder for OD Code-->
+			<xs:element name="CodeDetail" type="payment-aggregates:CodeDetailType" minOccurs="0"/>
+
+			<!--Place holder for OD limit-->
+			<xs:element name="ODBalance" type="payment-aggregates:BalanceDetailType" minOccurs="0"/>
+			<xs:element ref="payment-elements:ODIndicator"/>
+			<xs:element ref="payment-elements:ODCommitment" minOccurs="0"/>
+			<xs:element ref="payment-elements:ODUtilisation" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="AccountKeyDetail" type="payment-aggregates:AccountKeyDetail"/>
+	<xs:element name="StatusInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:AccountStatus" minOccurs="0"/>
+				<xs:element ref="payment-elements:CustomerStatus" minOccurs="0"/>
+				<xs:element ref="payment-elements:SpecialInstStatus" minOccurs="0"/>
+				<xs:element ref="payment-elements:OverrideCode" minOccurs="0"/>
+				<xs:element ref="payment-elements:OverrideIndicator" minOccurs="0"/>
+				<xs:element ref="payment-elements:ErrorDescription" minOccurs="0"/>
+				<xs:element ref="payment-aggregates:ReturnCode"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="BalanceDetailType">
+		<xs:sequence>
+			<xs:element ref="payment-elements:BalanceType"/>
+			<xs:element ref="payment-elements:Value"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CodeDetailType">
+		<xs:sequence>
+			<xs:element ref="payment-elements:CodeType"/>
+			<xs:element ref="payment-elements:CodeValue"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- Following Aggregate is used RBK_Update_BISMDS-->
+	<xs:element name="BankDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:Bank" minOccurs="0"/>
+				<xs:element ref="payment-elements:Branch" minOccurs="0"/>
+				<xs:element ref="payment-elements:Department" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Following Aggregate is used RBK_Update_BISMDS-->
+	<xs:element name="UserInfo">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:DefaultUser"/>
+				<xs:element ref="payment-elements:OverrideUser"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Following Aggregate is used RBK_Update_BISMDS-->
+	<xs:element name="TransactionReversalDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:TransactionSeqNumber" minOccurs="0"/>
+				<xs:element ref="payment-elements:EarmarkReferenceNumber" minOccurs="0"/>
+				<xs:element ref="payment-elements:ReversalIndicator" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Following Aggregate is used RBK_Update_BISMDS-->
+	<xs:element name="TransactionDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:OurReference"/>
+				<xs:element ref="payment-elements:TheirReference"/>
+				<xs:element ref="payment-elements:PostDate"/>
+				<xs:element ref="payment-elements:TransactionCode"/>
+				<xs:element ref="payment-elements:ReasonCode"/>
+				<xs:element ref="payment-elements:TransactionNarration" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="payment-elements:ChargesNarration" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="payment-elements:PaymentDetails" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="account-elements:ProductCode" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Following Aggregate is used RBK_Update_BISMDS-->
+	<xs:element name="ReturnCode">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:ReturnCode"/>
+				<xs:element ref="payment-elements:ReturnCodeDescription"/>
+				<xs:element ref="payment-elements:OurReference" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Following Aggregate is used RBK_Update_BISMDS-->
+	<xs:element name="ApprovalDateTime">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:ApprovalDate"/>
+				<xs:element ref="payment-elements:ApprovalTime"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Following Aggregate is used RBK_Update_BISMDS-->
+	<xs:element name="AmountDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:Amount"/>
+				<xs:element ref="payment-elements:RemitAmt"/>
+				<xs:element ref="payment-elements:RemitCurrency"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Following Aggregate is used RBK_Update_BISMDS-->
+	<xs:element name="AuxillaryAmountDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:TotalChargeAmount" minOccurs="0"/>
+				<xs:element ref="payment-elements:CommissionAmount" minOccurs="0"/>
+				<xs:element ref="payment-elements:PostageAmount" minOccurs="0"/>
+				<xs:element ref="payment-elements:ServiceCharges" minOccurs="0"/>
+				<xs:element ref="payment-elements:AgentFees" minOccurs="0"/>
+				<xs:element ref="payment-elements:CableCharges" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Following Aggregate is used RBK_Update_BISMDS-->
+	<xs:element name="AuxillaryDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:HostSystem"/>
+				<xs:element ref="payment-elements:ProductType" minOccurs="0"/>
+				<xs:element ref="payment-elements:ProgramID" minOccurs="0"/>
+				<xs:element ref="payment-elements:PrintAdviceIndicator" minOccurs="0"/>
+				<xs:element ref="payment-elements:SwiftMessage" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

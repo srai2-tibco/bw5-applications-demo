@@ -1,0 +1,1348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:dp="http://www.questnet.sg/webservices/"
+	 targetNamespace="http://www.questnet.sg/webservices/"
+	 id="RSP_ENQ_INCLUDE"
+	 version="2.0.0"
+	 elementFormDefault="unqualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These complex/simple aggregate comprises of content belonging to DP  Elements related messages sets, should be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+	<xs:element name="GetEINSResult">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RSP_ENQ">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Header" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ReqCr" minOccurs="0">
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="Dt" type="xs:string"/>
+														<xs:attribute name="Name" type="xs:string"/>
+														<xs:attribute name="ID" type="xs:string"/>
+														<xs:attribute name="Ref" type="xs:string"/>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Errors" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Error">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="Desc" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="Status" type="xs:string"/>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="Comcat" type="xs:string"/>
+									<xs:attribute name="OrdItm" type="xs:string"/>
+									<xs:attribute name="PrdCode" type="xs:string"/>
+									<xs:attribute name="Status" type="xs:string"/>
+									<xs:attribute name="ResultCode" type="xs:string"/>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="RptType" type="xs:string" minOccurs="0"/>
+							<xs:element name="Company" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Name" type="xs:string" minOccurs="0"/>
+										<xs:element name="RegNo" type="xs:string" minOccurs="0"/>
+										<xs:element name="RegDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="Type" type="xs:string" minOccurs="0"/>
+										<xs:element name="PlaceInc" type="xs:string" minOccurs="0"/>
+										<xs:element name="BlkHseStreet" type="xs:string" minOccurs="0"/>
+										<xs:element name="LevelUnit" type="xs:string" minOccurs="0"/>
+										<xs:element name="Building" type="xs:string" minOccurs="0"/>
+										<xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+										<xs:element name="NameChangeDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="FormerRegNo" minOccurs="0">
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="Name" type="xs:string"/>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="AddrChangeDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="Activity1" minOccurs="0">
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="SSIC" type="xs:string"/>
+														<xs:attribute name="Alt" type="xs:string"/>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Activity2" minOccurs="0">
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="SSIC" type="xs:string"/>
+														<xs:attribute name="Alt" type="xs:string"/>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Status" type="xs:string" minOccurs="0"/>
+										<xs:element name="StatusDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="FormerNames" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="FormerName" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="EffDate" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="AnnualGeneralMeetingDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="AnnualReturnDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="AccountDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="ExpiryDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="CompanyCategory" type="xs:string" minOccurs="0"/>
+										<xs:element name="TelephoneNumber" type="xs:string" minOccurs="0"/>
+										<xs:element name="Amalgamation" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Amalgamate" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:attribute name="ID" type="xs:string"/>
+															<xs:attribute name="Name" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="ID" type="xs:string"/>
+												<xs:attribute name="Name" type="xs:string"/>
+												<xs:attribute name="IntendedDt" type="xs:string"/>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Liquidators" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Liquidator" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:attribute name="Name" type="xs:string"/>
+															<xs:attribute name="IDNo" type="xs:string"/>
+															<xs:attribute name="BlkHseStreet" type="xs:string"/>
+															<xs:attribute name="LevelUnit" type="xs:string"/>
+															<xs:attribute name="Building" type="xs:string"/>
+															<xs:attribute name="PostalCode" type="xs:string"/>
+															<xs:attribute name="ApptDate" type="xs:string"/>
+															<xs:attribute name="Position" type="xs:string"/>
+															<xs:attribute name="FirmName" type="xs:string"/>
+															<xs:attribute name="FirmNo" type="xs:string"/>
+															<xs:attribute name="FirmType" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Capitals" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Capital" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="Category" type="xs:string" minOccurs="0"/>
+																<xs:element name="Amount" type="xs:decimal" minOccurs="0"/>
+																<xs:element name="ValuePerShare" type="xs:decimal" minOccurs="0"/>
+																<xs:element name="Currency" type="xs:string" minOccurs="0"/>
+																<xs:element name="ShareAlloted" type="xs:integer" minOccurs="0"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Charges" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Charge" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="ChargeNo" type="xs:string" minOccurs="0"/>
+																<xs:element name="ChargeRegDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="SatisfiedDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="SatisfactionType" type="xs:string" minOccurs="0"/>
+																<xs:element name="Chargee" minOccurs="0">
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="ChargeeName" type="xs:string" minOccurs="0"/>
+																			<xs:element name="ChargeItem" minOccurs="0">
+																				<xs:complexType>
+																					<xs:sequence>
+																						<xs:element name="AmountSecured" type="xs:string" minOccurs="0"/>
+																						<xs:element name="Currency" type="xs:string" minOccurs="0"/>
+																						<xs:element name="AllMoniesOwing" type="xs:string" minOccurs="0"/>
+																						<xs:element name="SerialNo" type="xs:string" minOccurs="0"/>
+																					</xs:sequence>
+																				</xs:complexType>
+																			</xs:element>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Auditors" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Auditor" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:attribute name="FirmName" type="xs:string"/>
+															<xs:attribute name="FirmNo" type="xs:string"/>
+															<xs:attribute name="Name" type="xs:string"/>
+															<xs:attribute name="IDNo" type="xs:string"/>
+															<xs:attribute name="BlkHseStreet" type="xs:string"/>
+															<xs:attribute name="LevelUnit" type="xs:string"/>
+															<xs:attribute name="Building" type="xs:string"/>
+															<xs:attribute name="PostalCode" type="xs:string"/>
+															<xs:attribute name="ApptDate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Officers" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Officer" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="Name" type="xs:string" minOccurs="0"/>
+																<xs:element name="IDNo" type="xs:string" minOccurs="0"/>
+																<xs:element name="Nationality" type="xs:string" minOccurs="0"/>
+																<xs:element name="BlkHseStreet" type="xs:string" minOccurs="0"/>
+																<xs:element name="LevelUnit" type="xs:string" minOccurs="0"/>
+																<xs:element name="Building" type="xs:string" minOccurs="0"/>
+																<xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+																<xs:element name="AddrSource" type="xs:string" minOccurs="0"/>
+																<xs:element name="AddrChangeDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="Appointment" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="ApptDate" type="xs:string"/>
+																			<xs:element name="CessDate" type="xs:string"/>
+																			<xs:element name="Position" type="xs:string"/>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="AlternateDirector" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="Name" type="xs:string" minOccurs="0"/>
+																			<xs:element name="AltIDNo" type="xs:string" minOccurs="0"/>
+																			<xs:element name="Nationality" type="xs:string" minOccurs="0"/>
+																			<xs:element name="BlkHseStreet" type="xs:string" minOccurs="0"/>
+																			<xs:element name="LevelUnit" type="xs:string" minOccurs="0"/>
+																			<xs:element name="Building" type="xs:string" minOccurs="0"/>
+																			<xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+																			<xs:element name="AddrSource" type="xs:string" minOccurs="0"/>
+																			<xs:element name="AddrChangeDate" type="xs:string" minOccurs="0"/>
+																			<xs:element name="StartDate" type="xs:string" minOccurs="0"/>
+																			<xs:element name="EndDate" type="xs:string" minOccurs="0"/>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Shareholders" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Shareholder" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="Name" type="xs:string" minOccurs="0"/>
+																<xs:element name="IDNo" minOccurs="0">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="Category" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="Nationality" type="xs:string" minOccurs="0"/>
+																<xs:element name="BlkHseStreet" type="xs:string" minOccurs="0"/>
+																<xs:element name="LevelUnit" type="xs:string" minOccurs="0"/>
+																<xs:element name="Building" type="xs:string" minOccurs="0"/>
+																<xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+																<xs:element name="AddrSource" type="xs:string" minOccurs="0"/>
+																<xs:element name="AddrChangeDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="Allotment" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:sequence>
+																			<xs:element name="Type" minOccurs="0">
+																				<xs:complexType>
+																					<xs:simpleContent>
+																						<xs:extension base="xs:string">
+																							<xs:attribute name="ShareGrp" type="xs:string"/>
+																						</xs:extension>
+																					</xs:simpleContent>
+																				</xs:complexType>
+																			</xs:element>
+																			<xs:element name="SharesAlloted" type="xs:integer" minOccurs="0"/>
+																			<xs:element name="Currency" type="xs:string" minOccurs="0"/>
+																		</xs:sequence>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Compliances" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Compliance" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="AnnualGeneralMeetingDate" type="xs:string"/>
+																	<xs:attribute name="AnnualReturnDate" type="xs:string"/>
+																	<xs:attribute name="AccountDate" type="xs:string"/>
+																	<xs:attribute name="Audited" type="xs:string"/>
+																	<xs:attribute name="Qualified" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="History" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Activity" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="logdate" type="xs:string"/>
+																	<xs:attribute name="SSIC" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="Type" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="logdate" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="Address" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:attribute name="logdate" type="xs:string"/>
+															<xs:attribute name="BlkHseStreet" type="xs:string"/>
+															<xs:attribute name="LevelUnit" type="xs:string"/>
+															<xs:attribute name="Building" type="xs:string"/>
+															<xs:attribute name="PostalCode" type="xs:string"/>
+															<xs:attribute name="Addr1" type="xs:string"/>
+															<xs:attribute name="Addr2" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="Capital" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:attribute name="logdate" type="xs:string"/>
+															<xs:attribute name="Type" type="xs:string"/>
+															<xs:attribute name="Change" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="Shareholder" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:attribute name="IDNo" type="xs:string"/>
+															<xs:attribute name="Name" type="xs:string"/>
+															<xs:attribute name="logdate" type="xs:string"/>
+															<xs:attribute name="Change" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Business" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Name" type="xs:string" minOccurs="0"/>
+										<xs:element name="RegNo" type="xs:string" minOccurs="0"/>
+										<xs:element name="RegDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="BlkHseStreet" type="xs:string" minOccurs="0"/>
+										<xs:element name="LevelUnit" type="xs:string" minOccurs="0"/>
+										<xs:element name="Building" type="xs:string" minOccurs="0"/>
+										<xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+										<xs:element name="NameChangeDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="FormerRegNo" minOccurs="0">
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="Name" type="xs:string"/>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="AddrChangeDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="Activity1" minOccurs="0">
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="SSIC" type="xs:string"/>
+														<xs:attribute name="Alt" type="xs:string"/>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Activity2" minOccurs="0">
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="SSIC" type="xs:string"/>
+														<xs:attribute name="Alt" type="xs:string"/>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Status" type="xs:string" minOccurs="0"/>
+										<xs:element name="StatusDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="FormerNames" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="FormerName" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="EffDt" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="CommencementDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="RenewalDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="ExpiryDate" type="xs:string" minOccurs="0"/>
+										<xs:element name="CompanyCategory" type="xs:string" minOccurs="0"/>
+										<xs:element name="TelephoneNumber" type="xs:string" minOccurs="0"/>
+										<xs:element name="AnnualDeclarationDate" type="xs:string"/>
+										<xs:element name="Constitution" type="xs:string" minOccurs="0"/>
+										<xs:element name="Branches" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Branch" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="BranchNo" type="xs:string" minOccurs="0"/>
+																<xs:element name="BlkHseStreet" type="xs:string" minOccurs="0"/>
+																<xs:element name="LevelUnit" type="xs:string" minOccurs="0"/>
+																<xs:element name="Building" type="xs:string" minOccurs="0"/>
+																<xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+																<xs:element name="CommencementDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="CessationDate" type="xs:string" minOccurs="0"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Managers" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Manager" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="Name" type="xs:string" minOccurs="0"/>
+																<xs:element name="IDNo" type="xs:string" minOccurs="0"/>
+																<xs:element name="Nationality" type="xs:string" minOccurs="0"/>
+																<xs:element name="BlkHseStreet" type="xs:string" minOccurs="0"/>
+																<xs:element name="LevelUnit" type="xs:string" minOccurs="0"/>
+																<xs:element name="Building" type="xs:string" minOccurs="0"/>
+																<xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+																<xs:element name="AddrChangeDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="EntryDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="WithdrawalDate" type="xs:string" minOccurs="0"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Owners" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Owner" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="Name" type="xs:string" minOccurs="0"/>
+																<xs:element name="IDNo" minOccurs="0">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="Category" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="Nationality" type="xs:string" minOccurs="0"/>
+																<xs:element name="BlkHseStreet" type="xs:string" minOccurs="0"/>
+																<xs:element name="LevelUnit" type="xs:string" minOccurs="0"/>
+																<xs:element name="Building" type="xs:string" minOccurs="0"/>
+																<xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+																<xs:element name="AddrChangeDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="EntryDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="WithdrawalDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="Position" type="xs:string" minOccurs="0"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="WithdrawnOwners" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="WithdrawnOwner" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="Name" type="xs:string" minOccurs="0"/>
+																<xs:element name="IDNo" minOccurs="0">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="Category" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="Nationality" type="xs:string" minOccurs="0"/>
+																<xs:element name="BlkHseStreet" type="xs:string" minOccurs="0"/>
+																<xs:element name="LevelUnit" type="xs:string" minOccurs="0"/>
+																<xs:element name="Building" type="xs:string" minOccurs="0"/>
+																<xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+																<xs:element name="AddrChangeDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="EntryDate" type="xs:string" minOccurs="0"/>
+																<xs:element name="WithdrawalDate" type="xs:string" minOccurs="0"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Liquidators" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Liquidator" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:attribute name="Name" type="xs:string"/>
+															<xs:attribute name="IDNo" type="xs:string"/>
+															<xs:attribute name="BlkHseStreet" type="xs:string"/>
+															<xs:attribute name="LevelUnit" type="xs:string"/>
+															<xs:attribute name="Building" type="xs:string"/>
+															<xs:attribute name="PostalCode" type="xs:string"/>
+															<xs:attribute name="ApptDate" type="xs:string"/>
+															<xs:attribute name="Position" type="xs:string"/>
+															<xs:attribute name="FirmName" type="xs:string"/>
+															<xs:attribute name="FirmNo" type="xs:string"/>
+															<xs:attribute name="FirmType" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Compliances" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Compliance" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:attribute name="AnnualDeclarationDate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="History" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Activity" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="logdate" type="xs:string"/>
+																	<xs:attribute name="SSIC" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="Address" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:attribute name="logdate" type="xs:string"/>
+															<xs:attribute name="BlkHseStreet" type="xs:string"/>
+															<xs:attribute name="LevelUnit" type="xs:string"/>
+															<xs:attribute name="Building" type="xs:string"/>
+															<xs:attribute name="PostalCode" type="xs:string"/>
+															<xs:attribute name="Addr1" type="xs:string"/>
+															<xs:attribute name="Addr2" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="Constitution" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:attribute name="logdate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ReqDtl" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="KeyFiInfo" minOccurs="0">
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="FiYr" type="xs:string"/>
+														<xs:attribute name="STover" type="xs:string"/>
+														<xs:attribute name="Qlf" type="xs:string"/>
+														<xs:attribute name="Adt" type="xs:string"/>
+														<xs:attribute name="NEmp" type="xs:string"/>
+														<xs:attribute name="POwn" type="xs:string"/>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Wmgt" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CsDtl" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="AmtInfo" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="No" type="xs:string"/>
+																				<xs:attribute name="Amt" type="xs:string"/>
+																				<xs:attribute name="Cur" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="PtDtl" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="PtType" type="xs:string"/>
+																				<xs:attribute name="Name" type="xs:string"/>
+																				<xs:attribute name="ID" type="xs:string"/>
+																				<xs:attribute name="Solicitor" type="xs:string"/>
+																				<xs:attribute name="Firm" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+															<xs:attribute name="Court" type="xs:string"/>
+															<xs:attribute name="CsNo" type="xs:string"/>
+															<xs:attribute name="Year" type="xs:string"/>
+															<xs:attribute name="FDt" type="xs:string"/>
+															<xs:attribute name="CsStatus" type="xs:string"/>
+															<xs:attribute name="Cause" type="xs:string"/>
+															<xs:attribute name="DocRmk" type="xs:string"/>
+															<xs:attribute name="DocRmkDt" type="xs:string"/>
+															<xs:attribute name="HrRst" type="xs:string"/>
+															<xs:attribute name="HrDt" type="xs:string"/>
+															<xs:attribute name="DBDt" type="xs:string"/>
+															<xs:attribute name="Occ" type="xs:string"/>
+															<xs:attribute name="OccDate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="Total" type="xs:string"/>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="CompStatus" minOccurs="0">
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="Status" type="xs:string"/>
+														<xs:attribute name="Date" type="xs:string"/>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="LitiSrh" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CsDtl" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="AmtInfo" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="No" type="xs:string"/>
+																				<xs:attribute name="Amt" type="xs:string"/>
+																				<xs:attribute name="Cur" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="PtDtl" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="PtType" type="xs:string"/>
+																				<xs:attribute name="Name" type="xs:string"/>
+																				<xs:attribute name="ID" type="xs:string"/>
+																				<xs:attribute name="Solicitor" type="xs:string"/>
+																				<xs:attribute name="Firm" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+															<xs:attribute name="Court" type="xs:string"/>
+															<xs:attribute name="CsNo" type="xs:string"/>
+															<xs:attribute name="Year" type="xs:string"/>
+															<xs:attribute name="FDt" type="xs:string"/>
+															<xs:attribute name="CsStatus" type="xs:string"/>
+															<xs:attribute name="Cause" type="xs:string"/>
+															<xs:attribute name="DocRmk" type="xs:string"/>
+															<xs:attribute name="DocRmkDt" type="xs:string"/>
+															<xs:attribute name="HrRst" type="xs:string"/>
+															<xs:attribute name="HrDt" type="xs:string"/>
+															<xs:attribute name="DBDt" type="xs:string"/>
+															<xs:attribute name="Occ" type="xs:string"/>
+															<xs:attribute name="OccDate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="Total" type="xs:string"/>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="WssLitiSrh" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CsDtl" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="AmtInfo" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="No" type="xs:string"/>
+																				<xs:attribute name="Amt" type="xs:string"/>
+																				<xs:attribute name="Cur" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="PtDtl" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="PtType" type="xs:string"/>
+																				<xs:attribute name="Name" type="xs:string"/>
+																				<xs:attribute name="ID" type="xs:string"/>
+																				<xs:attribute name="Solicitor" type="xs:string"/>
+																				<xs:attribute name="Firm" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+															<xs:attribute name="Court" type="xs:string"/>
+															<xs:attribute name="CsNo" type="xs:string"/>
+															<xs:attribute name="Year" type="xs:string"/>
+															<xs:attribute name="FDt" type="xs:string"/>
+															<xs:attribute name="CsStatus" type="xs:string"/>
+															<xs:attribute name="Cause" type="xs:string"/>
+															<xs:attribute name="DocRmk" type="xs:string"/>
+															<xs:attribute name="DocRmkDt" type="xs:string"/>
+															<xs:attribute name="HrRst" type="xs:string"/>
+															<xs:attribute name="HrDt" type="xs:string"/>
+															<xs:attribute name="DBDt" type="xs:string"/>
+															<xs:attribute name="Occ" type="xs:string"/>
+															<xs:attribute name="OccDate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="Total" type="xs:string"/>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="SubAssCom" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Info" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="LtUpd" type="xs:string"/>
+																	<xs:attribute name="Com" type="xs:string"/>
+																	<xs:attribute name="ShOrd" type="xs:string"/>
+																	<xs:attribute name="ComType" type="xs:string"/>
+																	<xs:attribute name="Status" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Acc" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Info" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="SrNo" type="xs:string"/>
+																	<xs:attribute name="Award" type="xs:string"/>
+																	<xs:attribute name="Yr" type="xs:string"/>
+																	<xs:attribute name="Ranking" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="FinSrhCnt" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Info" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="Year" type="xs:string"/>
+																	<xs:attribute name="Total" type="xs:string"/>
+																	<xs:attribute name="Jan" type="xs:string"/>
+																	<xs:attribute name="Feb" type="xs:string"/>
+																	<xs:attribute name="Mar" type="xs:string"/>
+																	<xs:attribute name="Apr" type="xs:string"/>
+																	<xs:attribute name="May" type="xs:string"/>
+																	<xs:attribute name="Jun" type="xs:string"/>
+																	<xs:attribute name="Jul" type="xs:string"/>
+																	<xs:attribute name="Aug" type="xs:string"/>
+																	<xs:attribute name="Sep" type="xs:string"/>
+																	<xs:attribute name="Oct" type="xs:string"/>
+																	<xs:attribute name="Nov" type="xs:string"/>
+																	<xs:attribute name="Dec" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ComSrhCnt" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Info" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="Year" type="xs:string"/>
+																	<xs:attribute name="Total" type="xs:string"/>
+																	<xs:attribute name="Jan" type="xs:string"/>
+																	<xs:attribute name="Feb" type="xs:string"/>
+																	<xs:attribute name="Mar" type="xs:string"/>
+																	<xs:attribute name="Apr" type="xs:string"/>
+																	<xs:attribute name="May" type="xs:string"/>
+																	<xs:attribute name="Jun" type="xs:string"/>
+																	<xs:attribute name="Jul" type="xs:string"/>
+																	<xs:attribute name="Aug" type="xs:string"/>
+																	<xs:attribute name="Sep" type="xs:string"/>
+																	<xs:attribute name="Oct" type="xs:string"/>
+																	<xs:attribute name="Nov" type="xs:string"/>
+																	<xs:attribute name="Dec" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="GetPLITResult">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RSP_ENQ">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Header" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ReqCr">
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="Dt" type="xs:string"/>
+														<xs:attribute name="Name" type="xs:string"/>
+														<xs:attribute name="ID" type="xs:string"/>
+														<xs:attribute name="Ref" type="xs:string"/>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Errors">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Error">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="Desc" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="Status" type="xs:string"/>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="Comcat" type="xs:string"/>
+									<xs:attribute name="OrdItm" type="xs:string"/>
+									<xs:attribute name="PrdCode" type="xs:string"/>
+									<xs:attribute name="Status" type="xs:string"/>
+									<xs:attribute name="ResultCode" type="xs:string"/>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ReqDtl" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SrhRec" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="NInfo" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="Name" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="AInfo" minOccurs="0">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="Address" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="ID" type="xs:string"/>
+												<xs:attribute name="NameMismatched" type="xs:string"/>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="BizLitSrh" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CsDtl" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="AmtInfo" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="No" type="xs:string"/>
+																				<xs:attribute name="Amt" type="xs:string"/>
+																				<xs:attribute name="Cur" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="PtDtl" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="PtType" type="xs:string"/>
+																				<xs:attribute name="Name" type="xs:string"/>
+																				<xs:attribute name="ID" type="xs:string"/>
+																				<xs:attribute name="Firm" type="xs:string"/>
+																				<xs:attribute name="Addr" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+															<xs:attribute name="Court" type="xs:string"/>
+															<xs:attribute name="CsNo" type="xs:string"/>
+															<xs:attribute name="Year" type="xs:string"/>
+															<xs:attribute name="FDt" type="xs:string"/>
+															<xs:attribute name="CsStatus" type="xs:string"/>
+															<xs:attribute name="Cause" type="xs:string"/>
+															<xs:attribute name="DocRmk" type="xs:string"/>
+															<xs:attribute name="DocRmkDt" type="xs:string"/>
+															<xs:attribute name="HrRst" type="xs:string"/>
+															<xs:attribute name="HrDt" type="xs:string"/>
+															<xs:attribute name="DBDt" type="xs:string"/>
+															<xs:attribute name="Occ" type="xs:string"/>
+															<xs:attribute name="OccDate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="Total" type="xs:integer"/>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Bankruptcy" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CsDtl" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="AmtInfo" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="No" type="xs:string"/>
+																				<xs:attribute name="Amt" type="xs:string"/>
+																				<xs:attribute name="Cur" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="PtDtl" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="PtType" type="xs:string"/>
+																				<xs:attribute name="Name" type="xs:string"/>
+																				<xs:attribute name="ID" type="xs:string"/>
+																				<xs:attribute name="Firm" type="xs:string"/>
+																				<xs:attribute name="Addr" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+															<xs:attribute name="Court" type="xs:string"/>
+															<xs:attribute name="CsNo" type="xs:string"/>
+															<xs:attribute name="Year" type="xs:string"/>
+															<xs:attribute name="FDt" type="xs:string"/>
+															<xs:attribute name="CsStatus" type="xs:string"/>
+															<xs:attribute name="Cause" type="xs:string"/>
+															<xs:attribute name="DocRmk" type="xs:string"/>
+															<xs:attribute name="DocRmkDt" type="xs:string"/>
+															<xs:attribute name="HrRst" type="xs:string"/>
+															<xs:attribute name="HrDt" type="xs:string"/>
+															<xs:attribute name="DBDt" type="xs:string"/>
+															<xs:attribute name="Occ" type="xs:string"/>
+															<xs:attribute name="OccDate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="Total" type="xs:integer"/>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="LitiSrh" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CsDtl" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="AmtInfo" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="No" type="xs:string"/>
+																				<xs:attribute name="Amt" type="xs:string"/>
+																				<xs:attribute name="Cur" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="PtDtl" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="PtType" type="xs:string"/>
+																				<xs:attribute name="Name" type="xs:string"/>
+																				<xs:attribute name="ID" type="xs:string"/>
+																				<xs:attribute name="Firm" type="xs:string"/>
+																				<xs:attribute name="Addr" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+															<xs:attribute name="Court" type="xs:string"/>
+															<xs:attribute name="CsNo" type="xs:string"/>
+															<xs:attribute name="Year" type="xs:string"/>
+															<xs:attribute name="FDt" type="xs:string"/>
+															<xs:attribute name="CsStatus" type="xs:string"/>
+															<xs:attribute name="Cause" type="xs:string"/>
+															<xs:attribute name="DocRmk" type="xs:string"/>
+															<xs:attribute name="DocRmkDt" type="xs:string"/>
+															<xs:attribute name="HrRst" type="xs:string"/>
+															<xs:attribute name="HrDt" type="xs:string"/>
+															<xs:attribute name="DBDt" type="xs:string"/>
+															<xs:attribute name="Occ" type="xs:string"/>
+															<xs:attribute name="OccDate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="Total" type="xs:integer"/>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="WssLitiSrh" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CsDtl" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="AmtInfo" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="No" type="xs:string"/>
+																				<xs:attribute name="Amt" type="xs:string"/>
+																				<xs:attribute name="Cur" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="PtDtl" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="PtType" type="xs:string"/>
+																				<xs:attribute name="Name" type="xs:string"/>
+																				<xs:attribute name="ID" type="xs:string"/>
+																				<xs:attribute name="Firm" type="xs:string"/>
+																				<xs:attribute name="Addr" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+															<xs:attribute name="Court" type="xs:string"/>
+															<xs:attribute name="CsNo" type="xs:string"/>
+															<xs:attribute name="Year" type="xs:string"/>
+															<xs:attribute name="FDt" type="xs:string"/>
+															<xs:attribute name="CsStatus" type="xs:string"/>
+															<xs:attribute name="Cause" type="xs:string"/>
+															<xs:attribute name="DocRmk" type="xs:string"/>
+															<xs:attribute name="DocRmkDt" type="xs:string"/>
+															<xs:attribute name="HrRst" type="xs:string"/>
+															<xs:attribute name="HrDt" type="xs:string"/>
+															<xs:attribute name="DBDt" type="xs:string"/>
+															<xs:attribute name="Occ" type="xs:string"/>
+															<xs:attribute name="OccDate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="Total" type="xs:integer"/>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="SdLitiSrh" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CsDtl" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="AmtInfo" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="No" type="xs:string"/>
+																				<xs:attribute name="Amt" type="xs:string"/>
+																				<xs:attribute name="Cur" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="PtDtl" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="PtType" type="xs:string"/>
+																				<xs:attribute name="Name" type="xs:string"/>
+																				<xs:attribute name="ID" type="xs:string"/>
+																				<xs:attribute name="Firm" type="xs:string"/>
+																				<xs:attribute name="Addr" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+															<xs:attribute name="Court" type="xs:string"/>
+															<xs:attribute name="CsNo" type="xs:string"/>
+															<xs:attribute name="Year" type="xs:string"/>
+															<xs:attribute name="FDt" type="xs:string"/>
+															<xs:attribute name="CsStatus" type="xs:string"/>
+															<xs:attribute name="Cause" type="xs:string"/>
+															<xs:attribute name="DocRmk" type="xs:string"/>
+															<xs:attribute name="DocRmkDt" type="xs:string"/>
+															<xs:attribute name="HrRst" type="xs:string"/>
+															<xs:attribute name="HrDt" type="xs:string"/>
+															<xs:attribute name="DBDt" type="xs:string"/>
+															<xs:attribute name="Occ" type="xs:string"/>
+															<xs:attribute name="OccDate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="Total" type="xs:integer"/>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="Wmgt" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CsDtl" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="AmtInfo" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="No" type="xs:string"/>
+																				<xs:attribute name="Amt" type="xs:string"/>
+																				<xs:attribute name="Cur" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+																<xs:element name="PtDtl" minOccurs="0" maxOccurs="unbounded">
+																	<xs:complexType>
+																		<xs:simpleContent>
+																			<xs:extension base="xs:string">
+																				<xs:attribute name="PtType" type="xs:string"/>
+																				<xs:attribute name="Name" type="xs:string"/>
+																				<xs:attribute name="ID" type="xs:string"/>
+																				<xs:attribute name="Firm" type="xs:string"/>
+																				<xs:attribute name="Addr" type="xs:string"/>
+																			</xs:extension>
+																		</xs:simpleContent>
+																	</xs:complexType>
+																</xs:element>
+															</xs:sequence>
+															<xs:attribute name="Court" type="xs:string"/>
+															<xs:attribute name="CsNo" type="xs:string"/>
+															<xs:attribute name="Year" type="xs:string"/>
+															<xs:attribute name="FDt" type="xs:string"/>
+															<xs:attribute name="CsStatus" type="xs:string"/>
+															<xs:attribute name="Cause" type="xs:string"/>
+															<xs:attribute name="DocRmk" type="xs:string"/>
+															<xs:attribute name="DocRmkDt" type="xs:string"/>
+															<xs:attribute name="HrRst" type="xs:string"/>
+															<xs:attribute name="HrDt" type="xs:string"/>
+															<xs:attribute name="DBDt" type="xs:string"/>
+															<xs:attribute name="Occ" type="xs:string"/>
+															<xs:attribute name="OccDate" type="xs:string"/>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+												<xs:attribute name="Total" type="xs:integer"/>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="FinSrhCnt" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Info" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="Year" type="xs:string"/>
+																	<xs:attribute name="Total" type="xs:string"/>
+																	<xs:attribute name="Jan" type="xs:string"/>
+																	<xs:attribute name="Feb" type="xs:string"/>
+																	<xs:attribute name="Mar" type="xs:string"/>
+																	<xs:attribute name="Apr" type="xs:string"/>
+																	<xs:attribute name="May" type="xs:string"/>
+																	<xs:attribute name="Jun" type="xs:string"/>
+																	<xs:attribute name="Jul" type="xs:string"/>
+																	<xs:attribute name="Aug" type="xs:string"/>
+																	<xs:attribute name="Sep" type="xs:string"/>
+																	<xs:attribute name="Oct" type="xs:string"/>
+																	<xs:attribute name="Nov" type="xs:string"/>
+																	<xs:attribute name="Dec" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ComSrhCnt" minOccurs="0">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Info" minOccurs="0" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="Year" type="xs:string"/>
+																	<xs:attribute name="Total" type="xs:string"/>
+																	<xs:attribute name="Jan" type="xs:string"/>
+																	<xs:attribute name="Feb" type="xs:string"/>
+																	<xs:attribute name="Mar" type="xs:string"/>
+																	<xs:attribute name="Apr" type="xs:string"/>
+																	<xs:attribute name="May" type="xs:string"/>
+																	<xs:attribute name="Jun" type="xs:string"/>
+																	<xs:attribute name="Jul" type="xs:string"/>
+																	<xs:attribute name="Aug" type="xs:string"/>
+																	<xs:attribute name="Sep" type="xs:string"/>
+																	<xs:attribute name="Oct" type="xs:string"/>
+																	<xs:attribute name="Nov" type="xs:string"/>
+																	<xs:attribute name="Dec" type="xs:string"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

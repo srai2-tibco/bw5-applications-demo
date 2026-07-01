@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:subaccount-elements="http://schemas.ocbc.com/soa/emf/subaccount/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/subaccount/elements"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>Internal base schema for SOA Sub Account elements, should be used for any mapping or content use.</documentation>
+	</annotation>
+	<element name="SubAccountNumber" type="string"/>
+	<element name="SubAccountType" type="string"/>
+	<element name="SubAccountCurrencyType" type="string"/>
+	<element name="MainAccountNumber" type="string"/>
+	<element name="SubAccountStatus" type="string"/>
+	<element name="SubAccountOriginalCommitment" type="subaccount-elements:string"/>
+	<element name="SubAccountCommitmentAmount" type="subaccount-elements:string"/>
+	<element name="SubAccountAvailableLimit" type="subaccount-elements:string"/>
+	<element name="SubAccountEarmarkAmount" type="subaccount-elements:string"/>
+	<element name="SubAccountPendingDrawdown" type="subaccount-elements:string"/>
+	<element name="SubAccountReleaseAmount" type="subaccount-elements:string"/>
+	<element name="SubAccountPartialPayment" type="subaccount-elements:string"/>
+	<element name="SubAccountAdvancePayment" type="subaccount-elements:string"/>
+	<element name="SubAccountPaymentAmount" type="subaccount-elements:string"/>
+	<element name="SubAccountOSPrincipal" type="subaccount-elements:string"/>
+	<element name="SubAccounAccruedInterest" type="subaccount-elements:string"/>
+	<element name="SubAccountAccruedLateCharge" type="subaccount-elements:string"/>
+	<simpleType name="string">
+		<restriction base="string"/>
+	</simpleType>
+	<element name="SubAccountAccruedCommitmentFee" type="string"/>
+	<element name="SubAccountOtherCharges" type="string"/>
+	<element name="SubAccountMiscCharges" type="string"/>
+	<element name="SubAccountBankDiscount" type="string"/>
+	<element name="SubAccountInterestRebate" type="string"/>
+	<element name="SubAccountTerm" type="string"/>
+	<element name="SubAccountTermCode" type="string"/>
+	<element name="SubAccountPaymentCode" type="string"/>
+	<element name="SubAccountInterestRate" type="string"/>
+	<element name="SubAccountInterestRateCode" type="string"/>
+	<element name="SubAccountDateOpened" type="string"/>
+	<element name="SubAccountFirstReleaseDate" type="string"/>
+	<element name="SubAccountFullReleaseDate" type="string"/>
+	<element name="SubAccountLastReleaseDate" type="string"/>
+	<element name="SubAccountFirstPaymentDate" type="string"/>
+	<element name="SubAccountMaturityDate" type="string"/>
+	<element name="SubAccountNextPaymentDueDate" type="string"/>
+	<element name="SubAccountNextSchedulePaymentDueDate" type="string"/>
+	<element name="SubAccountNextInterestPaymentDueDate" type="string"/>
+	<element name="SubAccountNextScheduleInteresttDueDate" type="string"/>
+	<element name="SubAccountRateReviewDate" type="string"/>
+	<element name="SubAccountRateUserManualReviewDate" type="string"/>
+	<element name="SubAccountBlockDiscountInd" type="string"/>
+	<element name="SubAccountMultiCurrencyLoanInd" type="string"/>
+	<element name="SubAccountHPCollateralName" type="string"/>
+	<element name="SubAccountHPDealerPaymentDueDate" type="string"/>
+	<element name="SubAccountHPBilledInterest" type="string"/>
+	<element name="SubAccountDisbursementDetail" type="string"/>
+	<element name="SubAccountRepaymentDetail" type="string"/>
+	<element name="SubAccountLoanTerm" type="string"/>
+	<element name="SubAccountLoanTermCode" type="string"/>
+	<element name="SubAccountPaymentFrequency" type="string"/>
+	<element name="SubAccountPaymentFreqCode" type="string"/>
+	<element name="SubAccountIntPaymentFrequency" type="string"/>
+	<element name="SubAccountIntPaymentFreqCode" type="string"/>
+	<element name="SubAccountRevolving" type="string"/>
+</schema>

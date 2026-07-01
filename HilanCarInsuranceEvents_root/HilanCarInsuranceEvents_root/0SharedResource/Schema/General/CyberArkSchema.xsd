@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:ca="http://www.hadassah.org.il/CyberArk.xsd"
+	 targetNamespace="http://www.hadassah.org.il/CyberArk.xsd"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:complexType name="anyDataType">
+		<xs:sequence>
+			<xs:any namespace="##any" processContents="lax"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="configProfile">
+		<xs:sequence>
+			<xs:element name="ConfigID" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="cyberArkFrame">
+		<xs:sequence>
+			<xs:element name="ConfigProfile" type="ca:configProfile"/>
+			<xs:element name="RequiredFileName" type="xs:string"/>
+			<xs:element name="Data" type="ca:anyDataType" nillable="true"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="cyberArkProfileConfig">
+		<xs:sequence>
+			<xs:element name="ConfigID" type="xs:string"/>
+			<xs:element name="MessageID" type="xs:string"/>
+			<xs:element name="IsDataOnXML" type="xs:boolean"/>
+			<xs:element name="MainProcessName" type="xs:string"/>
+			<xs:element name="RootServer" type="xs:string"/>
+			<xs:element name="DataMaxSizeInBytes" type="xs:int" nillable="true"/>
+			<xs:element name="Password" type="xs:base64Binary" nillable="true"/>
+			<xs:element name="Pattern" type="xs:string" nillable="true"/>
+			<xs:element name="IsDoArchive" type="xs:string" nillable="true"/>
+			<xs:element name="ArchiveFolder" type="xs:string" nillable="true"/>
+			<xs:element name="IsDoFailedFolder" type="xs:boolean" nillable="true"/>
+			<xs:element name="FailedFolder" type="xs:string" nillable="true"/>
+			<xs:element name="GetFolder" type="xs:string" nillable="true"/>
+			<xs:element name="PutFolder" type="xs:string" nillable="true"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="cyberArkProfiles">
+		<xs:sequence>
+			<xs:element name="Profile" type="ca:cyberArkProfileConfig" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="CyberArkProfiles" type="ca:cyberArkProfiles"/>
+</xs:schema>

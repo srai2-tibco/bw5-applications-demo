@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns="http://schemas.ocbc.com/soa/emf/service/EBS-PhoneInquiry-AS-I"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:creditcard-elements="http://schemas.ocbc.com/soa/emf/creditcard/elements"
+	 xmlns:payment-elements="http://schemas.ocbc.com/soa/emf/payment/elements"
+	 xmlns:emf-header="http://schemas.ocbc.com/soa/emf/common/header"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:loan-elements="http://schemas.ocbc.com/soa/emf/loan/elements"
+	 xmlns:collateral-elements="http://schemas.ocbc.com/soa/emf/collateral/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/service/EBS-PhoneInquiry-AS-I"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/account/elements" schemaLocation="../../../../Schemas/BankingService/Account/AccountElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/loan/elements" schemaLocation="../../../../Schemas/BankingService/Loan/LoanElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/creditcard/elements" schemaLocation="../../../../Schemas/BankingService/CreditCard/CreditCardElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/payment/elements" schemaLocation="../../../../Schemas/BankingService/Payment/PaymentElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/header" schemaLocation="../../../../Schemas/Internal/CommonHeader.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="../../../../Schemas/BaseService/CustomerProfile/CommonElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/collateral/elements" schemaLocation="../../../../Schemas/BankingService/Collateral/CollateralElements.xsd"/>
+	<xs:element name="RqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:CardNo"/>
+				<xs:element ref="account-elements:MemberIndicator" minOccurs="0"/>
+				<xs:element ref="account-elements:VerbalID" minOccurs="0"/>
+				<xs:element ref="account-elements:ATMCardStatus" minOccurs="0"/>
+				<xs:element ref="account-elements:EffectiveDate" minOccurs="0"/>
+				<xs:element ref="account-elements:ExpiryDate" minOccurs="0"/>
+				<xs:element ref="PINCardGenIndicator" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CardIndicator" minOccurs="0"/>
+				<xs:element ref="loan-elements:ReLeaseAccountIndicator" minOccurs="0"/>
+				<xs:element ref="account-elements:ATMCardType" minOccurs="0"/>
+				<xs:element ref="account-elements:CardGenerationRule" minOccurs="0"/>
+				<xs:element ref="account-elements:CardFace" minOccurs="0"/>
+				<xs:element ref="account-elements:Languagecode" minOccurs="0"/>
+				<xs:element ref="account-elements:BankNumber" minOccurs="0"/>
+				<xs:element ref="payment-elements:Reason" minOccurs="0"/>
+				<xs:element ref="ServiceDetails" minOccurs="0" maxOccurs="4"/>
+				<xs:element ref="AccountDetails" minOccurs="0" maxOccurs="32"/>
+				<xs:element ref="account-elements:ChipCardCanNo" minOccurs="0"/>
+				<xs:element ref="collateral-elements:SerialNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:Status" minOccurs="0"/>
+				<xs:element ref="loan-elements:AccountStatusDate" minOccurs="0"/>
+				<xs:element ref="CCIssueDate" minOccurs="0"/>
+				<xs:element ref="account-elements:SaleDate" minOccurs="0"/>
+				<xs:element ref="emf-elements:TransactionCode" minOccurs="0"/>
+				<xs:element ref="CCLastTransactionDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastTransactionAmt" minOccurs="0"/>
+				<xs:element ref="CCCurrentBal" minOccurs="0"/>
+				<xs:element ref="account-elements:MaxCardAmount" minOccurs="0"/>
+				<xs:element ref="account-elements:DepositAmount" minOccurs="0"/>
+				<xs:element ref="OrignalDepositedAmt" minOccurs="0"/>
+				<xs:element ref="account-elements:DebitAmount" minOccurs="0"/>
+				<xs:element ref="account-elements:CreditAmount" minOccurs="0"/>
+				<xs:element ref="account-elements:LastDebitDate" minOccurs="0"/>
+				<xs:element ref="CCLastTransactionAmt" minOccurs="0"/>
+				<xs:element ref="account-elements:TransactionLimit" minOccurs="0"/>
+				<xs:element ref="account-elements:TransactionCount" minOccurs="0"/>
+				<xs:element ref="account-elements:PreviousCCStatus" minOccurs="0"/>
+				<xs:element ref="account-elements:PreviousCCBalance" minOccurs="0"/>
+				<xs:element ref="account-elements:KeySetIndex" minOccurs="0"/>
+				<xs:element ref="account-elements:ChipUpdateInd" minOccurs="0"/>
+				<xs:element ref="account-elements:CashCardCurrentBal" minOccurs="0"/>
+				<xs:element ref="CCExpiryDate" minOccurs="0"/>
+				<xs:element ref="account-elements:FisrtUsageDate" minOccurs="0"/>
+				<xs:element ref="account-elements:CardPINOffset" minOccurs="0"/>
+				<xs:element ref="account-elements:ChipPINOffset" minOccurs="0"/>
+				<xs:element ref="account-elements:CVVOffset" minOccurs="0"/>
+				<xs:element ref="account-elements:PVKIndex" minOccurs="0"/>
+				<xs:element ref="account-elements:CVKIndex" minOccurs="0"/>
+				<xs:element ref="account-elements:PINType" minOccurs="0"/>
+				<xs:element ref="account-elements:PINStatus" minOccurs="0"/>
+				<xs:element ref="account-elements:PINRetry" minOccurs="0"/>
+				<xs:element ref="account-elements:PINGenerationDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastPINChangeDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastPINReIssuedate" minOccurs="0"/>
+				<xs:element ref="account-elements:PINAcknowldegementDate" minOccurs="0"/>
+				<xs:element ref="account-elements:CardAcknowldegementDate" minOccurs="0"/>
+				<xs:element ref="account-elements:BranchNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:IssueDate" minOccurs="0"/>
+				<xs:element ref="account-elements:NumberOfCards" minOccurs="0"/>
+				<xs:element ref="LastReactivatedDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastTerminatedDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastHotListedDate" minOccurs="0"/>
+				<xs:element ref="emf-elements:ChangeDate" minOccurs="0"/>
+				<xs:element ref="account-elements:PreviousStatus" minOccurs="0"/>
+				<xs:element ref="emf-elements:CIFNo" minOccurs="0"/>
+				<xs:element ref="IDDetails" minOccurs="0" maxOccurs="2"/>
+				<xs:element ref="account-elements:ShortName" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:EmbossedName" minOccurs="0"/>
+				<xs:element ref="account-elements:CustomerName" minOccurs="0"/>
+				<xs:element ref="account-elements:CustomerName2" minOccurs="0"/>
+				<xs:element ref="account-elements:HoldCodeIndicator" minOccurs="0"/>
+				<xs:element ref="account-elements:AddressSequenceNumber" minOccurs="0"/>
+				<xs:element ref="emf-elements:AddressLine1" minOccurs="0"/>
+				<xs:element ref="emf-elements:AddressLine2" minOccurs="0"/>
+				<xs:element ref="emf-elements:AddressLine3" minOccurs="0"/>
+				<xs:element ref="emf-elements:AddressLine4" minOccurs="0"/>
+				<xs:element ref="emf-elements:HomePhoneNo" minOccurs="0"/>
+				<xs:element ref="emf-elements:OfficePhoneNo" minOccurs="0"/>
+				<xs:element ref="account-elements:InterchangeTransactionInd" minOccurs="0"/>
+				<xs:element ref="account-elements:DisputeNo" minOccurs="0"/>
+				<xs:element ref="Remarks1" minOccurs="0"/>
+				<xs:element ref="Remarks2" minOccurs="0"/>
+				<xs:element ref="account-elements:LastSharedATMTrxDate" minOccurs="0"/>
+				<xs:element ref="account-elements:SharedATMTrxCount" minOccurs="0"/>
+				<xs:element ref="account-elements:Filler" minOccurs="0"/>
+				<xs:element ref="account-elements:MonthlyLogonCount" minOccurs="0"/>
+				<xs:element ref="account-elements:LastAdminAction" minOccurs="0"/>
+				<xs:element ref="account-elements:LastAdminDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastAdminTime" minOccurs="0"/>
+				<xs:element ref="account-elements:LastTransactionDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastTransactionTime" minOccurs="0"/>
+				<xs:element ref="account-elements:OperatorID" minOccurs="0"/>
+				<xs:element ref="account-elements:EmployeeCIFNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:EmployeeName" minOccurs="0"/>
+				<xs:element ref="account-elements:EmployeeNumber" minOccurs="0"/>
+				<xs:element ref="emf-elements:EmployeeID" minOccurs="0"/>
+				<xs:element ref="account-elements:EmployeeIDType" minOccurs="0"/>
+				<xs:element ref="collateral-elements:RegisteredOwnerIDIssueCountry" minOccurs="0"/>
+				<xs:element ref="emf-elements:TerminalID" minOccurs="0"/>
+				<xs:element ref="account-elements:DatecardRetained" minOccurs="0"/>
+				<xs:element ref="account-elements:TimeCardRetained" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CardCollectionDate" minOccurs="0"/>
+				<xs:element ref="account-elements:TerminalLocation" minOccurs="0"/>
+				<xs:element ref="account-elements:ReasonCode" minOccurs="0"/>
+				<xs:element ref="account-elements:DamageIndicator" minOccurs="0"/>
+				<xs:element ref="account-elements:DateMailReturned" minOccurs="0"/>
+				<xs:element ref="account-elements:DateCardMailed" minOccurs="0"/>
+				<xs:element ref="emf-elements:ServiceType" minOccurs="0"/>
+				<xs:element ref="payment-elements:StatusCode" minOccurs="0"/>
+				<xs:element ref="account-elements:ATMCardNumber" minOccurs="0"/>
+				<xs:element ref="collateral-elements:ExpirationDate" minOccurs="0"/>
+				<xs:element ref="account-elements:AllowPersonalizedLimit" minOccurs="0"/>
+				<xs:element ref="GroupDetails" minOccurs="0" maxOccurs="25"/>
+				<xs:element ref="emf-elements:ChannelId" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardType" minOccurs="0"/>
+				<xs:element ref="account-elements:BSKSI" minOccurs="0"/>
+				<xs:element ref="PINRetry1" minOccurs="0"/>
+				<xs:element ref="account-elements:DispatchIndicator" minOccurs="0"/>
+				<xs:element ref="account-elements:InternetIndicator" minOccurs="0"/>
+				<xs:element ref="payment-elements:Filler1" minOccurs="0"/>
+				<xs:element ref="account-elements:SegmentCode" minOccurs="0"/>
+				<xs:element ref="emf-elements:ReferenceNo" minOccurs="0"/>
+				<xs:element ref="PinVerificationMethod" minOccurs="0"/>
+				<xs:element ref="payment-elements:ChangeTime" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ServiceDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-header:ServiceName" minOccurs="0"/>
+				<xs:element ref="account-elements:ServiceStatus" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="IDDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:PrimaryHolderIDNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:PrimaryHolderIDType" minOccurs="0"/>
+				<xs:element ref="account-elements:PrimaryHolderIDIssuedCountry" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AccountDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:AccountNo" minOccurs="0"/>
+				<xs:element ref="account-elements:AccountType" minOccurs="0"/>
+				<xs:element ref="account-elements:Category" minOccurs="0"/>
+				<xs:element ref="payment-elements:AccountCurrency" minOccurs="0"/>
+				<xs:element ref="account-elements:BranchNumber" minOccurs="0"/>
+				<xs:element ref="emf-elements:BankNumber" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="GroupDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:LimitCheckingGroup" minOccurs="0"/>
+				<xs:element ref="account-elements:Index" minOccurs="0"/>
+				<xs:element ref="account-elements:DailyLimit" minOccurs="0"/>
+				<xs:element ref="account-elements:DailyUsedCount" minOccurs="0"/>
+				<xs:element ref="account-elements:MonthlyLimit" minOccurs="0"/>
+				<xs:element ref="account-elements:MonthlyUsedCount" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RsDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:CardNo"/>
+				<xs:element ref="account-elements:MemberIndicator" minOccurs="0"/>
+				<xs:element ref="account-elements:VerbalID" minOccurs="0"/>
+				<xs:element ref="account-elements:ATMCardStatus" minOccurs="0"/>
+				<xs:element ref="account-elements:EffectiveDate" minOccurs="0"/>
+				<xs:element ref="account-elements:ExpiryDate" minOccurs="0"/>
+				<xs:element ref="PINCardGenIndicator" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CardIndicator" minOccurs="0"/>
+				<xs:element ref="loan-elements:ReLeaseAccountIndicator" minOccurs="0"/>
+				<xs:element ref="account-elements:ATMCardType" minOccurs="0"/>
+				<xs:element ref="account-elements:CardGenerationRule" minOccurs="0"/>
+				<xs:element ref="account-elements:CardFace" minOccurs="0"/>
+				<xs:element ref="account-elements:Languagecode" minOccurs="0"/>
+				<xs:element ref="account-elements:BankNumber" minOccurs="0"/>
+				<xs:element ref="payment-elements:Reason" minOccurs="0"/>
+				<xs:element ref="ServiceDetails" minOccurs="0" maxOccurs="4"/>
+				<xs:element ref="AccountDetails" minOccurs="0" maxOccurs="32"/>
+				<xs:element ref="account-elements:ChipCardCanNo" minOccurs="0"/>
+				<xs:element ref="collateral-elements:SerialNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:Status" minOccurs="0"/>
+				<xs:element ref="loan-elements:AccountStatusDate" minOccurs="0"/>
+				<xs:element ref="CCIssueDate" minOccurs="0"/>
+				<xs:element ref="account-elements:SaleDate" minOccurs="0"/>
+				<xs:element ref="emf-elements:TransactionCode" minOccurs="0"/>
+				<xs:element ref="CCLastTransactionDate" minOccurs="0"/>
+				<xs:element ref="CCLastTransactionAmt" minOccurs="0"/>
+				<xs:element ref="CCCurrentBal" minOccurs="0"/>
+				<xs:element ref="account-elements:MaxCardAmount" minOccurs="0"/>
+				<xs:element ref="account-elements:DepositAmount" minOccurs="0"/>
+				<xs:element ref="OrignalDepositedAmt" minOccurs="0"/>
+				<xs:element ref="account-elements:DebitAmount" minOccurs="0"/>
+				<xs:element ref="account-elements:CreditAmount" minOccurs="0"/>
+				<xs:element ref="account-elements:LastDebitDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastTransactionAmt" minOccurs="0"/>
+				<xs:element ref="account-elements:TransactionLimit" minOccurs="0"/>
+				<xs:element ref="account-elements:TransactionCount" minOccurs="0"/>
+				<xs:element ref="account-elements:PreviousCCStatus" minOccurs="0"/>
+				<xs:element ref="account-elements:PreviousCCBalance" minOccurs="0"/>
+				<xs:element ref="account-elements:KeySetIndex" minOccurs="0"/>
+				<xs:element ref="account-elements:ChipUpdateInd" minOccurs="0"/>
+				<xs:element ref="account-elements:CashCardCurrentBal" minOccurs="0"/>
+				<xs:element ref="CCExpiryDate" minOccurs="0"/>
+				<xs:element ref="account-elements:FisrtUsageDate" minOccurs="0"/>
+				<xs:element ref="account-elements:CardPINOffset" minOccurs="0"/>
+				<xs:element ref="account-elements:ChipPINOffset" minOccurs="0"/>
+				<xs:element ref="account-elements:CVVOffset" minOccurs="0"/>
+				<xs:element ref="account-elements:PVKIndex" minOccurs="0"/>
+				<xs:element ref="account-elements:CVKIndex" minOccurs="0"/>
+				<xs:element ref="account-elements:PINType" minOccurs="0"/>
+				<xs:element ref="account-elements:PINStatus" minOccurs="0"/>
+				<xs:element ref="account-elements:PINRetry" minOccurs="0"/>
+				<xs:element ref="account-elements:PINGenerationDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastPINChangeDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastPINReIssuedate" minOccurs="0"/>
+				<xs:element ref="account-elements:PINAcknowldegementDate" minOccurs="0"/>
+				<xs:element ref="account-elements:CardAcknowldegementDate" minOccurs="0"/>
+				<xs:element ref="account-elements:BranchNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:IssueDate" minOccurs="0"/>
+				<xs:element ref="account-elements:NumberOfCards" minOccurs="0"/>
+				<xs:element ref="LastReactivatedDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastTerminatedDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastHotListedDate" minOccurs="0"/>
+				<xs:element ref="emf-elements:ChangeDate" minOccurs="0"/>
+				<xs:element ref="account-elements:PreviousStatus" minOccurs="0"/>
+				<xs:element ref="emf-elements:CIFNo" minOccurs="0"/>
+				<xs:element ref="IDDetails" minOccurs="0" maxOccurs="2"/>
+				<xs:element ref="account-elements:ShortName" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:EmbossedName" minOccurs="0"/>
+				<xs:element ref="account-elements:CustomerName" minOccurs="0"/>
+				<xs:element ref="account-elements:CustomerName2" minOccurs="0"/>
+				<xs:element ref="account-elements:HoldCodeIndicator" minOccurs="0"/>
+				<xs:element ref="account-elements:AddressSequenceNumber" minOccurs="0"/>
+				<xs:element ref="emf-elements:AddressLine1" minOccurs="0"/>
+				<xs:element ref="emf-elements:AddressLine2" minOccurs="0"/>
+				<xs:element ref="emf-elements:AddressLine3" minOccurs="0"/>
+				<xs:element ref="emf-elements:AddressLine4" minOccurs="0"/>
+				<xs:element ref="emf-elements:HomePhoneNo" minOccurs="0"/>
+				<xs:element ref="emf-elements:OfficePhoneNo" minOccurs="0"/>
+				<xs:element ref="account-elements:InterchangeTransactionInd" minOccurs="0"/>
+				<xs:element ref="account-elements:DisputeNo" minOccurs="0"/>
+				<xs:element ref="Remarks1" minOccurs="0"/>
+				<xs:element ref="Remarks2" minOccurs="0"/>
+				<xs:element ref="account-elements:LastSharedATMTrxDate" minOccurs="0"/>
+				<xs:element ref="account-elements:SharedATMTrxCount" minOccurs="0"/>
+				<xs:element ref="account-elements:Filler" minOccurs="0"/>
+				<xs:element ref="account-elements:MonthlyLogonCount" minOccurs="0"/>
+				<xs:element ref="account-elements:LastAdminAction" minOccurs="0"/>
+				<xs:element ref="account-elements:LastAdminDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastAdminTime" minOccurs="0"/>
+				<xs:element ref="account-elements:LastTransactionDate" minOccurs="0"/>
+				<xs:element ref="account-elements:LastTransactionTime" minOccurs="0"/>
+				<xs:element ref="account-elements:OperatorID" minOccurs="0"/>
+				<xs:element ref="account-elements:EmployeeCIFNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:EmployeeName" minOccurs="0"/>
+				<xs:element ref="account-elements:EmployeeNumber" minOccurs="0"/>
+				<xs:element ref="emf-elements:EmployeeID" minOccurs="0"/>
+				<xs:element ref="account-elements:EmployeeIDType" minOccurs="0"/>
+				<xs:element ref="collateral-elements:RegisteredOwnerIDIssueCountry" minOccurs="0"/>
+				<xs:element ref="emf-elements:TerminalID" minOccurs="0"/>
+				<xs:element ref="account-elements:DatecardRetained" minOccurs="0"/>
+				<xs:element ref="account-elements:TimeCardRetained" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CardCollectionDate" minOccurs="0"/>
+				<xs:element ref="account-elements:TerminalLocation" minOccurs="0"/>
+				<xs:element ref="account-elements:ReasonCode" minOccurs="0"/>
+				<xs:element ref="account-elements:DamageIndicator" minOccurs="0"/>
+				<xs:element ref="account-elements:DateMailReturned" minOccurs="0"/>
+				<xs:element ref="account-elements:DateCardMailed" minOccurs="0"/>
+				<xs:element ref="emf-elements:ServiceType" minOccurs="0"/>
+				<xs:element ref="payment-elements:StatusCode" minOccurs="0"/>
+				<xs:element ref="account-elements:ATMCardNumber" minOccurs="0"/>
+				<xs:element ref="collateral-elements:ExpirationDate" minOccurs="0"/>
+				<xs:element ref="account-elements:AllowPersonalizedLimit" minOccurs="0"/>
+				<xs:element ref="GroupDetails" minOccurs="0" maxOccurs="25"/>
+				<xs:element ref="emf-elements:ChannelId" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:CreditCardType" minOccurs="0"/>
+				<xs:element ref="account-elements:BSKSI" minOccurs="0"/>
+				<xs:element ref="PINRetry1" minOccurs="0"/>
+				<xs:element ref="account-elements:DispatchIndicator" minOccurs="0"/>
+				<xs:element ref="account-elements:InternetIndicator" minOccurs="0"/>
+				<xs:element ref="payment-elements:Filler1" minOccurs="0"/>
+				<xs:element ref="account-elements:SegmentCode" minOccurs="0"/>
+				<xs:element ref="emf-elements:ReferenceNo" minOccurs="0"/>
+				<xs:element ref="PinVerificationMethod" minOccurs="0"/>
+				<xs:element ref="payment-elements:ChangeTime" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PINCardGenIndicator" type="xs:string"/>
+	<xs:element name="Remarks1" type="xs:integer"/>
+	<xs:element name="Remarks2" type="xs:integer"/>
+	<xs:element name="PinVerificationMethod" type="xs:string"/>
+	<xs:element name="LastReactivatedDate" type="xs:date"/>
+	<xs:element name="CCIssueDate">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:IssueDate"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CCLastTransactionDate">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:LastTransactionDate"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CCLastTransactionAmt">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:LastTransactionAmt"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CCCurrentBal">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:CashCardCurrentBal"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="OrignalDepositedAmt">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:DepositAmount"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CCExpiryDate">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:ExpiryDate"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PINRetry1">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:PINRetry"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

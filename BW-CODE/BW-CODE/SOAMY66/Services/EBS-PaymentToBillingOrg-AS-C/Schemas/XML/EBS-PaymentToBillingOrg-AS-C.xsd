@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:EBS-PaymentToBillingOrg-AS-C="http://schemas.ocbc.com/soa/emf/service/EBS-PaymentToBillingOrg-AS-C"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/service/EBS-PaymentToBillingOrg-AS-C"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="../../../../Schemas/BaseService/CustomerProfile/CommonElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/account/elements" schemaLocation="../../../../Schemas/BankingService/Account/AccountElements.xsd"/>
+	<xs:element name="RqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:AccessCode"/>
+				<xs:element ref="emf-elements:TransactionCode"/>
+				<xs:element ref="emf-elements:TransactionSubType"/>
+				<xs:element ref="emf-elements:TransactionSequenceNumber"/>
+				<xs:element ref="emf-elements:CIFNo"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:TransactionAmount"/>
+				<xs:element ref="account-elements:FromAccountNo"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:ToAccountNo"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillerCode"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillerCodeName"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillReference1"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillRef1DynamicFlag"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillReference1Info"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillerShortName"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:RTNotifFlag"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:NBPSRefNumber"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillAccount"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:RFIRoutingNo"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:MISCFlag"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:CreditingTime"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillReference2" minOccurs="0"/>
+				<xs:element ref="account-elements:AccountType"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:Signature"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:SystemReference"/>
+				<xs:element ref="account-elements:PaymentType" minOccurs="0"/>
+				<xs:element ref="account-elements:CurrencyCode" minOccurs="0"/>
+				<xs:element ref="emf-elements:PayeeCode" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RsDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:TransactionSequenceNumber" minOccurs="0"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:TransactionTime" minOccurs="0"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:TransactionDate" minOccurs="0"/>
+				<xs:element ref="emf-elements:ResponseCode" minOccurs="0"/>
+				<xs:element ref="account-elements:AvailableBalance" minOccurs="0"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillerCode" minOccurs="0"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillReference1" minOccurs="0"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillReference2" minOccurs="0"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:BillRef1DynamicFlag" minOccurs="0"/>
+				<xs:element ref="EBS-PaymentToBillingOrg-AS-C:CreditingTime" minOccurs="0"/>
+				<xs:element ref="account-elements:AccountType" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="TransactionAmount" type="xs:string"/>
+	<xs:element name="ToAccountNo" type="xs:string"/>
+	<xs:element name="BillerCode" type="xs:string"/>
+	<xs:element name="BillerCodeName" type="xs:string"/>
+	<xs:element name="BillReference1" type="xs:string"/>
+	<xs:element name="BillRef1DynamicFlag" type="xs:string"/>
+	<xs:element name="BillReference1Info" type="xs:string"/>
+	<xs:element name="BillerShortName" type="xs:string"/>
+	<xs:element name="RTNotifFlag" type="xs:string"/>
+	<xs:element name="NBPSRefNumber" type="xs:string"/>
+	<xs:element name="BillAccount" type="xs:string"/>
+	<xs:element name="RFIRoutingNo" type="xs:string"/>
+	<xs:element name="MISCFlag" type="xs:string"/>
+	<xs:element name="CreditingTime" type="xs:string"/>
+	<xs:element name="BillReference2" type="xs:string"/>
+	<xs:element name="Signature" type="xs:string"/>
+	<xs:element name="SystemReference" type="xs:string"/>
+	<xs:element name="TransactionTime" type="xs:time"/>
+	<xs:element name="TransactionDate" type="xs:string"/>
+</xs:schema>

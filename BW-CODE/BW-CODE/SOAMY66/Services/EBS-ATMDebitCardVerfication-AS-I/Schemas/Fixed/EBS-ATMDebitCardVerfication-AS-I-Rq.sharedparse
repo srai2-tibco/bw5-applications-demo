@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-ATMDebitCardVerfication-AS-I-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>631</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubType(50,52)
+FrontEndTraceNumber(52,54)
+SequenceNumber(54,82)
+CIFKey(82,101)
+ChannelId(101,102)
+SizeOfdata(102,106)
+CardTypeIndicator(106,107)
+CardNumber(107,127)
+LastFourDigitsofAcctOrExpiryDate(127,131)
+Filler(131,631)</OffsetString>
+        <DataFormat>
+            <xsd:element name="FixedRqDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionSubType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ChannelId" type="xsd:string"/>
+                        <xsd:element name="SizeOfdata" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardTypeIndicator" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CardNumber" type="xsd:string"/>
+                        <xsd:element name="LastFourDigitsofAcctOrExpiryDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Filler" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

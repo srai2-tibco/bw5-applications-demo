@@ -1,0 +1,737 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx6="http://xmlns.example.com/1294926621669" xmlns:pfx8="http://schemas.ocbc.com/soa/WSDL/service/SM5007" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:EBS-BillPayment-AS-U="http://schemas.ocbc.com/soa/emf/service/EBS-BillPayment-AS-U" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/header" xmlns:ns3="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns6="http://www.tibco.com/pe/EngineTypes" xmlns:ns5="http://schemas.ocbc.com/soa/emf/trade/elements" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns7="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns13="http://schemas.ocbc.com/soa/emf/xfer/elments" xmlns:ns12="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns17="http://schemas.ocbc.com/soa/webservice/service/retrieve" xmlns:ns16="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:ns15="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:ns14="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:ns18="http://schemas.ocbc.com/soa/emf/service/retrieve" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns22="http://schemas.ocbc.com/soa/emf/common/body" xmlns:ns28="http://schemas.ocbc.com/soa/emf/creditcard/elements" xmlns:ns27="http://schemas.ocbc.com/soa/fx/elements" xmlns:pfx10="http://schemas.ocbc.com/soa/WSDL/service/EBS-BillPayment-AS-U" xmlns:ns29="http://schemas.ocbc.com/soa/emf/collateral/elements">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/retrieve" schemaLocation="/Services/RetrieveCustomerATMList_AtomicServices/Schemas/XML/retrieve.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/Internal/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-BillPayment-AS-U" schemaLocation="/Services/EBS-BillPayment-AS-U/Schemas/XML/EBS-BillPayment-AS-U.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <wsdl:import namespace="http://xmlns.example.com/1294926621669" location="/Services/RetrieveCustomerATMList/WSDL/Abstract/RetrieveCustomerATMList.wsdl"/>
+    <wsdl:import namespace="http://schemas.ocbc.com/soa/WSDL/service/SM5007" location="/Services/SM5007/WSDL/SM5007-Abstract.wsdl"/>
+    <wsdl:import namespace="http://schemas.ocbc.com/soa/WSDL/service/EBS-BillPayment-AS-U" location="/Services/EBS-BillPayment-AS-U/WSDL/EBS-BillPayment-AS-U-Abstract.wsdl"/>
+    <pd:name>Services/EBS-BillPayment-AS-U/Processes/MainRequestResponse.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType wsMsgRef="pfx10:InputMessage"/>
+    <pd:startX>27</pd:startX>
+    <pd:startY>98</pd:startY>
+    <pd:returnCoercions>
+        <pd:coercion xpath="$HandleInvocationError/root/pfx:ServiceEnvelope/pfx:ServiceBody/*" element="ns12:ErrorBody" cardinality="?"/>
+        <pd:coercion xpath="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/*" element="ns12:ErrorBody"/>
+        <pd:coercion xpath="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/*" element="EBS-BillPayment-AS-U:RsDetail" cardinality="?"/>
+    </pd:returnCoercions>
+    <pd:returnBindings>
+        <xsl:choose>
+            <xsl:when test="string-length($HandleInvocationError/root/pfx:ServiceEnvelope/pfx:ServiceBody)>0">
+                <pfx10:OutputMessage>
+                    <output>
+                        <pfx:ServiceEnvelope>
+                            <xsl:copy-of select="$HandleInvocationError/root/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                            <pfx:ServiceBody>
+                                <ns22:Error>
+                                    <xsl:copy-of select="$HandleInvocationError/root/pfx:ServiceEnvelope/pfx:ServiceBody/ns12:ErrorBody/ns22:ErrorDetail"/>
+                                </ns22:Error>
+                            </pfx:ServiceBody>
+                        </pfx:ServiceEnvelope>
+                    </output>
+                </pfx10:OutputMessage>
+            </xsl:when>
+            <xsl:when test="string-length($Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/ns12:ErrorBody)>0">
+                <pfx10:OutputMessage>
+                    <output>
+                        <pfx:ServiceEnvelope>
+                            <xsl:copy-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                            <pfx:ServiceBody>
+                                <ns22:Error>
+                                    <xsl:copy-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/ns12:ErrorBody/ns22:ErrorDetail"/>
+                                </ns22:Error>
+                            </pfx:ServiceBody>
+                        </pfx:ServiceEnvelope>
+                    </output>
+                </pfx10:OutputMessage>
+            </xsl:when>
+            <xsl:otherwise>
+                <pfx10:OutputMessage>
+                    <output>
+                        <pfx:ServiceEnvelope>
+                            <xsl:copy-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                            <pfx:ServiceBody>
+                                <EBS-BillPayment-AS-U:RsDetail>
+                                    <ns13:MessageType>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns13:MessageType"/>
+                                    </ns13:MessageType>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:AccountNumber">
+                                        <ns15:AccountNumber>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:AccountNumber"/>
+                                        </ns15:AccountNumber>
+                                    </xsl:if>
+                                    <ns3:ProcessingCode>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:ProcessingCode"/>
+                                    </ns3:ProcessingCode>
+                                    <ns3:TransactionAmount>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:TransactionAmount"/>
+                                    </ns3:TransactionAmount>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:SettlementAmount">
+                                        <ns3:SettlementAmount>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:SettlementAmount"/>
+                                        </ns3:SettlementAmount>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:Amount">
+                                        <ns3:Amount>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:Amount"/>
+                                        </ns3:Amount>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:TransactionDateTime">
+                                        <ns15:TransactionDateTime>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:TransactionDateTime"/>
+                                        </ns15:TransactionDateTime>
+                                    </xsl:if>
+                                    <EBS-BillPayment-AS-U:ConversionRateSettlement>
+                                        <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:ConversionRateSettlement/ns16:Rate">
+                                            <ns16:Rate>
+                                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:ConversionRateSettlement/ns16:Rate"/>
+                                            </ns16:Rate>
+                                        </xsl:if>
+                                    </EBS-BillPayment-AS-U:ConversionRateSettlement>
+                                    <EBS-BillPayment-AS-U:ConversionRateCardholderBilling>
+                                        <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:ConversionRateCardholderBilling/ns15:Billing">
+                                            <ns15:Billing>
+                                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:ConversionRateCardholderBilling/ns15:Billing"/>
+                                            </ns15:Billing>
+                                        </xsl:if>
+                                    </EBS-BillPayment-AS-U:ConversionRateCardholderBilling>
+                                    <ns15:TraceNumber>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:TraceNumber"/>
+                                    </ns15:TraceNumber>
+                                    <ns3:TransactionTime>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:TransactionTime"/>
+                                    </ns3:TransactionTime>
+                                    <ns3:TransactionDate>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:TransactionDate"/>
+                                    </ns3:TransactionDate>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:ExpiryDateOfNotice">
+                                        <ns3:ExpiryDateOfNotice>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:ExpiryDateOfNotice"/>
+                                        </ns3:ExpiryDateOfNotice>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:SettlementDate">
+                                        <ns3:SettlementDate>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:SettlementDate"/>
+                                        </ns3:SettlementDate>
+                                    </xsl:if>
+                                    <ns15:ConversionDate>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ConversionDate"/>
+                                    </ns15:ConversionDate>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:MerchantsType">
+                                        <ns15:MerchantsType>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:MerchantsType"/>
+                                        </ns15:MerchantsType>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:CountryCode">
+                                        <ns3:CountryCode>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:CountryCode"/>
+                                        </ns3:CountryCode>
+                                    </xsl:if>
+                                    <EBS-BillPayment-AS-U:ExtendedPANCountryCode>
+                                        <ns3:CountryCode>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:ExtendedPANCountryCode/ns3:CountryCode"/>
+                                        </ns3:CountryCode>
+                                    </EBS-BillPayment-AS-U:ExtendedPANCountryCode>
+                                    <EBS-BillPayment-AS-U:ForwardingInstitutionID1>
+                                        <ns15:InstitutionID>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:ForwardingInstitutionID1/ns15:InstitutionID"/>
+                                        </ns15:InstitutionID>
+                                    </EBS-BillPayment-AS-U:ForwardingInstitutionID1>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:EntryModeCode">
+                                        <ns15:EntryModeCode>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:EntryModeCode"/>
+                                        </ns15:EntryModeCode>
+                                    </xsl:if>
+                                    <EBS-BillPayment-AS-U:POSConditionCode1>
+                                        <ns15:ConditionCode>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:POSConditionCode1/ns15:ConditionCode"/>
+                                        </ns15:ConditionCode>
+                                    </EBS-BillPayment-AS-U:POSConditionCode1>
+                                    <EBS-BillPayment-AS-U:POSConditionCode2>
+                                        <ns15:ConditionCode>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:POSConditionCode2/ns15:ConditionCode"/>
+                                        </ns15:ConditionCode>
+                                    </EBS-BillPayment-AS-U:POSConditionCode2>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:TransactionFeeAmount">
+                                        <ns3:TransactionFeeAmount>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:TransactionFeeAmount"/>
+                                        </ns3:TransactionFeeAmount>
+                                    </xsl:if>
+                                    <EBS-BillPayment-AS-U:AcquirerInstIdentification>
+                                        <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:AcquirerInstIdentification/ns15:InstitutionID">
+                                            <ns15:InstitutionID>
+                                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:AcquirerInstIdentification/ns15:InstitutionID"/>
+                                            </ns15:InstitutionID>
+                                        </xsl:if>
+                                    </EBS-BillPayment-AS-U:AcquirerInstIdentification>
+                                    <EBS-BillPayment-AS-U:ForwardingInstitutionID2>
+                                        <ns15:InstitutionID>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:ForwardingInstitutionID2/ns15:InstitutionID"/>
+                                        </ns15:InstitutionID>
+                                    </EBS-BillPayment-AS-U:ForwardingInstitutionID2>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:Track2Data">
+                                        <ns15:Track2Data>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:Track2Data"/>
+                                        </ns15:Track2Data>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:ReferenceNumber">
+                                        <ns16:ReferenceNumber>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:ReferenceNumber"/>
+                                        </ns16:ReferenceNumber>
+                                    </xsl:if>
+                                    <ns15:AuthorizationIDResponse>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:AuthorizationIDResponse"/>
+                                    </ns15:AuthorizationIDResponse>
+                                    <ns15:ResponseCode>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ResponseCode"/>
+                                    </ns15:ResponseCode>
+                                    <ns15:TerminalID>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:TerminalID"/>
+                                    </ns15:TerminalID>
+                                    <EBS-BillPayment-AS-U:TerminalOwner>
+                                        <ns29:CurrentOwnerName>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:TerminalOwner/ns29:CurrentOwnerName"/>
+                                        </ns29:CurrentOwnerName>
+                                    </EBS-BillPayment-AS-U:TerminalOwner>
+                                    <ns3:BankNumber>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:BankNumber"/>
+                                    </ns3:BankNumber>
+                                    <ns3:BranchCode>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:BranchCode"/>
+                                    </ns3:BranchCode>
+                                    <ns13:Type>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns13:Type"/>
+                                    </ns13:Type>
+                                    <ns3:TerminalLocation>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:TerminalLocation"/>
+                                    </ns3:TerminalLocation>
+                                    <ns5:City>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns5:City"/>
+                                    </ns5:City>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:AdditionalResponseData">
+                                        <ns15:AdditionalResponseData>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:AdditionalResponseData"/>
+                                        </ns15:AdditionalResponseData>
+                                    </xsl:if>
+                                    <ns13:AccountName1>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns13:AccountName1"/>
+                                    </ns13:AccountName1>
+                                    <ns13:AccountName2>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns13:AccountName2"/>
+                                    </ns13:AccountName2>
+                                    <ns15:Transaction>
+                                        <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:Transaction"/>
+                                    </ns15:Transaction>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:Settlement">
+                                        <ns15:Settlement>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:Settlement"/>
+                                        </ns15:Settlement>
+                                    </xsl:if>
+                                    <EBS-BillPayment-AS-U:CurrencyCodeBilling>
+                                        <ns15:Billing>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:CurrencyCodeBilling/ns15:Billing"/>
+                                        </ns15:Billing>
+                                    </EBS-BillPayment-AS-U:CurrencyCodeBilling>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:PIN">
+                                        <ns3:PIN>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:PIN"/>
+                                        </ns3:PIN>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:SecurityControlInfo">
+                                        <ns15:SecurityControlInfo>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:SecurityControlInfo"/>
+                                        </ns15:SecurityControlInfo>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:AvailableBalance">
+                                        <EBS-BillPayment-AS-U:AvailableBalance>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:AvailableBalance"/>
+                                        </EBS-BillPayment-AS-U:AvailableBalance>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:LedgerBalance">
+                                        <EBS-BillPayment-AS-U:LedgerBalance>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:LedgerBalance"/>
+                                        </EBS-BillPayment-AS-U:LedgerBalance>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ReservedISOE55">
+                                        <EBS-BillPayment-AS-U:ReservedISOE55>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ReservedISOE55"/>
+                                        </EBS-BillPayment-AS-U:ReservedISOE55>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ReservedISOE56">
+                                        <EBS-BillPayment-AS-U:ReservedISOE56>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ReservedISOE56"/>
+                                        </EBS-BillPayment-AS-U:ReservedISOE56>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:PaymentServiceFields">
+                                        <ns15:PaymentServiceFields>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:PaymentServiceFields"/>
+                                        </ns15:PaymentServiceFields>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:OverrideIndicator">
+                                        <ns16:OverrideIndicator>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:OverrideIndicator"/>
+                                        </ns16:OverrideIndicator>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:ControlUnitId">
+                                        <ns16:ControlUnitId>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:ControlUnitId"/>
+                                        </ns16:ControlUnitId>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ReceivingInstCtyCode">
+                                        <ns15:ReceivingInstCtyCode>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ReceivingInstCtyCode"/>
+                                        </ns15:ReceivingInstCtyCode>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:OriginalDataElements">
+                                        <ns15:OriginalDataElements>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:OriginalDataElements"/>
+                                        </ns15:OriginalDataElements>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ReceivingInstID">
+                                        <ns15:ReceivingInstID>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ReceivingInstID"/>
+                                        </ns15:ReceivingInstID>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:FromAccountNo">
+                                        <ns3:FromAccountNo>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:FromAccountNo"/>
+                                        </ns3:FromAccountNo>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:FromAccType">
+                                        <ns16:FromAccType>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:FromAccType"/>
+                                        </ns16:FromAccType>
+                                    </xsl:if>
+                                    <EBS-BillPayment-AS-U:FromAccountCurrency>
+                                        <ns16:AccountCurrency>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:FromAccountCurrency/ns16:AccountCurrency"/>
+                                        </ns16:AccountCurrency>
+                                    </EBS-BillPayment-AS-U:FromAccountCurrency>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:ToAccountNo">
+                                        <ns3:ToAccountNo>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:ToAccountNo"/>
+                                        </ns3:ToAccountNo>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:ToAccType">
+                                        <ns16:ToAccType>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:ToAccType"/>
+                                        </ns16:ToAccType>
+                                    </xsl:if>
+                                    <EBS-BillPayment-AS-U:ToAccountCurrency>
+                                        <ns16:AccountCurrency>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:ToAccountCurrency/ns16:AccountCurrency"/>
+                                        </ns16:AccountCurrency>
+                                    </EBS-BillPayment-AS-U:ToAccountCurrency>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ReservedISOE105">
+                                        <ns15:ReservedISOE105>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:ReservedISOE105"/>
+                                        </ns15:ReservedISOE105>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:AdditionalTraceData">
+                                        <ns15:AdditionalTraceData>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:AdditionalTraceData"/>
+                                        </ns15:AdditionalTraceData>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:SettlementServiceData">
+                                        <ns15:SettlementServiceData>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:SettlementServiceData"/>
+                                        </ns15:SettlementServiceData>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:PaymentMode">
+                                        <ns16:PaymentMode>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:PaymentMode"/>
+                                        </ns16:PaymentMode>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:PayeeCode">
+                                        <ns15:PayeeCode>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns15:PayeeCode"/>
+                                        </ns15:PayeeCode>
+                                    </xsl:if>
+                                    <EBS-BillPayment-AS-U:ReferenceNumber1>
+                                        <ns16:ReferenceNumber>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:ReferenceNumber1/ns16:ReferenceNumber"/>
+                                        </ns16:ReferenceNumber>
+                                    </EBS-BillPayment-AS-U:ReferenceNumber1>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns27:ChequeNumber">
+                                        <ns27:ChequeNumber>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns27:ChequeNumber"/>
+                                        </ns27:ChequeNumber>
+                                    </xsl:if>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:BankCode">
+                                        <ns3:BankCode>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:BankCode"/>
+                                        </ns3:BankCode>
+                                    </xsl:if>
+                                    <EBS-BillPayment-AS-U:BankerOrder>
+                                        <ns5:OrderNumber>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:BankerOrder/ns5:OrderNumber"/>
+                                        </ns5:OrderNumber>
+                                    </EBS-BillPayment-AS-U:BankerOrder>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:FirstDepositDate">
+                                        <ns3:FirstDepositDate>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns3:FirstDepositDate"/>
+                                        </ns3:FirstDepositDate>
+                                    </xsl:if>
+                                    <EBS-BillPayment-AS-U:Ref2>
+                                        <ns3:TransactionReference>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:Ref2/ns3:TransactionReference"/>
+                                        </ns3:TransactionReference>
+                                    </EBS-BillPayment-AS-U:Ref2>
+                                    <EBS-BillPayment-AS-U:Ref3>
+                                        <ns3:TransactionReference>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:Ref3/ns3:TransactionReference"/>
+                                        </ns3:TransactionReference>
+                                    </EBS-BillPayment-AS-U:Ref3>
+                                    <EBS-BillPayment-AS-U:Ref4>
+                                        <ns3:TransactionReference>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:Ref4/ns3:TransactionReference"/>
+                                        </ns3:TransactionReference>
+                                    </EBS-BillPayment-AS-U:Ref4>
+                                    <EBS-BillPayment-AS-U:PayeeType>
+                                        <ns13:Type>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:PayeeType/ns13:Type"/>
+                                        </ns13:Type>
+                                    </EBS-BillPayment-AS-U:PayeeType>
+                                    <EBS-BillPayment-AS-U:ReferenceNumber2>
+                                        <ns16:ReferenceNumber>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:ReferenceNumber2/ns16:ReferenceNumber"/>
+                                        </ns16:ReferenceNumber>
+                                    </EBS-BillPayment-AS-U:ReferenceNumber2>
+                                    <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:TransactionType">
+                                        <ns16:TransactionType>
+                                            <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/ns16:TransactionType"/>
+                                        </ns16:TransactionType>
+                                    </xsl:if>
+                                    <xsl:copy-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:OverrideDetails"/>
+                                    <xsl:copy-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RsDetail/EBS-BillPayment-AS-U:ApplicationHeader"/>
+                                </EBS-BillPayment-AS-U:RsDetail>
+                            </pfx:ServiceBody>
+                        </pfx:ServiceEnvelope>
+                    </output>
+                </pfx10:OutputMessage>
+            </xsl:otherwise>
+        </xsl:choose>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType wsMsgRef="pfx10:OutputMessage"/>
+    <pd:endX>668</pd:endX>
+    <pd:endY>100</pd:endY>
+    <pd:errorSchemas>
+        <Error wsMsgRef="pfx10:FaultMessage"/>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1282060019572</pd:targetNamespace>
+    <pd:activity name="HandleInvocationError">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>342</pd:x>
+        <pd:y>269</pd:y>
+        <config>
+            <processName>/Services/Common/ExceptionProcesses/HandleError.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xsl:choose>
+                    <xsl:when test="exists($_error_Call-Process/root/ns12:ErrorBody)">
+                        <ns12:ErrorBody>
+                            <ns12:LogDataInPersistantStore>
+                                <xsl:value-of select="1"/>
+                            </ns12:LogDataInPersistantStore>
+                        </ns12:ErrorBody>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <ns12:ErrorBody>
+                            <ns12:BWProcessContext>
+                                <ns12:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/TrackingInfo[1]"/>
+                                </ns12:TrackingID>
+                                <ns12:ProcessStack>
+                                    <xsl:value-of select="$_error/ns6:ErrorReport/ProcessStack"/>
+                                </ns12:ProcessStack>
+                            </ns12:BWProcessContext>
+                            <ns12:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns12:Timestamp>
+                            <ns12:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </ns12:TraceLevel>
+                            <ns22:ErrorDetail>
+                                <ns22:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </ns22:ErrorType>
+                                <ns22:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                </ns22:ErrorCode>
+                                <ns22:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </ns22:ErrorStatus>
+                                <ns22:ErrorDescription>
+                                    <xsl:value-of select="'General Error'"/>
+                                </ns22:ErrorDescription>
+                            </ns22:ErrorDetail>
+                            <ns12:ProcessPayload>
+                                <xsl:value-of select="concat('/Services/', $Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName, '/Version', $Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceVersion, '/Operations/', $Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationCode, '/MainRequestResponse.process')"/>
+                            </ns12:ProcessPayload>
+                            <ns12:RequestPayload>
+                                <xsl:value-of select="tib:render-xml($Start/pfx10:InputMessage/input/pfx:ServiceEnvelope,false(),false())"/>
+                            </ns12:RequestPayload>
+                            <ns12:LogDataInPersistantStore>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/LogDataInPersistantStore"/>
+                            </ns12:LogDataInPersistantStore>
+                        </ns12:ErrorBody>
+                    </xsl:otherwise>
+                </xsl:choose>
+                <xsl:copy-of select="$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:group name="Group">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>109</pd:x>
+        <pd:y>6</pd:y>
+        <pd:width>458</pd:width>
+        <pd:height>166</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>simpleGroup</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>Log Receipt Of Request</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Log Response Generated</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Log Receipt Of Request</pd:from>
+            <pd:to>Call Process</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Call Process</pd:from>
+            <pd:to>Log Response Generated</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="Call Process">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>323</pd:x>
+            <pd:y>97</pd:y>
+            <config>
+                <processName>/Services/EBS-BillPayment-AS-U/Version1.0/Operations/000/BusinessOperation.process</processName>
+            </config>
+            <pd:coercions>
+                <pd:coercion xpath="" element="EBS-BillPayment-AS-U:RqDetail"/>
+            </pd:coercions>
+            <pd:inputBindings>
+                <root>
+                    <pfx:ServiceEnvelope>
+                        <xsl:copy-of select="$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                        <pfx:ServiceBody>
+                            <xsl:copy-of select="$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceBody/EBS-BillPayment-AS-U:RqDetail"/>
+                        </pfx:ServiceBody>
+                    </pfx:ServiceEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Log Receipt Of Request">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>199</pd:x>
+            <pd:y>104</pd:y>
+            <config>
+                <spawn>true</spawn>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ns12:LogEnvelope>
+                        <ns12:LogHeader>
+                            <ns1:ServiceName>
+                                <xsl:value-of select="$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName"/>
+                            </ns1:ServiceName>
+                            <ns1:ServiceVersion>
+                                <xsl:value-of select="$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceVersion"/>
+                            </ns1:ServiceVersion>
+                            <ns1:OperationCode>
+                                <xsl:value-of select="$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationCode"/>
+                            </ns1:OperationCode>
+                            <ns1:OperationVersion>
+                                <xsl:value-of select="$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationVersion"/>
+                            </ns1:OperationVersion>
+                            <ns1:RqUuid>
+                                <xsl:value-of select="$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:RqUuid"/>
+                            </ns1:RqUuid>
+                            <ns12:ClientID>
+                                <xsl:value-of select="$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:ClientDetail/ns1:ID"/>
+                            </ns12:ClientID>
+                            <xsl:if test="$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:CallingServiceName">
+                                <ns12:CallingServiceName>
+                                    <xsl:value-of select="$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:CallingServiceName"/>
+                                </ns12:CallingServiceName>
+                            </xsl:if>
+                        </ns12:LogHeader>
+                        <ns12:LogDetail>
+                            <ns12:BWProcessContext>
+                                <ns12:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/TrackingInfo[1]"/>
+                                </ns12:TrackingID>
+                                <ns12:ProcessStack>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/EngineName"/>
+                                </ns12:ProcessStack>
+                            </ns12:BWProcessContext>
+                            <ns12:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns12:Timestamp>
+                            <ns12:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </ns12:TraceLevel>
+                            <ns12:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/MessageTypes/Request"/>
+                            </ns12:NatureOfMessage>
+                            <ns12:ProcessState>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/ProcessStatesForLogging/AS_ReceivedRequestFromBSService"/>
+                            </ns12:ProcessState>
+                            <ns12:Payload>
+                                <xsl:value-of select="tib:render-xml($Start/pfx10:InputMessage/input/pfx:ServiceEnvelope, false(), false())"/>
+                            </ns12:Payload>
+                            <ns12:LogDataInPersistantStore>
+                                <xsl:value-of select="if(substring($_globalVariables/ns7:GlobalVariables/*[local-name()=$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName]/TraceOptions/LogPersistenceIndicators,1,1)='1')&#xA;then&#xA;'1'&#xA;else&#xA;'0'"/>
+                            </ns12:LogDataInPersistantStore>
+                            <ns12:PayloadType>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                            </ns12:PayloadType>
+                        </ns12:LogDetail>
+                    </ns12:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Log Response Generated">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>443</pd:x>
+            <pd:y>106</pd:y>
+            <config>
+                <spawn>true</spawn>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <ns12:LogEnvelope>
+                        <ns12:LogHeader>
+                            <ns1:ServiceName>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName"/>
+                            </ns1:ServiceName>
+                            <ns1:ServiceVersion>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceVersion"/>
+                            </ns1:ServiceVersion>
+                            <ns1:OperationCode>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationCode"/>
+                            </ns1:OperationCode>
+                            <ns1:OperationVersion>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:OperationVersion"/>
+                            </ns1:OperationVersion>
+                            <ns1:RqUuid>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:RqUuid"/>
+                            </ns1:RqUuid>
+                            <ns12:ClientID>
+                                <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:ProviderDetail/ns1:ID"/>
+                            </ns12:ClientID>
+                            <xsl:if test="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:CallingServiceName">
+                                <ns12:CallingServiceName>
+                                    <xsl:value-of select="$Call-Process/root/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:CallingServiceName"/>
+                                </ns12:CallingServiceName>
+                            </xsl:if>
+                        </ns12:LogHeader>
+                        <ns12:LogDetail>
+                            <ns12:BWProcessContext>
+                                <ns12:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/TrackingInfo[1]"/>
+                                </ns12:TrackingID>
+                                <ns12:ProcessStack>
+                                    <xsl:value-of select="$_processContext/ns6:ProcessContext/EngineName"/>
+                                </ns12:ProcessStack>
+                            </ns12:BWProcessContext>
+                            <ns12:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns12:Timestamp>
+                            <ns12:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </ns12:TraceLevel>
+                            <ns12:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/MessageTypes/Response"/>
+                            </ns12:NatureOfMessage>
+                            <ns12:ProcessState>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/ProcessStatesForLogging/AS_SentResponseToBSService"/>
+                            </ns12:ProcessState>
+                            <ns12:Payload>
+                                <xsl:value-of select="tib:render-xml($Call-Process/root/pfx:ServiceEnvelope, false(),false())"/>
+                            </ns12:Payload>
+                            <ns12:LogDataInPersistantStore>
+                                <xsl:value-of select="if(substring($_globalVariables/ns7:GlobalVariables/*[local-name()=$Start/pfx10:InputMessage/input/pfx:ServiceEnvelope/pfx:ServiceHeader/ns1:CommonDetail/ns1:ServiceName]/TraceOptions/LogPersistenceIndicators,4,1)='1')&#xA;then&#xA;'1'&#xA;else&#xA;'0'"/>
+                            </ns12:LogDataInPersistantStore>
+                            <ns12:PayloadType>
+                                <xsl:value-of select="$_globalVariables/ns7:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                            </ns12:PayloadType>
+                        </ns12:LogDetail>
+                    </ns12:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:transition>
+        <pd:from>HandleInvocationError</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>HandleInvocationError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Group</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>HandleInvocationError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-52429</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-PINAuthType-AS-I-DataFormat-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>758</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubtype(50,52)
+AdditionalTraceData(52,54)
+SequenceNumber(54,82)
+CIFNo(82,101)
+SizeData(101,105)
+FUID(105,125)
+RequestRunningIDIDType(125,153)
+EncodingParameter(153,185)
+PinBlock(185,697)
+RandomNumber(697,739)
+CreditCardNumber(739,758)</OffsetString>
+        <DataFormat>
+            <xsd:element name="RqDetail">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionSubtype" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AdditionalTraceData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SizeData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FUID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RequestRunningIDIDType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="EncodingParameter" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PinBlock" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RandomNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CreditCardNumber" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

@@ -1,0 +1,37 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<repository xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns = "http://www.tibco.com/xmlns/repo/types/2002">
+	<globalVariables>
+		<globalVariable>
+			<name>CLIMS</name>
+			<value>CLIMS</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1770891970422</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>FITAS</name>
+			<value>FITAS</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1770891970422</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>SIBS</name>
+			<value>SIBS</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1770891970422</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>SOA</name>
+			<value>SOA</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1770891970422</modTime>
+		</globalVariable>
+	</globalVariables>
+</repository>

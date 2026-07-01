@@ -1,0 +1,645 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns13="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/body" xmlns:ns12="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://www.tibco.com/pe/EngineTypes" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/header" xmlns:ns3="http://www.tibco.com/pe/DeployedVarsType">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/XML/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <pd:name>CommonProcesses/ExceptionProcesses/HandleError-SIBS.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedData" type="xsd:string"/>
+                    <xsd:element name="ServiceName" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="ServiceVersion" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="OperationCode" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="OperationVersion" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="RqUUID" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="ClientID" type="xsd:string" minOccurs="0"/>
+                    <xsd:element ref="pfx:ErrorBody"/>
+                    <xsd:element name="IsAsync" type="xsd:boolean" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>32</pd:startX>
+    <pd:startY>118</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <FixedData>
+                <xsl:value-of select="(tib:if-absent($MapErrorResponse-SyncProcess/root/ErrorOutput, $MapErrorResponse-AsyncProcess/root/ErrorOutput))"/>
+            </FixedData>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedData" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>872</pd:endX>
+    <pd:endY>48</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1308130078396</pd:targetNamespace>
+    <pd:activity name="MapErrorResponse-SyncProcess">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>511</pd:x>
+        <pd:y>54</pd:y>
+        <config>
+            <element>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="ErrorOutput" type="xsd:string"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </element>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ErrorOutput>
+                    <xsl:value-of select="concat(tib:left($Start/root/FixedData,221),$RenderDSPHeader/Text,$RenderAppHeader/Text,$CallSemanticTransformationRs/root/FixedRsData)"/>
+                </ErrorOutput>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="SendErrorEnvelop">
+        <pd:type>com.tibco.plugin.jms.JMSQueueSendActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueSendActivity</pd:resourceType>
+        <pd:x>749</pd:x>
+        <pd:y>49</pd:y>
+        <config>
+            <PermittedMessageType>Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+                <destination>%%EMSVariables/EMSAuditQueuePrefix%%.%%CommonVariables/CountryCode%%.%%CommonVariables/Env%%.%%EMSVariables/ErrorQueueSuffix%%</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>PERSISTENT</JMSDeliveryMode>
+                <JMSExpiration>0</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/Channels/EMS/EMSConnection-Logging.sharedjmscon</ConnectionReference>
+        </config>
+        <pd:inputBindings>
+            <ns12:ActivityInput>
+                <Body>
+                    <xsl:value-of select="tib:render-xml($MapErrorEnvelop/pfx:ErrorEnvelope, false(), true())"/>
+                </Body>
+            </ns12:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ErrorLog">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>751</pd:x>
+        <pd:y>160</pd:y>
+        <config>
+            <role>Error</role>
+        </config>
+        <pd:inputBindings>
+            <ns13:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat('Fail to send the LogEnvelop to EMS: the error message --- [' ,&#xA;$_error/ns2:ErrorReport/Msg,&#xA;'], the message --- ['&#xA;,tib:render-xml($MapErrorEnvelop/pfx:ErrorEnvelope, false(), true()),&#xA;']'&#xA;)"/>
+                </message>
+            </ns13:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="MapErrorEnvelop">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>632</pd:x>
+        <pd:y>53</pd:y>
+        <config>
+            <element ref="pfx:ErrorEnvelope"/>
+        </config>
+        <pd:inputBindings>
+            <pfx:ErrorEnvelope>
+                <pfx:ErrorHeader>
+                    <xsl:if test="$Start/root/ServiceName">
+                        <ns1:ServiceName>
+                            <xsl:value-of select="$Start/root/ServiceName"/>
+                        </ns1:ServiceName>
+                    </xsl:if>
+                    <xsl:if test="$Start/root/ServiceVersion">
+                        <ns1:ServiceVersion>
+                            <xsl:value-of select="$Start/root/ServiceVersion"/>
+                        </ns1:ServiceVersion>
+                    </xsl:if>
+                    <xsl:if test="$Start/root/OperationCode">
+                        <ns1:OperationCode>
+                            <xsl:value-of select="$Start/root/OperationCode"/>
+                        </ns1:OperationCode>
+                    </xsl:if>
+                    <xsl:if test="$Start/root/OperationVersion">
+                        <ns1:OperationVersion>
+                            <xsl:value-of select="$Start/root/OperationVersion"/>
+                        </ns1:OperationVersion>
+                    </xsl:if>
+                    <xsl:if test="$Start/root/RqUUID">
+                        <ns1:RqUuid>
+                            <xsl:value-of select="$Start/root/RqUUID"/>
+                        </ns1:RqUuid>
+                    </xsl:if>
+                    <xsl:if test="$Start/root/ClientID">
+                        <pfx:ClientID>
+                            <xsl:value-of select="$Start/root/ClientID"/>
+                        </pfx:ClientID>
+                    </xsl:if>
+                </pfx:ErrorHeader>
+                <xsl:copy-of select="$Start/root/pfx:ErrorBody"/>
+            </pfx:ErrorEnvelope>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ParseApplicationHeader">
+        <pd:type>com.tibco.plugin.parse.ParseActivity</pd:type>
+        <pd:resourceType>ae.activities.ParseActivity</pd:resourceType>
+        <pd:x>265</pd:x>
+        <pd:y>54</pd:y>
+        <config>
+            <InputType>String</InputType>
+            <Encoding>ASCII</Encoding>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-ApplicationHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Input>
+                <text>
+                    <xsl:value-of select="substring($Start/root/FixedData, 534,379)"/>
+                </text>
+                <noOfRecords>
+                    <xsl:value-of select="1"/>
+                </noOfRecords>
+            </Input>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="RenderAppHeader">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>263</pd:x>
+        <pd:y>159</pd:y>
+        <config>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-ApplicationHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Rows>
+                <xsl:for-each xmlns:xsl="http://www.w3.org/1999/XSL/Transform" select="$ParseApplicationHeader/Output/Rows/ApplicationHeader">
+                    <ApplicationHeader>
+                        <ResponseResultCode>
+                            <xsl:value-of select="'AB'"/>
+                        </ResponseResultCode>
+                        <SourceID>
+                            <xsl:value-of select="SourceID"/>
+                        </SourceID>
+                        <DestinationID>
+                            <xsl:value-of select="DestinationID"/>
+                        </DestinationID>
+                        <ReturnDataQueueName>
+                            <xsl:value-of select="ReturnDataQueueName"/>
+                        </ReturnDataQueueName>
+                        <ReturnDataQueueLibraryName>
+                            <xsl:value-of select="ReturnDataQueueLibraryName"/>
+                        </ReturnDataQueueLibraryName>
+                        <TerminalID>
+                            <xsl:value-of select="TerminalID"/>
+                        </TerminalID>
+                        <BankNumber>
+                            <xsl:value-of select="BankNumber"/>
+                        </BankNumber>
+                        <BranchNumber>
+                            <xsl:value-of select="BranchNumber"/>
+                        </BranchNumber>
+                        <Teller-UserID>
+                            <xsl:value-of select="Teller-UserID"/>
+                        </Teller-UserID>
+                        <LocalReviewSupervisorID>
+                            <xsl:value-of select="LocalReviewSupervisorID"/>
+                        </LocalReviewSupervisorID>
+                        <LocalOverride-TransmitSupervisorID>
+                            <xsl:value-of select="LocalOverride-TransmitSupervisorID"/>
+                        </LocalOverride-TransmitSupervisorID>
+                        <HostOverrideSupervisorID>
+                            <xsl:value-of select="HostOverrideSupervisorID"/>
+                        </HostOverrideSupervisorID>
+                        <TransactionCode>
+                            <xsl:value-of select="TransactionCode"/>
+                        </TransactionCode>
+                        <ActionCode>
+                            <xsl:value-of select="ActionCode"/>
+                        </ActionCode>
+                        <TransactionMode>
+                            <xsl:value-of select="TransactionMode"/>
+                        </TransactionMode>
+                        <RequestorReferenceNumber>
+                            <xsl:value-of select="RequestorReferenceNumber"/>
+                        </RequestorReferenceNumber>
+                        <ServerReferenceNumber>
+                            <xsl:value-of select="ServerReferenceNumber"/>
+                        </ServerReferenceNumber>
+                        <ReconciliationKey>
+                            <xsl:value-of select="ReconciliationKey"/>
+                        </ReconciliationKey>
+                        <NoOfRecordsToRetrieve>
+                            <xsl:value-of select="NoOfRecordsToRetrieve"/>
+                        </NoOfRecordsToRetrieve>
+                        <MoreRecordsIndicator>
+                            <xsl:value-of select="MoreRecordsIndicator"/>
+                        </MoreRecordsIndicator>
+                        <SearchMethod>
+                            <xsl:value-of select="SearchMethod"/>
+                        </SearchMethod>
+                        <SearchKey>
+                            <xsl:value-of select="SearchKey"/>
+                        </SearchKey>
+                        <ResponseCode1>
+                            <xsl:value-of select="substring($_globalVariables/ns3:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError,2)"/>
+                        </ResponseCode1>
+                        <ResponseDescription1>
+                            <xsl:value-of select="'SOA ERROR'"/>
+                        </ResponseDescription1>
+                        <ResponseCode2>
+                            <xsl:value-of select="ResponseCode2"/>
+                        </ResponseCode2>
+                        <ResponseDescription2>
+                            <xsl:value-of select="ResponseDescription2"/>
+                        </ResponseDescription2>
+                        <ResponseCode3>
+                            <xsl:value-of select="ResponseCode3"/>
+                        </ResponseCode3>
+                        <ResponseDescription3>
+                            <xsl:value-of select="ResponseDescription3"/>
+                        </ResponseDescription3>
+                        <ResponseCode4>
+                            <xsl:value-of select="ResponseCode4"/>
+                        </ResponseCode4>
+                        <ResponseDescription4>
+                            <xsl:value-of select="ResponseDescription4"/>
+                        </ResponseDescription4>
+                        <ResponseCode5>
+                            <xsl:value-of select="ResponseCode5"/>
+                        </ResponseCode5>
+                        <ResponseDescription5>
+                            <xsl:value-of select="ResponseDescription5"/>
+                        </ResponseDescription5>
+                        <DateInFromClient>
+                            <xsl:value-of select="DateInFromClient"/>
+                        </DateInFromClient>
+                        <TimeInFromClient>
+                            <xsl:value-of select="TimeInFromClient"/>
+                        </TimeInFromClient>
+                        <TransactionType>
+                            <xsl:value-of select="TransactionType"/>
+                        </TransactionType>
+                    </ApplicationHeader>
+                </xsl:for-each>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ParseDSPHeader">
+        <pd:type>com.tibco.plugin.parse.ParseActivity</pd:type>
+        <pd:resourceType>ae.activities.ParseActivity</pd:resourceType>
+        <pd:x>137</pd:x>
+        <pd:y>54</pd:y>
+        <config>
+            <InputType>String</InputType>
+            <Encoding>ASCII</Encoding>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-DSPHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Input>
+                <text>
+                    <xsl:value-of select="substring($Start/root/FixedData, 222, 312)"/>
+                </text>
+                <noOfRecords>
+                    <xsl:value-of select="1"/>
+                </noOfRecords>
+            </Input>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="RenderDSPHeader">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:description>Message Status is changed to Spaces</pd:description>
+        <pd:x>137</pd:x>
+        <pd:y>163</pd:y>
+        <config>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-DSPHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <xsl:for-each xmlns:xsl="http://www.w3.org/1999/XSL/Transform" select="$ParseDSPHeader/Output/Rows">
+                <Rows>
+                    <xsl:for-each select="DSPHeader">
+                        <DSPHeader>
+                            <RFK>
+                                <xsl:value-of select="RFK"/>
+                            </RFK>
+                            <Comserv>
+                                <xsl:value-of select="Comserv"/>
+                            </Comserv>
+                            <MsgType>
+                                <xsl:value-of select="MsgType"/>
+                            </MsgType>
+                            <SocketHeaderFiller>
+                                <xsl:value-of select="SocketHeaderFiller"/>
+                            </SocketHeaderFiller>
+                            <HeaderLength>
+                                <xsl:value-of select="HeaderLength"/>
+                            </HeaderLength>
+                            <MessageLength>
+                                <xsl:value-of select="MessageLength"/>
+                            </MessageLength>
+                            <VersionNumber>
+                                <xsl:value-of select="VersionNumber"/>
+                            </VersionNumber>
+                            <HeaderFormatID>
+                                <xsl:value-of select="HeaderFormatID"/>
+                            </HeaderFormatID>
+                            <DataFormatID>
+                                <xsl:value-of select="DataFormatID"/>
+                            </DataFormatID>
+                            <SourceID>
+                                <xsl:value-of select="SourceID"/>
+                            </SourceID>
+                            <DestinationID>
+                                <xsl:value-of select="DestinationID"/>
+                            </DestinationID>
+                            <RoutingNumber>
+                                <xsl:value-of select="RoutingNumber"/>
+                            </RoutingNumber>
+                            <MessageStatus>
+                                <xsl:value-of select="&quot;@SNDONLY&quot;"/>
+                            </MessageStatus>
+                            <BankIDNumber>
+                                <xsl:value-of select="BankIDNumber"/>
+                            </BankIDNumber>
+                            <Node>
+                                <xsl:value-of select="Node"/>
+                            </Node>
+                            <ExchangeID>
+                                <xsl:value-of select="ExchangeID"/>
+                            </ExchangeID>
+                            <ScenarioNumber>
+                                <xsl:value-of select="ScenarioNumber"/>
+                            </ScenarioNumber>
+                            <TransactionCode>
+                                <xsl:value-of select="TransactionCode"/>
+                            </TransactionCode>
+                            <RetrievalReferenceNumber>
+                                <xsl:value-of select="RetrievalReferenceNumber"/>
+                            </RetrievalReferenceNumber>
+                            <AcquirerReferenceNumber>
+                                <xsl:value-of select="AcquirerReferenceNumber"/>
+                            </AcquirerReferenceNumber>
+                            <TransmissionNumber>
+                                <xsl:value-of select="TransmissionNumber"/>
+                            </TransmissionNumber>
+                            <NumberOfRecordsToBeLoaded>
+                                <xsl:value-of select="NumberOfRecordsToBeLoaded"/>
+                            </NumberOfRecordsToBeLoaded>
+                            <NumberOfErrorsToBeLoaded>
+                                <xsl:value-of select="NumberOfErrorsToBeLoaded"/>
+                            </NumberOfErrorsToBeLoaded>
+                            <UserID>
+                                <xsl:value-of select="UserID"/>
+                            </UserID>
+                            <TerminalID>
+                                <xsl:value-of select="TerminalID"/>
+                            </TerminalID>
+                            <SupervisorID>
+                                <xsl:value-of select="SupervisorID"/>
+                            </SupervisorID>
+                            <MoreRecordIndicator>
+                                <xsl:value-of select="MoreRecordIndicator"/>
+                            </MoreRecordIndicator>
+                            <CutOffIndicator>
+                                <xsl:value-of select="CutOffIndicator"/>
+                            </CutOffIndicator>
+                            <UserData>
+                                <xsl:value-of select="UserData"/>
+                            </UserData>
+                            <SystemData>
+                                <xsl:value-of select="SystemData"/>
+                            </SystemData>
+                            <TransactionType>
+                                <xsl:value-of select="TransactionType"/>
+                            </TransactionType>
+                            <ReconciliationMessageFormat>
+                                <xsl:value-of select="ReconciliationMessageFormat"/>
+                            </ReconciliationMessageFormat>
+                            <ReconciliationNumber>
+                                <xsl:value-of select="ReconciliationNumber"/>
+                            </ReconciliationNumber>
+                        </DSPHeader>
+                    </xsl:for-each>
+                </Rows>
+            </xsl:for-each>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="CallSemanticTransformationRs">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>376</pd:x>
+        <pd:y>54</pd:y>
+        <config>
+            <processName>/CommonProcesses/SIBSMQGateway/SemanticTransformationRs_SIBS_None.process</processName>
+            <processNameXPath>concat('/Services/', $Start/root/ServiceName,'/Version', $Start/root/ServiceVersion, '/Operations/', $Start/root/OperationCode, '/SemanticTransformationRs.process')</processNameXPath>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <pfx2:ServiceBody>
+                    <xsl:copy-of select="$Start/root/pfx:ErrorBody"/>
+                </pfx2:ServiceBody>
+                <ErrorStatus>
+                    <xsl:value-of select="'true'"/>
+                </ErrorStatus>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="MapErrorResponse-AsyncProcess">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>509</pd:x>
+        <pd:y>152</pd:y>
+        <config>
+            <element>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="ErrorOutput" type="xsd:string"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </element>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ErrorOutput>
+                    <xsl:value-of select="concat(tib:left($Start/root/FixedData,221),$RenderDSPHeader/Text,$RenderAppHeader/Text,substring($Start/root/FixedData,913))"/>
+                </ErrorOutput>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="WriteEngineLog">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>109</pd:x>
+        <pd:y>272</pd:y>
+        <config>
+            <role>User</role>
+            <suppressHeader>true</suppressHeader>
+        </config>
+        <pd:inputBindings>
+            <ns13:ActivityInput>
+                <message>
+                    <xsl:value-of select="translate(concat(&quot;ERROR|&quot;,&#xA;$Start/root/ServiceName,&quot;|&quot;,&#xA;$Start/root/ClientID,&quot;|&quot;,&#xA;$Start/root/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorActor,&quot;|&quot;,&#xA;$Start/root/RqUUID,&quot;|&quot;,&#xA;$Start/root/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorStatus,&quot;|&quot;,&#xA;$Start/root/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorType,&quot;|&quot;,&#xA;$Start/root/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorDescription), &quot;&#xA;&quot;,&quot; &quot;)"/>
+                </message>
+            </ns13:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>ParseDSPHeader</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MapErrorResponse-SyncProcess</pd:from>
+        <pd:to>MapErrorEnvelop</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>SendErrorEnvelop</pd:from>
+        <pd:to>ErrorLog</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ErrorLog</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>SendErrorEnvelop</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MapErrorEnvelop</pd:from>
+        <pd:to>SendErrorEnvelop</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ParseApplicationHeader</pd:from>
+        <pd:to>RenderAppHeader</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderAppHeader</pd:from>
+        <pd:to>CallSemanticTransformationRs</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ParseDSPHeader</pd:from>
+        <pd:to>RenderDSPHeader</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderDSPHeader</pd:from>
+        <pd:to>ParseApplicationHeader</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CallSemanticTransformationRs</pd:from>
+        <pd:to>MapErrorResponse-SyncProcess</pd:to>
+        <pd:xpathDescription>Sucess</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CallSemanticTransformationRs</pd:from>
+        <pd:to>MapErrorResponse-AsyncProcess</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MapErrorResponse-AsyncProcess</pd:from>
+        <pd:to>MapErrorEnvelop</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>WriteEngineLog</pd:to>
+        <pd:xpathDescription>EngineErrorLogs</pd:xpathDescription>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>contains($_globalVariables/ns3:GlobalVariables/AuditGlobalVariables/ErrorCodes/EngineErrorCodes,$Start/root/pfx:ErrorBody/ns:ErrorDetail[1]/ns:ErrorCode)</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>WriteEngineLog</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:label>
+        <pd:name>Label</pd:name>
+        <pd:description>Change this process according to the HandleError EBS
+Maperrorrreponse-async
+End
+providererrorlogging</pd:description>
+        <pd:x>515</pd:x>
+        <pd:y>239</pd:y>
+        <pd:width>397</pd:width>
+        <pd:height>76</pd:height>
+        <pd:fontColor>-52480</pd:fontColor>
+        <pd:color>-1</pd:color>
+        <pd:type>solid</pd:type>
+        <pd:thickness>0</pd:thickness>
+        <pd:fade>true</pd:fade>
+    </pd:label>
+    <pd:label>
+        <pd:name>Label (1)</pd:name>
+        <pd:description>For Logging the Provider Errors in DataBase, 
+enable the CommonVariables/LogProviderErrors to true</pd:description>
+        <pd:x>159</pd:x>
+        <pd:y>232</pd:y>
+        <pd:width>316</pd:width>
+        <pd:height>48</pd:height>
+        <pd:fontColor>-16751104</pd:fontColor>
+        <pd:color>-1</pd:color>
+        <pd:type>solid</pd:type>
+        <pd:thickness>0</pd:thickness>
+        <pd:fade>true</pd:fade>
+    </pd:label>
+</pd:ProcessDefinition>

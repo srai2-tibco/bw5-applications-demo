@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:pfx="http://www.hadassah.org.il/CarInsuranceEventsSchema.xsd">
+    <import namespace="http://www.hadassah.org.il/CarInsuranceEventsSchema.xsd" schemaLocation="/0SharedResource/Schema/General/CarInsuranceEventsSchema.xsd"/>
+    <name>CarInsuranceEventsFile8164FormatLine2</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>&#xD;
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>117</LineLength>
+        <OffsetString>EventID(0,3)
+FactoryID(3,7)
+EmployeeNum(7,16)
+UpdateCode(16,17)
+SubEvent(17,20)
+Nomination(20,21)
+PaymentType(21,36)
+ValidityDate(36,44)
+ExperationDate(44,52)
+RowNum(52,53)
+SegementSize(53,56)
+ModelPart2(56,63)
+CarLicenseNumber7(63,70)
+YoungInsurance(70,77)
+AccessoriesInsurance(77,84)
+RadioInsurance(84,91)
+TotalExtras(91,98)
+Ceiling(98,99)
+Inactive(99,100)
+CeilingSample(100,107)
+CarLicenseNumber8(107,115)</OffsetString>
+        <DataFormat ref="pfx:File8164Line2"/>
+    </config>
+</BWSharedResource>

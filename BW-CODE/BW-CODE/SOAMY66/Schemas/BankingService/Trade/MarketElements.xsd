@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:market-elements="http://schemas.ocbc.com/soa/emf/market/elements"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/market/elements"
+	 version="1.1.03"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation xml:lang="en">These element is used in messages related to Market message set. It is generally used in the request/response messages
+			
+		</documentation>
+	</annotation>
+	<element name="closingvalues" type="xsd:boolean"/>
+	<element name="dateformat" type="market-elements:DateFormat"/>
+	<element name="derived" type="xsd:boolean"/>
+	<element name="diffflag" type="market-elements:DiffFlag"/>
+	<element name="hist_crncy" type="xsd:string"/>
+	<element name="historical" type="xsd:boolean"/>
+	<element name="programflag" type="market-elements:ProgramFlag"/>
+	<element name="rundate" type="xsd:string"/>
+	<element name="secid" type="market-elements:InstrumentType"/>
+	<element name="secmaster" type="xsd:boolean"/>
+	<element name="sn" type="xsd:int"/>
+	<element name="specialchar" type="market-elements:SpecialChar"/>
+	<element name="time" type="xsd:string"/>
+	<element name="login" type="xsd:string"/>
+	<element name="usernumber" type="xsd:int"/>
+	<element name="version" type="market-elements:Version"/>
+	<element name="ws" type="xsd:int"/>
+	<element name="yellowkey" type="market-elements:MarketSector"/>
+	<element name="quotecomposite" type="xsd:boolean"/>
+	<element name="exclusive_pricing_src" type="xsd:boolean"/>
+	<element name="estimates" type="xsd:boolean"/>
+	<element name="requestId" type="xsd:string"/>
+	<element name="responseId" type="xsd:string"/>
+	<element name="responseDate" type="xsd:date"/>
+	<element name="timestarted" type="xsd:dateTime"/>
+	<element name="timefinished" type="xsd:dateTime"/>
+	<element name="field" type="xsd:string"/>
+	<element name="id" type="xsd:string"/>
+	<element name="value" type="xsd:string"/>
+	<element name="primaryQualifierValue" type="xsd:string"/>
+	<element name="secondaryQualifierValue" type="xsd:string"/>
+	<element name="description" type="xsd:string"/>
+	<simpleType name="DateFormat">
+		<restriction base="xsd:string">
+			<enumeration value="mmddyy"/>
+			<enumeration value="yyddmm"/>
+			<enumeration value="mmyydd"/>
+			<enumeration value="dmmyy"/>
+			<enumeration value="yyyyddmm"/>
+			<enumeration value="mmyyyydd"/>
+			<enumeration value="yyyymmdd"/>
+			<enumeration value="yymmdd"/>
+			<enumeration value="ddyymm"/>
+			<enumeration value="mmddyyyy"/>
+			<enumeration value="yyyy/mm/dd"/>
+			<enumeration value="ddyyyymm"/>
+			<enumeration value="dd-mmm-yy"/>
+			<enumeration value="ddmmyyyy"/>
+		</restriction>
+	</simpleType>
+	<simpleType name="DiffFlag">
+		<restriction base="xsd:string">
+			<enumeration value="yes"/>
+			<enumeration value="no"/>
+			<enumeration value="changes"/>
+		</restriction>
+	</simpleType>
+	<simpleType name="ProgramFlag">
+		<restriction base="xsd:string">
+			<enumeration value="oneshot"/>
+			<enumeration value="daily"/>
+			<enumeration value="weekly"/>
+			<enumeration value="monthly"/>
+			<enumeration value="weekday"/>
+			<enumeration value="weekend"/>
+		</restriction>
+	</simpleType>
+	<simpleType name="InstrumentType">
+		<restriction base="xsd:string">
+			<enumeration value="AUSTRIAN"/>
+			<enumeration value="BB_UNIQUE"/>
+			<enumeration value="BELGIAN"/>
+			<enumeration value="BLOOMBERG"/>
+			<enumeration value="CATS"/>
+			<enumeration value="CEDEL"/>
+			<enumeration value="CINS"/>
+			<enumeration value="COMMON_NUMBER"/>
+			<enumeration value="CUSIP"/>
+			<enumeration value="CZECH"/>
+			<enumeration value="DUTCH"/>
+			<enumeration value="EUROCLEAR"/>
+			<enumeration value="FRENCH"/>
+			<enumeration value="IRISH"/>
+			<enumeration value="ISIN"/>
+			<enumeration value="ISRAELI"/>
+			<enumeration value="ITALY"/>
+			<enumeration value="JAPAN"/>
+			<enumeration value="LUXEMBOURG"/>
+			<enumeration value="SEDOL"/>
+			<enumeration value="SEDOL2"/>
+			<enumeration value="SPAIN"/>
+			<enumeration value="TICKER"/>
+			<enumeration value="TSCUSIP"/>
+			<enumeration value="VALOREN"/>
+			<enumeration value="WPK"/>
+		</restriction>
+	</simpleType>
+	<simpleType name="SpecialChar">
+		<restriction base="xsd:string">
+			<enumeration value="fraction"/>
+			<enumeration value="decimal"/>
+		</restriction>
+	</simpleType>
+	<simpleType name="Version">
+		<restriction base="xsd:string">
+			<enumeration value="new"/>
+		</restriction>
+	</simpleType>
+	<simpleType name="MarketSector">
+		<restriction base="xsd:string">
+			<enumeration value="Govt"/>
+			<enumeration value="Corp"/>
+			<enumeration value="Mtge"/>
+			<enumeration value="M-Mkt"/>
+			<enumeration value="Muni"/>
+			<enumeration value="Pfd"/>
+			<enumeration value="Equity"/>
+			<enumeration value="Comdty"/>
+			<enumeration value="Index"/>
+			<enumeration value="Curncy"/>
+		</restriction>
+	</simpleType>
+	<simpleType name="MacroType">
+		<restriction base="xsd:string">
+			<enumeration value="BOND_SRCH"/>
+			<enumeration value="EQUITY_SRCH"/>
+			<enumeration value="EXCH"/>
+			<enumeration value="INDEX"/>
+			<enumeration value="PFD_SRCH"/>
+			<enumeration value="PORTFOLIO"/>
+			<enumeration value="SECTYP"/>
+		</restriction>
+	</simpleType>
+	<simpleType name="SecondaryQualifierType">
+		<restriction base="xsd:string">
+			<enumeration value="ACTIVE_PRICING"/>
+			<enumeration value="COUNTRY"/>
+			<enumeration value="CPN_TYP"/>
+			<enumeration value="CRNCY"/>
+			<enumeration value="EXCH_TRADED"/>
+			<enumeration value="MATURED"/>
+			<enumeration value="NET_CPN"/>
+			<enumeration value="RATE"/>
+			<enumeration value="RATING"/>
+			<enumeration value="SECURITY_DES"/>
+			<enumeration value="SECURITY_TYP"/>
+			<enumeration value="SERIES"/>
+			<enumeration value="TICKER"/>
+			<enumeration value="WAC"/>
+			<enumeration value="WALA"/>
+			<enumeration value="WAM"/>
+		</restriction>
+	</simpleType>
+	<simpleType name="SecondaryQualifierOperator">
+		<restriction base="xsd:string">
+			<enumeration value="Equals"/>
+			<enumeration value="NotEquals"/>
+			<enumeration value="GreaterThan"/>
+			<enumeration value="LessThan"/>
+		</restriction>
+	</simpleType>
+	<simpleType name="FieldType">
+		<restriction base="xsd:string">
+			<enumeration value="Character"/>
+			<enumeration value="Numeric"/>
+			<enumeration value="Price"/>
+			<enumeration value="Security"/>
+			<enumeration value="Date"/>
+			<enumeration value="Time"/>
+			<enumeration value="Date/Time"/>
+			<enumeration value="Bulk"/>
+			<enumeration value="Month/Year"/>
+			<enumeration value="Boolean"/>
+			<enumeration value="Currency"/>
+			<enumeration value="Integer"/>
+			<enumeration value="Real"/>
+		</restriction>
+	</simpleType>
+</schema>

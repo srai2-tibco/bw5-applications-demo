@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:EBS-ATMDebitCardVerfication-AS-I="http://schemas.ocbc.com/soa/emf/service/EBS-ATMDebitCardVerfication-AS-I"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:creditcard-elements="http://schemas.ocbc.com/soa/emf/creditcard/elements"
+	 xmlns:fintranx-elements="http://schemas.ocbc.com/soa/emf/fintranx/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/service/EBS-ATMDebitCardVerfication-AS-I"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/account/elements" schemaLocation="../../../../Schemas/BankingService/Account/AccountElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="../../../../Schemas/BaseService/CustomerProfile/CommonElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/creditcard/elements" schemaLocation="../../../../Schemas/BankingService/CreditCard/CreditCardElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/fintranx/elements" schemaLocation="../../../../Schemas/ExternalProviders/FinTranxElements.xsd"/>
+	<xs:element name="RqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:MessageID"/>
+				<xs:element ref="account-elements:AccessCode"/>
+				<xs:element ref="account-elements:TransactionCode"/>
+				<xs:element ref="emf-elements:TransactionSubType"/>
+				<xs:element ref="emf-elements:TransactionSequenceNumber"/>
+				<xs:element ref="emf-elements:CIFNo" minOccurs="0"/>
+				<xs:element ref="emf-elements:ChannelId"/>
+				<xs:element ref="account-elements:CardType" minOccurs="0"/>
+				<xs:element ref="EBS-ATMDebitCardVerfication-AS-I:CardDetails"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RsDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:MessageID"/>
+				<xs:element ref="emf-elements:TransactionSequenceNumber"/>
+				<xs:element ref="emf-elements:CIFNo"/>
+				<xs:element ref="creditcard-elements:TransactionTime"/>
+				<xs:element ref="EBS-ATMDebitCardVerfication-AS-I:TransactionDate"/>
+				<xs:element ref="emf-elements:ResponseCode"/>
+				<xs:element ref="EBS-ATMDebitCardVerfication-AS-I:Indicator3D" minOccurs="0"/>
+				<xs:element ref="account-elements:Filler" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CardDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:CardNo"/>
+				<xs:element ref="EBS-ATMDebitCardVerfication-AS-I:LastFourDigitsofAcct" minOccurs="0"/>
+				<xs:element ref="EBS-ATMDebitCardVerfication-AS-I:ExpiryDate" minOccurs="0"/>
+				<xs:element ref="emf-elements:MotherMaidenName" minOccurs="0"/>
+				<xs:element ref="emf-elements:DateOfBirth" minOccurs="0"/>
+				<xs:element ref="account-elements:Filler" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Indicator3D" type="xs:string"/>
+	<xs:element name="LastFourDigitsofAcct" type="xs:string"/>
+	<xs:element name="TransactionDate" type="xs:string"/>
+	<xs:element name="ExpiryDate" type="xs:string"/>
+</xs:schema>

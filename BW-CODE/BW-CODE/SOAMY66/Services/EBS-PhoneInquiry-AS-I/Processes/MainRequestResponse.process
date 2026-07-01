@@ -1,0 +1,1072 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:emf9="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:emf8="http://schemas.ocbc.com/soa/emf/trade/elements" xmlns:emf7="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:emf6="http://schemas.ocbc.com/soa/emf/service/retrieve" xmlns:emf5="http://schemas.ocbc.com/soa/emf/common/header" xmlns:emf51="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:emf4="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:emf52="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:emf3="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:emf2="http://schemas.ocbc.com/soa/emf/common/body" xmlns:emf50="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:emf11="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" xmlns:emf55="http://schemas.ocbc.com/soa/emf/fintranx/elements" xmlns:emf1="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:emf12="http://schemas.ocbc.com/soa/emf/common/gateway" xmlns:emf56="http://schemas.ocbc.com/soa/emf/accountEnquiry/elements" xmlns:emf53="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:emf10="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:emf54="http://schemas.ocbc.com/soa/emf/accountEnquiry/aggregates" xmlns:emf59="http://schemas.ocbc.com/soa/fx/elements" xmlns:emf15="http://schemas.ocbc.com/soa/emf/xfer/elments" xmlns:emf57="http://schemas.ocbc.com/soa/emf/common/elementslist" xmlns:emf13="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:emf58="http://schemas.ocbc.com/soa/emf/creditcard/elements" xmlns:emf14="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:leaf1="http://www.tibco.com/schemas/ICC_ELF/Configurations/Shared/Schemas/Custom/Exception Logging/ExceptionSchema.xsd" xmlns:mdas17="http://www.tibco.com/schemas/OCBC_SIBS_AtomicServices/Services/EBS-PhoneInquiry-AS-I/Schemas/XML/MQData.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:jdbc="http://schemas.ocbc.com/soa/emf/jdbc/envelope" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl" xmlns:ws1="http://schemas.ocbc.com/soa/webservice/service/retrieve" xmlns:env="http://schemas.xmlsoap.org/soap/envelope" xmlns:tib3="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:tib4="http://www.tibco.com/pe/DeployedVarsType" xmlns:tib1="http://www.tibco.com/bw/xslt/custom-functions" xmlns:tib2="http://www.tibco.com/pe/EngineTypes" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:sp2="http://schemas.ocbc.com/soa/emf/Fixed/EBS-ApplicationHeader.sharedparse" xmlns:was17="http://schemas.ocbc.com/soa/WSDL/service/EBS-PhoneInquiry-AS-I" xmlns:sp1="http://schemas.ocbc.com/soa/emf/Fixed/CBS-DSPHeader.sharedparse" xmlns:as17="http://schemas.ocbc.com/soa/emf/service/EBS-PhoneInquiry-AS-I" xmlns:sp4="http://schemas.ocbc.com/soa/emf/Fixed/CBS-ApplicationHeader.sharedparse" xmlns:sp3="http://schemas.ocbc.com/soa/emf/Fixed/SIBS-DSPHeader-CN.sharedparse" xmlns:sp5="http://schemas.ocbc.com/soa/emf/Fixed/EBS-DSPHeader.sharedparse" xmlns:tib7="http://www.tibco.com/xmlns/ae2xsd/2002/05/ae/MQAESchema" xmlns:tib5="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:tib6="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-PhoneInquiry-AS-I" schemaLocation="/Services/EBS-PhoneInquiry-AS-I/Schemas/XML/EBS-PhoneInquiry-AS-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/XML/AuditLog.xsd"/>
+    <pd:name>Services/EBS-PhoneInquiry-AS-I/Processes/MainRequestResponse.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType wsMsgRef="was17:InputMessage"/>
+    <pd:startX>28</pd:startX>
+    <pd:startY>97</pd:startY>
+    <pd:returnCoercions>
+        <pd:coercion xpath="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceBody/*" element="as17:RsDetail" cardinality=""/>
+        <pd:coercion xpath="$HandleInvocationError/root/emf1:ServiceEnvelope/emf1:ServiceBody/*" element="emf4:ErrorBody" cardinality="?"/>
+    </pd:returnCoercions>
+    <pd:returnBindings>
+        <was17:OutputMessage>
+            <output>
+                <xsl:choose>
+                    <xsl:when test="string-length($HandleInvocationError/root/emf1:ServiceEnvelope)>0">
+                        <emf1:ServiceEnvelope>
+                            <xsl:copy-of select="$HandleInvocationError/root/emf1:ServiceEnvelope/emf1:ServiceHeader"/>
+                            <emf1:ServiceBody>
+                                <emf2:Error>
+                                    <xsl:copy-of select="$HandleInvocationError/root/emf1:ServiceEnvelope/emf1:ServiceBody/emf4:ErrorBody/emf2:ErrorDetail"/>
+                                </emf2:Error>
+                            </emf1:ServiceBody>
+                        </emf1:ServiceEnvelope>
+                    </xsl:when>
+                    <xsl:when test="string-length($_error_Call-Process/root/emf4:ErrorBody)>0">
+                        <emf1:ServiceEnvelope>
+                            <xsl:copy-of select="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceHeader"/>
+                            <emf1:ServiceBody>
+                                <emf2:Error>
+                                    <xsl:copy-of select="$_error_Call-Process/root/emf4:ErrorBody/emf2:ErrorDetail"/>
+                                </emf2:Error>
+                            </emf1:ServiceBody>
+                        </emf1:ServiceEnvelope>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <emf1:ServiceEnvelope>
+                            <xsl:copy-of select="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceHeader"/>
+                            <emf1:ServiceBody>
+                                <xsl:for-each select="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceBody/as17:RsDetail">
+                                    <as17:RsDetail>
+                                        <emf9:CardNo>
+                                            <xsl:value-of select="emf9:CardNo"/>
+                                        </emf9:CardNo>
+                                        <xsl:if test="emf9:MemberIndicator">
+                                            <emf9:MemberIndicator>
+                                                <xsl:value-of select="emf9:MemberIndicator"/>
+                                            </emf9:MemberIndicator>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:VerbalID">
+                                            <emf9:VerbalID>
+                                                <xsl:value-of select="emf9:VerbalID"/>
+                                            </emf9:VerbalID>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:ATMCardStatus">
+                                            <emf9:ATMCardStatus>
+                                                <xsl:value-of select="emf9:ATMCardStatus"/>
+                                            </emf9:ATMCardStatus>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:EffectiveDate">
+                                            <emf9:EffectiveDate>
+                                                <xsl:value-of select="emf9:EffectiveDate"/>
+                                            </emf9:EffectiveDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:ExpiryDate">
+                                            <emf9:ExpiryDate>
+                                                <xsl:value-of select="emf9:ExpiryDate"/>
+                                            </emf9:ExpiryDate>
+                                        </xsl:if>
+                                        <xsl:if test="as17:PINCardGenIndicator">
+                                            <as17:PINCardGenIndicator>
+                                                <xsl:value-of select="as17:PINCardGenIndicator"/>
+                                            </as17:PINCardGenIndicator>
+                                        </xsl:if>
+                                        <xsl:if test="emf58:CardIndicator">
+                                            <emf58:CardIndicator>
+                                                <xsl:value-of select="emf58:CardIndicator"/>
+                                            </emf58:CardIndicator>
+                                        </xsl:if>
+                                        <xsl:if test="emf10:ReLeaseAccountIndicator">
+                                            <emf10:ReLeaseAccountIndicator>
+                                                <xsl:value-of select="emf10:ReLeaseAccountIndicator"/>
+                                            </emf10:ReLeaseAccountIndicator>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:ATMCardType">
+                                            <emf9:ATMCardType>
+                                                <xsl:value-of select="emf9:ATMCardType"/>
+                                            </emf9:ATMCardType>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:CardGenerationRule">
+                                            <emf9:CardGenerationRule>
+                                                <xsl:value-of select="emf9:CardGenerationRule"/>
+                                            </emf9:CardGenerationRule>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:CardFace">
+                                            <emf9:CardFace>
+                                                <xsl:value-of select="emf9:CardFace"/>
+                                            </emf9:CardFace>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:Languagecode">
+                                            <emf9:Languagecode>
+                                                <xsl:value-of select="emf9:Languagecode"/>
+                                            </emf9:Languagecode>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:BankNumber">
+                                            <emf9:BankNumber>
+                                                <xsl:value-of select="emf9:BankNumber"/>
+                                            </emf9:BankNumber>
+                                        </xsl:if>
+                                        <xsl:if test="emf7:Reason">
+                                            <emf7:Reason>
+                                                <xsl:value-of select="emf7:Reason"/>
+                                            </emf7:Reason>
+                                        </xsl:if>
+                                        <xsl:for-each select="as17:ServiceDetails">
+                                            <as17:ServiceDetails>
+                                                <xsl:if test="emf5:ServiceName">
+                                                    <emf5:ServiceName>
+                                                        <xsl:value-of select="emf5:ServiceName"/>
+                                                    </emf5:ServiceName>
+                                                </xsl:if>
+                                                <xsl:if test="emf9:ServiceStatus">
+                                                    <emf9:ServiceStatus>
+                                                        <xsl:value-of select="emf9:ServiceStatus"/>
+                                                    </emf9:ServiceStatus>
+                                                </xsl:if>
+                                            </as17:ServiceDetails>
+                                        </xsl:for-each>
+                                        <xsl:for-each select="as17:AccountDetails">
+                                            <as17:AccountDetails>
+                                                <xsl:if test="emf9:AccountNo">
+                                                    <emf9:AccountNo>
+                                                        <xsl:value-of select="emf9:AccountNo"/>
+                                                    </emf9:AccountNo>
+                                                </xsl:if>
+                                                <xsl:if test="emf9:AccountType">
+                                                    <emf9:AccountType>
+                                                        <xsl:value-of select="emf9:AccountType"/>
+                                                    </emf9:AccountType>
+                                                </xsl:if>
+                                                <xsl:if test="emf9:Category">
+                                                    <emf9:Category>
+                                                        <xsl:value-of select="emf9:Category"/>
+                                                    </emf9:Category>
+                                                </xsl:if>
+                                                <xsl:if test="emf7:AccountCurrency">
+                                                    <emf7:AccountCurrency>
+                                                        <xsl:value-of select="emf7:AccountCurrency"/>
+                                                    </emf7:AccountCurrency>
+                                                </xsl:if>
+                                                <xsl:if test="emf9:BranchNumber">
+                                                    <emf9:BranchNumber>
+                                                        <xsl:value-of select="emf9:BranchNumber"/>
+                                                    </emf9:BranchNumber>
+                                                </xsl:if>
+                                                <xsl:if test="emf3:BankNumber">
+                                                    <emf3:BankNumber>
+                                                        <xsl:value-of select="emf3:BankNumber"/>
+                                                    </emf3:BankNumber>
+                                                </xsl:if>
+                                            </as17:AccountDetails>
+                                        </xsl:for-each>
+                                        <xsl:if test="emf9:ChipCardCanNo">
+                                            <emf9:ChipCardCanNo>
+                                                <xsl:value-of select="emf9:ChipCardCanNo"/>
+                                            </emf9:ChipCardCanNo>
+                                        </xsl:if>
+                                        <xsl:if test="emf13:SerialNumber">
+                                            <emf13:SerialNumber>
+                                                <xsl:value-of select="emf13:SerialNumber"/>
+                                            </emf13:SerialNumber>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:Status">
+                                            <emf9:Status>
+                                                <xsl:value-of select="emf9:Status"/>
+                                            </emf9:Status>
+                                        </xsl:if>
+                                        <xsl:if test="emf10:AccountStatusDate">
+                                            <emf10:AccountStatusDate>
+                                                <xsl:value-of select="emf10:AccountStatusDate"/>
+                                            </emf10:AccountStatusDate>
+                                        </xsl:if>
+                                        <xsl:for-each select="as17:CCIssueDate">
+                                            <as17:CCIssueDate>
+                                                <emf9:IssueDate>
+                                                    <xsl:value-of select="emf9:IssueDate"/>
+                                                </emf9:IssueDate>
+                                            </as17:CCIssueDate>
+                                        </xsl:for-each>
+                                        <xsl:if test="emf9:SaleDate">
+                                            <emf9:SaleDate>
+                                                <xsl:value-of select="emf9:SaleDate"/>
+                                            </emf9:SaleDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:TransactionCode">
+                                            <emf3:TransactionCode>
+                                                <xsl:value-of select="emf3:TransactionCode"/>
+                                            </emf3:TransactionCode>
+                                        </xsl:if>
+                                        <xsl:for-each select="as17:CCLastTransactionDate">
+                                            <as17:CCLastTransactionDate>
+                                                <emf9:LastTransactionDate>
+                                                    <xsl:value-of select="emf9:LastTransactionDate"/>
+                                                </emf9:LastTransactionDate>
+                                            </as17:CCLastTransactionDate>
+                                        </xsl:for-each>
+                                        <xsl:for-each select="as17:CCLastTransactionAmt">
+                                            <as17:CCLastTransactionAmt>
+                                                <emf9:LastTransactionAmt>
+                                                    <xsl:value-of select="emf9:LastTransactionAmt"/>
+                                                </emf9:LastTransactionAmt>
+                                            </as17:CCLastTransactionAmt>
+                                        </xsl:for-each>
+                                        <xsl:for-each select="as17:CCCurrentBal">
+                                            <as17:CCCurrentBal>
+                                                <emf9:CashCardCurrentBal>
+                                                    <xsl:value-of select="emf9:CashCardCurrentBal"/>
+                                                </emf9:CashCardCurrentBal>
+                                            </as17:CCCurrentBal>
+                                        </xsl:for-each>
+                                        <xsl:if test="emf9:MaxCardAmount">
+                                            <emf9:MaxCardAmount>
+                                                <xsl:value-of select="emf9:MaxCardAmount"/>
+                                            </emf9:MaxCardAmount>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:DepositAmount">
+                                            <emf9:DepositAmount>
+                                                <xsl:value-of select="emf9:DepositAmount"/>
+                                            </emf9:DepositAmount>
+                                        </xsl:if>
+                                        <xsl:for-each select="as17:OrignalDepositedAmt">
+                                            <as17:OrignalDepositedAmt>
+                                                <emf9:DepositAmount>
+                                                    <xsl:value-of select="emf9:DepositAmount"/>
+                                                </emf9:DepositAmount>
+                                            </as17:OrignalDepositedAmt>
+                                        </xsl:for-each>
+                                        <xsl:if test="emf9:DebitAmount">
+                                            <emf9:DebitAmount>
+                                                <xsl:value-of select="emf9:DebitAmount"/>
+                                            </emf9:DebitAmount>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:CreditAmount">
+                                            <emf9:CreditAmount>
+                                                <xsl:value-of select="emf9:CreditAmount"/>
+                                            </emf9:CreditAmount>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:LastDebitDate">
+                                            <emf9:LastDebitDate>
+                                                <xsl:value-of select="emf9:LastDebitDate"/>
+                                            </emf9:LastDebitDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:LastTransactionAmt">
+                                            <emf9:LastTransactionAmt>
+                                                <xsl:value-of select="emf9:LastTransactionAmt"/>
+                                            </emf9:LastTransactionAmt>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:TransactionLimit">
+                                            <emf9:TransactionLimit>
+                                                <xsl:value-of select="emf9:TransactionLimit"/>
+                                            </emf9:TransactionLimit>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:TransactionCount">
+                                            <emf9:TransactionCount>
+                                                <xsl:value-of select="emf9:TransactionCount"/>
+                                            </emf9:TransactionCount>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:PreviousCCStatus">
+                                            <emf9:PreviousCCStatus>
+                                                <xsl:value-of select="emf9:PreviousCCStatus"/>
+                                            </emf9:PreviousCCStatus>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:PreviousCCBalance">
+                                            <emf9:PreviousCCBalance>
+                                                <xsl:value-of select="emf9:PreviousCCBalance"/>
+                                            </emf9:PreviousCCBalance>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:KeySetIndex">
+                                            <emf9:KeySetIndex>
+                                                <xsl:value-of select="emf9:KeySetIndex"/>
+                                            </emf9:KeySetIndex>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:ChipUpdateInd">
+                                            <emf9:ChipUpdateInd>
+                                                <xsl:value-of select="emf9:ChipUpdateInd"/>
+                                            </emf9:ChipUpdateInd>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:CashCardCurrentBal">
+                                            <emf9:CashCardCurrentBal>
+                                                <xsl:value-of select="emf9:CashCardCurrentBal"/>
+                                            </emf9:CashCardCurrentBal>
+                                        </xsl:if>
+                                        <xsl:for-each select="as17:CCExpiryDate">
+                                            <as17:CCExpiryDate>
+                                                <emf9:ExpiryDate>
+                                                    <xsl:value-of select="emf9:ExpiryDate"/>
+                                                </emf9:ExpiryDate>
+                                            </as17:CCExpiryDate>
+                                        </xsl:for-each>
+                                        <xsl:if test="emf9:FisrtUsageDate">
+                                            <emf9:FisrtUsageDate>
+                                                <xsl:value-of select="emf9:FisrtUsageDate"/>
+                                            </emf9:FisrtUsageDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:CardPINOffset">
+                                            <emf9:CardPINOffset>
+                                                <xsl:value-of select="emf9:CardPINOffset"/>
+                                            </emf9:CardPINOffset>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:ChipPINOffset">
+                                            <emf9:ChipPINOffset>
+                                                <xsl:value-of select="emf9:ChipPINOffset"/>
+                                            </emf9:ChipPINOffset>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:CVVOffset">
+                                            <emf9:CVVOffset>
+                                                <xsl:value-of select="emf9:CVVOffset"/>
+                                            </emf9:CVVOffset>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:PVKIndex">
+                                            <emf9:PVKIndex>
+                                                <xsl:value-of select="emf9:PVKIndex"/>
+                                            </emf9:PVKIndex>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:CVKIndex">
+                                            <emf9:CVKIndex>
+                                                <xsl:value-of select="emf9:CVKIndex"/>
+                                            </emf9:CVKIndex>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:PINType">
+                                            <emf9:PINType>
+                                                <xsl:value-of select="emf9:PINType"/>
+                                            </emf9:PINType>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:PINStatus">
+                                            <emf9:PINStatus>
+                                                <xsl:value-of select="emf9:PINStatus"/>
+                                            </emf9:PINStatus>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:PINRetry">
+                                            <emf9:PINRetry>
+                                                <xsl:value-of select="emf9:PINRetry"/>
+                                            </emf9:PINRetry>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:PINGenerationDate">
+                                            <emf9:PINGenerationDate>
+                                                <xsl:value-of select="emf9:PINGenerationDate"/>
+                                            </emf9:PINGenerationDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:LastPINChangeDate">
+                                            <emf9:LastPINChangeDate>
+                                                <xsl:value-of select="emf9:LastPINChangeDate"/>
+                                            </emf9:LastPINChangeDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:LastPINReIssuedate">
+                                            <emf9:LastPINReIssuedate>
+                                                <xsl:value-of select="emf9:LastPINReIssuedate"/>
+                                            </emf9:LastPINReIssuedate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:PINAcknowldegementDate">
+                                            <emf9:PINAcknowldegementDate>
+                                                <xsl:value-of select="emf9:PINAcknowldegementDate"/>
+                                            </emf9:PINAcknowldegementDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:CardAcknowldegementDate">
+                                            <emf9:CardAcknowldegementDate>
+                                                <xsl:value-of select="emf9:CardAcknowldegementDate"/>
+                                            </emf9:CardAcknowldegementDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:BranchNumber">
+                                            <emf9:BranchNumber>
+                                                <xsl:value-of select="emf9:BranchNumber"/>
+                                            </emf9:BranchNumber>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:IssueDate">
+                                            <emf9:IssueDate>
+                                                <xsl:value-of select="emf9:IssueDate"/>
+                                            </emf9:IssueDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:NumberOfCards">
+                                            <emf9:NumberOfCards>
+                                                <xsl:value-of select="emf9:NumberOfCards"/>
+                                            </emf9:NumberOfCards>
+                                        </xsl:if>
+                                        <xsl:if test="as17:LastReactivatedDate">
+                                            <as17:LastReactivatedDate>
+                                                <xsl:value-of select="as17:LastReactivatedDate"/>
+                                            </as17:LastReactivatedDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:LastTerminatedDate">
+                                            <emf9:LastTerminatedDate>
+                                                <xsl:value-of select="emf9:LastTerminatedDate"/>
+                                            </emf9:LastTerminatedDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:LastHotListedDate">
+                                            <emf9:LastHotListedDate>
+                                                <xsl:value-of select="emf9:LastHotListedDate"/>
+                                            </emf9:LastHotListedDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:ChangeDate">
+                                            <emf3:ChangeDate>
+                                                <xsl:value-of select="emf3:ChangeDate"/>
+                                            </emf3:ChangeDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:PreviousStatus">
+                                            <emf9:PreviousStatus>
+                                                <xsl:value-of select="emf9:PreviousStatus"/>
+                                            </emf9:PreviousStatus>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:CIFNo">
+                                            <emf3:CIFNo>
+                                                <xsl:value-of select="emf3:CIFNo"/>
+                                            </emf3:CIFNo>
+                                        </xsl:if>
+                                        <xsl:for-each select="as17:IDDetails">
+                                            <as17:IDDetails>
+                                                <xsl:if test="emf9:PrimaryHolderIDNumber">
+                                                    <emf9:PrimaryHolderIDNumber>
+                                                        <xsl:value-of select="emf9:PrimaryHolderIDNumber"/>
+                                                    </emf9:PrimaryHolderIDNumber>
+                                                </xsl:if>
+                                                <xsl:if test="emf9:PrimaryHolderIDType">
+                                                    <emf9:PrimaryHolderIDType>
+                                                        <xsl:value-of select="emf9:PrimaryHolderIDType"/>
+                                                    </emf9:PrimaryHolderIDType>
+                                                </xsl:if>
+                                                <xsl:if test="emf9:PrimaryHolderIDIssuedCountry">
+                                                    <emf9:PrimaryHolderIDIssuedCountry>
+                                                        <xsl:value-of select="emf9:PrimaryHolderIDIssuedCountry"/>
+                                                    </emf9:PrimaryHolderIDIssuedCountry>
+                                                </xsl:if>
+                                            </as17:IDDetails>
+                                        </xsl:for-each>
+                                        <xsl:if test="emf9:ShortName">
+                                            <emf9:ShortName>
+                                                <xsl:value-of select="emf9:ShortName"/>
+                                            </emf9:ShortName>
+                                        </xsl:if>
+                                        <xsl:if test="emf58:EmbossedName">
+                                            <emf58:EmbossedName>
+                                                <xsl:value-of select="emf58:EmbossedName"/>
+                                            </emf58:EmbossedName>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:CustomerName">
+                                            <emf9:CustomerName>
+                                                <xsl:value-of select="emf9:CustomerName"/>
+                                            </emf9:CustomerName>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:CustomerName2">
+                                            <emf9:CustomerName2>
+                                                <xsl:value-of select="emf9:CustomerName2"/>
+                                            </emf9:CustomerName2>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:HoldCodeIndicator">
+                                            <emf9:HoldCodeIndicator>
+                                                <xsl:value-of select="emf9:HoldCodeIndicator"/>
+                                            </emf9:HoldCodeIndicator>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:AddressSequenceNumber">
+                                            <emf9:AddressSequenceNumber>
+                                                <xsl:value-of select="emf9:AddressSequenceNumber"/>
+                                            </emf9:AddressSequenceNumber>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:AddressLine1">
+                                            <emf3:AddressLine1>
+                                                <xsl:value-of select="emf3:AddressLine1"/>
+                                            </emf3:AddressLine1>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:AddressLine2">
+                                            <emf3:AddressLine2>
+                                                <xsl:value-of select="emf3:AddressLine2"/>
+                                            </emf3:AddressLine2>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:AddressLine3">
+                                            <emf3:AddressLine3>
+                                                <xsl:value-of select="emf3:AddressLine3"/>
+                                            </emf3:AddressLine3>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:AddressLine4">
+                                            <emf3:AddressLine4>
+                                                <xsl:value-of select="emf3:AddressLine4"/>
+                                            </emf3:AddressLine4>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:HomePhoneNo">
+                                            <emf3:HomePhoneNo>
+                                                <xsl:value-of select="emf3:HomePhoneNo"/>
+                                            </emf3:HomePhoneNo>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:OfficePhoneNo">
+                                            <emf3:OfficePhoneNo>
+                                                <xsl:value-of select="emf3:OfficePhoneNo"/>
+                                            </emf3:OfficePhoneNo>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:InterchangeTransactionInd">
+                                            <emf9:InterchangeTransactionInd>
+                                                <xsl:value-of select="emf9:InterchangeTransactionInd"/>
+                                            </emf9:InterchangeTransactionInd>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:DisputeNo">
+                                            <emf9:DisputeNo>
+                                                <xsl:value-of select="emf9:DisputeNo"/>
+                                            </emf9:DisputeNo>
+                                        </xsl:if>
+                                        <as17:Remarks1>
+                                            <xsl:value-of select="as17:Remarks1"/>
+                                        </as17:Remarks1>
+                                        <as17:Remarks2>
+                                            <xsl:value-of select="as17:Remarks2"/>
+                                        </as17:Remarks2>
+                                        <xsl:if test="emf9:LastSharedATMTrxDate">
+                                            <emf9:LastSharedATMTrxDate>
+                                                <xsl:value-of select="emf9:LastSharedATMTrxDate"/>
+                                            </emf9:LastSharedATMTrxDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:SharedATMTrxCount">
+                                            <emf9:SharedATMTrxCount>
+                                                <xsl:value-of select="emf9:SharedATMTrxCount"/>
+                                            </emf9:SharedATMTrxCount>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:Filler">
+                                            <emf9:Filler>
+                                                <xsl:value-of select="emf9:Filler"/>
+                                            </emf9:Filler>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:MonthlyLogonCount">
+                                            <emf9:MonthlyLogonCount>
+                                                <xsl:value-of select="emf9:MonthlyLogonCount"/>
+                                            </emf9:MonthlyLogonCount>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:LastAdminAction">
+                                            <emf9:LastAdminAction>
+                                                <xsl:value-of select="emf9:LastAdminAction"/>
+                                            </emf9:LastAdminAction>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:LastAdminDate">
+                                            <emf9:LastAdminDate>
+                                                <xsl:value-of select="emf9:LastAdminDate"/>
+                                            </emf9:LastAdminDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:LastAdminTime">
+                                            <emf9:LastAdminTime>
+                                                <xsl:value-of select="emf9:LastAdminTime"/>
+                                            </emf9:LastAdminTime>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:LastTransactionDate">
+                                            <emf9:LastTransactionDate>
+                                                <xsl:value-of select="emf9:LastTransactionDate"/>
+                                            </emf9:LastTransactionDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:LastTransactionTime">
+                                            <emf9:LastTransactionTime>
+                                                <xsl:value-of select="emf9:LastTransactionTime"/>
+                                            </emf9:LastTransactionTime>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:OperatorID">
+                                            <emf9:OperatorID>
+                                                <xsl:value-of select="emf9:OperatorID"/>
+                                            </emf9:OperatorID>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:EmployeeCIFNumber">
+                                            <emf9:EmployeeCIFNumber>
+                                                <xsl:value-of select="emf9:EmployeeCIFNumber"/>
+                                            </emf9:EmployeeCIFNumber>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:EmployeeName">
+                                            <emf9:EmployeeName>
+                                                <xsl:value-of select="emf9:EmployeeName"/>
+                                            </emf9:EmployeeName>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:EmployeeNumber">
+                                            <emf9:EmployeeNumber>
+                                                <xsl:value-of select="emf9:EmployeeNumber"/>
+                                            </emf9:EmployeeNumber>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:EmployeeID">
+                                            <emf3:EmployeeID>
+                                                <xsl:value-of select="emf3:EmployeeID"/>
+                                            </emf3:EmployeeID>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:EmployeeIDType">
+                                            <emf9:EmployeeIDType>
+                                                <xsl:value-of select="emf9:EmployeeIDType"/>
+                                            </emf9:EmployeeIDType>
+                                        </xsl:if>
+                                        <xsl:if test="emf13:RegisteredOwnerIDIssueCountry">
+                                            <emf13:RegisteredOwnerIDIssueCountry>
+                                                <xsl:value-of select="emf13:RegisteredOwnerIDIssueCountry"/>
+                                            </emf13:RegisteredOwnerIDIssueCountry>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:TerminalID">
+                                            <emf3:TerminalID>
+                                                <xsl:value-of select="emf3:TerminalID"/>
+                                            </emf3:TerminalID>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:DatecardRetained">
+                                            <emf9:DatecardRetained>
+                                                <xsl:value-of select="emf9:DatecardRetained"/>
+                                            </emf9:DatecardRetained>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:TimeCardRetained">
+                                            <emf9:TimeCardRetained>
+                                                <xsl:value-of select="emf9:TimeCardRetained"/>
+                                            </emf9:TimeCardRetained>
+                                        </xsl:if>
+                                        <xsl:if test="emf58:CardCollectionDate">
+                                            <emf58:CardCollectionDate>
+                                                <xsl:value-of select="emf58:CardCollectionDate"/>
+                                            </emf58:CardCollectionDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:TerminalLocation">
+                                            <emf9:TerminalLocation>
+                                                <xsl:value-of select="emf9:TerminalLocation"/>
+                                            </emf9:TerminalLocation>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:ReasonCode">
+                                            <emf9:ReasonCode>
+                                                <xsl:value-of select="emf9:ReasonCode"/>
+                                            </emf9:ReasonCode>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:DamageIndicator">
+                                            <emf9:DamageIndicator>
+                                                <xsl:value-of select="emf9:DamageIndicator"/>
+                                            </emf9:DamageIndicator>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:DateMailReturned">
+                                            <emf9:DateMailReturned>
+                                                <xsl:value-of select="emf9:DateMailReturned"/>
+                                            </emf9:DateMailReturned>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:DateCardMailed">
+                                            <emf9:DateCardMailed>
+                                                <xsl:value-of select="emf9:DateCardMailed"/>
+                                            </emf9:DateCardMailed>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:ServiceType">
+                                            <emf3:ServiceType>
+                                                <xsl:value-of select="emf3:ServiceType"/>
+                                            </emf3:ServiceType>
+                                        </xsl:if>
+                                        <xsl:if test="emf7:StatusCode">
+                                            <emf7:StatusCode>
+                                                <xsl:value-of select="emf7:StatusCode"/>
+                                            </emf7:StatusCode>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:ATMCardNumber">
+                                            <emf9:ATMCardNumber>
+                                                <xsl:value-of select="emf9:ATMCardNumber"/>
+                                            </emf9:ATMCardNumber>
+                                        </xsl:if>
+                                        <xsl:if test="emf13:ExpirationDate">
+                                            <emf13:ExpirationDate>
+                                                <xsl:value-of select="emf13:ExpirationDate"/>
+                                            </emf13:ExpirationDate>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:AllowPersonalizedLimit">
+                                            <emf9:AllowPersonalizedLimit>
+                                                <xsl:value-of select="emf9:AllowPersonalizedLimit"/>
+                                            </emf9:AllowPersonalizedLimit>
+                                        </xsl:if>
+                                        <xsl:for-each select="as17:GroupDetails">
+                                            <as17:GroupDetails>
+                                                <xsl:if test="emf9:LimitCheckingGroup">
+                                                    <emf9:LimitCheckingGroup>
+                                                        <xsl:value-of select="emf9:LimitCheckingGroup"/>
+                                                    </emf9:LimitCheckingGroup>
+                                                </xsl:if>
+                                                <xsl:if test="emf9:Index">
+                                                    <emf9:Index>
+                                                        <xsl:value-of select="emf9:Index"/>
+                                                    </emf9:Index>
+                                                </xsl:if>
+                                                <xsl:if test="emf9:DailyLimit">
+                                                    <emf9:DailyLimit>
+                                                        <xsl:value-of select="emf9:DailyLimit"/>
+                                                    </emf9:DailyLimit>
+                                                </xsl:if>
+                                                <xsl:if test="emf9:DailyUsedCount">
+                                                    <emf9:DailyUsedCount>
+                                                        <xsl:value-of select="emf9:DailyUsedCount"/>
+                                                    </emf9:DailyUsedCount>
+                                                </xsl:if>
+                                                <xsl:if test="emf9:MonthlyLimit">
+                                                    <emf9:MonthlyLimit>
+                                                        <xsl:value-of select="emf9:MonthlyLimit"/>
+                                                    </emf9:MonthlyLimit>
+                                                </xsl:if>
+                                                <xsl:if test="emf9:MonthlyUsedCount">
+                                                    <emf9:MonthlyUsedCount>
+                                                        <xsl:value-of select="emf9:MonthlyUsedCount"/>
+                                                    </emf9:MonthlyUsedCount>
+                                                </xsl:if>
+                                            </as17:GroupDetails>
+                                        </xsl:for-each>
+                                        <xsl:if test="emf3:ChannelId">
+                                            <emf3:ChannelId>
+                                                <xsl:value-of select="emf3:ChannelId"/>
+                                            </emf3:ChannelId>
+                                        </xsl:if>
+                                        <xsl:if test="emf58:CreditCardType">
+                                            <emf58:CreditCardType>
+                                                <xsl:value-of select="emf58:CreditCardType"/>
+                                            </emf58:CreditCardType>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:BSKSI">
+                                            <emf9:BSKSI>
+                                                <xsl:value-of select="emf9:BSKSI"/>
+                                            </emf9:BSKSI>
+                                        </xsl:if>
+                                        <xsl:for-each select="as17:PINRetry1">
+                                            <as17:PINRetry1>
+                                                <emf9:PINRetry>
+                                                    <xsl:value-of select="emf9:PINRetry"/>
+                                                </emf9:PINRetry>
+                                            </as17:PINRetry1>
+                                        </xsl:for-each>
+                                        <xsl:if test="emf9:DispatchIndicator">
+                                            <emf9:DispatchIndicator>
+                                                <xsl:value-of select="emf9:DispatchIndicator"/>
+                                            </emf9:DispatchIndicator>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:InternetIndicator">
+                                            <emf9:InternetIndicator>
+                                                <xsl:value-of select="emf9:InternetIndicator"/>
+                                            </emf9:InternetIndicator>
+                                        </xsl:if>
+                                        <xsl:if test="emf7:Filler1">
+                                            <emf7:Filler1>
+                                                <xsl:value-of select="emf7:Filler1"/>
+                                            </emf7:Filler1>
+                                        </xsl:if>
+                                        <xsl:if test="emf9:SegmentCode">
+                                            <emf9:SegmentCode>
+                                                <xsl:value-of select="emf9:SegmentCode"/>
+                                            </emf9:SegmentCode>
+                                        </xsl:if>
+                                        <xsl:if test="emf3:ReferenceNo">
+                                            <emf3:ReferenceNo>
+                                                <xsl:value-of select="emf3:ReferenceNo"/>
+                                            </emf3:ReferenceNo>
+                                        </xsl:if>
+                                        <xsl:if test="as17:PinVerificationMethod">
+                                            <as17:PinVerificationMethod>
+                                                <xsl:value-of select="as17:PinVerificationMethod"/>
+                                            </as17:PinVerificationMethod>
+                                        </xsl:if>
+                                        <xsl:if test="emf7:ChangeTime">
+                                            <emf7:ChangeTime>
+                                                <xsl:value-of select="emf7:ChangeTime"/>
+                                            </emf7:ChangeTime>
+                                        </xsl:if>
+                                    </as17:RsDetail>
+                                </xsl:for-each>
+                            </emf1:ServiceBody>
+                        </emf1:ServiceEnvelope>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </output>
+        </was17:OutputMessage>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType wsMsgRef="was17:OutputMessage"/>
+    <pd:endX>670</pd:endX>
+    <pd:endY>97</pd:endY>
+    <pd:errorSchemas>
+        <Error wsMsgRef="was17:FaultMessage"/>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1282060019572</pd:targetNamespace>
+    <pd:activity name="HandleInvocationError">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>341</pd:x>
+        <pd:y>269</pd:y>
+        <config>
+            <processName>/Services/Common/ExceptionProcesses/HandleError.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xsl:choose>
+                    <xsl:when test="exists($_error_Call-Process/root/emf4:ErrorBody)">
+                        <xsl:copy-of select="$_error_Call-Process/root/emf4:ErrorBody"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <emf4:ErrorBody>
+                            <emf4:BWProcessContext>
+                                <emf4:TrackingID>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/TrackingInfo[1]"/>
+                                </emf4:TrackingID>
+                                <emf4:ProcessStack>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/EngineName"/>
+                                </emf4:ProcessStack>
+                            </emf4:BWProcessContext>
+                            <emf4:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </emf4:Timestamp>
+                            <emf4:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </emf4:TraceLevel>
+                            <emf2:ErrorDetail>
+                                <emf2:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </emf2:ErrorType>
+                                <emf2:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorCodes/ServiceOrOperationNotAvailable"/>
+                                </emf2:ErrorCode>
+                                <emf2:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </emf2:ErrorStatus>
+                                <emf2:ErrorDescription>
+                                    <xsl:value-of select="'Error in Main Business Process'"/>
+                                </emf2:ErrorDescription>
+                            </emf2:ErrorDetail>
+                            <emf4:ProcessPayload>
+                                <xsl:value-of select="concat('/Services/', $Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceName, '/Version', $Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceVersion, '/Operations/', $Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationCode, '/MainBusinessProcess.process')"/>
+                            </emf4:ProcessPayload>
+                            <emf4:LogDataInPersistantStore>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/LogDataInPersistantStore"/>
+                            </emf4:LogDataInPersistantStore>
+                        </emf4:ErrorBody>
+                    </xsl:otherwise>
+                </xsl:choose>
+                <xsl:copy-of select="$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader"/>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:group name="Group">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>109</pd:x>
+        <pd:y>7</pd:y>
+        <pd:width>458</pd:width>
+        <pd:height>166</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>simpleGroup</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>Log Receipt Of Request</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Log Response Generated</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Log Receipt Of Request</pd:from>
+            <pd:to>Call Process</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>Call Process</pd:from>
+            <pd:to>Log Response Generated</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="Call Process">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>323</pd:x>
+            <pd:y>98</pd:y>
+            <config>
+                <processName>/Services/EBS-PhoneInquiry-AS-I/Version1.0/Operations/000/BusinessOperation.process</processName>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <emf1:ServiceEnvelope>
+                        <xsl:copy-of select="$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader"/>
+                        <emf1:ServiceBody>
+                            <xsl:copy-of select="$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceBody/as17:RqDetail"/>
+                        </emf1:ServiceBody>
+                    </emf1:ServiceEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Log Receipt Of Request">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>201</pd:x>
+            <pd:y>106</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+                <spawn>true</spawn>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <emf4:LogEnvelope>
+                        <emf4:LogHeader>
+                            <emf5:ServiceName>
+                                <xsl:value-of select="$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceName"/>
+                            </emf5:ServiceName>
+                            <emf5:ServiceVersion>
+                                <xsl:value-of select="$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceVersion"/>
+                            </emf5:ServiceVersion>
+                            <emf5:OperationCode>
+                                <xsl:value-of select="$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationCode"/>
+                            </emf5:OperationCode>
+                            <emf5:OperationVersion>
+                                <xsl:value-of select="$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationVersion"/>
+                            </emf5:OperationVersion>
+                            <emf5:RqUuid>
+                                <xsl:value-of select="$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqUuid"/>
+                            </emf5:RqUuid>
+                            <emf4:ClientID>
+                                <xsl:value-of select="$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:ClientDetail/emf5:ID"/>
+                            </emf4:ClientID>
+                            <xsl:if test="$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:CallingServiceName">
+                                <emf4:CallingServiceName>
+                                    <xsl:value-of select="$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:CallingServiceName"/>
+                                </emf4:CallingServiceName>
+                            </xsl:if>
+                        </emf4:LogHeader>
+                        <emf4:LogDetail>
+                            <emf4:BWProcessContext>
+                                <emf4:TrackingID>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/TrackingInfo[1]"/>
+                                </emf4:TrackingID>
+                                <emf4:ProcessStack>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/EngineName"/>
+                                </emf4:ProcessStack>
+                            </emf4:BWProcessContext>
+                            <emf4:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </emf4:Timestamp>
+                            <emf4:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </emf4:TraceLevel>
+                            <emf4:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/MessageTypes/Request"/>
+                            </emf4:NatureOfMessage>
+                            <emf4:ProcessState>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/ProcessStatesForLogging/AS_ReceivedRequestFromBSService"/>
+                            </emf4:ProcessState>
+                            <emf4:Payload>
+                                <xsl:value-of select="tib1:render-xml($Start/was17:InputMessage/input/emf1:ServiceEnvelope, false(), false())"/>
+                            </emf4:Payload>
+                            <emf4:LogDataInPersistantStore>
+                                <xsl:value-of select="if(substring($_globalVariables/tib4:GlobalVariables/*[local-name()=$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceName]/TraceOptions/LogPersistenceIndicators,1,1)='1')&#xA;then&#xA;'1'&#xA;else&#xA;'0'"/>
+                            </emf4:LogDataInPersistantStore>
+                            <emf4:PayloadType>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                            </emf4:PayloadType>
+                        </emf4:LogDetail>
+                    </emf4:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="Log Response Generated">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:x>443</pd:x>
+            <pd:y>107</pd:y>
+            <config>
+                <processName>/Services/Common/LogProcess/LogProcess.process</processName>
+                <spawn>true</spawn>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <emf4:LogEnvelope>
+                        <emf4:LogHeader>
+                            <emf5:ServiceName>
+                                <xsl:value-of select="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceName"/>
+                            </emf5:ServiceName>
+                            <emf5:ServiceVersion>
+                                <xsl:value-of select="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceVersion"/>
+                            </emf5:ServiceVersion>
+                            <emf5:OperationCode>
+                                <xsl:value-of select="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationCode"/>
+                            </emf5:OperationCode>
+                            <emf5:OperationVersion>
+                                <xsl:value-of select="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationVersion"/>
+                            </emf5:OperationVersion>
+                            <emf5:RqUuid>
+                                <xsl:value-of select="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqUuid"/>
+                            </emf5:RqUuid>
+                            <emf4:ClientID>
+                                <xsl:value-of select="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:ProviderDetail/emf5:ID"/>
+                            </emf4:ClientID>
+                            <xsl:if test="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:CallingServiceName">
+                                <emf4:CallingServiceName>
+                                    <xsl:value-of select="$Call-Process/root/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:CallingServiceName"/>
+                                </emf4:CallingServiceName>
+                            </xsl:if>
+                        </emf4:LogHeader>
+                        <emf4:LogDetail>
+                            <emf4:BWProcessContext>
+                                <emf4:TrackingID>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/TrackingInfo[1]"/>
+                                </emf4:TrackingID>
+                                <emf4:ProcessStack>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/EngineName"/>
+                                </emf4:ProcessStack>
+                            </emf4:BWProcessContext>
+                            <emf4:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </emf4:Timestamp>
+                            <emf4:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/TraceLevels/Debug"/>
+                            </emf4:TraceLevel>
+                            <emf4:NatureOfMessage>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/MessageTypes/Response"/>
+                            </emf4:NatureOfMessage>
+                            <emf4:ProcessState>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/ProcessStatesForLogging/AS_SentResponseToBSService"/>
+                            </emf4:ProcessState>
+                            <emf4:Payload>
+                                <xsl:value-of select="tib1:render-xml($Call-Process/root/emf1:ServiceEnvelope, false(),false())"/>
+                            </emf4:Payload>
+                            <emf4:LogDataInPersistantStore>
+                                <xsl:value-of select="if(substring($_globalVariables/tib4:GlobalVariables/*[local-name()=$Start/was17:InputMessage/input/emf1:ServiceEnvelope/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceName]/TraceOptions/LogPersistenceIndicators,4,1)='1')&#xA;then&#xA;'1'&#xA;else&#xA;'0'"/>
+                            </emf4:LogDataInPersistantStore>
+                            <emf4:PayloadType>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/PayloadTypes/XML"/>
+                            </emf4:PayloadType>
+                        </emf4:LogDetail>
+                    </emf4:LogEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:transition>
+        <pd:from>HandleInvocationError</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>HandleInvocationError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Group</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>HandleInvocationError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-52429</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

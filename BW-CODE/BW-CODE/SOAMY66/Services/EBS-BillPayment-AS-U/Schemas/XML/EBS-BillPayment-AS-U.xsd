@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns="http://schemas.ocbc.com/soa/emf/service/EBS-BillPayment-AS-U"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:xfer-elements="http://schemas.ocbc.com/soa/emf/xfer/elments"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:payment-elements="http://schemas.ocbc.com/soa/emf/payment/elements"
+	 xmlns:fx-elements="http://schemas.ocbc.com/soa/fx/elements"
+	 xmlns:creditcard-elements="http://schemas.ocbc.com/soa/emf/creditcard/elements"
+	 xmlns:trade-elements="http://schemas.ocbc.com/soa/emf/trade/elements"
+	 xmlns:creditscore-elements="http://schemas.ocbc.com/soa/emf/creditscore/elments"
+	 xmlns:collateral-elements="http://schemas.ocbc.com/soa/emf/collateral/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/service/EBS-BillPayment-AS-U"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/account/elements" schemaLocation="../../../../Schemas/BankingService/Account/AccountElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/xfer/elments" schemaLocation="../../../../Schemas/ExternalProviders/XferElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="../../../../Schemas/BaseService/CustomerProfile/CommonElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/payment/elements" schemaLocation="../../../../Schemas/BankingService/Payment/PaymentElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/fx/elements" schemaLocation="../../../../Schemas/BankingService/Trade/FXElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/trade/elements" schemaLocation="../../../../Schemas/BankingService/Trade/TradeElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/creditcard/elements" schemaLocation="../../../../Schemas/BankingService/CreditCard/CreditCardElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/collateral/elements" schemaLocation="../../../../Schemas/BankingService/Collateral/CollateralElements.xsd"/>
+	<xs:element name="RqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="xfer-elements:MessageType"/>
+				<xs:element ref="emf-elements:AccountNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:ProcessingCode"/>
+				<xs:element ref="account-elements:TransactionAmount"/>
+				<xs:element ref="account-elements:SettlementAmount" minOccurs="0"/>
+				<xs:element ref="account-elements:Amount" minOccurs="0"/>
+				<xs:element ref="emf-elements:TransactionDateTime" minOccurs="0"/>
+				<xs:element ref="ConversionRateSettlement" minOccurs="0"/>
+				<xs:element ref="ConversionRateCardholderBilling" minOccurs="0"/>
+				<xs:element ref="emf-elements:TraceNumber"/>
+				<xs:element ref="account-elements:TransactionTime"/>
+				<xs:element ref="account-elements:TransactionDate"/>
+				<xs:element ref="account-elements:ExpiryDateOfNotice" minOccurs="0"/>
+				<xs:element ref="account-elements:SettlementDate" minOccurs="0"/>
+				<xs:element ref="emf-elements:ConversionDate"/>
+				<xs:element ref="emf-elements:MerchantsType" minOccurs="0"/>
+				<xs:element ref="account-elements:CountryCode" minOccurs="0"/>
+				<xs:element ref="ExtendedPANCountryCode" minOccurs="0"/>
+				<xs:element ref="ForwardingInstitutionID1" minOccurs="0"/>
+				<xs:element ref="emf-elements:EntryModeCode" minOccurs="0"/>
+				<xs:element ref="POSConditionCode1" minOccurs="0"/>
+				<xs:element ref="POSConditionCode2" minOccurs="0"/>
+				<xs:element ref="account-elements:TransactionFeeAmount" minOccurs="0"/>
+				<xs:element ref="AcquirerInstIdentification" minOccurs="0"/>
+				<xs:element ref="ForwardingInstitutionID2" minOccurs="0"/>
+				<xs:element ref="emf-elements:Track2Data" minOccurs="0"/>
+				<xs:element ref="payment-elements:ReferenceNumber" minOccurs="0"/>
+				<xs:element ref="emf-elements:AuthorizationIDResponse" minOccurs="0"/>
+				<xs:element ref="emf-elements:ResponseCode" minOccurs="0"/>
+				<xs:element ref="emf-elements:TerminalID"/>
+				<xs:element ref="TerminalOwner"/>
+				<xs:element ref="account-elements:BankNumber"/>
+				<xs:element ref="account-elements:BranchCode"/>
+				<xs:element ref="xfer-elements:Type"/>
+				<xs:element ref="account-elements:TerminalLocation"/>
+				<xs:element ref="trade-elements:City"/>
+				<xs:element ref="emf-elements:AdditionalResponseData" minOccurs="0"/>
+				<xs:element ref="account-elements:ReverseField" minOccurs="0"/>
+				<xs:element ref="emf-elements:Transaction"/>
+				<xs:element ref="emf-elements:Settlement" minOccurs="0"/>
+				<xs:element ref="emf-elements:Billing" minOccurs="0"/>
+				<xs:element ref="emf-elements:ExtendedPinBlock" minOccurs="0"/>
+				<xs:element ref="emf-elements:SecurityControlInfo" minOccurs="0"/>
+				<xs:element ref="AdditionalAmounts" minOccurs="0"/>
+				<xs:element ref="ReservedISOE55" minOccurs="0"/>
+				<xs:element ref="ReservedISOE56" minOccurs="0"/>
+				<xs:element ref="emf-elements:PaymentServiceFields" minOccurs="0"/>
+				<xs:element ref="payment-elements:OverrideIndicator"/>
+				<xs:element ref="payment-elements:ControlUnitId"/>
+				<xs:element ref="emf-elements:ReceivingInstCtyCode" minOccurs="0"/>
+				<xs:element ref="emf-elements:OriginalDataElements" minOccurs="0"/>
+				<xs:element ref="emf-elements:ReceivingInstID" minOccurs="0"/>
+				<xs:element ref="account-elements:FromAccountNo" minOccurs="0"/>
+				<xs:element ref="payment-elements:FromAccType" minOccurs="0"/>
+				<xs:element ref="FromAccountCurrency" minOccurs="0"/>
+				<xs:element ref="account-elements:ToAccountNo" minOccurs="0"/>
+				<xs:element ref="payment-elements:ToAccType" minOccurs="0"/>
+				<xs:element ref="ToAccountCurrency" minOccurs="0"/>
+				<xs:element ref="emf-elements:ReservedISOE105" minOccurs="0"/>
+				<xs:element ref="emf-elements:AdditionalTraceData" minOccurs="0"/>
+				<xs:element ref="emf-elements:SettlementServiceData" minOccurs="0"/>
+				<xs:element ref="payment-elements:PaymentMode"/>
+				<xs:element ref="emf-elements:PayeeCode"/>
+				<xs:element ref="ReferenceNumber1"/>
+				<xs:element ref="fx-elements:ChequeNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:BankCode" minOccurs="0"/>
+				<xs:element ref="BankerOrder" minOccurs="0"/>
+				<xs:element ref="account-elements:FirstDepositDate"/>
+				<xs:element ref="Ref2"/>
+				<xs:element ref="Ref3"/>
+				<xs:element ref="Ref4"/>
+				<xs:element ref="PayeeType"/>
+				<xs:element ref="ReferenceNumber2"/>
+				<xs:element ref="payment-elements:TransactionType"/>
+				<xs:element ref="ApplicationHeader" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ForwardingInstitutionID1">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:InstitutionID"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="POSConditionCode1">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:ConditionCode"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="POSConditionCode2">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:ConditionCode"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ForwardingInstitutionID2">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:InstitutionID"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="TerminalOwner">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="collateral-elements:CurrentOwnerName"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CurrencyCodeBilling">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:Billing"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AcquirerInstIdentification">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:InstitutionID" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ConversionRateSettlement">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:Rate" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ConversionRateCardholderBilling">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:Billing" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="FromAccountCurrency">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:AccountCurrency"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ToAccountCurrency">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:AccountCurrency"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="BankerOrder">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="trade-elements:OrderNumber"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Ref2">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:TransactionReference"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Ref3">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:TransactionReference"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Ref4">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:TransactionReference"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PayeeType">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="xfer-elements:Type"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ReferenceNumber1">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:ReferenceNumber"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ReferenceNumber2">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:ReferenceNumber"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RsDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="xfer-elements:MessageType"/>
+				<xs:element ref="emf-elements:AccountNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:ProcessingCode"/>
+				<xs:element ref="account-elements:TransactionAmount"/>
+				<xs:element ref="account-elements:SettlementAmount" minOccurs="0"/>
+				<xs:element ref="account-elements:Amount" minOccurs="0"/>
+				<xs:element ref="emf-elements:TransactionDateTime" minOccurs="0"/>
+				<xs:element ref="ConversionRateSettlement" minOccurs="0"/>
+				<xs:element ref="ConversionRateCardholderBilling" minOccurs="0"/>
+				<xs:element ref="emf-elements:TraceNumber"/>
+				<xs:element ref="account-elements:TransactionTime"/>
+				<xs:element ref="account-elements:TransactionDate"/>
+				<xs:element ref="account-elements:ExpiryDateOfNotice" minOccurs="0"/>
+				<xs:element ref="account-elements:SettlementDate" minOccurs="0"/>
+				<xs:element ref="emf-elements:ConversionDate"/>
+				<xs:element ref="emf-elements:MerchantsType" minOccurs="0"/>
+				<xs:element ref="account-elements:CountryCode" minOccurs="0"/>
+				<xs:element ref="ExtendedPANCountryCode" minOccurs="0"/>
+				<xs:element ref="ForwardingInstitutionID1" minOccurs="0"/>
+				<xs:element ref="emf-elements:EntryModeCode" minOccurs="0"/>
+				<xs:element ref="POSConditionCode1" minOccurs="0"/>
+				<xs:element ref="POSConditionCode2" minOccurs="0"/>
+				<xs:element ref="account-elements:TransactionFeeAmount" minOccurs="0"/>
+				<xs:element ref="AcquirerInstIdentification" minOccurs="0"/>
+				<xs:element ref="ForwardingInstitutionID2" minOccurs="0"/>
+				<xs:element ref="emf-elements:Track2Data" minOccurs="0"/>
+				<xs:element ref="payment-elements:ReferenceNumber" minOccurs="0"/>
+				<xs:element ref="emf-elements:AuthorizationIDResponse"/>
+				<xs:element ref="emf-elements:ResponseCode"/>
+				<xs:element ref="emf-elements:TerminalID"/>
+				<xs:element ref="TerminalOwner"/>
+				<xs:element ref="account-elements:BankNumber"/>
+				<xs:element ref="account-elements:BranchCode"/>
+				<xs:element ref="xfer-elements:Type"/>
+				<xs:element ref="account-elements:TerminalLocation"/>
+				<xs:element ref="trade-elements:City"/>
+				<xs:element ref="emf-elements:AdditionalResponseData" minOccurs="0"/>
+				<xs:element ref="xfer-elements:AccountName1"/>
+				<xs:element ref="xfer-elements:AccountName2"/>
+				<xs:element ref="emf-elements:Transaction"/>
+				<xs:element ref="emf-elements:Settlement" minOccurs="0"/>
+				<xs:element ref="CurrencyCodeBilling" minOccurs="0"/>
+				<xs:element ref="account-elements:PIN" minOccurs="0"/>
+				<xs:element ref="emf-elements:SecurityControlInfo" minOccurs="0"/>
+				<xs:element ref="AvailableBalance" minOccurs="0"/>
+				<xs:element ref="LedgerBalance" minOccurs="0"/>
+				<xs:element ref="ReservedISOE55" minOccurs="0"/>
+				<xs:element ref="ReservedISOE56" minOccurs="0"/>
+				<xs:element ref="emf-elements:PaymentServiceFields" minOccurs="0"/>
+				<xs:element ref="payment-elements:OverrideIndicator" minOccurs="0"/>
+				<xs:element ref="payment-elements:ControlUnitId" minOccurs="0"/>
+				<xs:element ref="emf-elements:ReceivingInstCtyCode" minOccurs="0"/>
+				<xs:element ref="emf-elements:OriginalDataElements" minOccurs="0"/>
+				<xs:element ref="emf-elements:ReceivingInstID" minOccurs="0"/>
+				<xs:element ref="account-elements:FromAccountNo" minOccurs="0"/>
+				<xs:element ref="payment-elements:FromAccType" minOccurs="0"/>
+				<xs:element ref="FromAccountCurrency" minOccurs="0"/>
+				<xs:element ref="account-elements:ToAccountNo" minOccurs="0"/>
+				<xs:element ref="payment-elements:ToAccType" minOccurs="0"/>
+				<xs:element ref="ToAccountCurrency" minOccurs="0"/>
+				<xs:element ref="emf-elements:ReservedISOE105" minOccurs="0"/>
+				<xs:element ref="emf-elements:AdditionalTraceData" minOccurs="0"/>
+				<xs:element ref="emf-elements:SettlementServiceData" minOccurs="0"/>
+				<xs:element ref="payment-elements:PaymentMode" minOccurs="0"/>
+				<xs:element ref="emf-elements:PayeeCode" minOccurs="0"/>
+				<xs:element ref="ReferenceNumber1" minOccurs="0"/>
+				<xs:element ref="fx-elements:ChequeNumber" minOccurs="0"/>
+				<xs:element ref="account-elements:BankCode" minOccurs="0"/>
+				<xs:element ref="BankerOrder" minOccurs="0"/>
+				<xs:element ref="account-elements:FirstDepositDate" minOccurs="0"/>
+				<xs:element ref="Ref2" minOccurs="0"/>
+				<xs:element ref="Ref3" minOccurs="0"/>
+				<xs:element ref="Ref4" minOccurs="0"/>
+				<xs:element ref="PayeeType" minOccurs="0"/>
+				<xs:element ref="ReferenceNumber2" minOccurs="0"/>
+				<xs:element ref="payment-elements:TransactionType" minOccurs="0"/>
+				<xs:element ref="OverrideDetails" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="ApplicationHeader" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="OverrideDetails">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="payment-elements:ErrorDescription" minOccurs="0"/>
+				<xs:element ref="payment-elements:OverrideCode" minOccurs="0"/>
+				<xs:element ref="trade-elements:LineNo" minOccurs="0"/>
+				<xs:element ref="creditcard-elements:ApplicationStatusCode" minOccurs="0"/>
+				<xs:element ref="payment-elements:AccountType" minOccurs="0"/>
+				<xs:element ref="emf-elements:AccountNumber" minOccurs="0"/>
+				<xs:element ref="xfer-elements:Errorcode" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ExtendedPANCountryCode">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:CountryCode"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicationHeader">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="ResponseResultCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="SourceID" type="xs:string" minOccurs="0"/>
+				<xs:element name="DestinationID" type="xs:string" minOccurs="0"/>
+				<xs:element name="ReturnDataQueueName" type="xs:string" minOccurs="0"/>
+				<xs:element name="ReturnDataQueueLibraryName" type="xs:string" minOccurs="0"/>
+				<xs:element name="TerminalID" type="xs:string" minOccurs="0"/>
+				<xs:element name="BankNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="BranchNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="Teller-UserID" type="xs:string" minOccurs="0"/>
+				<xs:element name="LocalReviewSupervisorID" type="xs:string" minOccurs="0"/>
+				<xs:element name="LocalOverride-TransmitSupervisorID" type="xs:string" minOccurs="0"/>
+				<xs:element name="HostOverrideSupervisorID" type="xs:string" minOccurs="0"/>
+				<xs:element name="TransactionCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="ActionCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="TransactionMode" type="xs:string" minOccurs="0"/>
+				<xs:element name="RequestorReferenceNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="ServerReferenceNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="ReconciliationKey" type="xs:string" minOccurs="0"/>
+				<xs:element name="NoOfRecordsToRetrieve" type="xs:string" minOccurs="0"/>
+				<xs:element name="MoreRecordsIndicator" type="xs:string" minOccurs="0"/>
+				<xs:element name="SearchMethod" type="xs:string" minOccurs="0"/>
+				<xs:element name="SearchKey" type="xs:string" minOccurs="0"/>
+				<xs:element name="ResponseCode1" type="xs:string" minOccurs="0"/>
+				<xs:element name="ResponseDescription1" type="xs:string" minOccurs="0"/>
+				<xs:element name="ResponseCode2" type="xs:string" minOccurs="0"/>
+				<xs:element name="ResponseDescription2" type="xs:string" minOccurs="0"/>
+				<xs:element name="ResponseCode3" type="xs:string" minOccurs="0"/>
+				<xs:element name="ResponseDescription3" type="xs:string" minOccurs="0"/>
+				<xs:element name="ResponseCode4" type="xs:string" minOccurs="0"/>
+				<xs:element name="ResponseDescription4" type="xs:string" minOccurs="0"/>
+				<xs:element name="ResponseCode5" type="xs:string" minOccurs="0"/>
+				<xs:element name="ResponseDescription5" type="xs:string" minOccurs="0"/>
+				<xs:element name="DateInFromClient" type="xs:string" minOccurs="0"/>
+				<xs:element name="TimeInFromClient" type="xs:string" minOccurs="0"/>
+				<xs:element name="TransactionType" type="xs:string" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AvailableBalance" type="xs:string"/>
+	<xs:element name="LedgerBalance" type="xs:string"/>
+	<xs:element name="AdditionalAmounts" type="xs:string"/>
+	<xs:element name="ReservedISOE55" type="xs:string"/>
+	<xs:element name="ReservedISOE56" type="xs:string"/>
+</xs:schema>

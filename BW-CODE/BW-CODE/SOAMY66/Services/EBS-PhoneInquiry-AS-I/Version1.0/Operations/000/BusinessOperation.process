@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tib4="http://www.tibco.com/pe/DeployedVarsType" xmlns:tib1="http://www.tibco.com/bw/xslt/custom-functions" xmlns:tib2="http://www.tibco.com/pe/EngineTypes" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:emf5="http://schemas.ocbc.com/soa/emf/common/header" xmlns:emf4="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:emf3="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:emf2="http://schemas.ocbc.com/soa/emf/common/body" xmlns:emf1="http://schemas.ocbc.com/soa/emf/common/envelope">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <pd:name>Services/EBS-PhoneInquiry-AS-I/Version1.0/Operations/000/BusinessOperation.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx:ServiceEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>49</pd:startX>
+    <pd:startY>105</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <xsl:choose>
+                <xsl:when test="string-length($MapFinalResponse/root/pfx:ServiceEnvelope)>0">
+                    <pfx:ServiceEnvelope>
+                        <xsl:copy-of select="$MapFinalResponse/root/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                        <pfx:ServiceBody>
+                            <xsl:copy-of select="$MapFinalResponse/root/pfx:ServiceEnvelope/pfx:ServiceBody/*"/>
+                        </pfx:ServiceBody>
+                    </pfx:ServiceEnvelope>
+                </xsl:when>
+                <xsl:otherwise>
+                    <pfx:ServiceEnvelope>
+                        <xsl:copy-of select="$HandleError/root/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                        <xsl:copy-of select="$HandleError/root/pfx:ServiceEnvelope/pfx:ServiceBody"/>
+                    </pfx:ServiceEnvelope>
+                </xsl:otherwise>
+            </xsl:choose>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx:ServiceEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>532</pd:endX>
+    <pd:endY>102</pd:endY>
+    <pd:errorSchemas>
+        <Schema0>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="emf4:ErrorBody"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Schema0>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1281522540596</pd:targetNamespace>
+    <pd:activity name="HandleError">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>299</pd:x>
+        <pd:y>233</pd:y>
+        <config>
+            <processName>/Services/Common/ExceptionProcesses/HandleError.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xsl:choose>
+                    <xsl:when test="exists($_error_CallExecuteOperation/root/emf4:ErrorBody/emf2:ErrorDetail)">
+                        <xsl:copy-of select="$_error_CallExecuteOperation/root/emf4:ErrorBody"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <emf4:ErrorBody>
+                            <emf4:BWProcessContext>
+                                <emf4:TrackingID>
+                                    <xsl:value-of select="$_processContext/tib2:ProcessContext/TrackingInfo[1]"/>
+                                </emf4:TrackingID>
+                                <emf4:ProcessStack>
+                                    <xsl:value-of select="$_error/tib2:ErrorReport/ProcessStack"/>
+                                </emf4:ProcessStack>
+                            </emf4:BWProcessContext>
+                            <emf4:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </emf4:Timestamp>
+                            <emf4:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </emf4:TraceLevel>
+                            <emf2:ErrorDetail>
+                                <emf2:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </emf2:ErrorType>
+                                <emf2:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                </emf2:ErrorCode>
+                                <emf2:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </emf2:ErrorStatus>
+                                <emf2:ErrorDescription>
+                                    <xsl:value-of select="'General Error'"/>
+                                </emf2:ErrorDescription>
+                            </emf2:ErrorDetail>
+                            <emf4:ProcessPayload>
+                                <xsl:value-of select="&quot;error in /EBS-PhoneInquiry-AS-I/Version1.0/Operations/000/BusinessOperation.process&quot;"/>
+                            </emf4:ProcessPayload>
+                            <emf4:RequestPayload>
+                                <xsl:value-of select="tib1:render-xml($Start/root/pfx:ServiceEnvelope, false(), true())"/>
+                            </emf4:RequestPayload>
+                            <emf4:LogDataInPersistantStore>
+                                <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/LogDataInPersistantStore"/>
+                            </emf4:LogDataInPersistantStore>
+                        </emf4:ErrorBody>
+                    </xsl:otherwise>
+                </xsl:choose>
+                <pfx:ServiceHeader>
+                    <xsl:copy-of select="$Start/root/pfx:ServiceEnvelope/pfx:ServiceHeader/emf5:CommonDetail"/>
+                    <xsl:for-each select="$Start/root/pfx:ServiceEnvelope/pfx:ServiceHeader/emf5:ClientDetail">
+                        <emf5:ClientDetail>
+                            <emf5:ID>
+                                <xsl:value-of select="emf5:ID"/>
+                            </emf5:ID>
+                            <emf5:Organization>
+                                <xsl:value-of select="emf5:Organization"/>
+                            </emf5:Organization>
+                            <emf5:Subsystem>
+                                <xsl:value-of select="emf5:Subsystem"/>
+                            </emf5:Subsystem>
+                            <xsl:for-each select="emf5:RegionDetail">
+                                <emf5:RegionDetail>
+                                    <emf5:RegionCode>
+                                        <xsl:value-of select="emf5:RegionCode"/>
+                                    </emf5:RegionCode>
+                                    <emf5:CountryCode>
+                                        <xsl:value-of select="emf5:CountryCode"/>
+                                    </emf5:CountryCode>
+                                </emf5:RegionDetail>
+                            </xsl:for-each>
+                            <xsl:if test="emf5:Channel">
+                                <emf5:Channel>
+                                    <xsl:value-of select="emf5:Channel"/>
+                                </emf5:Channel>
+                            </xsl:if>
+                            <xsl:for-each select="emf5:UserDetail">
+                                <emf5:UserDetail>
+                                    <emf5:UserId>
+                                        <xsl:value-of select="emf5:UserId"/>
+                                    </emf5:UserId>
+                                    <emf5:UserRole>
+                                        <xsl:value-of select="emf5:UserRole"/>
+                                    </emf5:UserRole>
+                                    <emf5:UserPassword>
+                                        <xsl:value-of select="emf5:UserPassword"/>
+                                    </emf5:UserPassword>
+                                </emf5:UserDetail>
+                            </xsl:for-each>
+                        </emf5:ClientDetail>
+                    </xsl:for-each>
+                    <xsl:copy-of select="$Start/root/pfx:ServiceEnvelope/pfx:ServiceHeader/emf5:SecurityDetail"/>
+                </pfx:ServiceHeader>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:group name="Group">
+        <pd:type>com.tibco.pe.core.LoopGroup</pd:type>
+        <pd:resourceType>ae.process.group</pd:resourceType>
+        <pd:x>124</pd:x>
+        <pd:y>25</pd:y>
+        <pd:width>354</pd:width>
+        <pd:height>141</pd:height>
+        <pd:collapsedWidth>57</pd:collapsedWidth>
+        <pd:collapsedHeight>70</pd:collapsedHeight>
+        <pd:groupVariables/>
+        <pd:joinToggle>inherit</pd:joinToggle>
+        <config>
+            <pd:groupType>simpleGroup</pd:groupType>
+            <pd:serializable>false</pd:serializable>
+        </config>
+        <pd:inputBindings/>
+        <pd:expanded>true</pd:expanded>
+        <pd:transition>
+            <pd:from>start</pd:from>
+            <pd:to>CallExecuteOperation</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>MapFinalResponse</pd:from>
+            <pd:to>end</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:transition>
+            <pd:from>CallExecuteOperation</pd:from>
+            <pd:to>MapFinalResponse</pd:to>
+            <pd:lineType>Default</pd:lineType>
+            <pd:lineColor>-16777216</pd:lineColor>
+            <pd:conditionType>always</pd:conditionType>
+        </pd:transition>
+        <pd:activity name="CallExecuteOperation">
+            <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+            <pd:resourceType>ae.process.subprocess</pd:resourceType>
+            <pd:description>This process calls the actual business transformation process for the service being called. In case of composite service, this process (BusinessOperation) may have multiple such CallOperation processes and in each process header values like "OperationCode", "ServiceName" etc may differ. So, take care of changing those mapping as per the desired operation.</pd:description>
+            <pd:x>226</pd:x>
+            <pd:y>101</pd:y>
+            <config>
+                <processName>/Services/EBS-PhoneInquiry-AS-I/Version1.0/Operations/000/ExecuteOperation.process</processName>
+                <processNameXPath/>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <pfx:ServiceEnvelope>
+                        <xsl:copy-of select="$Start/root/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                        <xsl:copy-of select="$Start/root/pfx:ServiceEnvelope/pfx:ServiceBody"/>
+                    </pfx:ServiceEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+        <pd:activity name="MapFinalResponse">
+            <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+            <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+            <pd:x>360</pd:x>
+            <pd:y>101</pd:y>
+            <config>
+                <element>
+                    <xsd:element name="root">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element ref="pfx:ServiceEnvelope"/>
+                            </xsd:sequence>
+                        </xsd:complexType>
+                    </xsd:element>
+                </element>
+            </config>
+            <pd:inputBindings>
+                <root>
+                    <pfx:ServiceEnvelope>
+                        <xsl:copy-of select="$CallExecuteOperation/root/pfx:ServiceEnvelope/pfx:ServiceHeader"/>
+                        <xsl:copy-of select="$CallExecuteOperation/root/pfx:ServiceEnvelope/pfx:ServiceBody"/>
+                    </pfx:ServiceEnvelope>
+                </root>
+            </pd:inputBindings>
+        </pd:activity>
+    </pd:group>
+    <pd:transition>
+        <pd:from>HandleError</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Group</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Group</pd:from>
+        <pd:to>HandleError</pd:to>
+        <pd:xpathDescription>Error</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-52480</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

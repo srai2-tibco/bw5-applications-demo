@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>CBS-ApplicationHeaderCN-Hex</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>762</LineLength>
+        <OffsetString>ResponseResultCode(0,4)
+SourceID(4,10)
+DestinationID(10,16)
+ReturnDataQueueName(16,36)
+ReturnDataQueueLibraryName(36,56)
+TerminalID(56,76)
+BankNumber(76,80)
+BranchNumber(80,90)
+Teller-UserID(90,110)
+LocalReviewSupervisorID(110,130)
+LocalOverride-TransmitSupervisorID(130,150)
+HostOverrideSupervisorID(150,170)
+TransactionCode(170,178)
+ActionCode(178,180)
+TransactionMode(180,184)
+RequestorReferenceNumber(184,228)
+ServerReferenceNumber(228,246)
+ReconciliationKey(246,278)
+NoOfRecordsToRetrieve(278,284)
+MoreRecordsIndicator(284,286)
+SearchMethod(286,288)
+SearchKey(288,488)
+ResponseCode1(488,494)
+ResponseDescription1(494,534)
+ResponseCode2(534,540)
+ResponseDescription2(540,580)
+ResponseCode3(580,586)
+ResponseDescription3(586,626)
+ResponseCode4(626,632)
+ResponseDescription4(632,672)
+ResponseCode5(672,678)
+ResponseDescription5(678,718)
+DateInFromClient(718,734)
+TimeInFromClient(734,746)
+TransactionType(746,762)</OffsetString>
+        <DataFormat>
+            <xsd:element name="ApplicationHeader">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="ResponseResultCode" type="xsd:string"/>
+                        <xsd:element name="SourceID" type="xsd:string"/>
+                        <xsd:element name="DestinationID" type="xsd:string"/>
+                        <xsd:element name="ReturnDataQueueName" type="xsd:string"/>
+                        <xsd:element name="ReturnDataQueueLibraryName" type="xsd:string"/>
+                        <xsd:element name="TerminalID" type="xsd:string"/>
+                        <xsd:element name="BankNumber" type="xsd:string"/>
+                        <xsd:element name="BranchNumber" type="xsd:string"/>
+                        <xsd:element name="Teller-UserID" type="xsd:string"/>
+                        <xsd:element name="LocalReviewSupervisorID" type="xsd:string"/>
+                        <xsd:element name="LocalOverride-TransmitSupervisorID" type="xsd:string"/>
+                        <xsd:element name="HostOverrideSupervisorID" type="xsd:string"/>
+                        <xsd:element name="TransactionCode" type="xsd:string"/>
+                        <xsd:element name="ActionCode" type="xsd:string"/>
+                        <xsd:element name="TransactionMode" type="xsd:string"/>
+                        <xsd:element name="RequestorReferenceNumber" type="xsd:string"/>
+                        <xsd:element name="ServerReferenceNumber" type="xsd:string"/>
+                        <xsd:element name="ReconciliationKey" type="xsd:string"/>
+                        <xsd:element name="NoOfRecordsToRetrieve" type="xsd:string"/>
+                        <xsd:element name="MoreRecordsIndicator" type="xsd:string"/>
+                        <xsd:element name="SearchMethod" type="xsd:string"/>
+                        <xsd:element name="SearchKey" type="xsd:string"/>
+                        <xsd:element name="ResponseCode1" type="xsd:string"/>
+                        <xsd:element name="ResponseDescription1" type="xsd:string"/>
+                        <xsd:element name="ResponseCode2" type="xsd:string"/>
+                        <xsd:element name="ResponseDescription2" type="xsd:string"/>
+                        <xsd:element name="ResponseCode3" type="xsd:string"/>
+                        <xsd:element name="ResponseDescription3" type="xsd:string"/>
+                        <xsd:element name="ResponseCode4" type="xsd:string"/>
+                        <xsd:element name="ResponseDescription4" type="xsd:string"/>
+                        <xsd:element name="ResponseCode5" type="xsd:string"/>
+                        <xsd:element name="ResponseDescription5" type="xsd:string"/>
+                        <xsd:element name="DateInFromClient" type="xsd:string"/>
+                        <xsd:element name="TimeInFromClient" type="xsd:string"/>
+                        <xsd:element name="TransactionType" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

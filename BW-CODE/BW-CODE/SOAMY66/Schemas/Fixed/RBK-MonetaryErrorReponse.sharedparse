@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>RBK-MonetaryErrorReponse</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>1957</LineLength>
+        <OffsetString>ResponseCode(0,2)
+
+TellerID(2,12)
+
+JournalSeqNo(12,21)
+
+ErrorCode(21,24)
+
+ErrorDescription(24,59)
+
+AccountNumber1(59,78)
+
+SharedLimitIndicator1(78,79)
+
+LiquidityIndicator1(79,80)
+
+AvailableBalance1(80,95)
+
+LedgerBalance1(95,110)
+
+PassbookBalance1(110,125)
+
+HoldAmount1(125,140)
+
+NonExpiryHold1(140,155)
+
+ExpiryHold1(155,170)
+
+ODAuthorizedLimit1(170,185)
+
+IssueDate1(185,193)
+
+MaturityDate1(193,201)
+
+ChequeAmount1(201,216)
+
+LowChequeNumber1(216,223)
+
+HighChequeNumber1(223,230)
+
+ExpirationDate1(230,238)
+
+HoldRemark1(238,288)
+
+AccountNumber2(288,307)
+
+SharedLimitIndicator2(307,308)
+
+LiquidityIndicator2(308,309)
+
+AvailableBalance2(309,324)
+
+LedgerBalance2(324,339)
+
+PassbookBalance2(339,354)
+
+HoldAmount2(354,369)
+
+NonExpiryHold2(369,384)
+
+ExpiryHold2(384,399)
+
+ODAuthorizedLimit2(399,414)
+
+IssueDate2(414,422)
+
+MaturityDate2(422,430)
+
+ChequeAmount2(430,445)
+
+LowChequeNumber2(445,452)
+
+HighChequeNumber2(452,459)
+
+ExpirationDate2(459,467)
+
+HoldRemark2(467,517)
+
+DDApplicationID1(517,519)
+
+DDResponseCode1(519,521)
+
+DDTellerID1(521,531)
+
+DDJournalSeqNo1(531,540)
+
+DDErrorNumber1(540,543)
+
+DDReasonCode1(543,573)
+
+DDAccountNumber1(573,592)
+
+DDSharedLimitIndicator1(592,593)
+
+DDLiquidityIndicator1(593,594)
+
+DDAvailableBalance1(594,609)
+
+DDLedgerBalance1(609,624)
+
+DDPassbookBalance1(624,639)
+
+DDEarmarkAmount1(639,654)
+
+DDNonExpiryHold1(654,669)
+
+DDExpiryHold1(669,684)
+
+DDODLimit1(684,699)
+
+DDReferenceNumber1(699,709)
+
+FXApplicationID1(709,711)
+
+FXResponseCode1(711,713)
+
+FXTellerID1(713,723)
+
+FXJournalSeqNo1(723,732)
+
+FXErrorNumber1(732,735)
+
+FXReasonCode1(735,765)
+
+NSApplicationID1(765,767)
+
+NSResponseCode1(767,769)
+
+NSTellerID1(769,779)
+
+NSJournalSeqNo1(779,788)
+
+NSErrorNumber1(788,791)
+
+NSReasonCode1(791,821)
+
+RMApplicationID1(821,823)
+
+RMResponseCode1(823,825)
+
+RMTellerID1(825,835)
+
+RMJournalSeqNo1(835,844)
+
+RMErrorNumber1(844,847)
+
+RMReasonCode1(847,877)
+
+DDApplicationID2(877,879)
+
+DDResponseCode2(879,881)
+
+DDTellerID2(881,891)
+
+DDJournalSeqNo2(891,900)
+
+DDErrorNumber2(900,903)
+
+DDReasonCode2(903,933)
+
+DDAccountNumber2(933,952)
+
+DDSharedLimitIndicator2(952,953)
+
+DDLiquidityIndicator2(953,954)
+
+DDAvailableBalance2(954,969)
+
+DDLedgerBalance2(969,984)
+
+DDPassbookBalance2(984,999)
+
+DDEarmarkAmount2(999,1014)
+
+DDNonExpiryHold2(1014,1029)
+
+DDExpiryHold2(1029,1044)
+
+DDODLimit2(1044,1059)
+
+DDReferenceNumber2(1059,1069)
+
+FXApplicationID2(1069,1071)
+
+FXResponseCode2(1071,1073)
+
+FXTellerID2(1073,1083)
+
+FXJournalSeqNo2(1083,1092)
+
+FXErrorNumber2(1092,1095)
+
+FXReasonCode2(1095,1125)
+
+NSApplicationID2(1125,1127)
+
+NSResponseCode2(1127,1129)
+
+NSTellerID2(1129,1139)
+
+NSJournalSeqNo2(1139,1148)
+
+NSErrorNumber2(1148,1151)
+
+NSReasonCode2(1151,1181)
+
+RMApplicationID2(1181,1183)
+
+RMResponseCode2(1183,1185)
+
+RMTellerID2(1185,1195)
+
+RMJournalSeqNo2(1195,1204)
+
+RMErrorNumber2(1204,1207)
+
+RMReasonCode2(1207,1237)
+
+DDApplicationID3(1237,1239)
+
+DDResponseCode3(1239,1241)
+
+DDTellerID3(1241,1251)
+
+DDJournalSeqNo3(1251,1260)
+
+DDErrorNumber3(1260,1263)
+
+DDReasonCode3(1263,1293)
+
+DDAccountNumber3(1293,1312)
+
+DDSharedLimitIndicator3(1312,1313)
+
+DDLiquidityIndicator3(1313,1314)
+
+DDAvailableBalance3(1314,1329)
+
+DDLedgerBalance3(1329,1344)
+
+DDPassbookBalance3(1344,1359)
+
+DDEarmarkAmount3(1359,1374)
+
+DDNonExpiryHold3(1374,1389)
+
+DDExpiryHold3(1389,1404)
+
+DDODLimit3(1404,1419)
+
+DDReferenceNumber3(1419,1429)
+
+FXApplicationID3(1429,1431)
+
+FXResponseCode3(1431,1433)
+
+FXTellerID3(1433,1443)
+
+FXJournalSeqNo3(1443,1452)
+
+FXErrorNumber3(1452,1455)
+
+FXReasonCode3(1455,1485)
+
+NSApplicationID3(1485,1487)
+
+NSResponseCode3(1487,1489)
+
+NSTellerID3(1489,1499)
+
+NSJournalSeqNo3(1499,1508)
+
+NSErrorNumber3(1508,1511)
+
+NSReasonCode3(1511,1541)
+
+RMApplicationID3(1541,1543)
+
+RMResponseCode3(1543,1545)
+
+RMTellerID3(1545,1555)
+
+RMJournalSeqNo3(1555,1564)
+
+RMErrorNumber3(1564,1567)
+
+RMReasonCode3(1567,1597)
+
+DDApplicationID4(1597,1599)
+
+DDResponseCode4(1599,1601)
+
+DDTellerID4(1601,1611)
+
+DDJournalSeqNo4(1611,1620)
+
+DDErrorNumber4(1620,1623)
+
+DDReasonCode4(1623,1653)
+
+DDAccountNumber4(1653,1672)
+
+DDSharedLimitIndicator4(1672,1673)
+
+DDLiquidityIndicator4(1673,1674)
+
+DDAvailableBalance4(1674,1689)
+
+DDLedgerBalance4(1689,1704)
+
+DDPassbookBalance4(1704,1719)
+
+DDEarmarkAmount4(1719,1734)
+
+DDNonExpiryHold4(1734,1749)
+
+DDExpiryHold4(1749,1764)
+
+DDODLimit4(1764,1779)
+
+DDReferenceNumber4(1779,1789)
+
+FXApplicationID4(1789,1791)
+
+FXResponseCode4(1791,1793)
+
+FXTellerID4(1793,1803)
+
+FXJournalSeqNo4(1803,1812)
+
+FXErrorNumber4(1812,1815)
+
+FXReasonCode4(1815,1845)
+
+NSApplicationID4(1845,1847)
+
+NSResponseCode4(1847,1849)
+
+NSTellerID4(1849,1859)
+
+NSJournalSeqNo4(1859,1868)
+
+NSErrorNumber4(1868,1871)
+
+NSReasonCode4(1871,1901)
+
+RMApplicationID4(1901,1903)
+
+RMResponseCode4(1903,1905)
+
+RMTellerID4(1905,1915)
+
+RMJournalSeqNo4(1915,1924)
+
+RMErrorNumber4(1924,1927)
+
+RMReasonCode4(1927,1957)
+
+</OffsetString>
+        <DataFormat>
+            <xsd:element name="FixedRsDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="ResponseCode" type="xsd:string"/>
+                        <xsd:element name="TellerID" type="xsd:string"/>
+                        <xsd:element name="JournalSeqNo" type="xsd:string"/>
+                        <xsd:element name="ErrorCode" type="xsd:string"/>
+                        <xsd:element name="ErrorDescription" type="xsd:string"/>
+                        <xsd:element name="AccountNumber1" type="xsd:string"/>
+                        <xsd:element name="SharedLimitIndicator1" type="xsd:string"/>
+                        <xsd:element name="LiquidityIndicator1" type="xsd:string"/>
+                        <xsd:element name="AvailableBalance1" type="xsd:string"/>
+                        <xsd:element name="LedgerBalance1" type="xsd:string"/>
+                        <xsd:element name="PassbookBalance1" type="xsd:string"/>
+                        <xsd:element name="HoldAmount1" type="xsd:string"/>
+                        <xsd:element name="NonExpiryHold1" type="xsd:string"/>
+                        <xsd:element name="ExpiryHold1" type="xsd:string"/>
+                        <xsd:element name="ODAuthorizedLimit1" type="xsd:string"/>
+                        <xsd:element name="IssueDate1" type="xsd:string"/>
+                        <xsd:element name="MaturityDate1" type="xsd:string"/>
+                        <xsd:element name="ChequeAmount1" type="xsd:string"/>
+                        <xsd:element name="LowChequeNumber1" type="xsd:string"/>
+                        <xsd:element name="HighChequeNumber1" type="xsd:string"/>
+                        <xsd:element name="ExpirationDate1" type="xsd:string"/>
+                        <xsd:element name="HoldRemark1" type="xsd:string"/>
+                        <xsd:element name="AccountNumber2" type="xsd:string"/>
+                        <xsd:element name="SharedLimitIndicator2" type="xsd:string"/>
+                        <xsd:element name="LiquidityIndicator2" type="xsd:string"/>
+                        <xsd:element name="AvailableBalance2" type="xsd:string"/>
+                        <xsd:element name="LedgerBalance2" type="xsd:string"/>
+                        <xsd:element name="PassbookBalance2" type="xsd:string"/>
+                        <xsd:element name="HoldAmount2" type="xsd:string"/>
+                        <xsd:element name="NonExpiryHold2" type="xsd:string"/>
+                        <xsd:element name="ExpiryHold2" type="xsd:string"/>
+                        <xsd:element name="ODAuthorizedLimit2" type="xsd:string"/>
+                        <xsd:element name="IssueDate2" type="xsd:string"/>
+                        <xsd:element name="MaturityDate2" type="xsd:string"/>
+                        <xsd:element name="ChequeAmount2" type="xsd:string"/>
+                        <xsd:element name="LowChequeNumber2" type="xsd:string"/>
+                        <xsd:element name="HighChequeNumber2" type="xsd:string"/>
+                        <xsd:element name="ExpirationDate2" type="xsd:string"/>
+                        <xsd:element name="HoldRemark2" type="xsd:string"/>
+                        <xsd:element name="DDApplicationID1" type="xsd:string"/>
+                        <xsd:element name="DDResponseCode1" type="xsd:string"/>
+                        <xsd:element name="DDTellerID1" type="xsd:string"/>
+                        <xsd:element name="DDJournalSeqNo1" type="xsd:string"/>
+                        <xsd:element name="DDErrorNumber1" type="xsd:string"/>
+                        <xsd:element name="DDReasonCode1" type="xsd:string"/>
+                        <xsd:element name="DDAccountNumber1" type="xsd:string"/>
+                        <xsd:element name="DDSharedLimitIndicator1" type="xsd:string"/>
+                        <xsd:element name="DDLiquidityIndicator1" type="xsd:string"/>
+                        <xsd:element name="DDAvailableBalance1" type="xsd:string"/>
+                        <xsd:element name="DDLedgerBalance1" type="xsd:string"/>
+                        <xsd:element name="DDPassbookBalance1" type="xsd:string"/>
+                        <xsd:element name="DDEarmarkAmount1" type="xsd:string"/>
+                        <xsd:element name="DDNonExpiryHold1" type="xsd:string"/>
+                        <xsd:element name="DDExpiryHold1" type="xsd:string"/>
+                        <xsd:element name="DDODLimit1" type="xsd:string"/>
+                        <xsd:element name="DDReferenceNumber1" type="xsd:string"/>
+                        <xsd:element name="FXApplicationID1" type="xsd:string"/>
+                        <xsd:element name="FXResponseCode1" type="xsd:string"/>
+                        <xsd:element name="FXTellerID1" type="xsd:string"/>
+                        <xsd:element name="FXJournalSeqNo1" type="xsd:string"/>
+                        <xsd:element name="FXErrorNumber1" type="xsd:string"/>
+                        <xsd:element name="FXReasonCode1" type="xsd:string"/>
+                        <xsd:element name="NSApplicationID1" type="xsd:string"/>
+                        <xsd:element name="NSResponseCode1" type="xsd:string"/>
+                        <xsd:element name="NSTellerID1" type="xsd:string"/>
+                        <xsd:element name="NSJournalSeqNo1" type="xsd:string"/>
+                        <xsd:element name="NSErrorNumber1" type="xsd:string"/>
+                        <xsd:element name="NSReasonCode1" type="xsd:string"/>
+                        <xsd:element name="RMApplicationID1" type="xsd:string"/>
+                        <xsd:element name="RMResponseCode1" type="xsd:string"/>
+                        <xsd:element name="RMTellerID1" type="xsd:string"/>
+                        <xsd:element name="RMJournalSeqNo1" type="xsd:string"/>
+                        <xsd:element name="RMErrorNumber1" type="xsd:string"/>
+                        <xsd:element name="RMReasonCode1" type="xsd:string"/>
+                        <xsd:element name="DDApplicationID2" type="xsd:string"/>
+                        <xsd:element name="DDResponseCode2" type="xsd:string"/>
+                        <xsd:element name="DDTellerID2" type="xsd:string"/>
+                        <xsd:element name="DDJournalSeqNo2" type="xsd:string"/>
+                        <xsd:element name="DDErrorNumber2" type="xsd:string"/>
+                        <xsd:element name="DDReasonCode2" type="xsd:string"/>
+                        <xsd:element name="DDAccountNumber2" type="xsd:string"/>
+                        <xsd:element name="DDSharedLimitIndicator2" type="xsd:string"/>
+                        <xsd:element name="DDLiquidityIndicator2" type="xsd:string"/>
+                        <xsd:element name="DDAvailableBalance2" type="xsd:string"/>
+                        <xsd:element name="DDLedgerBalance2" type="xsd:string"/>
+                        <xsd:element name="DDPassbookBalance2" type="xsd:string"/>
+                        <xsd:element name="DDEarmarkAmount2" type="xsd:string"/>
+                        <xsd:element name="DDNonExpiryHold2" type="xsd:string"/>
+                        <xsd:element name="DDExpiryHold2" type="xsd:string"/>
+                        <xsd:element name="DDODLimit2" type="xsd:string"/>
+                        <xsd:element name="DDReferenceNumber2" type="xsd:string"/>
+                        <xsd:element name="FXApplicationID2" type="xsd:string"/>
+                        <xsd:element name="FXResponseCode2" type="xsd:string"/>
+                        <xsd:element name="FXTellerID2" type="xsd:string"/>
+                        <xsd:element name="FXJournalSeqNo2" type="xsd:string"/>
+                        <xsd:element name="FXErrorNumber2" type="xsd:string"/>
+                        <xsd:element name="FXReasonCode2" type="xsd:string"/>
+                        <xsd:element name="NSApplicationID2" type="xsd:string"/>
+                        <xsd:element name="NSResponseCode2" type="xsd:string"/>
+                        <xsd:element name="NSTellerID2" type="xsd:string"/>
+                        <xsd:element name="NSJournalSeqNo2" type="xsd:string"/>
+                        <xsd:element name="NSErrorNumber2" type="xsd:string"/>
+                        <xsd:element name="NSReasonCode2" type="xsd:string"/>
+                        <xsd:element name="RMApplicationID2" type="xsd:string"/>
+                        <xsd:element name="RMResponseCode2" type="xsd:string"/>
+                        <xsd:element name="RMTellerID2" type="xsd:string"/>
+                        <xsd:element name="RMJournalSeqNo2" type="xsd:string"/>
+                        <xsd:element name="RMErrorNumber2" type="xsd:string"/>
+                        <xsd:element name="RMReasonCode2" type="xsd:string"/>
+                        <xsd:element name="DDApplicationID3" type="xsd:string"/>
+                        <xsd:element name="DDResponseCode3" type="xsd:string"/>
+                        <xsd:element name="DDTellerID3" type="xsd:string"/>
+                        <xsd:element name="DDJournalSeqNo3" type="xsd:string"/>
+                        <xsd:element name="DDErrorNumber3" type="xsd:string"/>
+                        <xsd:element name="DDReasonCode3" type="xsd:string"/>
+                        <xsd:element name="DDAccountNumber3" type="xsd:string"/>
+                        <xsd:element name="DDSharedLimitIndicator3" type="xsd:string"/>
+                        <xsd:element name="DDLiquidityIndicator3" type="xsd:string"/>
+                        <xsd:element name="DDAvailableBalance3" type="xsd:string"/>
+                        <xsd:element name="DDLedgerBalance3" type="xsd:string"/>
+                        <xsd:element name="DDPassbookBalance3" type="xsd:string"/>
+                        <xsd:element name="DDEarmarkAmount3" type="xsd:string"/>
+                        <xsd:element name="DDNonExpiryHold3" type="xsd:string"/>
+                        <xsd:element name="DDExpiryHold3" type="xsd:string"/>
+                        <xsd:element name="DDODLimit3" type="xsd:string"/>
+                        <xsd:element name="DDReferenceNumber3" type="xsd:string"/>
+                        <xsd:element name="FXApplicationID3" type="xsd:string"/>
+                        <xsd:element name="FXResponseCode3" type="xsd:string"/>
+                        <xsd:element name="FXTellerID3" type="xsd:string"/>
+                        <xsd:element name="FXJournalSeqNo3" type="xsd:string"/>
+                        <xsd:element name="FXErrorNumber3" type="xsd:string"/>
+                        <xsd:element name="FXReasonCode3" type="xsd:string"/>
+                        <xsd:element name="NSApplicationID3" type="xsd:string"/>
+                        <xsd:element name="NSResponseCode3" type="xsd:string"/>
+                        <xsd:element name="NSTellerID3" type="xsd:string"/>
+                        <xsd:element name="NSJournalSeqNo3" type="xsd:string"/>
+                        <xsd:element name="NSErrorNumber3" type="xsd:string"/>
+                        <xsd:element name="NSReasonCode3" type="xsd:string"/>
+                        <xsd:element name="RMApplicationID3" type="xsd:string"/>
+                        <xsd:element name="RMResponseCode3" type="xsd:string"/>
+                        <xsd:element name="RMTellerID3" type="xsd:string"/>
+                        <xsd:element name="RMJournalSeqNo3" type="xsd:string"/>
+                        <xsd:element name="RMErrorNumber3" type="xsd:string"/>
+                        <xsd:element name="RMReasonCode3" type="xsd:string"/>
+                        <xsd:element name="DDApplicationID4" type="xsd:string"/>
+                        <xsd:element name="DDResponseCode4" type="xsd:string"/>
+                        <xsd:element name="DDTellerID4" type="xsd:string"/>
+                        <xsd:element name="DDJournalSeqNo4" type="xsd:string"/>
+                        <xsd:element name="DDErrorNumber4" type="xsd:string"/>
+                        <xsd:element name="DDReasonCode4" type="xsd:string"/>
+                        <xsd:element name="DDAccountNumber4" type="xsd:string"/>
+                        <xsd:element name="DDSharedLimitIndicator4" type="xsd:string"/>
+                        <xsd:element name="DDLiquidityIndicator4" type="xsd:string"/>
+                        <xsd:element name="DDAvailableBalance4" type="xsd:string"/>
+                        <xsd:element name="DDLedgerBalance4" type="xsd:string"/>
+                        <xsd:element name="DDPassbookBalance4" type="xsd:string"/>
+                        <xsd:element name="DDEarmarkAmount4" type="xsd:string"/>
+                        <xsd:element name="DDNonExpiryHold4" type="xsd:string"/>
+                        <xsd:element name="DDExpiryHold4" type="xsd:string"/>
+                        <xsd:element name="DDODLimit4" type="xsd:string"/>
+                        <xsd:element name="DDReferenceNumber4" type="xsd:string"/>
+                        <xsd:element name="FXApplicationID4" type="xsd:string"/>
+                        <xsd:element name="FXResponseCode4" type="xsd:string"/>
+                        <xsd:element name="FXTellerID4" type="xsd:string"/>
+                        <xsd:element name="FXJournalSeqNo4" type="xsd:string"/>
+                        <xsd:element name="FXErrorNumber4" type="xsd:string"/>
+                        <xsd:element name="FXReasonCode4" type="xsd:string"/>
+                        <xsd:element name="NSApplicationID4" type="xsd:string"/>
+                        <xsd:element name="NSResponseCode4" type="xsd:string"/>
+                        <xsd:element name="NSTellerID4" type="xsd:string"/>
+                        <xsd:element name="NSJournalSeqNo4" type="xsd:string"/>
+                        <xsd:element name="NSErrorNumber4" type="xsd:string"/>
+                        <xsd:element name="NSReasonCode4" type="xsd:string"/>
+                        <xsd:element name="RMApplicationID4" type="xsd:string"/>
+                        <xsd:element name="RMResponseCode4" type="xsd:string"/>
+                        <xsd:element name="RMTellerID4" type="xsd:string"/>
+                        <xsd:element name="RMJournalSeqNo4" type="xsd:string"/>
+                        <xsd:element name="RMErrorNumber4" type="xsd:string"/>
+                        <xsd:element name="RMReasonCode4" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

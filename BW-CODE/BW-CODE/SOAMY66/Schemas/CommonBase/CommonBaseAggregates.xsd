@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:CommonBaseAggregates-aggregates="http://schemas.ocbc.com/soa/emf/CommonBaseAggregates/aggregates"
+	 xmlns:CommonBaseElements-elements="http://schemas.ocbc.com/soa/emf/CommonBaseElements/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/CommonBaseAggregates/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xsd:annotation>
+		<xsd:documentation>A number of aggregates are used throughout the OCBCXML</xsd:documentation>
+	</xsd:annotation>
+	<xsd:import namespace="http://schemas.ocbc.com/soa/emf/CommonBaseElements/elements"/>
+	<xsd:element name="CustName">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="CommonBaseElements-elements:FirstName" minOccurs="0"/>
+				<xsd:element ref="CommonBaseElements-elements:LastName" minOccurs="0"/>
+				<xsd:element ref="CommonBaseElements-elements:MiddleName"/>
+				<xsd:element ref="CommonBaseElements-elements:TitlePrefix"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

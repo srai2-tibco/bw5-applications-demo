@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/body" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:ns="http://schemas.ocbc.com/soa/emf/service/SLR-ExcessValidation-I" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:ns1="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:ns4="http://schemas.ocbc.com/soa/emf/trade/elements" xmlns:SOAUtilities="java://SOAUtilities" xmlns:ns3="http://schemas.ocbc.com/soa/emf/trade/aggregates" xmlns:ns6="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns5="http://schemas.ocbc.com/soa/emf/service/SLR-CollateralIndex-I" xmlns:ns8="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns7="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns9="http://schemas.ocbc.com/soa/emf/service/TwoFA-TokenApplication-CUD" xmlns:ns11="http://schemas.ocbc.com/soa/emf/service/ENS-Notf-S" xmlns:ns10="http://schemas.ocbc.com/soa/emf/2fa/elements">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/XML/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/XML/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/TwoFA-TokenApplication-CUD" schemaLocation="/Services/TwoFA-TokenApplication-CUD/Schemas/XML/TwoFA-TokenApplication-CUD.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/ENS-Notf-S" schemaLocation="/Services/ENS-Notf-S/Schemas/XML/ENS-Notf-S.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/SLR-ExcessValidation-I"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/SLR-CollateralIndex-I"/>
+    <pd:name>Services/EGG_EAlerts_Notf/Version1.0/Operations/000/SemanticTransformationRs.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx2:ServiceBody"/>
+                    <xsd:element name="ErrorStatus" type="xsd:boolean"/>
+                    <xsd:element name="FixedRqData" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>27</pd:startX>
+    <pd:startY>115</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <xsl:choose>
+                <xsl:when test="$Start/root/ErrorStatus=&quot;false&quot;">
+                    <FixedRsData>
+                        <xsl:value-of select="$RenderDataForSuccess/Text"/>
+                    </FixedRsData>
+                </xsl:when>
+                <xsl:otherwise>
+                    <FixedRsData>
+                        <xsl:value-of select="$RenderDataForError/Text"/>
+                    </FixedRsData>
+                </xsl:otherwise>
+            </xsl:choose>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRsData" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>412</pd:endX>
+    <pd:endY>98</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1308119159209</pd:targetNamespace>
+    <pd:activity name="RenderDataForSuccess">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>199</pd:x>
+        <pd:y>43</pd:y>
+        <config>
+            <ParseSharedConfig>/Services/EGG_EAlerts_Notf/Schemas/Fixed/CBS_ResponseHDR-Rs.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:coercions>
+            <pd:coercion xpath="$Start/root/pfx2:ServiceBody/*" element="ns11:RsDetail"/>
+        </pd:coercions>
+        <pd:inputBindings>
+            <Rows>
+                <FixedRsDetails>
+                    <RespCode>
+                        <xsl:value-of select="if (upper-case($Start/root/pfx2:ServiceBody/ns11:RsDetail[1]/ns11:update_reply/ns11:reply_record[1]/ns11:status)='S') then '0000'&#xA;else '0001'"/>
+                    </RespCode>
+                    <Remarks>
+                        <xsl:value-of select="'SUCCESS'"/>
+                    </Remarks>
+                    <RRN>
+                        <xsl:value-of select="substring($Start/root/FixedRqData, 913,22)"/>
+                    </RRN>
+                </FixedRsDetails>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="RenderDataForError">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>196</pd:x>
+        <pd:y>166</pd:y>
+        <config>
+            <ParseSharedConfig>/Services/EGG_EAlerts_Notf/Schemas/Fixed/CBS_ResponseHDR-Rs.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:coercions>
+            <pd:coercion xpath="$Start/root/pfx2:ServiceBody/*" element="ns8:ErrorBody"/>
+        </pd:coercions>
+        <pd:inputBindings>
+            <Rows>
+                <FixedRsDetails>
+                    <RespCode>
+                        <xsl:value-of select="if (exists($Start/root/pfx2:ServiceBody/ns8:ErrorBody[1]/pfx:ErrorDetail[1]/pfx:ProviderError[1]/pfx:ProviderErrorCode)) then &#xA;SOAUtilities:number2fix(substring($Start/root/pfx2:ServiceBody/ns8:ErrorBody[1]/pfx:ErrorDetail[1]/pfx:ProviderError[1]/pfx:ProviderErrorCode,1,4), 4, 0) &#xA;else $Start/root/pfx2:ServiceBody/ns8:ErrorBody[1]/pfx:ErrorDetail[1]/pfx:ErrorCode"/>
+                    </RespCode>
+                    <Remarks>
+                        <xsl:value-of select="if (exists($Start/root/pfx2:ServiceBody/ns8:ErrorBody[1]/pfx:ErrorDetail[1]/pfx:ProviderError[1]/pfx:ProviderErrorDetail)) then &#xA;$Start/root/pfx2:ServiceBody/ns8:ErrorBody[1]/pfx:ErrorDetail[1]/pfx:ProviderError[1]/pfx:ProviderErrorDetail else &#xA;$Start/root/pfx2:ServiceBody/ns8:ErrorBody[1]/pfx:ErrorDetail[1]/pfx:ErrorDescription"/>
+                    </Remarks>
+                    <RRN>
+                        <xsl:value-of select="substring($Start/root/FixedRqData, 913,22)"/>
+                    </RRN>
+                </FixedRsDetails>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>RenderDataForSuccess</pd:to>
+        <pd:xpathDescription>Success</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>otherwise</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderDataForSuccess</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>RenderDataForError</pd:to>
+        <pd:xpathDescription>Error</pd:xpathDescription>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>xpath</pd:conditionType>
+        <pd:xpath>$Start/root/ErrorStatus="true"</pd:xpath>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderDataForError</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:label>
+        <pd:name>Label</pd:name>
+        <pd:description>This Implementation does not cater to compositeRs details</pd:description>
+        <pd:x>238</pd:x>
+        <pd:y>228</pd:y>
+        <pd:width>342</pd:width>
+        <pd:height>30</pd:height>
+        <pd:fontColor>-65536</pd:fontColor>
+        <pd:color>-1</pd:color>
+        <pd:type>solid</pd:type>
+        <pd:thickness>0</pd:thickness>
+        <pd:fade>true</pd:fade>
+    </pd:label>
+</pd:ProcessDefinition>

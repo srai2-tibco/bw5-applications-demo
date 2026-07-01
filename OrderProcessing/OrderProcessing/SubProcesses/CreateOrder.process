@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://example.com/order" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <xsd:import namespace="http://example.com/order" schemaLocation="/SharedResources/Schema/Order.xsd"/>
+    <pd:name>SubProcesses/CreateOrder.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType ref="pfx:OrderRequest"/>
+    <pd:startX>150</pd:startX>
+    <pd:startY>64</pd:startY>
+    <pd:returnBindings>
+        <Result>
+            <OrderId>
+                <xsl:value-of select="$CreateOrder/resultSet/outputSet/OrderId"/>
+            </OrderId>
+            <Status>
+                <xsl:value-of select="$CreateOrder/resultSet/outputSet/StatusMessage"/>
+            </Status>
+        </Result>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="Result">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="OrderId" type="xsd:string"/>
+                    <xsd:element name="Status" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>450</pd:endX>
+    <pd:endY>64</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1779326915432</pd:targetNamespace>
+    <pd:activity name="CreateOrder">
+        <pd:type>com.tibco.plugin.jdbc.JDBCCallActivity</pd:type>
+        <pd:resourceType>ae.activities.JDBCCallActivity</pd:resourceType>
+        <pd:x>273</pd:x>
+        <pd:y>130</pd:y>
+        <config>
+            <timeout>10</timeout>
+            <maxRows>100</maxRows>
+            <emptyStrAsNil>false</emptyStrAsNil>
+            <jdbcSharedConfig>/SharedResources/Database/OrderJDBCConnection.sharedjdbc</jdbcSharedConfig>
+            <schema>dbo</schema>
+            <catalog>bwdb</catalog>
+            <ProcedureName>CreateOrder;1</ProcedureName>
+            <parameterTypes>
+                <parameter>
+                    <colName>@RETURN_VALUE</colName>
+                    <colType>5</colType>
+                    <dataType>4</dataType>
+                    <typeName>int</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@OrderDate</colName>
+                    <colType>1</colType>
+                    <dataType>93</dataType>
+                    <typeName>datetime2</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@OrderChannel</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@CurrencyCode</colName>
+                    <colType>1</colType>
+                    <dataType>1</dataType>
+                    <typeName>char</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@CustomerReference</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@CustomerId</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@FirstName</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@LastName</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@Email</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@Phone</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@BillingAddressLine1</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@BillingAddressLine2</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@BillingCity</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@BillingStateProvince</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@BillingPostalCode</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@BillingCountry</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@ShippingAddressLine1</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@ShippingAddressLine2</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@ShippingCity</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@ShippingStateProvince</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@ShippingPostalCode</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@ShippingCountry</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@PaymentMethod</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@PaymentToken</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@BillingEmail</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@LineNumber</colName>
+                    <colType>1</colType>
+                    <dataType>4</dataType>
+                    <typeName>int</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@ProductId</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@SKU</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@ProductName</colName>
+                    <colType>1</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@Quantity</colName>
+                    <colType>1</colType>
+                    <dataType>3</dataType>
+                    <typeName>decimal</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@UnitPrice</colName>
+                    <colType>1</colType>
+                    <dataType>3</dataType>
+                    <typeName>decimal</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@OrderId</colName>
+                    <colType>5</colType>
+                    <dataType>-5</dataType>
+                    <typeName>bigint</typeName>
+                </parameter>
+                <parameter>
+                    <colName>@StatusMessage</colName>
+                    <colType>5</colType>
+                    <dataType>12</dataType>
+                    <typeName>varchar</typeName>
+                </parameter>
+            </parameterTypes>
+        </config>
+        <pd:inputBindings>
+            <inputs>
+                <inputSet>
+                    <OrderDate>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:OrderHeader/pfx:OrderDate"/>
+                    </OrderDate>
+                    <OrderChannel>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:OrderHeader/pfx:OrderChannel"/>
+                    </OrderChannel>
+                    <CurrencyCode>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:OrderHeader/pfx:CurrencyCode"/>
+                    </CurrencyCode>
+                    <CustomerReference>
+                        <xsl:choose>
+                            <xsl:when test="exists($Start/pfx:OrderRequest/pfx:OrderHeader/pfx:CustomerReference)">
+                                <xsl:value-of select="$Start/pfx:OrderRequest/pfx:OrderHeader/pfx:CustomerReference"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:attribute name="xsi:nil">true</xsl:attribute>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </CustomerReference>
+                    <CustomerId>
+                        <xsl:choose>
+                            <xsl:when test="exists($Start/pfx:OrderRequest/pfx:Customer/pfx:CustomerId)">
+                                <xsl:value-of select="$Start/pfx:OrderRequest/pfx:Customer/pfx:CustomerId"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:attribute name="xsi:nil">true</xsl:attribute>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </CustomerId>
+                    <FirstName>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:Customer/pfx:FirstName"/>
+                    </FirstName>
+                    <LastName>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:Customer/pfx:LastName"/>
+                    </LastName>
+                    <Email>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:Customer/pfx:Email"/>
+                    </Email>
+                    <Phone>
+                        <xsl:choose>
+                            <xsl:when test="exists($Start/pfx:OrderRequest/pfx:Customer/pfx:Phone)">
+                                <xsl:value-of select="$Start/pfx:OrderRequest/pfx:Customer/pfx:Phone"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:attribute name="xsi:nil">true</xsl:attribute>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </Phone>
+                    <BillingAddressLine1>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:BillingAddress/pfx:AddressLine1"/>
+                    </BillingAddressLine1>
+                    <BillingAddressLine2>
+                        <xsl:choose>
+                            <xsl:when test="exists($Start/pfx:OrderRequest/pfx:BillingAddress/pfx:AddressLine2)">
+                                <xsl:value-of select="$Start/pfx:OrderRequest/pfx:BillingAddress/pfx:AddressLine2"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:attribute name="xsi:nil">true</xsl:attribute>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </BillingAddressLine2>
+                    <BillingCity>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:BillingAddress/pfx:City"/>
+                    </BillingCity>
+                    <BillingStateProvince>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:BillingAddress/pfx:StateProvince"/>
+                    </BillingStateProvince>
+                    <BillingPostalCode>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:BillingAddress/pfx:PostalCode"/>
+                    </BillingPostalCode>
+                    <BillingCountry>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:BillingAddress/pfx:Country"/>
+                    </BillingCountry>
+                    <ShippingAddressLine1>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:ShippingAddress/pfx:AddressLine1"/>
+                    </ShippingAddressLine1>
+                    <ShippingAddressLine2>
+                        <xsl:choose>
+                            <xsl:when test="exists($Start/pfx:OrderRequest/pfx:ShippingAddress/pfx:AddressLine2)">
+                                <xsl:value-of select="$Start/pfx:OrderRequest/pfx:ShippingAddress/pfx:AddressLine2"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:attribute name="xsi:nil">true</xsl:attribute>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </ShippingAddressLine2>
+                    <ShippingCity>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:ShippingAddress/pfx:City"/>
+                    </ShippingCity>
+                    <ShippingStateProvince>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:ShippingAddress/pfx:StateProvince"/>
+                    </ShippingStateProvince>
+                    <ShippingPostalCode>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:ShippingAddress/pfx:PostalCode"/>
+                    </ShippingPostalCode>
+                    <ShippingCountry>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:ShippingAddress/pfx:Country"/>
+                    </ShippingCountry>
+                    <PaymentMethod>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:Payment/pfx:PaymentMethod"/>
+                    </PaymentMethod>
+                    <PaymentToken>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:Payment/pfx:PaymentToken"/>
+                    </PaymentToken>
+                    <BillingEmail>
+                        <xsl:choose>
+                            <xsl:when test="exists($Start/pfx:OrderRequest/pfx:Payment/pfx:BillingEmail)">
+                                <xsl:value-of select="$Start/pfx:OrderRequest/pfx:Payment/pfx:BillingEmail"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:attribute name="xsi:nil">true</xsl:attribute>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </BillingEmail>
+                    <LineNumber>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:OrderItems/pfx:OrderItem/pfx:LineNumber"/>
+                    </LineNumber>
+                    <ProductId>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:OrderItems/pfx:OrderItem/pfx:ProductId"/>
+                    </ProductId>
+                    <SKU>
+                        <xsl:choose>
+                            <xsl:when test="exists($Start/pfx:OrderRequest/pfx:OrderItems/pfx:OrderItem/pfx:SKU)">
+                                <xsl:value-of select="$Start/pfx:OrderRequest/pfx:OrderItems/pfx:OrderItem/pfx:SKU"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:attribute name="xsi:nil">true</xsl:attribute>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </SKU>
+                    <ProductName>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:OrderItems/pfx:OrderItem/pfx:ProductName"/>
+                    </ProductName>
+                    <Quantity>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:OrderItems/pfx:OrderItem/pfx:Quantity"/>
+                    </Quantity>
+                    <UnitPrice>
+                        <xsl:value-of select="$Start/pfx:OrderRequest/pfx:OrderItems/pfx:OrderItem/pfx:UnitPrice"/>
+                    </UnitPrice>
+                </inputSet>
+            </inputs>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>CreateOrder</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CreateOrder</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

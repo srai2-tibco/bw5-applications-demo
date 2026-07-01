@@ -1,0 +1,45 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<repository xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns = "http://www.tibco.com/xmlns/repo/types/2002">
+	<globalVariables>
+		<globalVariable>
+			<name>AdapterTimeout</name>
+			<value>25000</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>EMSQueuePrefix</name>
+			<value>OCBC.SOA.MQADAPTER</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>MQAdapterErrorQueueName</name>
+			<value>ERRQUEUE</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>MQQueueManager</name>
+			<value></value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>RoutingRulesFile</name>
+			<value>/app/gwroutingrules/U6/SOAMYBGW102/RoutingRules.xml</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+	</globalVariables>
+</repository>

@@ -1,0 +1,37 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<repository xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns = "http://www.tibco.com/xmlns/repo/types/2002">
+	<globalVariables>
+		<globalVariable>
+			<name>LogFixedRequest</name>
+			<value>true</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1770891970437</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>LogFixedResponse</name>
+			<value>true</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1770891970437</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>LogPersistenceIndicators</name>
+			<value>0110</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1770891970437</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>LogPointIndicators</name>
+			<value>0110</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1770891970437</modTime>
+		</globalVariable>
+	</globalVariables>
+</repository>

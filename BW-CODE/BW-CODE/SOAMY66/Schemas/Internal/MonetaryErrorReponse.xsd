@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:xfer-elements="http://schemas.ocbc.com/soa/emf/xfer/elments"
+	 xmlns:payment-elements="http://schemas.ocbc.com/soa/emf/payment/elements"
+	 xmlns:collateral-elements="http://schemas.ocbc.com/soa/emf/collateral/elements"
+	 xmlns:xfer-aggregates="http://schemas.ocbc.com/soa/emf/xfer/aggregates"
+	 xmlns:loan-elements="http://schemas.ocbc.com/soa/emf/loan/elements"
+	 xmlns:emf-MonetaryErrorReponse="http://schemas.ocbc.com/soa/emf/common/MonetaryErrorReponse"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/common/MonetaryErrorReponse"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xsd:annotation>
+		<xsd:documentation>Internal base schema for SOA common body, should be used for any mapping or content use. Unless approved by SCC team</xsd:documentation>
+	</xsd:annotation>
+          <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/elements"  schemaLocation="../BaseService/CustomerProfile/CommonElements.xsd"/>
+          <xsd:import namespace="http://schemas.ocbc.com/soa/emf/account/elements"  schemaLocation="../BankingService/Account/AccountElements.xsd"/>
+          <xsd:import namespace="http://schemas.ocbc.com/soa/emf/xfer/elments"  schemaLocation="../ExternalProviders/XferElements.xsd"/>
+          <xsd:import namespace="http://schemas.ocbc.com/soa/emf/payment/elements"  schemaLocation="../BankingService/Payment/PaymentElements.xsd"/>
+          <xsd:import namespace="http://schemas.ocbc.com/soa/emf/collateral/elements"  schemaLocation="../BankingService/Collateral/CollateralElements.xsd"/>
+          <xsd:import namespace="http://schemas.ocbc.com/soa/emf/xfer/aggregates"  schemaLocation="../ExternalProviders/XferAggregates.xsd"/>
+          <xsd:import namespace="http://schemas.ocbc.com/soa/emf/loan/elements"  schemaLocation="../BankingService/Loan/LoanElements.xsd"/>
+
+	<xsd:element name="RsDetail">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="emf-MonetaryErrorReponse:ErrorResponse" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="ErrorResponse">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="xfer-elements:Responsecode" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:TellerID" minOccurs="0"/>
+				<xsd:element ref="collateral-elements:JournalSeqNo" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:Errorcode" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:ErrorDescription" minOccurs="0"/>
+				<xsd:element ref="emf-MonetaryErrorReponse:HoldBalanceDetails" minOccurs="0" maxOccurs="2"/>
+				<xsd:element ref="emf-MonetaryErrorReponse:DDDetails" minOccurs="0" maxOccurs="4"/>
+				<xsd:element ref="emf-MonetaryErrorReponse:FXDetails" minOccurs="0" maxOccurs="4"/>
+				<xsd:element ref="emf-MonetaryErrorReponse:NSDetails" minOccurs="0" maxOccurs="4"/>
+				<xsd:element ref="emf-MonetaryErrorReponse:RMDetails" minOccurs="0" maxOccurs="4"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="HoldBalanceDetails">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="xfer-aggregates:AccountSchemaAggregate" minOccurs="0"/>
+				<xsd:element ref="account-elements:HoldAmount" minOccurs="0"/>
+				<xsd:element ref="account-elements:AuthorizedLimit" minOccurs="0"/>
+				<xsd:element ref="account-elements:IssueDate" minOccurs="0"/>
+				<xsd:element ref="loan-elements:MaturityDate" minOccurs="0"/>
+				<xsd:element ref="account-elements:ChequeAmount" minOccurs="0"/>
+				<xsd:element ref="account-elements:LowChequeNo" minOccurs="0"/>
+				<xsd:element ref="account-elements:HighChequeNo" minOccurs="0"/>
+				<xsd:element ref="collateral-elements:ExpirationDate" minOccurs="0"/>
+				<xsd:element ref="emf-elements:Remarks" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="DDDetails">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="xfer-elements:ApplicationID" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:Responsecode" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:TellerID" minOccurs="0"/>
+				<xsd:element ref="collateral-elements:JournalSeqNo" minOccurs="0"/>
+				<xsd:element ref="payment-elements:ErrorNumber" minOccurs="0"/>
+				<xsd:element ref="account-elements:ReasonCode" minOccurs="0"/>
+				<xsd:element ref="emf-elements:AccountNumber" minOccurs="0"/>
+				<xsd:element ref="xfer-aggregates:AccountSchemaAggregate" minOccurs="0"/>
+				<xsd:element ref="payment-elements:ODLimit" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:ReferenceNo" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="FXDetails">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="xfer-elements:ApplicationID" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:Responsecode" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:TellerID" minOccurs="0"/>
+				<xsd:element ref="collateral-elements:JournalSeqNo" minOccurs="0"/>
+				<xsd:element ref="payment-elements:ErrorNumber" minOccurs="0"/>
+				<xsd:element ref="account-elements:ReasonCode" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="NSDetails">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="xfer-elements:ApplicationID" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:Responsecode" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:TellerID" minOccurs="0"/>
+				<xsd:element ref="collateral-elements:JournalSeqNo" minOccurs="0"/>
+				<xsd:element ref="payment-elements:ErrorNumber" minOccurs="0"/>
+				<xsd:element ref="account-elements:ReasonCode" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="RMDetails">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="xfer-elements:ApplicationID" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:Responsecode" minOccurs="0"/>
+				<xsd:element ref="xfer-elements:TellerID" minOccurs="0"/>
+				<xsd:element ref="collateral-elements:JournalSeqNo" minOccurs="0"/>
+				<xsd:element ref="payment-elements:ErrorNumber" minOccurs="0"/>
+				<xsd:element ref="account-elements:ReasonCode" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

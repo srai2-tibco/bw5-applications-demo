@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:emf-aggregates="http://schemas.ocbc.com/soa/emf/common/aggregates"
+	 xmlns:complaint-aggregates="http://schemas.ocbc.com/soa/emf/Complaint/aggregates"
+	 xmlns:complaint-elements="http://schemas.ocbc.com/soa/emf/Complaint/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/Complaint/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>These complex/simple aggregate comprises of content belonging to Complaint Elements related messages sets, should not be used for any mapping or content use. Unless approved by SCC team</documentation>
+	</annotation>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/aggregates"  schemaLocation="../CustomerProfile/CommonAggregates.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/elements"  schemaLocation="../CustomerProfile/CommonElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/Complaint/elements"  schemaLocation="ComplaintElements.xsd"/>
+	<element name="wficmscontext">
+		<complexType>
+			<sequence>
+				<element ref="complaint-elements:messageid"/>
+				<element ref="complaint-elements:hostname"/>
+				<element ref="complaint-elements:timestamp"/>
+				<element ref="complaint-elements:userid"/>
+				<element ref="complaint-elements:transactiontype"/>
+				<element ref="complaint-elements:workflowname"/>
+				<element ref="complaint-elements:objectstorename"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="status">
+		<complexType>
+			<sequence>
+				<element ref="complaint-elements:code"/>
+				<element ref="complaint-elements:type"/>
+				<element ref="complaint-elements:description"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="complaintinfo">
+		<complexType>
+			<sequence>
+				<element ref="complaint-elements:guid" minOccurs="0"/>
+				<element ref="complaint-elements:wfino" minOccurs="0"/>
+				<element ref="complaint-elements:fbkorsrrowid" minOccurs="0"/>
+				<element ref="complaint-elements:fbkorsrno" minOccurs="0"/>
+				<element ref="complaint-elements:datecreated" minOccurs="0"/>
+				<element ref="complaint-elements:duedate" minOccurs="0"/>
+				<element ref="complaint-elements:callername" minOccurs="0"/>
+				<element ref="complaint-elements:oneanddone" minOccurs="0"/>
+				<element ref="complaint-elements:complaintdetails" minOccurs="0"/>
+				<element ref="complaint-elements:branchinvolved" minOccurs="0"/>
+				<element ref="complaint-elements:staffinvolved" minOccurs="0"/>
+				<element ref="complaint-elements:source" minOccurs="0"/>
+				<element ref="complaint-elements:mode" minOccurs="0"/>
+				<element ref="complaint-elements:replymode" minOccurs="0"/>
+				<element ref="complaint-elements:status" minOccurs="0"/>
+				<element ref="complaint-elements:stage" minOccurs="0"/>
+				<element ref="complaint-elements:iqflag" minOccurs="0"/>
+				<element ref="complaint-elements:srtype" minOccurs="0"/>
+				<element ref="complaint-elements:countrycode" minOccurs="0"/>
+				<element ref="complaint-elements:resoupdatecounter" minOccurs="0"/>
+				<element ref="complaint-elements:sourcesystem" minOccurs="0"/>
+				<element ref="complaint-elements:exceptionflag" minOccurs="0"/>
+				<element ref="complaint-elements:callcustomerflag" minOccurs="0"/>
+				<element ref="complaint-elements:idtype" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="customerinfo">
+		<complexType>
+			<sequence>
+				<element ref="complaint-elements:customerrowid" minOccurs="0"/>
+				<element ref="complaint-elements:customertype" minOccurs="0"/>
+				<element ref="complaint-elements:customersegment" minOccurs="0"/>
+				<element ref="complaint-elements:customername" minOccurs="0"/>
+				<element ref="complaint-elements:homephone" minOccurs="0"/>
+				<element ref="complaint-elements:officephone" minOccurs="0"/>
+				<element ref="complaint-elements:handphone" minOccurs="0"/>
+				<element ref="complaint-elements:icorpassportorrocno" minOccurs="0"/>
+				<element ref="complaint-elements:accountorpolicyno" minOccurs="0"/>
+				<element ref="complaint-elements:oldicno" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="receiptowner">
+		<complexType>
+			<sequence>
+				<element ref="complaint-elements:rolanid"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="caseowner">
+		<complexType>
+			<sequence>
+				<element ref="complaint-elements:colanid"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="resoowners">
+		<complexType>
+			<sequence>
+				<element ref="complaint-aggregates:resoowner"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="resoowner">
+		<complexType>
+			<sequence>
+				<element ref="complaint-elements:resolanid" minOccurs="0"/>
+				<element ref="complaint-elements:childcaseid" minOccurs="0"/>
+				<element ref="complaint-elements:childcasestatus" minOccurs="0"/>
+				<element ref="complaint-elements:spawneddate" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="dmf">
+		<complexType>
+			<sequence>
+				<element ref="complaint-elements:standarddmf" minOccurs="0"/>
+				<element ref="complaint-elements:eoctier2" minOccurs="0"/>
+				<element ref="complaint-elements:eoctier3" minOccurs="0"/>
+				<element ref="complaint-elements:prodorsvctier2" minOccurs="0"/>
+				<element ref="complaint-elements:prodorsvctier3" minOccurs="0"/>
+				<element ref="complaint-elements:processtier3" minOccurs="0"/>
+				<element ref="complaint-elements:featurestier3" minOccurs="0"/>
+				<element ref="complaint-elements:channeltier2" minOccurs="0"/>
+				<element ref="complaint-elements:channeltier3" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="rootcause">
+		<complexType>
+			<sequence>
+				<element ref="complaint-elements:rootcausecategory" minOccurs="0"/>
+				<element ref="complaint-elements:rootcausesubcategory" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

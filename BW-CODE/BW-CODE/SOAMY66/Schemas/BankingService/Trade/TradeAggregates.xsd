@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:trade-aggregates="http://schemas.ocbc.com/soa/emf/trade/aggregates"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:trade-elements="http://schemas.ocbc.com/soa/emf/trade/elements"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/trade/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>This complex/simple aggregate is used in messages related to Trade based message set. It is generally used in the request/response messages</documentation>
+	</annotation>
+	<import namespace="http://schemas.ocbc.com/soa/emf/trade/elements"  schemaLocation="TradeElements.xsd"/>
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="../../BaseService/CustomerProfile/CommonElements.xsd"/>
+	<element name="TradeAccountUpdateDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFNo"/>
+				<element ref="trade-elements:TradeAccountNo"/>
+				<element ref="trade-elements:Action"/>
+				<element ref="trade-elements:CreditRating" minOccurs="0"/>
+				<element ref="emf-elements:ObligorRiskGrade" minOccurs="0"/>
+				<element ref="trade-elements:StandingInstruction" minOccurs="0"/>
+				<element ref="trade-elements:FacilityCurrency" minOccurs="0"/>
+				<element ref="trade-elements:ExpiryDate" minOccurs="0"/>
+				<element ref="trade-elements:AmountOfLine" minOccurs="0"/>
+				<element ref="trade-aggregates:ProductLinkDetail" minOccurs="0" maxOccurs="5"/>
+
+				<!-- Added By: Omair Suleman (25 May 2009) For ECPS SG -->
+				<element ref="trade-elements:Category" minOccurs="0"/>
+				<element ref="trade-elements:ProfitCentre" minOccurs="0"/>
+				<element ref="trade-elements:ReferTxnIndicator" minOccurs="0"/>
+				<element ref="trade-elements:ReferODIndicator" minOccurs="0"/>
+				<element ref="trade-elements:ElectronicChannelIndicator" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ProductLinkDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-elements:ProductCode"/>
+				<element ref="trade-elements:ProductInstruction" minOccurs="0"/>
+				<element ref="trade-elements:TradeExceptions" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FacilityID">
+		<complexType>
+			<sequence>
+				<element ref="trade-elements:CLSID" minOccurs="0"/>
+				<element ref="trade-elements:TDEID" minOccurs="0"/>
+				<element ref="trade-elements:CBSID" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FacilityPrimaryDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-aggregates:FacilityID"/>
+				<element ref="trade-elements:Description" minOccurs="0"/>
+				<element ref="trade-elements:Currency" minOccurs="0"/>
+				<element ref="trade-elements:ExpiryDate" minOccurs="0"/>
+				<element ref="trade-elements:AmountofLine" minOccurs="0"/>
+				<element ref="trade-elements:LoanTypes" minOccurs="0"/>
+				<element ref="trade-elements:ApprovedTenor" minOccurs="0"/>
+				<element ref="trade-elements:OmnibusIndicator" minOccurs="0"/>
+				<element ref="trade-elements:RevolvingIndicator" minOccurs="0"/>
+				<element ref="trade-elements:RelatedFacilityID" minOccurs="0"/>
+
+				<!-- Added By: Omair Suleman (25 May 2009) For ECPS SG -->
+				<element ref="trade-elements:StandingInstruction" minOccurs="0"/>
+				<element ref="trade-elements:LineNo" minOccurs="0"/>
+				<element ref="trade-elements:CurrenyLimit" minOccurs="0"/>
+				<element ref="trade-elements:AmountLimit" minOccurs="0"/>
+				<element ref="trade-elements:CreationDate" minOccurs="0"/>
+				<element ref="trade-elements:BlockIndicator" minOccurs="0"/>
+				<element ref="trade-elements:SecureFlagIndicator" minOccurs="0"/>
+				<element ref="trade-elements:ReferTxnIndicator" minOccurs="0"/>
+				<element ref="trade-elements:UpdateLineLimitIndicator" minOccurs="0"/>
+				<element ref="trade-elements:MASFlagIndicator" minOccurs="0"/>
+				<element ref="trade-elements:OverdraftAccountNo" minOccurs="0"/>
+				<element ref="trade-elements:RiskSharingFlag" minOccurs="0"/>
+				<element ref="trade-elements:RiskSharingParty" minOccurs="0"/>
+				<element ref="trade-elements:RiskSharingPercent" minOccurs="0"/>
+				<element ref="trade-elements:City" minOccurs="0"/>
+				<element ref="trade-elements:Country" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ProductCommissionDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-elements:ProductCode"/>
+				<element ref="trade-elements:CommissionType"/>
+				<element ref="trade-elements:CommissionTierType"/>
+				<element ref="trade-elements:CommissionMinimumPeriod" minOccurs="0"/>
+				<element ref="trade-elements:CommissionMinimumDuration" minOccurs="0"/>
+				<element ref="trade-elements:CommissionMinimumAmountCurrency" minOccurs="0"/>
+				<element ref="trade-elements:CommissionMinimumAmount" minOccurs="0"/>
+				<element ref="trade-elements:CommissionMaximumAmountCurrency" minOccurs="0"/>
+				<element ref="trade-elements:CommissionMaximumAmount" minOccurs="0"/>
+				<element ref="trade-aggregates:ProductCommissionTierDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ProductInterestDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-elements:TypeOfCurrency"/>
+				<element ref="trade-elements:InterestMode"/>
+				<element ref="trade-elements:NormalInterestType"/>
+				<element ref="trade-elements:NormalInterestRateType"/>
+				<element ref="trade-elements:NormalInterestBaseRateType"/>
+				<element ref="trade-aggregates:ProductInterestTierDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ProductInterestTierDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-elements:Tier"/>
+				<element ref="trade-elements:NormalInterestFromCurrency" minOccurs="0"/>
+				<element ref="trade-elements:NormalInterestFrom" minOccurs="0"/>
+				<element ref="trade-elements:NormalInterestToCurrency" minOccurs="0"/>
+				<element ref="trade-elements:NormalInterestTo" minOccurs="0"/>
+				<element ref="trade-elements:NormalInterestFromTenor" minOccurs="0"/>
+				<element ref="trade-elements:NormalInterestToTenor" minOccurs="0"/>
+				<element ref="trade-aggregates:InterestRateSpreadDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ProductCommissionTierDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-elements:CommissionRate"/>
+				<element ref="trade-elements:CommissionPeriodFrom" minOccurs="0"/>
+				<element ref="trade-elements:CommissionPeriodTo" minOccurs="0"/>
+				<element ref="trade-elements:CommissionAmountFromCurrency" minOccurs="0"/>
+				<element ref="trade-elements:CommissionAmountFrom" minOccurs="0"/>
+				<element ref="trade-elements:CommissionAmountToCurrency" minOccurs="0"/>
+				<element ref="trade-elements:CommissionAmountTo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="InterestRateSpreadDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-elements:InterestType" minOccurs="0"/>
+				<element ref="trade-elements:InterestRate" minOccurs="0"/>
+				<element ref="trade-elements:InterestSpread" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ProductCommissionInterestDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-aggregates:ProductCommissionDetail" minOccurs="0"/>
+				<element ref="trade-aggregates:ProductInterestDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TradeFacilityDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-aggregates:FacilityPrimaryDetail"/>
+				<element ref="trade-aggregates:ProductCommissionInterestDetail" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="ProductCreationStatusDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-elements:ProductCode"/>
+				<element ref="emf-elements:ReturnStatus" minOccurs="0"/>
+				<element ref="trade-elements:ErrorDescription" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TradeProductOutstandingAmountDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-elements:ProductCode"/>
+				<element ref="trade-elements:ProductDescription"/>
+				<element ref="trade-elements:Currency" minOccurs="0"/>
+				<element ref="trade-elements:TotalOutstanding" minOccurs="0"/>
+				<element ref="trade-elements:NoOfOverdueItems" minOccurs="0"/>
+				<element ref="trade-elements:TotalOverdueAmount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="TradeFacilityAccountDetail">
+		<complexType>
+			<sequence>
+				<element ref="emf-elements:CIFNo"/>
+				<element ref="trade-elements:TradeFacilityID" minOccurs="0"/>
+				<element ref="trade-elements:TradeAccountNo" minOccurs="0"/>
+				<element ref="trade-elements:Action" minOccurs="0"/>
+				<element ref="trade-elements:TradeReferenceNo" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="SharedFacilityLineDetail">
+		<complexType>
+			<sequence>
+				<element ref="trade-elements:ParentTradeAccountNo" minOccurs="0"/>
+				<element ref="trade-elements:ParentTDEID" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:pfx="http://schemas.ocbc.com/soa/atomicservice/Req/ChequeStatusEnquiry" xmlns:pfx2="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/StoredProcedures/ChequeStatusEnquiry/SPRequest.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <import namespace="http://schemas.ocbc.com/soa/atomicservice/Req/ChequeStatusEnquiry" schemaLocation="/Services/ChequeStatusEnquiry/Schemas/XML/SPRequest.xsd"/>
+    <name>ChequeStatusEnquiry-DataFormat-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>131</LineLength>
+        <OffsetString>MessageID(0,8)
+BitMap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubType(50,52)
+FrontEndTraceNumber(52,54)
+SequenceNo(54,82)
+CIFKey(82,101)
+FromAccountNo(101,120)
+DataSize(120,124)
+ChequeNumber(124,131)</OffsetString>
+        <DataFormat>
+            <xsd:element name="RqDetail">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionSubType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FromAccountNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DataSize" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ChequeNumber" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

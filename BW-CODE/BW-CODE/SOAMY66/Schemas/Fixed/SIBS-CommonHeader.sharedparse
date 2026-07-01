@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>SIBS-CommonHeader</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>100</LineLength>
+        <OffsetString>SVRNAM(0,8)
+SID(8,18)
+RCNKEY(18,34)
+BusinessDate(34,42)
+DSPNumber(42,64)
+FILLER(64,100)</OffsetString>
+        <DataFormat>
+            <xsd:element name="CommonHeader">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="SVRNAM" type="xsd:string"/>
+                        <xsd:element name="SID" type="xsd:string"/>
+                        <xsd:element name="RCNKEY" type="xsd:string"/>
+                        <xsd:element name="BusinessDate" type="xsd:string"/>
+                        <xsd:element name="DSPNumber" type="xsd:string"/>
+                        <xsd:element name="FILLER" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

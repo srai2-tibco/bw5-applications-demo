@@ -1,0 +1,37 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<repository xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xmlns = "http://www.tibco.com/xmlns/repo/types/2002">
+	<globalVariables>
+		<globalVariable>
+			<name>BW_PublishingFixedRequestToAdapter</name>
+			<value>BW_PublishingFixedRequestToAdapter</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>BW_PublishingResponseXML</name>
+			<value>BW_PublishingResponseXML</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>BW_ReceivedFixedResponseFromAdapter</name>
+			<value>BW_ReceivedFixedResponseFromAdapter</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+		<globalVariable>
+			<name>BW_ReceivedRequestXML</name>
+			<value>BW_ReceivedRequestXML</value>
+			<deploymentSettable>true</deploymentSettable>
+			<serviceSettable>false</serviceSettable>
+			<type>String</type>
+			<modTime>1755684340703</modTime>
+		</globalVariable>
+	</globalVariables>
+</repository>

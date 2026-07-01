@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>CBS-ApplicationHeader-LN</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>381</LineLength>
+        <OffsetString>VersionNumber(0,4)
+Transactioncode(4,14)
+TransactionType1(14,24)
+ResponseResultCode(24,26)
+NumberofErrors(26,28)
+SourceID(28,31)
+DestinationID(31,34)
+DataQueueName(34,44)
+DataQueueLibrary(44,54)
+TerminalID(54,74)
+Banknumber(74,76)
+LanguageID(76,79)
+CalenderType(79,80)
+Branchnumber(80,85)
+UserID(85,95)
+SupervisorID1(95,105)
+SupervisorID2(105,115)
+SupervisorID3(115,125)
+ActionCode(125,126)
+NextActionCode(126,127)
+TransactionMode(127,129)
+SoftlockReleasekey(129,159)
+RequesterReferenceNumber(159,184)
+ServerReferenceNumber(184,193)
+ReconciliationKey(193,209)
+NoofRecordsToRetrieve(209,212)
+MoreRecordsFlag(212,213)
+SearchMethod(213,214)
+ClientTimestamp(214,240)
+VariableFormat(240,340)
+DualControlApprovalFlag(340,341)
+CountryCode(341,344)
+Filler(344,381)</OffsetString>
+        <DataFormat>
+            <xsd:element name="ApplicationHeader">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="VersionNumber" type="xsd:string"/>
+                        <xsd:element name="Transactioncode" type="xsd:string"/>
+                        <xsd:element name="TransactionType1" type="xsd:string"/>
+                        <xsd:element name="ResponseResultCode" type="xsd:string"/>
+                        <xsd:element name="NumberofErrors" type="xsd:string"/>
+                        <xsd:element name="SourceID" type="xsd:string"/>
+                        <xsd:element name="DestinationID" type="xsd:string"/>
+                        <xsd:element name="DataQueueName" type="xsd:string"/>
+                        <xsd:element name="DataQueueLibrary" type="xsd:string"/>
+                        <xsd:element name="TerminalID" type="xsd:string"/>
+                        <xsd:element name="Banknumber" type="xsd:string"/>
+                        <xsd:element name="LanguageID" type="xsd:string"/>
+                        <xsd:element name="CalenderType" type="xsd:string"/>
+                        <xsd:element name="Branchnumber" type="xsd:string"/>
+                        <xsd:element name="UserID" type="xsd:string"/>
+                        <xsd:element name="SupervisorID1" type="xsd:string"/>
+                        <xsd:element name="SupervisorID2" type="xsd:string"/>
+                        <xsd:element name="SupervisorID3" type="xsd:string"/>
+                        <xsd:element name="ActionCode" type="xsd:string"/>
+                        <xsd:element name="NextActionCode" type="xsd:string"/>
+                        <xsd:element name="TransactionMode" type="xsd:string"/>
+                        <xsd:element name="SoftlockReleasekey" type="xsd:string"/>
+                        <xsd:element name="RequesterReferenceNumber" type="xsd:string"/>
+                        <xsd:element name="ServerReferenceNumber" type="xsd:string"/>
+                        <xsd:element name="ReconciliationKey" type="xsd:string"/>
+                        <xsd:element name="NoofRecordsToRetrieve" type="xsd:string"/>
+                        <xsd:element name="MoreRecordsFlag" type="xsd:string"/>
+                        <xsd:element name="SearchMethod" type="xsd:string"/>
+                        <xsd:element name="ClientTimestamp" type="xsd:string"/>
+                        <xsd:element name="VariableFormat" type="xsd:string"/>
+                        <xsd:element name="DualControlApprovalFlag" type="xsd:string"/>
+                        <xsd:element name="CountryCode" type="xsd:string"/>
+                        <xsd:element name="Filler" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

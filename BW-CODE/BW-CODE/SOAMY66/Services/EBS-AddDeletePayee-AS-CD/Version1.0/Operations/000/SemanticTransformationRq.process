@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx7="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:pfx8="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:pfx9="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:pfx5="http://schemas.ocbc.com/soa/emf/common/body" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="##targetNamespace" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:ns4="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:ns3="http://schemas.ocbc.com/soa/emf/service/EBS-AddDeletePayee-AS-CD" xmlns:SOAUtilities="java://SOAUtilities" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns6="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" xmlns:ns5="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:ns8="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:ns13="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns9="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:ns23="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns12="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:ns22="http://www.tibco.com/pe/EngineTypes" xmlns:ns14="http://schemas.ocbc.com/soa/emf/service/GetRandomID-I">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/GetRandomID-I" schemaLocation="/Services/GetRandomID-I/Schemas/XML/GetRandomID-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-AddDeletePayee-AS-CD"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-AddDeletePayee-AS-CD" schemaLocation="/Services/EBS-AddDeletePayee-AS-CD/Schemas/XML/EBS-AddDeletePayee-AS-CD.xsd"/>
+    <pd:name>Services/EBS-AddDeletePayee-AS-CD/Version1.0/Operations/000/SemanticTransformationRq.process</pd:name>
+    <pd:description>Converts the EMF XML message to backend specific message format
+The current process is for AS400 Delimited text</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType ref="pfx7:ServiceBody"/>
+    <pd:startX>183</pd:startX>
+    <pd:startY>120</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <FixedRqBody>
+                <xsl:value-of select="$RenderRequest/Text"/>
+            </FixedRqBody>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRqBody" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>430</pd:endX>
+    <pd:endY>119</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="pfx8:ErrorBody"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1283461589323</pd:targetNamespace>
+    <pd:activity name="RenderRequest">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>315</pd:x>
+        <pd:y>119</pd:y>
+        <config>
+            <ParseSharedConfig>/Services/EBS-AddDeletePayee-AS-CD/Schemas/Fixed/EBS-AddDeletePayee-AS-CD-Dataformat-Rq.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:coercions>
+            <pd:coercion xpath="$Start/pfx7:ServiceBody/*" element="ns3:RqDetail" cardinality=""/>
+        </pd:coercions>
+        <pd:inputBindings>
+            <Rows>
+                <RqDetail>
+                    <MessageID>
+                        <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/EBS-AddDeletePayee-AS-CD/MessageTypeID"/>
+                    </MessageID>
+                    <BitMap>
+                        <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/EBS-AddDeletePayee-AS-CD/Bitmap"/>
+                    </BitMap>
+                    <AccessCode>
+                        <xsl:value-of select="$Start/pfx7:ServiceBody/ns3:RqDetail/ns12:AccessCode"/>
+                    </AccessCode>
+                    <xsl:choose>
+                        <xsl:when test="string-length($Start/pfx7:ServiceBody/ns3:RqDetail/ns12:TransactionCode)>0">
+                            <TransactionCode>
+                                <xsl:value-of select="$Start/pfx7:ServiceBody/ns3:RqDetail/ns12:TransactionCode"/>
+                            </TransactionCode>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <TransactionCode>
+                                <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/EBS-AddDeletePayee-AS-CD/TransactionCode"/>
+                            </TransactionCode>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <TransactionSubType>
+                        <xsl:value-of select="$Start/pfx7:ServiceBody/ns3:RqDetail/ns:TransactionSubType"/>
+                    </TransactionSubType>
+                    <xsl:choose>
+                        <xsl:when test="string-length($Start/pfx7:ServiceBody/ns3:RqDetail/ns3:FrontEndTraceNumber)>0">
+                            <FrontEndTraceNumber>
+                                <xsl:value-of select="$Start/pfx7:ServiceBody/ns3:RqDetail/ns3:FrontEndTraceNumber"/>
+                            </FrontEndTraceNumber>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <FrontEndTraceNumber>
+                                <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/EBS-AddDeletePayee-AS-CD/FrontEndTraceNumber"/>
+                            </FrontEndTraceNumber>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <SequenceNo>
+                        <xsl:value-of select="$Start/pfx7:ServiceBody/ns3:RqDetail/ns12:SequenceNo"/>
+                    </SequenceNo>
+                    <CIFKey>
+                        <xsl:value-of select="SOAUtilities:number2fix($Start/pfx7:ServiceBody/ns3:RqDetail/ns:CIFKey, 19,0)"/>
+                    </CIFKey>
+                    <DataSize>
+                        <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/EBS-AddDeletePayee-AS-CD/DataSize"/>
+                    </DataSize>
+                    <CustomerReference1>
+                        <xsl:value-of select="$Start/pfx7:ServiceBody/ns3:RqDetail/ns12:CustomerReference1"/>
+                    </CustomerReference1>
+                    <CustomerReference2>
+                        <xsl:value-of select="$Start/pfx7:ServiceBody/ns3:RqDetail/ns12:CustomerReference2"/>
+                    </CustomerReference2>
+                    <BillingOrganizationCode>
+                        <xsl:value-of select="$Start/pfx7:ServiceBody/ns3:RqDetail/ns:BillingOrganizationCode"/>
+                    </BillingOrganizationCode>
+                    <PaymentType>
+                        <xsl:value-of select="$Start/pfx7:ServiceBody/ns3:RqDetail/ns12:PaymentType"/>
+                    </PaymentType>
+                    <NickName>
+                        <xsl:value-of select="$Start/pfx7:ServiceBody/ns3:RqDetail/ns12:NickName"/>
+                    </NickName>
+                    <BillCode>
+                        <xsl:value-of select="$Start/pfx7:ServiceBody/ns3:RqDetail/ns12:BillCode"/>
+                    </BillCode>
+                </RqDetail>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Generate Error">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>321</pd:x>
+        <pd:y>216</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <pfx9:ActivityInput>
+                <data>
+                    <root>
+                        <pfx8:ErrorBody>
+                            <pfx8:BWProcessContext>
+                                <pfx8:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns22:ProcessContext/TrackingInfo[1]"/>
+                                </pfx8:TrackingID>
+                                <pfx8:ProcessStack>
+                                    <xsl:value-of select="$_error/ns22:ErrorReport/ProcessStack"/>
+                                </pfx8:ProcessStack>
+                            </pfx8:BWProcessContext>
+                            <pfx8:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </pfx8:Timestamp>
+                            <pfx8:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </pfx8:TraceLevel>
+                            <pfx5:ErrorDetail>
+                                <pfx5:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </pfx5:ErrorType>
+                                <pfx5:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/AuditGlobalVariables/ErrorCodes/RequestInvalid"/>
+                                </pfx5:ErrorCode>
+                                <pfx5:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </pfx5:ErrorStatus>
+                                <pfx5:ErrorDescription>
+                                    <xsl:value-of select="concat('General Error - ',$_error/ns22:ErrorReport/Msg)"/>
+                                </pfx5:ErrorDescription>
+                            </pfx5:ErrorDetail>
+                            <pfx8:LogDataInPersistantStore>
+                                <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/LogDataInPersistantStore"/>
+                            </pfx8:LogDataInPersistantStore>
+                        </pfx8:ErrorBody>
+                    </root>
+                </data>
+            </pfx9:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>RenderRequest</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderRequest</pd:from>
+        <pd:to>Generate Error</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65434</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>RenderRequest</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

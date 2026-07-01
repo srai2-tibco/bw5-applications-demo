@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx="www.tibco.com/plugin/java/JavaMethodActivityInput" xmlns:pfx2="http://schemas.ocbc.com/soa/mq/common/envelope/" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/common/gateway" xmlns:ns="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:pfx4="http://schemas.ocbc.com/soa/emf/common/header" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://www.tibco.com/xmlns/ae2xsd/2002/05/ae/MQAESchema" xmlns:ns1="http://www.tibco.com/pe/EngineTypes" xmlns:ns4="www.tibco.com/bw/plugin/java/JavaEventSource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns3="www.tibco.com/plugin/java/xmlSchema/com.ocbc.cmq.MyMQData" xmlns:ns6="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns5="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns7="http://schemas.tibco.com/bw/plugins/bwmq/5.0/bwmqExceptions" xmlns:pd="http://xmlns.tibco.com/bw/process/2003">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/mq/common/envelope/" schemaLocation="/Schemas/Internal/GatewayEnvelop.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/gateway" schemaLocation="/Schemas/Internal/CommonGateway.xsd"/>
+    <pd:name>GatewayServices/MQGatewayService/Processes/MQRqRsInvocationServiceReceiver_EGG_NOTF.process</pd:name>
+    <pd:startName>MQ Listener</pd:startName>
+    <pd:startX>0</pd:startX>
+    <pd:startY>0</pd:startY>
+    <pd:returnBindings/>
+    <pd:starter name="MQ Listener">
+        <pd:type>com.tibco.plugin.bwmq.QueueListenerActivity</pd:type>
+        <pd:resourceType>plugin.bwmq.QueueListenerResource</pd:resourceType>
+        <pd:x>49</pd:x>
+        <pd:y>35</pd:y>
+        <config>
+            <version>7.06.00</version>
+            <pollingtimeout>1000</pollingtimeout>
+            <pollinginterval>1000</pollinginterval>
+            <listenerinstances>%%MQAdapterVariables/RRInvocationService-EGG-Notf/Instances%%</listenerinstances>
+            <contentType>Binary</contentType>
+            <gmopropctl>PROPERTIES_AS_Q_DEF</gmopropctl>
+            <filterEncoding>Text</filterEncoding>
+            <desttype>QUEUE</desttype>
+            <accesstype>MQOO_INPUT_AS_Q_DEF</accesstype>
+            <failifquiesce>true</failifquiesce>
+            <enablepolling>false</enablepolling>
+            <dynamic>false</dynamic>
+            <reconnectioninterval>%%MQAdapterVariables/RRInvocationService-EGG-Notf/Reconnect_Interval_MilliSecond%%</reconnectioninterval>
+            <segmentedMessage>false</segmentedMessage>
+            <clientconfirm>false</clientconfirm>
+            <batchquantity>1</batchquantity>
+            <multiMessage>None</multiMessage>
+            <enablePoisonMsgDetection>false</enablePoisonMsgDetection>
+            <PoisonMsgThreshold>1</PoisonMsgThreshold>
+            <connectionresource>/Channels/MQ/WebSphere MQ Connection.mqcon</connectionresource>
+            <destination>%%MQAdapterVariables/RRInvocationService-EGG-Notf/InQueue_MQ%%</destination>
+        </config>
+        <pd:inputBindings/>
+    </pd:starter>
+    <pd:endName>End</pd:endName>
+    <pd:endX>758</pd:endX>
+    <pd:endY>35</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables>
+        <ProcessSchemas>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="GatewayName" type="xsd:string"/>
+                        <xsd:element name="ServiceName" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </ProcessSchemas>
+    </pd:processVariables>
+    <pd:targetNamespace>http://xmlns.example.com/1308113567589</pd:targetNamespace>
+    <pd:activity name="Assign">
+        <pd:type>com.tibco.pe.core.AssignActivity</pd:type>
+        <pd:resourceType>ae.activities.assignActivity</pd:resourceType>
+        <pd:x>190</pd:x>
+        <pd:y>35</pd:y>
+        <config>
+            <variableName>ProcessSchemas</variableName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <GatewayName>
+                    <xsl:value-of select="$_globalVariables/ns5:GlobalVariables/MQAdapterVariables/RRInvocationService-EGG-Notf/GWName"/>
+                </GatewayName>
+                <ServiceName>
+                    <xsl:value-of select="$_globalVariables/ns5:GlobalVariables/MQAdapterVariables/RRInvocationService-EGG-Notf/GWName"/>
+                </ServiceName>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="CallSyncBusinessProcess">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>453</pd:x>
+        <pd:y>35</pd:y>
+        <config>
+            <processName>/CommonProcesses/SIBSMQGateway/SyncBusinessProcess_SIBS.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <FixedData>
+                    <xsl:value-of select="tib:base64-to-string($MQ-Listener/InteractionOutput/bytes)"/>
+                </FixedData>
+                <TransactionCode>
+                    <xsl:value-of select="substring(substring(tib:base64-to-string($MQ-Listener/InteractionOutput/bytes), 222, 312), 156, 4)"/>
+                </TransactionCode>
+                <RqUUID>
+                    <xsl:value-of select="substring(tib:base64-to-string($MQ-Listener/InteractionOutput/bytes), 381, 22)"/>
+                </RqUUID>
+                <ClientSystem>
+                    <xsl:value-of select="'SIBS'"/>
+                </ClientSystem>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogUnhandledError-1">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>205</pd:x>
+        <pd:y>172</pd:y>
+        <config>
+            <role>User</role>
+        </config>
+        <pd:inputBindings>
+            <ns:ActivityInput>
+                <xsl:choose xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+                    <xsl:when test="exists($_error_CallSyncBusinessProcess/root)">
+                        <message>
+                            <xsl:value-of select="concat('Error occured while sending reply to MQ Adapter. The stacktrace is:&#xD;', $_error/ns1:ErrorReport/StackTrace)"/>
+                        </message>
+                    </xsl:when>
+                    <xsl:when test="exists($_error_MQ-Sender/ns7:BwmqException/errorMessage)">
+                        <message>
+                            <xsl:value-of select="concat('Error occured while sending reply to MQ Adapter. The stacktrace is:&#xD;', $_error/ns1:ErrorReport/StackTrace)"/>
+                        </message>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <message>
+                            <xsl:value-of select="concat('Error occured while calling Business process in MQ Gateway. The stacktrace is:&#xD;', $_error/ns1:ErrorReport/StackTrace)"/>
+                        </message>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </ns:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="ParseRoutingRules">
+        <pd:type>com.tibco.pe.core.GetSharedVariableActivity</pd:type>
+        <pd:resourceType>ae.activities.getSharedVariable</pd:resourceType>
+        <pd:x>312</pd:x>
+        <pd:y>35</pd:y>
+        <config>
+            <variableConfig>/Schemas/Configurations/SharedRoutingRuleVariable.sharedvariable</variableConfig>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="MQ Sender">
+        <pd:type>com.tibco.plugin.bwmq.MqPutActivity</pd:type>
+        <pd:resourceType>plugin.bwmq.MqPutActivity</pd:resourceType>
+        <pd:x>604</pd:x>
+        <pd:y>35</pd:y>
+        <config>
+            <version>7.06.00</version>
+            <contentType>Text</contentType>
+            <desttype>QUEUE</desttype>
+            <dynamic>false</dynamic>
+            <lastSegment>false</lastSegment>
+            <persistence>Persistent</persistence>
+            <messagetype>MQMT_DATAGRAM</messagetype>
+            <expiration>0</expiration>
+            <priority>0</priority>
+            <reportCoaOptions>None</reportCoaOptions>
+            <reportCodOptions>None</reportCodOptions>
+            <reportExceptionOptions>None</reportExceptionOptions>
+            <reportExpiryOptions>None</reportExpiryOptions>
+            <multiMessage>None</multiMessage>
+            <segmentedMaxSize>0</segmentedMaxSize>
+            <asyncPut>false</asyncPut>
+            <passContext>all</passContext>
+            <clusterloadbalance>false</clusterloadbalance>
+            <segmentation>None</segmentation>
+            <connectionresource>/Channels/MQ/WebSphere MQ Connection.mqcon</connectionresource>
+        </config>
+        <pd:inputBindings>
+            <InteractionInput>
+                <mqproperties>
+                    <xsl:if test="$ParseRoutingRules/pfx3:RoutingRules/pfx3:RoutingRule[pfx3:GatewayName=$_globalVariables/ns5:GlobalVariables/MQAdapterVariables/RRInvocationService-EGG-Notf/GWName]/pfx3:OutQueue/pfx3:QueueName">
+                        <destination>
+                            <xsl:value-of select="$ParseRoutingRules/pfx3:RoutingRules/pfx3:RoutingRule[pfx3:GatewayName=$_globalVariables/ns5:GlobalVariables/MQAdapterVariables/RRInvocationService-EGG-Notf/GWName]/pfx3:OutQueue/pfx3:QueueName"/>
+                        </destination>
+                    </xsl:if>
+                    <xsl:if test="$MQ-Listener/InteractionOutput/mqproperties/correlationId">
+                        <correlationId>
+                            <xsl:value-of select="$MQ-Listener/InteractionOutput/mqproperties/correlationId"/>
+                        </correlationId>
+                    </xsl:if>
+                    <xsl:if test="$MQ-Listener/InteractionOutput/mqproperties/messageId">
+                        <messageId>
+                            <xsl:value-of select="$MQ-Listener/InteractionOutput/mqproperties/messageId"/>
+                        </messageId>
+                    </xsl:if>
+                    <xsl:if test="$MQ-Listener/InteractionOutput/mqproperties/replyToQueueName">
+                        <replyToQueueName>
+                            <xsl:value-of select="$MQ-Listener/InteractionOutput/mqproperties/replyToQueueName"/>
+                        </replyToQueueName>
+                    </xsl:if>
+                    <xsl:if test="$MQ-Listener/InteractionOutput/mqproperties/replyToQmgrName">
+                        <replyToQmgrName>
+                            <xsl:value-of select="$MQ-Listener/InteractionOutput/mqproperties/replyToQmgrName"/>
+                        </replyToQmgrName>
+                    </xsl:if>
+                    <format>
+                        <xsl:value-of select="$_globalVariables/ns5:GlobalVariables/MQAdapterVariables/RRInvocationService-EGG-Notf/MQMessageFormat"/>
+                    </format>
+                    <xsl:if test="$MQ-Listener/InteractionOutput/mqproperties/expiry">
+                        <expiry>
+                            <xsl:value-of select="$MQ-Listener/InteractionOutput/mqproperties/expiry"/>
+                        </expiry>
+                    </xsl:if>
+                    <xsl:if test="$MQ-Listener/InteractionOutput/mqproperties/priority">
+                        <priority>
+                            <xsl:value-of select="$MQ-Listener/InteractionOutput/mqproperties/priority"/>
+                        </priority>
+                    </xsl:if>
+                    <xsl:if test="$MQ-Listener/InteractionOutput/mqproperties/report">
+                        <report>
+                            <xsl:value-of select="$MQ-Listener/InteractionOutput/mqproperties/report"/>
+                        </report>
+                    </xsl:if>
+                </mqproperties>
+                <text>
+                    <xsl:value-of select="$CallSyncBusinessProcess/root/FixedRsData"/>
+                </text>
+            </InteractionInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>CallSyncBusinessProcess</pd:from>
+        <pd:to>LogUnhandledError-1</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CallSyncBusinessProcess</pd:from>
+        <pd:to>MQ Sender</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Assign</pd:from>
+        <pd:to>ParseRoutingRules</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MQ Listener</pd:from>
+        <pd:to>Assign</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MQ Listener</pd:from>
+        <pd:to>LogUnhandledError-1</pd:to>
+        <pd:lineType>Multiple Bends</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>ParseRoutingRules</pd:from>
+        <pd:to>CallSyncBusinessProcess</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MQ Sender</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MQ Sender</pd:from>
+        <pd:to>LogUnhandledError-1</pd:to>
+        <pd:lineType>Straight</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogUnhandledError-1</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:label>
+        <pd:name>Label</pd:name>
+        <pd:description>This process will be invoked from RRI service from MQ adapter. It will make a synchronous call to SOA service and will update SIBS with the output of SOA service</pd:description>
+        <pd:x>255</pd:x>
+        <pd:y>270</pd:y>
+        <pd:width>506</pd:width>
+        <pd:height>48</pd:height>
+        <pd:fontColor>-16777216</pd:fontColor>
+        <pd:color>-1</pd:color>
+        <pd:type>solid</pd:type>
+        <pd:thickness>0</pd:thickness>
+        <pd:fade>true</pd:fade>
+    </pd:label>
+</pd:ProcessDefinition>

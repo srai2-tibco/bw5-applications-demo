@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:fintranx-elements="http://schemas.ocbc.com/soa/emf/fintranx/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/fintranx/elements"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These elements comprises of content belonging to FinTranx Elements related messages sets, should be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+	<xs:element name="TransSeqNo" type="xs:string"/>
+	<xs:element name="CIFNoString" type="xs:string"/>
+	<xs:element name="PaymentCode" type="xs:string"/>
+	<xs:element name="SOARefNo" type="xs:string"/>
+	<xs:element name="Status" type="xs:string"/>
+	<xs:element name="ServerMessage" type="xs:string"/>
+	<xs:element name="BillingOrgCode" type="xs:string"/>
+	<xs:element name="BillingOrgName" type="xs:string"/>
+	<xs:element name="BillPaymentType" type="xs:string"/>
+	<xs:element name="BillingOrgAcctNo" type="xs:string"/>
+	<xs:element name="TranxCode" type="xs:string"/>
+	<xs:element name="LoginID" type="xs:string"/>
+	<xs:element name="BillRefNo" type="xs:string"/>
+	<xs:element name="Reference2" type="xs:string"/>
+	<xs:element name="ModeIndicator" type="xs:string"/>
+	<xs:element name="NickName" type="xs:string"/>
+	<xs:element name="Email" type="xs:string"/>
+	<xs:element name="RegisteredDate" type="xs:date"/>
+	<xs:element name="TranxParam" type="xs:string"/>
+	<xs:element name="Bname" type="xs:string"/>
+	<xs:element name="ServiceCharge" type="xs:double"/>
+	<xs:element name="Commission" type="xs:double"/>
+	<xs:element name="BillingOrgShortName" type="xs:string"/>
+	<xs:element name="FromAcctType" type="xs:string"/>
+	<xs:element name="TranxType" type="xs:string"/>
+	<xs:element name="WorkstationID" type="xs:string"/>
+	<xs:element name="Filler" type="xs:string"/>
+	<xs:element name="TellerID" type="xs:string"/>
+	<xs:element name="TranxDate" type="xs:date"/>
+	<xs:element name="JournalSeqNo" type="xs:string"/>
+	<xs:element name="FromAcctNo" type="xs:integer"/>
+	<xs:element name="Amount" type="xs:double"/>
+	<xs:element name="TelekomIndicator" type="xs:string"/>
+	<xs:element name="CurrencyCode" type="xs:string"/>
+	<xs:element name="ChannelType" type="xs:string"/>
+	<xs:element name="PSRefNo" type="xs:string"/>
+	<xs:element name="FieldPresence1" type="xs:string"/>
+	<xs:element name="FieldPresence2" type="xs:string"/>
+	<xs:element name="ToCreditCardNo" type="xs:integer"/>
+	<xs:element name="PaymentType" type="xs:string"/>
+	<xs:element name="AvailBalance" type="xs:double"/>
+	<xs:element name="LedgerBalance" type="xs:double"/>
+	<xs:element name="AvailLimit" type="xs:double"/>
+	<xs:element name="DailyLimit" type="xs:string"/>
+	<xs:element name="UsedLimit" type="xs:double"/>
+	<xs:element name="Version" type="xs:string"/>
+	<xs:element name="NewLimitCode" type="xs:string"/>
+	<xs:element name="DateToRetrieve" type="xs:date"/>
+	<xs:element name="Reason" type="xs:string"/>
+	<xs:element name="BeneficiaryNickname" type="xs:string"/>
+	<xs:element name="BeneficiaryName" type="xs:string"/>
+	<xs:element name="BeneficiaryAcctNo" type="xs:string"/>
+	<xs:element name="BeneficiaryBankCode" type="xs:string"/>
+	<xs:element name="BeneficiaryIDType" type="xs:string"/>
+	<xs:element name="BeneficiaryIDNo" type="xs:string"/>
+	<xs:element name="BeneficiaryBankFinInstitute" type="xs:string"/>
+	<xs:element name="BeneficiaryEmail" type="xs:string"/>
+	<xs:element name="CustomerRef" type="xs:string"/>
+	<xs:element name="IBGPSRefNo" type="xs:string"/>
+	<xs:element name="PSTranxRefNo" type="xs:string"/>
+	<xs:element name="ToAcctNoInt" type="xs:integer"/>
+	<xs:element name="ToAcctNo" type="xs:string"/>
+	<xs:element name="BeneficiaryAcctNoInt" type="xs:integer"/>
+	<xs:element name="BillParam" type="xs:string"/>
+	<xs:element name="AlertIndicator" type="xs:string"/>
+	<xs:element name="AlertType" type="xs:string"/>
+	<xs:element name="AlertCode" type="xs:string"/>
+	<xs:element name="AlertDesc" type="xs:string"/>
+	<xs:element name="FromChequeNumber" type="xs:integer"/>
+	<xs:element name="ToChequeNumber" type="xs:integer"/>
+	<xs:element name="ChequeNumber" type="xs:integer"/>
+	<xs:element name="TransactionStatus" type="xs:string"/>
+	<xs:element name="ChequeStatus" type="xs:string"/>
+
+	<!-- Requested By: Jyothi (24Sept2007) For NETS-CUP-->
+	<xs:element name="PassportNo" type="xs:string"/>
+</xs:schema>

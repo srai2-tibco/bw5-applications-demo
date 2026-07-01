@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:MQ-Envelop="http://schemas.ocbc.com/soa/mq/common/envelope/"
+	 targetNamespace="http://schemas.ocbc.com/soa/mq/common/envelope/"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>Internal base schema for SOA GW envelop , should be used for any mapping or content use.</xs:documentation>
+	</xs:annotation>
+	<xs:complexType name="MyMQDataType">
+		<xs:sequence>
+			<xs:element name="correlationID" type="xs:string" minOccurs="0"/>
+			<xs:element name="encoding" type="xs:int" minOccurs="0"/>
+			<xs:element name="expiry" type="xs:int" minOccurs="0"/>
+			<xs:element name="gatewayName" type="xs:string" minOccurs="0"/>
+			<xs:element name="messageData" type="xs:string" minOccurs="0"/>
+			<xs:element name="messageID" type="xs:string" minOccurs="0"/>
+			<xs:element name="persistence" type="xs:int" minOccurs="0"/>
+			<xs:element name="priority" type="xs:int" minOccurs="0"/>
+			<xs:element name="queueName" type="xs:string" minOccurs="0"/>
+			<xs:element name="replyToQM" type="xs:string" minOccurs="0"/>
+			<xs:element name="replyToQueue" type="xs:string" minOccurs="0"/>
+			<xs:element name="report" type="xs:int" minOccurs="0"/>
+			<xs:element name="routingRules" type="xs:string" minOccurs="0"/>
+			<xs:element name="serviceName" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="MQData" type="MQ-Envelop:MyMQDataType"/>
+	<xs:element name="GatewayEnvelop">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="MQ-Envelop:MQData"/>
+				<xs:any namespace="##any" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:anyAttribute namespace="##any" processContents="lax"/>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

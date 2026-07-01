@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>HandleLoanProviderErrors</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>256</LineLength>
+        <OffsetString>ERCODE(0,7)
+ERTYPE(7,8)
+ERSEVE(8,10)
+ERFLDN(10,20)
+EROVRB(20,23)
+ERDESC(23,173)
+EREXTN(173,256)</OffsetString>
+        <DataFormat>
+            <xsd:element name="LoanErrorDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="ERCODE" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ERTYPE" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ERSEVE" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ERFLDN" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="EROVRB" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ERDESC" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="EREXTN" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

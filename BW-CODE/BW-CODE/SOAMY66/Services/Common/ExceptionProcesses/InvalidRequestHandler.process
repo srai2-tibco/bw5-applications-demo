@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:ns="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:pfx3="http://schemas.ocbc.com/soa/emf/common/envelope-Extended" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://schemas.ocbc.com/soa/emf/common/header" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/body">
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/Internal/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/header" schemaLocation="/Schemas/Internal/CommonHeader.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope-Extended" schemaLocation="/Schemas/Internal/ServiceEnvelope-Extended.xsd"/>
+    <pd:name>Services/Common/ExceptionProcesses/InvalidRequestHandler.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="RequestXML" type="xsd:string"/>
+                    <xsd:element ref="pfx:ErrorEnvelope"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>39</pd:startX>
+    <pd:startY>60</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <xsl:copy-of select="$CallErrorHandlingProcess/root/pfx3:ServiceEnvelope"/>
+            <xsl:copy-of select="$CallErrorHandlingProcess/root/pfx2:ServiceEnvelope"/>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="pfx3:ServiceEnvelope" minOccurs="0"/>
+                    <xsd:element ref="pfx2:ServiceEnvelope" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>608</pd:endX>
+    <pd:endY>63</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1282539095136</pd:targetNamespace>
+    <pd:activity name="MapErrorResponse">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>306</pd:x>
+        <pd:y>62</pd:y>
+        <config>
+            <element ref="pfx2:ServiceHeader"/>
+        </config>
+        <pd:inputBindings>
+            <xsl:choose>
+                <xsl:when test="not(exists($_error))">
+                    <pfx2:ServiceHeader>
+                        <ns2:CommonDetail>
+                            <ns2:ServiceName>
+                                <xsl:value-of select="$Start/root/pfx:ErrorEnvelope/pfx:ErrorHeader/ns2:ServiceName"/>
+                            </ns2:ServiceName>
+                            <ns2:OperationCode>
+                                <xsl:value-of select="if (exists($Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:OperationCode)) then $Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:OperationCode&#xA;else 'NotKnown'"/>
+                            </ns2:OperationCode>
+                            <ns2:EMFVersion>
+                                <xsl:value-of select="if (exists($Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:EMFVersion)) then $Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:EMFVersion&#xA;else 'NotKnown'"/>
+                            </ns2:EMFVersion>
+                            <ns2:ServiceVersion>
+                                <xsl:value-of select="if (exists($Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:ServiceVersion)) then $Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:ServiceVersion&#xA;else 'NotKnown'"/>
+                            </ns2:ServiceVersion>
+                            <ns2:OperationVersion>
+                                <xsl:value-of select="if (exists($Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:OperationVersion)) then $Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:OperationVersion&#xA;else 'NotKnown'"/>
+                            </ns2:OperationVersion>
+                            <ns2:RqUuid>
+                                <xsl:value-of select="if (exists($Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:RqUuid)) then $Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:RqUuid&#xA;else 'NotKnown'"/>
+                            </ns2:RqUuid>
+                            <ns2:RsDateTime>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns2:RsDateTime>
+                            <ns2:RqExpiryTime>
+                                <xsl:value-of select="if (exists($Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:RqExpiryTime)) then $Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:RqExpiryTime&#xA;else '0'"/>
+                            </ns2:RqExpiryTime>
+                            <ns2:RecordControl>
+                                <ns2:ProviderControl/>
+                            </ns2:RecordControl>
+                            <ns2:RsNature>
+                                <ns2:RsResult>
+                                    <ns2:OperationCode>
+                                        <xsl:value-of select="if (exists($Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:OperationCode)) then $Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:OperationCode&#xA;else 'NotKnown'"/>
+                                    </ns2:OperationCode>
+                                    <ns2:TransactionRefNo>
+                                        <xsl:value-of select="if (exists($Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:RsNature/ns2:RsResult[1]/ns2:TransactionRefNo)) then $Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:RsNature/ns2:RsResult[1]/ns2:TransactionRefNo else 0"/>
+                                    </ns2:TransactionRefNo>
+                                    <ns2:RsStatus>
+                                        <xsl:value-of select="'ERROR'"/>
+                                    </ns2:RsStatus>
+                                </ns2:RsResult>
+                            </ns2:RsNature>
+                            <xsl:if test="$Start/root/pfx:ErrorEnvelope/pfx:ErrorHeader/pfx:CallingServiceName">
+                                <ns2:CallingServiceName>
+                                    <xsl:value-of select="$Start/root/pfx:ErrorEnvelope/pfx:ErrorHeader/pfx:CallingServiceName"/>
+                                </ns2:CallingServiceName>
+                            </xsl:if>
+                        </ns2:CommonDetail>
+                        <ns2:ProviderDetail/>
+                    </pfx2:ServiceHeader>
+                </xsl:when>
+                <xsl:otherwise>
+                    <pfx2:ServiceHeader>
+                        <ns2:CommonDetail>
+                            <ns2:ServiceName>
+                                <xsl:value-of select="$Start/root/pfx:ErrorEnvelope/pfx:ErrorHeader/ns2:ServiceName"/>
+                            </ns2:ServiceName>
+                            <ns2:OperationCode>
+                                <xsl:value-of select="'Not Available'"/>
+                            </ns2:OperationCode>
+                            <ns2:EMFVersion>
+                                <xsl:value-of select="'Not Available'"/>
+                            </ns2:EMFVersion>
+                            <ns2:ServiceVersion>
+                                <xsl:value-of select="'Not Available'"/>
+                            </ns2:ServiceVersion>
+                            <ns2:OperationVersion>
+                                <xsl:value-of select="'Not Available'"/>
+                            </ns2:OperationVersion>
+                            <ns2:RqUuid>
+                                <xsl:value-of select="'Not Available'"/>
+                            </ns2:RqUuid>
+                            <ns2:RsDateTime>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns2:RsDateTime>
+                            <ns2:RqExpiryTime>
+                                <xsl:value-of select="0"/>
+                            </ns2:RqExpiryTime>
+                            <ns2:RsNature>
+                                <ns2:RsResult>
+                                    <xsl:if test="$Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:OperationCode">
+                                        <ns2:OperationCode>
+                                            <xsl:value-of select="$Parse-XML/pfx2:ServiceHeader/ns2:CommonDetail/ns2:OperationCode"/>
+                                        </ns2:OperationCode>
+                                    </xsl:if>
+                                    <ns2:TransactionRefNo>
+                                        <xsl:value-of select="0"/>
+                                    </ns2:TransactionRefNo>
+                                    <ns2:RsStatus>
+                                        <xsl:value-of select="'Error'"/>
+                                    </ns2:RsStatus>
+                                </ns2:RsResult>
+                            </ns2:RsNature>
+                            <xsl:if test="$Start/root/pfx:ErrorEnvelope/pfx:ErrorHeader/pfx:CallingServiceName">
+                                <ns2:CallingServiceName>
+                                    <xsl:value-of select="$Start/root/pfx:ErrorEnvelope/pfx:ErrorHeader/pfx:CallingServiceName"/>
+                                </ns2:CallingServiceName>
+                            </xsl:if>
+                        </ns2:CommonDetail>
+                        <ns2:ProviderDetail/>
+                    </pfx2:ServiceHeader>
+                </xsl:otherwise>
+            </xsl:choose>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Parse XML">
+        <pd:type>com.tibco.plugin.xml.XMLParseActivity</pd:type>
+        <pd:resourceType>ae.activities.XMLParseActivity</pd:resourceType>
+        <pd:x>168</pd:x>
+        <pd:y>59</pd:y>
+        <config>
+            <inputStyle>text</inputStyle>
+            <xsdVersion>default</xsdVersion>
+            <validateOutput>false</validateOutput>
+            <term ref="pfx2:ServiceHeader"/>
+        </config>
+        <pd:inputBindings>
+            <xmlString>
+                <xsl:value-of select="$Start/root/RequestXML"/>
+            </xmlString>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Null">
+        <pd:type>com.tibco.plugin.timer.NullActivity</pd:type>
+        <pd:resourceType>ae.activities.null</pd:resourceType>
+        <pd:x>169</pd:x>
+        <pd:y>184</pd:y>
+        <config/>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="CallErrorHandlingProcess">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>452</pd:x>
+        <pd:y>63</pd:y>
+        <config>
+            <processName>/Services/Common/ExceptionProcesses/HandleError.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xsl:copy-of select="$Start/root/pfx:ErrorEnvelope/pfx:ErrorBody"/>
+                <xsl:copy-of select="$MapErrorResponse/pfx2:ServiceHeader"/>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>Parse XML</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MapErrorResponse</pd:from>
+        <pd:to>CallErrorHandlingProcess</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>MapErrorResponse</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse XML</pd:from>
+        <pd:to>Null</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Null</pd:from>
+        <pd:to>MapErrorResponse</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CallErrorHandlingProcess</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

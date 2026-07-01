@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx6="http://schemas.ocbc.com/soa/automic_service/Req/SM5016" xmlns:pfx7="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:pfx8="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:pfx9="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:pfx="http://schemas.ocbc.com/soa/emf/service/CBS-CustLookup-I" xmlns:pfx2="http://www.tibco.com/ns/no_namespace_schema_location/Services/CBS-CustLookup-I/Schemas/Fixed/CBS-CustLookup-I-Request.sharedparse" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:pfx3="http://www.tibco.com/ns/no_namespace_schema_location/Services/CBS-CustToCustRship-I/Schemas/Fixed/CBS-CustToCustRship-I-Request.sharedparse" xmlns:pfx4="http://schemas.ocbc.com/soa/emf/service/CBS-CustToCustRship-I" xmlns:pfx5="http://schemas.ocbc.com/soa/emf/common/body" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="##targetNamespace" xmlns:ns1="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:ns4="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:ns3="http://schemas.ocbc.com/soa/emf/service/CBS-CollRegOwner-CU" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ns6="http://schemas.ocbc.com/soa/emf/service/CBS-CollAddress-CU" xmlns:ns5="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:ns8="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:ns7="http://xmlns.example.com/unique/default/namespace/CBS-CustFacilityUtilisation-I" xmlns:ns13="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:ns9="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:ns12="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:ns11="http://schemas.ocbc.com/soa/emf/service/CBS-AcctLnTrancheStructureList-I" xmlns:ns10="http://schemas.ocbc.com/soa/emf/service/CBS-CustFacilityUtilisation-I" xmlns:ns17="http://schemas.ocbc.com/soa/emf/service/EBS_ActivateDormantAccount_U" xmlns:ns16="http://schemas.ocbc.com/soa/accounts/service/EBS_Inquiry_AccountBalance" xmlns:ns15="http://schemas.ocbc.com/soa/emf/service/EBS-GetRandomID" xmlns:ns14="http://schemas.ocbc.com/soa/emf/service/GetRandomID-I" xmlns:ns19="http://schemas.ocbc.com/soa/automic_service/Req/BC5608" xmlns:ns18="http://schemas.ocbc.com/soa/atomicservice/Req/UTS5002" xmlns:SOAUtilities="java://SOAUtilities" xmlns:ns20="http://schemas.ocbc.com/soa/atomic_service/Req/SM5016" xmlns:ns24="http://schemas.ocbc.com/soa/emf/service/SM5016" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns23="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns22="http://www.tibco.com/pe/EngineTypes" xmlns:ns21="http://schemas.ocbc.com/soa/atomicservice/Req/SM5016" xmlns:pfx11="http://www.tibco.com/schemas/CBS-FDDetails-AS-I/Services" xmlns:pfx12="http://schemas.ocbc.com/soa/emf/service/CBS-FDDetails-AS-I" xmlns:ns27="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" xmlns:ns26="http://schemas.ocbc.com/soa/emf/service/EBS-RetrCustATMList-AS-I" xmlns:ns25="http://schemas.ocbc.com/soa/emf/service/SDB-StatInqbyBxDetl-AS-I" xmlns:pfx10="http://www.tibco.com/schemas/SM5016/Services/SM5016/Schemas/XML/Schema.xsd">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Services/CBS-CustToCustRship-I/Schemas/Fixed/CBS-CustToCustRship-I-Request.sharedparse" schemaLocation="/Services/CBS-CustToCustRship-I/Schemas/Fixed/CBS-CustToCustRship-I-Request.sharedparse"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustToCustRship-I" schemaLocation="/Services/CBS-CustToCustRship-I/Schemas/XML/CBS-CustToCustRship-I.xsd"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Services/CBS-CustLookup-I/Schemas/Fixed/CBS-CustLookup-I-Request.sharedparse" schemaLocation="/Services/CBS-CustLookup-I/Schemas/Fixed/CBS-CustLookup-I-Request.sharedparse"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustLookup-I" schemaLocation="/Services/CBS-CustLookup-I/Schemas/XML/CBS-CustLookup-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CollRegOwner-CU" schemaLocation="/Services/CBS-CollRegOwner-CU/Schemas/XML/CBS-CollRegOwner-CU.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CollAddress-CU" schemaLocation="/Services/CBS-CollAddress-CU/Schemas/XML/CBS-CollAddress-CU.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-AcctLnTrancheStructureList-I" schemaLocation="/Services/CBS-AcctLnTrancheStructureList-I/Schemas/XML/CBS-AcctLnTrancheStructureList-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-CustFacilityUtilisation-I"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/GetRandomID-I" schemaLocation="/Services/GetRandomID-I/Schemas/XML/GetRandomID-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-GetRandomID" schemaLocation="/Services/EBS-GetRandomID/Schemas/XML/EBS-GetRandomID.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/accounts/service/EBS_Inquiry_AccountBalance" schemaLocation="/Services/EBS_Inquiry_AccountBalance/Schemas/XML/EBS_Inquiry_AccountBalance.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS_ActivateDormantAccount_U" schemaLocation="/Services/EBS_ActivateDormantAccount_U/Schemas/XML/EBS_ActivateDormantAccount_U.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/atomicservice/Req/UTS5002" schemaLocation="/Schemas/StoredProcedures/SM5027/SPRequest.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/automic_service/Req/BC5608" schemaLocation="/Schemas/StoredProcedures/BC5608/SPRequest.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/body" schemaLocation="/Schemas/XML/CommonBody.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/atomicservice/Req/SM5016" schemaLocation="/Schemas/StoredProcedures/SM5016/SPRequest.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/SM5016" schemaLocation="/Services/SM5016/Schemas/XML/SM5016.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/CBS-FDDetails-AS-I" schemaLocation="/Services/CBS-FDDetails-AS-I/Schemas/XML/RqSchema.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/SDB-StatInqbyBxDetl-AS-I" schemaLocation="/Services/SDB-StatInqbyBxDetl-AS-I/Schemas/XML/SDB-StatInqbyBxDetl-AS-I.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/service/EBS-RetrCustATMList-AS-I" schemaLocation="/Services/EBS-RetrCustATMList-AS-I/Schemas/XML/EBS-RetrCustATMList-AS-I.xsd"/>
+    <pd:name>Services/EBS-RetrCustATMList-AS-I/Version1.0/Operations/000/SemanticTransformationRq.process</pd:name>
+    <pd:description>Converts the EMF XML message to backend specific message format
+The current process is for AS400 Delimited text</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType ref="pfx7:ServiceBody"/>
+    <pd:startX>27</pd:startX>
+    <pd:startY>36</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <FixedRqBody>
+                <xsl:value-of select="$RenderRequest/Text"/>
+            </FixedRqBody>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRqBody" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>215</pd:endX>
+    <pd:endY>35</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element ref="pfx8:ErrorBody"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1283461589323</pd:targetNamespace>
+    <pd:activity name="RenderRequest">
+        <pd:type>com.tibco.plugin.parse.RenderActivity</pd:type>
+        <pd:resourceType>ae.activities.RenderActivity</pd:resourceType>
+        <pd:x>121</pd:x>
+        <pd:y>35</pd:y>
+        <config>
+            <ParseSharedConfig>/Services/EBS-RetrCustATMList-AS-I/Schemas/Fixed/DataFormat-Rq.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:coercions>
+            <pd:coercion xpath="$Start/pfx7:ServiceBody/*" element="ns26:RqDetail" cardinality=""/>
+        </pd:coercions>
+        <pd:inputBindings>
+            <Rows>
+                <xsl:for-each select="$Start/pfx7:ServiceBody/ns26:RqDetail">
+                    <RqDetail>
+                        <MessageTypeID>
+                            <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/EBS-RetrCustATMList-AS-I/MessageTypeID"/>
+                        </MessageTypeID>
+                        <BitMap>
+                            <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/EBS-RetrCustATMList-AS-I/BitMap"/>
+                        </BitMap>
+                        <AccessCode>
+                            <xsl:value-of select="ns12:AccessCode"/>
+                        </AccessCode>
+                        <TransactionCode>
+                            <xsl:value-of select="ns12:TransactionCode"/>
+                        </TransactionCode>
+                        <TransactionSubtype>
+                            <xsl:value-of select="ns:TransactionSubType"/>
+                        </TransactionSubtype>
+                        <FrontEndTraceNumber>
+                            <xsl:value-of select="ns26:FrontEndTraceNumber"/>
+                        </FrontEndTraceNumber>
+                        <SequenceNumber>
+                            <xsl:value-of select="ns12:SequenceNo"/>
+                        </SequenceNumber>
+                        <CIFKey>
+                            <xsl:value-of select="SOAUtilities:number2fix(ns:CIFKey, 19,0)"/>
+                        </CIFKey>
+                    </RqDetail>
+                </xsl:for-each>
+            </Rows>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Generate Error">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>123</pd:x>
+        <pd:y>148</pd:y>
+        <config>
+            <faultName>Error</faultName>
+        </config>
+        <pd:inputBindings>
+            <pfx9:ActivityInput>
+                <data>
+                    <root>
+                        <pfx8:ErrorBody>
+                            <pfx8:BWProcessContext>
+                                <pfx8:TrackingID>
+                                    <xsl:value-of select="$_processContext/ns22:ProcessContext/TrackingInfo[1]"/>
+                                </pfx8:TrackingID>
+                                <pfx8:ProcessStack>
+                                    <xsl:value-of select="$_error/ns22:ErrorReport/ProcessStack"/>
+                                </pfx8:ProcessStack>
+                            </pfx8:BWProcessContext>
+                            <pfx8:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </pfx8:Timestamp>
+                            <pfx8:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </pfx8:TraceLevel>
+                            <pfx5:ErrorDetail>
+                                <pfx5:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </pfx5:ErrorType>
+                                <pfx5:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/AuditGlobalVariables/ErrorCodes/RequestInvalid"/>
+                                </pfx5:ErrorCode>
+                                <pfx5:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </pfx5:ErrorStatus>
+                                <pfx5:ErrorDescription>
+                                    <xsl:value-of select="concat('General Error - ',$_error/ns22:ErrorReport/Msg)"/>
+                                </pfx5:ErrorDescription>
+                            </pfx5:ErrorDetail>
+                            <pfx8:LogDataInPersistantStore>
+                                <xsl:value-of select="$_globalVariables/ns23:GlobalVariables/LogDataInPersistantStore"/>
+                            </pfx8:LogDataInPersistantStore>
+                        </pfx8:ErrorBody>
+                    </root>
+                </data>
+            </pfx9:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>RenderRequest</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>RenderRequest</pd:from>
+        <pd:to>Generate Error</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65434</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>RenderRequest</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:EBS-MEPSIBFundTransfer-AS-I="http://schemas.ocbc.com/soa/emf/service/EBS-MEPSIBFundTransfer-AS-I"
+	 xmlns:account-elements="http://schemas.ocbc.com/soa/emf/account/elements"
+	 xmlns:emf-elements="http://schemas.ocbc.com/soa/emf/common/elements"
+	 xmlns:creditcard-elements="http://schemas.ocbc.com/soa/emf/creditcard/elements"
+	 xmlns:fintranx-elements="http://schemas.ocbc.com/soa/emf/fintranx/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/service/EBS-MEPSIBFundTransfer-AS-I"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/account/elements" schemaLocation="../../../../Schemas/BankingService/Account/AccountElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/common/elements" schemaLocation="../../../../Schemas/BaseService/CustomerProfile/CommonElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/creditcard/elements" schemaLocation="../../../../Schemas/BankingService/CreditCard/CreditCardElements.xsd"/>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/fintranx/elements" schemaLocation="../../../../Schemas/ExternalProviders/FinTranxElements.xsd"/>
+	<xs:element name="RqDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:AccessCode" minOccurs="0"/>
+				<xs:element ref="account-elements:TransactionCode" minOccurs="0"/>
+				<xs:element ref="emf-elements:TransactionSubType" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:FrontEndTraceNo" minOccurs="0"/>
+				<xs:element ref="account-elements:SequenceNo" minOccurs="0"/>
+				<xs:element ref="emf-elements:CIFNo" minOccurs="0"/>
+				<xs:element ref="account-elements:TransactionAmount" minOccurs="0"/>
+				<xs:element ref="account-elements:FromAccountNo" minOccurs="0"/>
+				<xs:element ref="account-elements:TransactionDate" minOccurs="0"/>
+				<xs:element ref="account-elements:ToAccountNo" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:ProcessingCode" minOccurs="0"/>
+				<xs:element ref="account-elements:BeneficiaryBankFinInstitute" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:ToAccountType" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:FromAccountType" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:PSRefNo" minOccurs="0"/>
+				<xs:element ref="fintranx-elements:ChannelType" minOccurs="0"/>
+				<xs:element ref="account-elements:BankCode" minOccurs="0"/>
+				<xs:element ref="account-elements:BeneficiaryName" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:DebtorBICCode" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:CreditorBICCode" minOccurs="0"/>
+				<xs:element ref="account-elements:AccountName" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:RecipientReference" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:PaymentDescription" minOccurs="0"/>
+				<xs:element ref="account-elements:Currency" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:PurposeCode" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:CreditorValidation" minOccurs="0"/>
+				<xs:element name="CreditorInfo" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element ref="emf-elements:IDType" minOccurs="0"/>
+							<xs:element ref="emf-elements:IDNo" minOccurs="0"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:InquiryRefNo" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:IPAddress" minOccurs="0"/>
+				<xs:element ref="account-elements:CustomerCategory" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RsDetail">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:FrontEndTraceNo" minOccurs="0"/>
+				<xs:element ref="account-elements:SequenceNo" minOccurs="0"/>
+				<xs:element ref="account-elements:TransactionTime" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:TransactionDate" minOccurs="0"/>
+				<xs:element ref="emf-elements:ResponseCode" minOccurs="0"/>
+				<xs:element ref="account-elements:BeneficiaryName" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:PSRefNo" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:PaymentStatus" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:PaymentStatusRemarks" minOccurs="0"/>
+				<xs:element ref="account-elements:SettlementDate" minOccurs="0"/>
+				<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:InquiryRefNo" minOccurs="0"/>
+				<xs:element name="CreditorInfo" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element ref="account-elements:BeneficiaryAccountNo" minOccurs="0"/>
+							<xs:element ref="account-elements:AccountType" minOccurs="0"/>
+							<xs:element ref="account-elements:AcctRelationshipType" minOccurs="0"/>
+							<xs:element ref="account-elements:ProductType" minOccurs="0"/>
+							<xs:element ref="account-elements:CustomerCategory" minOccurs="0"/>
+							<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:ResidentStatus" minOccurs="0"/>
+							<xs:element ref="EBS-MEPSIBFundTransfer-AS-I:ShariaCompliant" minOccurs="0"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="From">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditcard-elements:TransactionAmount" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="FrontEndTraceNo" type="xs:string"/>
+	<xs:element name="ProcessingCode" type="xs:integer"/>
+	<xs:element name="TransactionDate" type="xs:string"/>
+	<xs:element name="ToAccountType">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:AccountType" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PSRefNo" type="xs:string"/>
+	<xs:element name="InquiryRefNo" type="xs:string"/>
+	<xs:element name="PurposeCode" type="xs:string"/>
+	<xs:element name="CreditorValidation">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="Y"/>
+				<xs:enumeration value="N"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="PaymentStatus" type="xs:string"/>
+	<xs:element name="ResidentStatus" type="xs:string"/>
+	<xs:element name="ShariaCompliant">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="Y"/>
+				<xs:enumeration value="N"/>
+				<xs:enumeration value="U"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="PaymentStatusRemarks" type="xs:string"/>
+	<xs:element name="DebtorBICCode">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:BICCode" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PaymentDescription">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:Description" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RecipientReference" type="xs:string"/>
+	<xs:element name="CreditorBICCode">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="emf-elements:BICCode" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="IPAddress" type="xs:string"/>
+	<xs:element name="FromAccountType">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="account-elements:AccountType" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

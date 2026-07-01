@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-AddDelBeneficir-AS-CD-Dataformat-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>269</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubtype(50,52)
+FrontEndTraceNumber(52,54)
+SequenceNumber(54,82)
+CIFKey(82,101)
+SizeOfData(101,105)
+BeneficiaryBankCode(105,115)
+BBankFinancialInstitute(115,124)
+BeneficiaryAccNo(124,154)
+PaymentType(154,155)
+BeneficiaryName(155,195)
+BeneficiaryIDType(195,197)
+BeneficiaryIDNumber(197,209)
+BeneficaryNickName(209,259)
+BeneficiaryLimitCode(259,269)</OffsetString>
+        <DataFormat>
+            <xsd:element name="RqDetail">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string"/>
+                        <xsd:element name="BitMap" type="xsd:string"/>
+                        <xsd:element name="AccessCode" type="xsd:string"/>
+                        <xsd:element name="TransactionCode" type="xsd:string"/>
+                        <xsd:element name="TransactionSubtype" type="xsd:string"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string"/>
+                        <xsd:element name="CIFKey" type="xsd:string"/>
+                        <xsd:element name="SizeOfData" type="xsd:string"/>
+                        <xsd:element name="BeneficiaryBankCode" type="xsd:string"/>
+                        <xsd:element name="BBankFinancialInstitute" type="xsd:string"/>
+                        <xsd:element name="BeneficiaryAccNo" type="xsd:string"/>
+                        <xsd:element name="PaymentType" type="xsd:string"/>
+                        <xsd:element name="BeneficiaryName" type="xsd:string"/>
+                        <xsd:element name="BeneficiaryIDType" type="xsd:string"/>
+                        <xsd:element name="BeneficiaryIDNumber" type="xsd:string"/>
+                        <xsd:element name="BeneficaryNickName" type="xsd:string"/>
+                        <xsd:element name="BeneficiaryLimitCode" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

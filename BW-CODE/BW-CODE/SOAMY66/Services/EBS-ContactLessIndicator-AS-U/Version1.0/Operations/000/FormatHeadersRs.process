@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:as194="http://schemas.ocbc.com/soa/emf/service/EBS-GetRandomNo-AS-I" xmlns:emf9="http://schemas.ocbc.com/soa/emf/account/elements" xmlns:emf8="http://schemas.ocbc.com/soa/emf/trade/elements" xmlns:emf7="http://schemas.ocbc.com/soa/emf/payment/elements" xmlns:emf6="http://schemas.ocbc.com/soa/emf/service/retrieve" xmlns:emf5="http://schemas.ocbc.com/soa/emf/common/header" xmlns:emf51="http://schemas.ocbc.com/soa/emf/collateral/aggregates" xmlns:emf4="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:emf52="http://schemas.ocbc.com/soa/emf/facility/aggregates" xmlns:emf3="http://schemas.ocbc.com/soa/emf/common/elements" xmlns:emf2="http://schemas.ocbc.com/soa/emf/common/body" xmlns:emf50="http://schemas.ocbc.com/soa/emf/account/aggregates" xmlns:emf11="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" xmlns:emf55="http://schemas.ocbc.com/soa/emf/fintranx/elements" xmlns:emf1="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:emf12="http://schemas.ocbc.com/soa/emf/common/gateway" xmlns:emf56="http://schemas.ocbc.com/soa/emf/accountEnquiry/elements" xmlns:emf53="http://schemas.ocbc.com/soa/emf/common/aggregates" xmlns:emf10="http://schemas.ocbc.com/soa/emf/loan/elements" xmlns:emf54="http://schemas.ocbc.com/soa/emf/accountEnquiry/aggregates" xmlns:was194="http://schemas.ocbc.com/soa/WSDL/service/EBS-GetRandomNo-AS-I" xmlns:emf59="http://schemas.ocbc.com/soa/fx/elements" xmlns:emf15="http://schemas.ocbc.com/soa/emf/xfer/elments" xmlns:emf57="http://schemas.ocbc.com/soa/emf/common/elementslist" xmlns:emf13="http://schemas.ocbc.com/soa/emf/collateral/elements" xmlns:emf58="http://schemas.ocbc.com/soa/emf/creditcard/elements" xmlns:emf14="http://schemas.ocbc.com/soa/emf/facility/elements" xmlns:leaf1="http://www.tibco.com/schemas/ICC_ELF/Configurations/Shared/Schemas/Custom/Exception Logging/ExceptionSchema.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:jdbc="http://schemas.ocbc.com/soa/emf/jdbc/envelope" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl" xmlns:ws1="http://schemas.ocbc.com/soa/webservice/service/retrieve" xmlns:mdas194="http://www.tibco.com/schemas/OCBC_SIBS_AtomicServices/Services/EBS-GetRandomNo-AS-I/Schemas/XML/MQData.xsd" xmlns:env="http://schemas.xmlsoap.org/soap/envelope" xmlns:tib3="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:tib4="http://www.tibco.com/pe/DeployedVarsType" xmlns:tib1="http://www.tibco.com/bw/xslt/custom-functions" xmlns:tib2="http://www.tibco.com/pe/EngineTypes" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:sp2="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/EBS-ApplicationHeader.sharedparse" xmlns:sp1="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-DSPHeader.sharedparse" xmlns:sp4="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-ApplicationHeader.sharedparse" xmlns:sp3="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/SIBS-DSPHeader-CN.sharedparse" xmlns:sp6="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-ApplicationHeader-LN.sharedparse" xmlns:sp5="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/EBS-DSPHeader.sharedparse" xmlns:tib7="http://www.tibco.com/xmlns/ae2xsd/2002/05/ae/MQAESchema" xmlns:tib5="http://www.tibco.com/namespaces/tnt/plugins/jms" xmlns:tib6="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-ApplicationHeader.sharedparse" schemaLocation="/Schemas/Fixed/EBS-ApplicationHeader.sharedparse"/>
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/Schemas/Fixed/CBS-DSPHeader.sharedparse" schemaLocation="/Schemas/Fixed/EBS-DSPHeader.sharedparse"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/envelope/" schemaLocation="/Schemas/Internal/ServiceEnvelope.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="/Schemas/Internal/AuditLog.xsd"/>
+    <xsd:import namespace="http://schemas.ocbc.com/soa/sibs&amp;ipm/dataformat" schemaLocation="/Schemas/Internal/MessageFormatAggregate.xsd"/>
+    <pd:name>Services/EBS-ContactLessIndicator-AS-U/Version1.0/Operations/000/FormatHeadersRs.process</pd:name>
+    <pd:description>Converts the backend specific message format Headers to EMF XML message
+The current process is for AS400 Fixed text</pd:description>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="Headers">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="MULHeader" type="xsd:string"/>
+                    <xsd:element name="DSPHeader" type="xsd:string"/>
+                    <xsd:element name="ApplicationHeader" type="xsd:string"/>
+                    <xsd:element ref="emf1:ServiceHeader"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>128</pd:startX>
+    <pd:startY>92</pd:startY>
+    <pd:returnBindings>
+        <root>
+            <xsl:copy-of select="$MapHeaders/root/emf1:ServiceHeader"/>
+            <xsl:for-each select="$Parse-Data/Output/Rows/ApplicationHeader[1]">
+                <emf11:ApplicationHeader>
+                    <emf11:ResponseResultCode>
+                        <xsl:value-of select="ResponseResultCode"/>
+                    </emf11:ResponseResultCode>
+                    <emf11:SourceID>
+                        <xsl:value-of select="SourceID"/>
+                    </emf11:SourceID>
+                    <emf11:DestinationID>
+                        <xsl:value-of select="DestinationID"/>
+                    </emf11:DestinationID>
+                    <emf11:ReturnDataQueueName>
+                        <xsl:value-of select="ReturnDataQueueName"/>
+                    </emf11:ReturnDataQueueName>
+                    <emf11:ReturnDataQueueLibraryName>
+                        <xsl:value-of select="ReturnDataQueueLibraryName"/>
+                    </emf11:ReturnDataQueueLibraryName>
+                    <emf11:TerminalID>
+                        <xsl:value-of select="TerminalID"/>
+                    </emf11:TerminalID>
+                    <emf11:BankNumber>
+                        <xsl:value-of select="BankNumber"/>
+                    </emf11:BankNumber>
+                    <emf11:BranchNumber>
+                        <xsl:value-of select="BranchNumber"/>
+                    </emf11:BranchNumber>
+                    <emf11:Teller-UserID>
+                        <xsl:value-of select="Teller-UserID"/>
+                    </emf11:Teller-UserID>
+                    <emf11:LocalReviewSupervisorID>
+                        <xsl:value-of select="LocalReviewSupervisorID"/>
+                    </emf11:LocalReviewSupervisorID>
+                    <emf11:LocalOverride-TransmitSupervisorID>
+                        <xsl:value-of select="LocalOverride-TransmitSupervisorID"/>
+                    </emf11:LocalOverride-TransmitSupervisorID>
+                    <emf11:HostOverrideSupervisorID>
+                        <xsl:value-of select="HostOverrideSupervisorID"/>
+                    </emf11:HostOverrideSupervisorID>
+                    <emf11:TransactionCode>
+                        <xsl:value-of select="TransactionCode"/>
+                    </emf11:TransactionCode>
+                    <emf11:ActionCode>
+                        <xsl:value-of select="ActionCode"/>
+                    </emf11:ActionCode>
+                    <emf11:TransactionMode>
+                        <xsl:value-of select="TransactionMode"/>
+                    </emf11:TransactionMode>
+                    <emf11:RequestorReferenceNumber>
+                        <xsl:value-of select="RequestorReferenceNumber"/>
+                    </emf11:RequestorReferenceNumber>
+                    <emf11:ServerReferenceNumber>
+                        <xsl:value-of select="ServerReferenceNumber"/>
+                    </emf11:ServerReferenceNumber>
+                    <emf11:ReconciliationKey>
+                        <xsl:value-of select="ReconciliationKey"/>
+                    </emf11:ReconciliationKey>
+                    <emf11:NoOfRecordsToRetrieve>
+                        <xsl:value-of select="NoOfRecordsToRetrieve"/>
+                    </emf11:NoOfRecordsToRetrieve>
+                    <emf11:MoreRecordsIndicator>
+                        <xsl:value-of select="MoreRecordsIndicator"/>
+                    </emf11:MoreRecordsIndicator>
+                    <emf11:SearchMethod>
+                        <xsl:value-of select="SearchMethod"/>
+                    </emf11:SearchMethod>
+                    <emf11:SearchKey>
+                        <xsl:value-of select="SearchKey"/>
+                    </emf11:SearchKey>
+                    <emf11:ResponseCode1>
+                        <xsl:value-of select="ResponseCode1"/>
+                    </emf11:ResponseCode1>
+                    <emf11:ResponseDescription1>
+                        <xsl:value-of select="ResponseDescription1"/>
+                    </emf11:ResponseDescription1>
+                    <emf11:ResponseCode2>
+                        <xsl:value-of select="ResponseCode2"/>
+                    </emf11:ResponseCode2>
+                    <emf11:ResponseDescription2>
+                        <xsl:value-of select="ResponseDescription2"/>
+                    </emf11:ResponseDescription2>
+                    <emf11:ResponseCode3>
+                        <xsl:value-of select="ResponseCode3"/>
+                    </emf11:ResponseCode3>
+                    <emf11:ResponseDescription3>
+                        <xsl:value-of select="ResponseDescription3"/>
+                    </emf11:ResponseDescription3>
+                    <emf11:ResponseCode4>
+                        <xsl:value-of select="ResponseCode4"/>
+                    </emf11:ResponseCode4>
+                    <emf11:ResponseDescription4>
+                        <xsl:value-of select="ResponseDescription4"/>
+                    </emf11:ResponseDescription4>
+                    <emf11:ResponseCode5>
+                        <xsl:value-of select="ResponseCode5"/>
+                    </emf11:ResponseCode5>
+                    <emf11:ResponseDescription5>
+                        <xsl:value-of select="ResponseDescription5"/>
+                    </emf11:ResponseDescription5>
+                    <emf11:DateInFromClient>
+                        <xsl:value-of select="DateInFromClient"/>
+                    </emf11:DateInFromClient>
+                    <emf11:TimeInFromClient>
+                        <xsl:value-of select="TimeInFromClient"/>
+                    </emf11:TimeInFromClient>
+                    <emf11:TransactionType>
+                        <xsl:value-of select="TransactionType"/>
+                    </emf11:TransactionType>
+                </emf11:ApplicationHeader>
+            </xsl:for-each>
+        </root>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element ref="emf1:ServiceHeader"/>
+                    <xsd:element ref="emf11:ApplicationHeader"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>440</pd:endX>
+    <pd:endY>94</pd:endY>
+    <pd:errorSchemas>
+        <Error ref="emf4:ErrorBody"/>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1286953971275</pd:targetNamespace>
+    <pd:activity name="MapHeaders">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>217</pd:x>
+        <pd:y>95</pd:y>
+        <config>
+            <element>
+                <xsd:element name="root">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element ref="emf1:ServiceHeader"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </element>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <emf1:ServiceHeader>
+                    <emf5:CommonDetail>
+                        <emf5:ServiceName>
+                            <xsl:value-of select="$Start/Headers/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceName"/>
+                        </emf5:ServiceName>
+                        <emf5:OperationCode>
+                            <xsl:value-of select="$Start/Headers/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationCode"/>
+                        </emf5:OperationCode>
+                        <emf5:EMFVersion>
+                            <xsl:value-of select="$Start/Headers/emf1:ServiceHeader/emf5:CommonDetail/emf5:EMFVersion"/>
+                        </emf5:EMFVersion>
+                        <emf5:ServiceVersion>
+                            <xsl:value-of select="$Start/Headers/emf1:ServiceHeader/emf5:CommonDetail/emf5:ServiceVersion"/>
+                        </emf5:ServiceVersion>
+                        <emf5:OperationVersion>
+                            <xsl:value-of select="$Start/Headers/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationVersion"/>
+                        </emf5:OperationVersion>
+                        <emf5:RqUuid>
+                            <xsl:value-of select="$Start/Headers/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqUuid"/>
+                        </emf5:RqUuid>
+                        <emf5:RsDateTime>
+                            <xsl:value-of select="current-dateTime()"/>
+                        </emf5:RsDateTime>
+                        <emf5:RqExpiryTime>
+                            <xsl:value-of select="$Start/Headers/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqExpiryTime"/>
+                        </emf5:RqExpiryTime>
+                        <emf5:RecordControl>
+                            <emf5:ProviderControl>
+                                <emf5:MoreIndicator>
+                                    <xsl:value-of select="substring($Start/Headers/ApplicationHeader, 141, 1)"/>
+                                </emf5:MoreIndicator>
+                                <emf5:Cursor>
+                                    <xsl:value-of select="tib1:trim(substring($Start/Headers/ApplicationHeader, 143, 100))"/>
+                                </emf5:Cursor>
+                            </emf5:ProviderControl>
+                        </emf5:RecordControl>
+                        <emf5:RsNature>
+                            <emf5:RsResult>
+                                <emf5:OperationCode>
+                                    <xsl:value-of select="$Start/Headers/emf1:ServiceHeader/emf5:CommonDetail/emf5:OperationCode"/>
+                                </emf5:OperationCode>
+                                <emf5:TransactionRefNo>
+                                    <xsl:value-of select="$Start/Headers/emf1:ServiceHeader/emf5:CommonDetail/emf5:RqNature/emf5:TransactionRefNo"/>
+                                </emf5:TransactionRefNo>
+                                <xsl:choose>
+                                    <xsl:when test="substring($Start/Headers/ApplicationHeader, 1, 2)=tib1:trim('AA')">
+                                        <emf5:RsStatus>
+                                            <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/CommonVariables/RsStatus/Success"/>
+                                        </emf5:RsStatus>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <emf5:RsStatus>
+                                            <xsl:value-of select="$_globalVariables/tib4:GlobalVariables/CommonVariables/RsStatus/Failure"/>
+                                        </emf5:RsStatus>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                            </emf5:RsResult>
+                        </emf5:RsNature>
+                        <xsl:copy-of select="$Start/Headers/emf1:ServiceHeader/emf5:CommonDetail/emf5:RemarkDetail"/>
+                    </emf5:CommonDetail>
+                    <xsl:for-each select="$Start/Headers/emf1:ServiceHeader/emf5:ClientDetail">
+                        <emf5:ProviderDetail>
+                            <emf5:ID>
+                                <xsl:value-of select="emf5:ID"/>
+                            </emf5:ID>
+                            <emf5:Organization>
+                                <xsl:value-of select="emf5:Organization"/>
+                            </emf5:Organization>
+                            <emf5:Subsystem>
+                                <xsl:value-of select="emf5:Subsystem"/>
+                            </emf5:Subsystem>
+                            <xsl:for-each select="emf5:RegionDetail">
+                                <emf5:RegionDetail>
+                                    <emf5:RegionCode>
+                                        <xsl:value-of select="emf5:RegionCode"/>
+                                    </emf5:RegionCode>
+                                    <emf5:CountryCode>
+                                        <xsl:value-of select="emf5:CountryCode"/>
+                                    </emf5:CountryCode>
+                                </emf5:RegionDetail>
+                            </xsl:for-each>
+                            <emf5:Channel>
+                                <xsl:value-of select="emf5:Channel"/>
+                            </emf5:Channel>
+                            <xsl:for-each select="emf5:UserDetail">
+                                <emf5:UserDetail>
+                                    <emf5:UserId>
+                                        <xsl:value-of select="emf5:UserId"/>
+                                    </emf5:UserId>
+                                    <emf5:UserRole>
+                                        <xsl:value-of select="emf5:UserRole"/>
+                                    </emf5:UserRole>
+                                    <emf5:UserPassword>
+                                        <xsl:value-of select="emf5:UserPassword"/>
+                                    </emf5:UserPassword>
+                                </emf5:UserDetail>
+                            </xsl:for-each>
+                        </emf5:ProviderDetail>
+                    </xsl:for-each>
+                    <xsl:copy-of select="$Start/Headers/emf1:ServiceHeader/emf5:SecurityDetail"/>
+                </emf1:ServiceHeader>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Parse Data">
+        <pd:type>com.tibco.plugin.parse.ParseActivity</pd:type>
+        <pd:resourceType>ae.activities.ParseActivity</pd:resourceType>
+        <pd:x>331</pd:x>
+        <pd:y>94</pd:y>
+        <config>
+            <InputType>String</InputType>
+            <Encoding>ASCII</Encoding>
+            <ParseSharedConfig>/Schemas/Fixed/CBS-ApplicationHeader.sharedparse</ParseSharedConfig>
+        </config>
+        <pd:inputBindings>
+            <Input>
+                <text>
+                    <xsl:value-of select="$Start/Headers/ApplicationHeader"/>
+                </text>
+                <noOfRecords>
+                    <xsl:value-of select="-1"/>
+                </noOfRecords>
+            </Input>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>MapHeaders</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>MapHeaders</pd:from>
+        <pd:to>Parse Data</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Parse Data</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

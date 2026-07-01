@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 xmlns:fx-aggregates="http://schemas.ocbc.com/soa/fx/aggregates"
+	 xmlns:fx-elements="http://schemas.ocbc.com/soa/fx/elements"
+	 targetNamespace="http://schemas.ocbc.com/soa/fx/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<annotation>
+		<documentation>This complex/simple aggregate comprises of content belonging to FX related messages sets.</documentation>
+	</annotation>
+	<import namespace="http://schemas.ocbc.com/soa/fx/elements"  schemaLocation="FXElements.xsd"/>
+	<element name="ContractNumber" type="xsd:string"/>
+	<element name="NostroAccount">
+		<complexType>
+			<sequence>
+				<element ref="fx-elements:NostroCurrency" minOccurs="0"/>
+				<element ref="fx-elements:NostroSerialNumber" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FXDealDetails">
+		<complexType>
+			<sequence>
+				<element ref="fx-elements:ContractNumber" minOccurs="0"/>
+				<element ref="fx-elements:FromSequenceNumber" minOccurs="0"/>
+				<element ref="fx-elements:ToSequenceNumber" minOccurs="0"/>
+				<element ref="fx-elements:RecordSequenceNumber" minOccurs="0"/>
+				<element ref="fx-elements:PaySequenceNumber" minOccurs="0"/>
+				<element ref="fx-elements:LSSequenceNumber" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FXContractInfo">
+		<complexType>
+			<sequence>
+				<element ref="fx-elements:ContractNumber"/>
+				<element ref="fx-elements:ExchangeRate" minOccurs="0"/>
+				<element ref="fx-elements:ContractDate" minOccurs="0"/>
+				<element ref="fx-elements:ValueDate" minOccurs="0"/>
+				<element ref="fx-elements:SellAmount" minOccurs="0"/>
+				<element ref="fx-elements:BuyAmount" minOccurs="0"/>
+				<element ref="fx-elements:DealerCode" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<complexType name="Amount">
+		<sequence>
+			<element ref="fx-elements:Amount"/>
+		</sequence>
+	</complexType>
+	<element name="ExchangeAmountDetails">
+		<complexType>
+			<sequence>
+				<element ref="fx-elements:CurrencyCode" minOccurs="0"/>
+				<element ref="fx-elements:Amount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="FXContractOrginDetails">
+		<complexType>
+			<sequence>
+				<element ref="fx-elements:OrginDepartment"/>
+				<element ref="fx-elements:ApplicationUser"/>
+				<element ref="fx-elements:ApplicationDate"/>
+				<element ref="fx-elements:ApplicationTime"/>
+			</sequence>
+		</complexType>
+	</element>
+
+	<!-- Requested By: Ramesh (04July2007) For MINT Migration Grp-II project-->
+	<element name="OriginalAmountDetails">
+		<complexType>
+			<sequence>
+				<element ref="fx-elements:CurrencyCode" minOccurs="0"/>
+				<element ref="fx-elements:Amount" minOccurs="0"/>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

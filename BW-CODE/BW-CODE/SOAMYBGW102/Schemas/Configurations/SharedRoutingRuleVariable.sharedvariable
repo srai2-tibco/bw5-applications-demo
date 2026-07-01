@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/gateway">
+    <import namespace="http://schemas.ocbc.com/soa/emf/common/gateway" schemaLocation="/Schemas/XML/CommonGateway.xsd"/>
+    <name>SharedRoutingRuleVariable</name>
+    <resourceType>ae.shared.sharedVariable</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <persistent>false</persistent>
+        <multi-engine>false</multi-engine>
+        <initialValue>none</initialValue>
+        <xsdString ref="pfx:RoutingRules"/>
+    </config>
+</BWSharedResource>

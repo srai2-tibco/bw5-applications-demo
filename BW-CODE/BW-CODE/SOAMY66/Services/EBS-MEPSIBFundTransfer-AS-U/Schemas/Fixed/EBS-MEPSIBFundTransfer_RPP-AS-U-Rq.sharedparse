@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>EBS-MEPSIBFundTransfer_RPP-AS-U-Rq</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>926</LineLength>
+        <OffsetString>MessageTypeID(0,8)
+BitMap(8,24)
+AccessCode(24,44)
+TransactionCode(44,50)
+TransactionSubType(50,52)
+FrontEndTraceNumber(52,54)
+SequenceNumber(54,82)
+CIFKey(82,101)
+TransactionAmount(101,111)
+FromAccountNumber(111,130)
+SizeOfData(130,134)
+DebtorBICCODE(134,145)
+FromAccountName(145,285)
+CreditorBICCode(285,296)
+ToAccountName(296,436)
+ToAccountNumber(436,471)
+Currency(471,474)
+RecipientReference(474,614)
+PaymentDescription(614,754)
+PurposeCode(754,758)
+CreditorValidationRequired(758,759)
+CreditorIdentificationType(759,761)
+CreditorIdentificationId(761,781)
+OrignialMessageID(781,816)
+IPAddress(816,916)
+CustomerCategory(916,926)</OffsetString>
+        <DataFormat>
+            <xsd:element name="FixedRqDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageTypeID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="AccessCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionSubType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CIFKey" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionAmount" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FromAccountNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SizeOfData" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DebtorBICCODE" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FromAccountName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CreditorBICCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ToAccountName" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ToAccountNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Currency" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="RecipientReference" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PaymentDescription" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="PurposeCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CreditorValidationRequired" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CreditorIdentificationType" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CreditorIdentificationId" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="OrignialMessageID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="IPAddress" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CustomerCategory" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

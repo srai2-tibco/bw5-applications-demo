@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:hs="http://www.hadassah.org.il/CarInsuranceEventsSchema.xsd"
+	 targetNamespace="http://www.hadassah.org.il/CarInsuranceEventsSchema.xsd"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:element name="SourceRecord">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Month" type="xs:string" minOccurs="0"/>
+				<xs:element name="PolicyNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="InsuredName" type="xs:string" minOccurs="0"/>
+				<xs:element name="InsuredID" type="xs:string"/>
+				<xs:element name="AddDate" type="xs:string" minOccurs="0"/>
+				<xs:element name="InsuranceStartDate" type="xs:string"/>
+				<xs:element name="OriginalInsuranceEndDate" type="xs:string"/>
+				<xs:element name="VehiclePropertyApprovalDate" type="xs:string" minOccurs="0"/>
+				<xs:element name="ApprovalSupplementDate" type="xs:string" minOccurs="0"/>
+				<xs:element name="LicenseNumber" type="xs:string"/>
+				<xs:element name="ModelCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="YearCreated" type="xs:string" minOccurs="0"/>
+				<xs:element name="MandatoryPremium" type="xs:string" minOccurs="0"/>
+				<xs:element name="BasicPropertyPremium" type="xs:string" minOccurs="0"/>
+				<xs:element name="ComprehensiveInsuranceExtras" type="xs:string" minOccurs="0"/>
+				<xs:element name="AccessoriesComprehensiveInsuranceExtras" type="xs:string" minOccurs="0"/>
+				<xs:element name="ExtraComprehensiveInsuranceForClaims" type="xs:string" minOccurs="0"/>
+				<xs:element name="TotalBillableEmployee" type="xs:string" minOccurs="0"/>
+				<xs:element name="TotalPaymentFromHadassah" type="xs:string"/>
+				<xs:element name="TotalPaymentToHarel" type="xs:string" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="file8164AllLinesType">
+		<xs:sequence>
+			<xs:element name="EventID" type="xs:string"/>
+			<xs:element name="FactoryID" type="xs:string"/>
+			<xs:element name="EmployeeNum" type="xs:string"/>
+			<xs:element name="UpdateCode" type="xs:string"/>
+			<xs:element name="SubEvent" type="xs:string"/>
+			<xs:element name="Nomination" type="xs:string"/>
+			<xs:element name="PaymentType" type="xs:string"/>
+			<xs:element name="ValidityDate" type="xs:string"/>
+			<xs:element name="ExperationDate" type="xs:string"/>
+			<xs:element name="RowNum" type="xs:string"/>
+			<xs:element name="SegementSize" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="file8164Line1Type">
+		<xs:complexContent>
+			<xs:extension base="hs:file8164AllLinesType">
+				<xs:sequence>
+					<xs:element name="PaymentMethods" type="xs:string"/>
+					<xs:element name="InsuranceAmount" type="xs:string"/>
+					<xs:element name="CalcPayment" type="xs:string"/>
+					<xs:element name="PaymentsCount" type="xs:string"/>
+					<xs:element name="Ceiling" type="xs:string"/>
+					<xs:element name="LastUpdateDate" type="xs:string"/>
+					<xs:element name="UpdatedBy" type="xs:string"/>
+					<xs:element name="InsuranceStartDate" type="xs:string"/>
+					<xs:element name="InsuranceEndDate" type="xs:string"/>
+					<xs:element name="ModelPart1" type="xs:string"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="file8164Line2Type">
+		<xs:complexContent>
+			<xs:extension base="hs:file8164AllLinesType">
+				<xs:sequence>
+					<xs:element name="ModelPart2" type="xs:string"/>
+					<xs:element name="CarLicenseNumber7" type="xs:string"/>
+					<xs:element name="YoungInsurance" type="xs:string"/>
+					<xs:element name="AccessoriesInsurance" type="xs:string"/>
+					<xs:element name="RadioInsurance" type="xs:string"/>
+					<xs:element name="TotalExtras" type="xs:string"/>
+					<xs:element name="Ceiling" type="xs:string"/>
+					<xs:element name="Inactive" type="xs:string"/>
+					<xs:element name="CeilingSample" type="xs:string"/>
+					<xs:element name="CarLicenseNumber8" type="xs:string"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="File8164Line1" type="hs:file8164Line1Type"/>
+	<xs:element name="File8164Line2" type="hs:file8164Line2Type"/>
+	<xs:element name="File212Line">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="EventID" type="xs:string"/>
+				<xs:element name="FactoryID" type="xs:string"/>
+				<xs:element name="EmployeeNum" type="xs:string"/>
+				<xs:element name="InsuranceStartDate" type="xs:string"/>
+				<xs:element name="Code" type="xs:string"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CarInsuranceEventsInput">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="SourceFile" type="xs:string"/>
+				<xs:element name="DestFile8164Name" type="xs:string"/>
+				<xs:element name="DestFile212Name" type="xs:string"/>
+				<xs:element name="DestFilesLocation" type="xs:string"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

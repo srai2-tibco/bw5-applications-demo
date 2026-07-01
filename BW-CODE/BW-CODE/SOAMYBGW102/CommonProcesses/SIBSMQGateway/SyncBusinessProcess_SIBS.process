@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx="http://schemas.ocbc.com/soa/emf/common/header" xmlns:pfx2="http://schemas.ocbc.com/soa/emf/service/CBS-CustLookup-I" xmlns:ns="http://www.tibco.com/pe/DeployedVarsType" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns2="http://schemas.ocbc.com/soa/emf/common/auditlog" xmlns:ns1="http://www.tibco.com/pe/EngineTypes" xmlns:ns4="http://schemas.ocbc.com/soa/emf/service/CBS-CollAddress-CU" xmlns:ns3="http://schemas.ocbc.com/soa/emf/service/CBS-CustToCustRship-I" xmlns:ns31="http://schemas.ocbc.com/soa/emf/service/CBS-CollRegOwner-CU" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns12="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:BW="java://com.tibco.pe.core.JavaCustomXPATHFunctions" xmlns:ns22="http://schemas.ocbc.com/soa/emf/common/body">
+    <pd:name>CommonProcesses/SIBSMQGateway/SyncBusinessProcess_SIBS.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedData" type="xsd:string"/>
+                    <xsd:element name="TransactionCode" type="xsd:string"/>
+                    <xsd:element name="RqUUID" type="xsd:string"/>
+                    <xsd:element name="ClientSystem" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>27</pd:startX>
+    <pd:startY>102</pd:startY>
+    <pd:returnBindings>
+        <xsl:choose>
+            <xsl:when test="exists($_error)">
+                <root>
+                    <FixedRsData>
+                        <xsl:value-of select="$HandleError/root/FixedData"/>
+                    </FixedRsData>
+                </root>
+            </xsl:when>
+            <xsl:otherwise>
+                <root>
+                    <FixedRsData>
+                        <xsl:value-of select="$CallSyncExecuteProcess/root/FixedData"/>
+                    </FixedRsData>
+                </root>
+            </xsl:otherwise>
+        </xsl:choose>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endType>
+        <xsd:element name="root">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="FixedRsData" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:endType>
+    <pd:endX>522</pd:endX>
+    <pd:endY>97</pd:endY>
+    <pd:errorSchemas>
+        <Error>
+            <xsd:element name="root">
+                <xsd:complexType>
+                    <xsd:sequence/>
+                </xsd:complexType>
+            </xsd:element>
+        </Error>
+    </pd:errorSchemas>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1308113570573</pd:targetNamespace>
+    <pd:activity name="CallSyncExecuteProcess">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>273</pd:x>
+        <pd:y>97</pd:y>
+        <config>
+            <processName>/CommonProcesses/SIBSMQGateway/SyncExecuteProcess_SIBS.process</processName>
+        </config>
+        <pd:inputBindings>
+            <xsl:copy-of select="$Start/root"/>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogMQRequestData">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>147</pd:x>
+        <pd:y>100</pd:y>
+        <config>
+            <processName>/CommonProcesses/LogProcess/LogProcess.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ns2:LogEnvelope>
+                    <xsl:variable name="TransactionCode" select="concat('TransactionCode-', $Start/root/TransactionCode)"/>
+                    <ns2:LogHeader>
+                        <pfx:ServiceName>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/ServiceName"/>
+                        </pfx:ServiceName>
+                        <pfx:ServiceVersion>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/ServiceVersion"/>
+                        </pfx:ServiceVersion>
+                        <pfx:OperationCode>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/OperationCode"/>
+                        </pfx:OperationCode>
+                        <pfx:OperationVersion>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/OperationVersion"/>
+                        </pfx:OperationVersion>
+                        <pfx:RqUuid>
+                            <xsl:value-of select="$Start/root/RqUUID"/>
+                        </pfx:RqUuid>
+                        <ns2:ClientID>
+                            <xsl:value-of select="substring($Start/root/FixedData, 294, 10)"/>
+                        </ns2:ClientID>
+                        <ns2:ServerName>
+                            <xsl:value-of select="BW:getHostName()"/>
+                        </ns2:ServerName>
+                    </ns2:LogHeader>
+                    <ns2:LogDetail>
+                        <ns2:Timestamp>
+                            <xsl:value-of select="current-dateTime()"/>
+                        </ns2:Timestamp>
+                        <ns2:TraceLevel>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/TraceLevels/Info"/>
+                        </ns2:TraceLevel>
+                        <ns2:NatureOfMessage>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/MessageTypes/Request"/>
+                        </ns2:NatureOfMessage>
+                        <ns2:ProcessState>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/ProcessStates/BWGateway_ReceivedRequestFromClient"/>
+                        </ns2:ProcessState>
+                        <ns2:Payload>
+                            <xsl:value-of select="$Start/root/FixedData"/>
+                        </ns2:Payload>
+                        <ns2:LogDataInPersistantStore>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/TraceOptions/LogRequestFromClient"/>
+                        </ns2:LogDataInPersistantStore>
+                        <ns2:PayloadType>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/PayloadTypes/FIXED"/>
+                        </ns2:PayloadType>
+                    </ns2:LogDetail>
+                </ns2:LogEnvelope>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogMQResponseData">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>409</pd:x>
+        <pd:y>99</pd:y>
+        <config>
+            <processName>/CommonProcesses/LogProcess/LogProcess.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <ns2:LogEnvelope>
+                    <xsl:variable name="TransactionCode" select="concat('TransactionCode-', $Start/root/TransactionCode)"/>
+                    <ns2:LogHeader>
+                        <pfx:ServiceName>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/ServiceName"/>
+                        </pfx:ServiceName>
+                        <pfx:ServiceVersion>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/ServiceVersion"/>
+                        </pfx:ServiceVersion>
+                        <pfx:OperationCode>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/OperationCode"/>
+                        </pfx:OperationCode>
+                        <pfx:OperationVersion>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/OperationVersion"/>
+                        </pfx:OperationVersion>
+                        <pfx:RqUuid>
+                            <xsl:value-of select="$Start/root/RqUUID"/>
+                        </pfx:RqUuid>
+                        <ns2:ClientID>
+                            <xsl:value-of select="substring($Start/root/FixedData, 294, 10)"/>
+                        </ns2:ClientID>
+                        <ns2:ServerName>
+                            <xsl:value-of select="BW:getHostName()"/>
+                        </ns2:ServerName>
+                    </ns2:LogHeader>
+                    <ns2:LogDetail>
+                        <ns2:Timestamp>
+                            <xsl:value-of select="current-dateTime()"/>
+                        </ns2:Timestamp>
+                        <ns2:TraceLevel>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/TraceLevels/Info"/>
+                        </ns2:TraceLevel>
+                        <ns2:NatureOfMessage>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/MessageTypes/Response"/>
+                        </ns2:NatureOfMessage>
+                        <ns2:ProcessState>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/ProcessStates/BWGateway_SentResponseToClient"/>
+                        </ns2:ProcessState>
+                        <ns2:Payload>
+                            <xsl:value-of select="$CallSyncExecuteProcess/root/FixedData"/>
+                        </ns2:Payload>
+                        <ns2:LogDataInPersistantStore>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/TraceOptions/LogResponseToClient"/>
+                        </ns2:LogDataInPersistantStore>
+                        <ns2:PayloadType>
+                            <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/PayloadTypes/FIXED"/>
+                        </ns2:PayloadType>
+                    </ns2:LogDetail>
+                </ns2:LogEnvelope>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="HandleError">
+        <pd:type>com.tibco.pe.core.CallProcessActivity</pd:type>
+        <pd:resourceType>ae.process.subprocess</pd:resourceType>
+        <pd:x>275</pd:x>
+        <pd:y>221</pd:y>
+        <config>
+            <processName>/CommonProcesses/ExceptionProcesses/HandleError-SIBS.process</processName>
+        </config>
+        <pd:inputBindings>
+            <root>
+                <xsl:variable name="TransactionCode" select="concat('TransactionCode-', $Start/root/TransactionCode)"/>
+                <FixedData>
+                    <xsl:value-of select="$Start/root/FixedData"/>
+                </FixedData>
+                <ServiceName>
+                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/ServiceName"/>
+                </ServiceName>
+                <ServiceVersion>
+                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/ServiceVersion"/>
+                </ServiceVersion>
+                <OperationCode>
+                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/OperationCode"/>
+                </OperationCode>
+                <OperationVersion>
+                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/*[local-name()=$TransactionCode]/OperationVersion"/>
+                </OperationVersion>
+                <RqUUID>
+                    <xsl:value-of select="$Start/root/RqUUID"/>
+                </RqUUID>
+                <ClientID>
+                    <xsl:value-of select="substring($Start/root/FixedData, 294, 10)"/>
+                </ClientID>
+                <xsl:choose>
+                    <xsl:when test="exists($_error_CallSyncExecuteProcess/root/ns2:ErrorBody/ns22:ErrorDetail)">
+                        <xsl:copy-of select="$_error_CallSyncExecuteProcess/root/ns2:ErrorBody"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <ns2:ErrorBody>
+                            <ns2:Timestamp>
+                                <xsl:value-of select="current-dateTime()"/>
+                            </ns2:Timestamp>
+                            <ns2:TraceLevel>
+                                <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/TraceLevels/Error"/>
+                            </ns2:TraceLevel>
+                            <ns22:ErrorDetail>
+                                <ns22:ErrorType>
+                                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/ErrorTypes/Fault"/>
+                                </ns22:ErrorType>
+                                <ns22:ErrorCode>
+                                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/ErrorCodes/GeneralError"/>
+                                </ns22:ErrorCode>
+                                <ns22:ErrorStatus>
+                                    <xsl:value-of select="$_globalVariables/ns:GlobalVariables/AuditGlobalVariables/ErrorStatus/Critical"/>
+                                </ns22:ErrorStatus>
+                                <ns22:ErrorDescription>
+                                    <xsl:value-of select="concat('Some technical error occured in MQAdapter gateway for SOA. The stacktrace of the error is: ', $_error/ns1:ErrorReport/StackTrace)"/>
+                                </ns22:ErrorDescription>
+                            </ns22:ErrorDetail>
+                            <ns2:RequestPayload>
+                                <xsl:value-of select="$Start/root/FixedData"/>
+                            </ns2:RequestPayload>
+                            <ns2:LogDataInPersistantStore>
+                                <xsl:value-of select="1"/>
+                            </ns2:LogDataInPersistantStore>
+                        </ns2:ErrorBody>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </root>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>LogMQRequestData</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CallSyncExecuteProcess</pd:from>
+        <pd:to>LogMQResponseData</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>CallSyncExecuteProcess</pd:from>
+        <pd:to>HandleError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-65536</pd:lineColor>
+        <pd:conditionType>error</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogMQRequestData</pd:from>
+        <pd:to>CallSyncExecuteProcess</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogMQResponseData</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>HandleError</pd:from>
+        <pd:to>LogMQResponseData</pd:to>
+        <pd:lineType>One Bend</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:label>
+        <pd:name>Label</pd:name>
+        <pd:description>Add ByPass to Log Activities</pd:description>
+        <pd:x>131</pd:x>
+        <pd:y>187</pd:y>
+        <pd:width>212</pd:width>
+        <pd:height>29</pd:height>
+        <pd:fontColor>-16777216</pd:fontColor>
+        <pd:color>-1</pd:color>
+        <pd:type>solid</pd:type>
+        <pd:thickness>0</pd:thickness>
+        <pd:fade>true</pd:fade>
+    </pd:label>
+</pd:ProcessDefinition>

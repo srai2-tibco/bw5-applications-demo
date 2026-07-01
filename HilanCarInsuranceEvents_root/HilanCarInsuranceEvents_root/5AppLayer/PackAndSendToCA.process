@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pd:ProcessDefinition xmlns:pfx6="http://www.tibco.com/pe/WriteToLogActivitySchema" xmlns:pfx7="http://www.hadassah.org.il/CyberArk.xsd" xmlns:pfx="http://www.tibco.com/ns/no_namespace_schema_location/0SharedResource/Schema/General/DBMotionSchema.xsd" xmlns:pfx2="http://xmlns.example.com/1495642090280" xmlns:ns="http://www.tibco.com/namespaces/tnt/plugins/file" xmlns:pfx3="http://www.hadassah.org.il/LogAndAuditTNS" xmlns:pfx4="http://xmlns.example.com/1478095437745" xmlns:pfx5="http://www.tibco.com/pe/GenerateErrorActivity/InputSchema" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://www.hadassah.org.il/BaseSchema.xsd" xmlns:tib="http://www.tibco.com/bw/xslt/custom-functions" xmlns:ns1="http://www.tibco.com/pe/DeployedVarsType" xmlns:ns3="http://www.tibco.com/pe/EngineTypes" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns13="http://www.hadassah.org.il/LogAndAudit.xsd" xmlns:pd="http://xmlns.tibco.com/bw/process/2003" xmlns:ns12="http://www.tibco.com/namespaces/tnt/plugins/jms">
+    <xsd:import namespace="http://www.tibco.com/ns/no_namespace_schema_location/0SharedResource/Schema/General/DBMotionSchema.xsd" schemaLocation="/0SharedResource/Schema/General/DBMotionSchema.xsd"/>
+    <xsd:import namespace="http://www.hadassah.org.il/BaseSchema.xsd" schemaLocation="/0SharedResource/Schema/General/BaseSchema.xsd"/>
+    <xsd:import namespace="http://www.hadassah.org.il/CyberArk.xsd" schemaLocation="/0SharedResource/Schema/General/CyberArkSchema.xsd"/>
+    <wsdl:import namespace="http://www.hadassah.org.il/LogAndAuditTNS" location="/0SharedResource/WSDL/MediationWSDLs/LogAndAuditWSDL.wsdl"/>
+    <pd:name>5AppLayer/PackAndSendToCA.process</pd:name>
+    <pd:startName>Start</pd:startName>
+    <pd:startType>
+        <xsd:element name="Input">
+            <xsd:complexType>
+                <xsd:sequence>
+                    <xsd:element name="fileInfo">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="FileName" type="xsd:string"/>
+                                <xsd:element name="DestFullFileName" type="xsd:string"/>
+                                <xsd:element name="FileContent" type="xsd:string"/>
+                                <xsd:element name="ConfigID" type="xsd:string"/>
+                                <xsd:element name="MessageID" type="xsd:string"/>
+                            </xsd:sequence>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="CorrelationID" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:element>
+    </pd:startType>
+    <pd:startX>116</pd:startX>
+    <pd:startY>104</pd:startY>
+    <pd:returnBindings>
+        <correlationId>
+            <xsl:value-of select="$GetNextCorrelationID/GetSequence/NextSequence"/>
+        </correlationId>
+    </pd:returnBindings>
+    <pd:endName>End</pd:endName>
+    <pd:endX>596</pd:endX>
+    <pd:endY>104</pd:endY>
+    <pd:errorSchemas/>
+    <pd:processVariables/>
+    <pd:targetNamespace>http://xmlns.example.com/1500263468209</pd:targetNamespace>
+    <pd:activity name="SendToCA">
+        <pd:type>com.tibco.plugin.jms.JMSQueueRequestReplyActivity</pd:type>
+        <pd:resourceType>ae.activities.JMSQueueRequestReplyActivity</pd:resourceType>
+        <pd:x>474</pd:x>
+        <pd:y>104</pd:y>
+        <config>
+            <PermittedMessageType>XML Text</PermittedMessageType>
+            <SessionAttributes>
+                <transacted>false</transacted>
+                <acknowledgeMode>1</acknowledgeMode>
+                <maxSessions>1</maxSessions>
+                <destination>%%Application/Hilan/MediationProxyQueue%%.Receiver</destination>
+            </SessionAttributes>
+            <ConfigurableHeaders>
+                <JMSDeliveryMode>NON_PERSISTENT</JMSDeliveryMode>
+                <JMSExpiration>300</JMSExpiration>
+                <JMSPriority>4</JMSPriority>
+            </ConfigurableHeaders>
+            <ConnectionReference>/0SharedResource/JMS/MediationJMSConnection.sharedjmscon</ConnectionReference>
+            <InDataxsdString>
+                <xsd:element name="RequestMessage" type="ns2:requestMessageType"/>
+            </InDataxsdString>
+            <OutDataxsdString>
+                <xsd:element name="MediationData">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="MediationInstanceID" type="xsd:string" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </OutDataxsdString>
+        </config>
+        <pd:inputBindings>
+            <ns12:ActivityInput>
+                <Body>
+                    <xsl:copy-of select="$PackMessage/RequestMessage"/>
+                </Body>
+            </ns12:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="Catch">
+        <pd:type>com.tibco.pe.core.CatchActivity</pd:type>
+        <pd:resourceType>ae.activities.catch</pd:resourceType>
+        <pd:x>216</pd:x>
+        <pd:y>224</pd:y>
+        <pd:handler>true</pd:handler>
+        <config>
+            <catchAll>true</catchAll>
+        </config>
+        <pd:inputBindings/>
+    </pd:activity>
+    <pd:activity name="Generate Error">
+        <pd:type>com.tibco.pe.core.GenerateErrorActivity</pd:type>
+        <pd:resourceType>ae.activities.throw</pd:resourceType>
+        <pd:x>447</pd:x>
+        <pd:y>224</pd:y>
+        <config>
+            <faultName/>
+        </config>
+        <pd:inputBindings>
+            <pfx5:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat(&quot;Error in sending file. &quot;,&#xA;&#x9;&quot;FileName: &quot;, $Start/Input/fileInfo/FileName , &#xA;&#x9;&quot;&#xD;&#xA;MessageID: &quot;, $Start/Input/fileInfo/MessageID,&#xA;&#x9;&quot;&#xD;&#xD;&#xA;StackTrace: &quot;, $_error/ns3:ErrorReport/StackTrace&#xA;)"/>
+                </message>
+                <xsl:if test="$_error/ns3:ErrorReport/MsgCode">
+                    <messageCode>
+                        <xsl:value-of select="$_error/ns3:ErrorReport/MsgCode"/>
+                    </messageCode>
+                </xsl:if>
+            </pfx5:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="LogError">
+        <pd:type>com.tibco.pe.core.WriteToLogActivity</pd:type>
+        <pd:resourceType>ae.activities.log</pd:resourceType>
+        <pd:x>330</pd:x>
+        <pd:y>224</pd:y>
+        <config>
+            <role>Error</role>
+        </config>
+        <pd:inputBindings>
+            <pfx6:ActivityInput>
+                <message>
+                    <xsl:value-of select="concat(&quot;Error in sending file. &quot;,&#xA;&#x9;&quot;FileName: &quot;, $Start/Input/fileInfo/FileName , &#xA;&#x9;&quot;&#xD;&#xA;MessageID: &quot;, $Start/Input/fileInfo/MessageID,&#xA;&#x9;&quot;&#xD;&#xD;&#xA;StackTrace: &quot;, $_error/ns3:ErrorReport/StackTrace&#xA;)"/>
+                </message>
+                <xsl:if test="$_error/ns3:ErrorReport/MsgCode">
+                    <msgCode>
+                        <xsl:value-of select="$_error/ns3:ErrorReport/MsgCode"/>
+                    </msgCode>
+                </xsl:if>
+            </pfx6:ActivityInput>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="BuileCAMessage">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>222</pd:x>
+        <pd:y>103</pd:y>
+        <config>
+            <element>
+                <xsd:element name="CyberArkFrame" type="pfx7:cyberArkFrame"/>
+            </element>
+        </config>
+        <pd:inputBindings>
+            <CyberArkFrame>
+                <pfx7:ConfigProfile>
+                    <pfx7:ConfigID>
+                        <xsl:value-of select="$Start/Input/fileInfo/ConfigID"/>
+                    </pfx7:ConfigID>
+                </pfx7:ConfigProfile>
+                <pfx7:RequiredFileName>
+                    <xsl:value-of select="$Start/Input/fileInfo/FileName"/>
+                </pfx7:RequiredFileName>
+                <pfx7:Data>
+                    <xsl:copy-of select="$Start/Input/fileInfo/FileContent"/>
+                </pfx7:Data>
+            </CyberArkFrame>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:activity name="PackMessage">
+        <pd:type>com.tibco.plugin.mapper.MapperActivity</pd:type>
+        <pd:resourceType>ae.activities.MapperActivity</pd:resourceType>
+        <pd:x>345</pd:x>
+        <pd:y>104</pd:y>
+        <config>
+            <element>
+                <xsd:element name="RequestMessage" type="ns2:requestMessageType"/>
+            </element>
+        </config>
+        <pd:inputBindings>
+            <RequestMessage>
+                <ns2:MessageHeader>
+                    <ns2:MessageID>
+                        <xsl:value-of select="$Start/Input/fileInfo/MessageID"/>
+                    </ns2:MessageID>
+                    <ns2:InitiatorID>
+                        <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/Application/ApplicationID/HILANAPPID"/>
+                    </ns2:InitiatorID>
+                    <ns2:BusinessObjectTypeID>
+                        <xsl:value-of select="$_globalVariables/ns1:GlobalVariables/Application/ApplicationID/HILAN.FILE.CARINSURANCE"/>
+                    </ns2:BusinessObjectTypeID>
+                    <ns2:BusinessObjectID>
+                        <xsl:value-of select="$Start/Input/fileInfo/FileName"/>
+                    </ns2:BusinessObjectID>
+                    <ns2:CorrelationID>
+                        <xsl:value-of select="$Start/Input/CorrelationID"/>
+                    </ns2:CorrelationID>
+                </ns2:MessageHeader>
+                <ns2:MessageBody>
+                    <ns2:Data>
+                        <xsl:copy-of select="$BuileCAMessage/CyberArkFrame"/>
+                    </ns2:Data>
+                </ns2:MessageBody>
+            </RequestMessage>
+        </pd:inputBindings>
+    </pd:activity>
+    <pd:transition>
+        <pd:from>Catch</pd:from>
+        <pd:to>LogError</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>LogError</pd:from>
+        <pd:to>Generate Error</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>Start</pd:from>
+        <pd:to>BuileCAMessage</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>BuileCAMessage</pd:from>
+        <pd:to>PackMessage</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>PackMessage</pd:from>
+        <pd:to>SendToCA</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+    <pd:transition>
+        <pd:from>SendToCA</pd:from>
+        <pd:to>End</pd:to>
+        <pd:lineType>Default</pd:lineType>
+        <pd:lineColor>-16777216</pd:lineColor>
+        <pd:conditionType>always</pd:conditionType>
+    </pd:transition>
+</pd:ProcessDefinition>

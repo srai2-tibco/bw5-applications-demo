@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Created by TIBCO WSDL-->
+<wsdl:definitions xmlns:jms="http://www.tibco.com/namespaces/ws/2004/soap/binding/JMS" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns="http://schemas.ocbc.com/soa/emf/common/envelope/" xmlns:tns="http://schemas.ocbc.com/soa/WSDL/service/ENS-Notf-S/JMSOperationImpl" xmlns:jndi="http://www.tibco.com/namespaces/ws/2004/soap/apis/jndi" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://schemas.ocbc.com/soa/WSDL/service/ENS-Notf-S/JMSOperationImpl">
+    <wsdl:types>
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://schemas.ocbc.com/soa/emf/common/envelope/">
+            <xs:include schemaLocation="../Schemas/XML/ENS-Notf-S-ServiceEnvelope.xsd"/>
+        </xs:schema>
+    </wsdl:types>
+    <wsdl:message name="InputMessage">
+        <wsdl:part element="ns:ServiceEnvelope" name="InputMessage"/>
+    </wsdl:message>
+    <wsdl:message name="OutputMessage">
+        <wsdl:part element="ns:ServiceEnvelope" name="OutputMessage"/>
+    </wsdl:message>
+    <wsdl:message name="FaultMessage">
+        <wsdl:part element="ns:ServiceEnvelope" name="FaultMessage"/>
+    </wsdl:message>
+    <wsdl:portType name="PortType">
+        <wsdl:operation name="Operation">
+            <wsdl:input message="tns:InputMessage"/>
+            <wsdl:output message="tns:OutputMessage"/>
+            <wsdl:fault message="tns:FaultMessage" name="fault1"/>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="SOAPEventSourceBinding" type="tns:PortType">
+        <soap:binding style="document" transport="http://www.tibco.com/namespaces/ws/2004/soap/binding/JMS"/>
+        <jms:binding messageFormat="Text"/>
+        <wsdl:operation name="Operation">
+            <soap:operation soapAction="/Services/ENS-Notf-S/Processes/MainRequestResponse_JMS" style="document"/>
+            <wsdl:input>
+                <soap:body parts="InputMessage" use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body parts="OutputMessage" use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="fault1">
+                <soap:fault name="fault1" use="literal"/>
+            </wsdl:fault>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="MainRequestResponse__JMS">
+        <wsdl:documentation/>
+        <wsdl:port binding="tns:SOAPEventSourceBinding" name="SOAPEventSource">
+            <soap:address location=""/>
+            <jms:connectionFactory>QueueConnectionFactory</jms:connectionFactory>
+            <jms:targetAddress destination="queue">%%EMSVariables/EMSQueuePrefixSOAP%%.%%CommonVariables/CountryCode%%.%%CommonVariables/Env%%.%%ENS-Notf-S/EMSQueueSuffix%%</jms:targetAddress>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

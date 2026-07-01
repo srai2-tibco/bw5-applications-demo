@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	xmlns:emf-mqmessage="http://schemas.ocbc.com/soa/emf/common/mqmessage"
+	 xmlns:emf-auditlog="http://schemas.ocbc.com/soa/emf/common/auditlog"
+	 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/common/mqmessage"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<import namespace="http://schemas.ocbc.com/soa/emf/common/auditlog" schemaLocation="AuditLog.xsd"/>
+	<element name="MQResponseBody">
+		<complexType>
+			<choice>
+				<element name="MQResponse" type="xsd:string"/>
+				<element ref="emf-auditlog:ErrorBody"/>
+			</choice>
+		</complexType>
+	</element>
+</schema>

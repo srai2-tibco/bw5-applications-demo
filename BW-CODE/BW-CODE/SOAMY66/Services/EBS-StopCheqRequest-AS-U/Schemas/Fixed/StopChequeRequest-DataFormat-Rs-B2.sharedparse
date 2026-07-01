@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:pfx="http://schemas.ocbc.com/soa/atomicservice/Res/StopChequeRequest" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <import namespace="http://schemas.ocbc.com/soa/atomicservice/Res/StopChequeRequest" schemaLocation="/Services/StopChequeRequest/Schemas/XML/SPResponse.xsd"/>
+    <name>StopChequeRequest-DataFormat-Rs-B2</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>70</LineLength>
+        <OffsetString>MessageID(0,8)
+BitMap(8,24)
+FrontEndTraceNumber(24,26)
+SequenceNo(26,54)
+TransactionTime(54,60)
+TransactionDate(60,64)
+ResponseCode(64,66)
+DataSize(66,70)</OffsetString>
+        <DataFormat>
+            <xsd:element name="RsDetail">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="MessageID" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="BitMap" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="FrontEndTraceNumber" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SequenceNo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionTime" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="TransactionDate" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="ResponseCode" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="DataSize" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

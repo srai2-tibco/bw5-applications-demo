@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWSharedResource xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <name>CBS-MULHeader-Structure</name>
+    <resourceType>ae.shared.ParseSharedResource</resourceType>
+    <config>
+        <FormatType>Fixed format</FormatType>
+        <ColumnSeparator>,</ColumnSeparator>
+        <ColSeparatorRule>Treat all characters as entered as a single column separator string</ColSeparatorRule>
+        <LineSeparator>
+</LineSeparator>
+        <FillCharacter>Space</FillCharacter>
+        <LineLength>221</LineLength>
+        <OffsetString>LineID1(0,4)
+Owner(4,12)
+Sender(12,44)
+CRLF1(44,46)
+LineID2(46,50)
+Receiver(50,87)
+CRLF2(87,89)
+LineID3(89,93)
+RFK(93,109)
+TRN(109,130)
+CRLF3(130,132)
+LineID4(132,136)
+InternalMessageType(136,142)
+NetworkMessageType(142,146)
+CRLF4(146,148)
+LineID5(148,152)
+TerminalID(152,168)
+Reserved(168,219)
+CRLF5(219,221)</OffsetString>
+        <DataFormat>
+            <xsd:element name="MULHeader">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="LineID1" type="xsd:string"/>
+                        <xsd:element name="Owner" type="xsd:string"/>
+                        <xsd:element name="Sender" type="xsd:string"/>
+                        <xsd:element name="CRLF1" type="xsd:string"/>
+                        <xsd:element name="LineID2" type="xsd:string"/>
+                        <xsd:element name="Receiver" type="xsd:string"/>
+                        <xsd:element name="CRLF2" type="xsd:string"/>
+                        <xsd:element name="LineID3" type="xsd:string"/>
+                        <xsd:element name="RFK" type="xsd:string"/>
+                        <xsd:element name="TRN" type="xsd:string"/>
+                        <xsd:element name="CRLF3" type="xsd:string"/>
+                        <xsd:element name="LineID4" type="xsd:string"/>
+                        <xsd:element name="InternalMessageType" type="xsd:string"/>
+                        <xsd:element name="NetworkMessageType" type="xsd:string"/>
+                        <xsd:element name="CRLF4" type="xsd:string"/>
+                        <xsd:element name="LineID5" type="xsd:string"/>
+                        <xsd:element name="TerminalID" type="xsd:string"/>
+                        <xsd:element name="Reserved" type="xsd:string"/>
+                        <xsd:element name="CRLF5" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </DataFormat>
+    </config>
+</BWSharedResource>

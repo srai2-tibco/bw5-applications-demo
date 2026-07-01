@@ -1,0 +1,1273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns:creditscore-elements="http://schemas.ocbc.com/soa/emf/creditscore/elments"
+	 xmlns:creditscore-aggregates="http://schemas.ocbc.com/soa/emf/creditscore/aggregates"
+	 targetNamespace="http://schemas.ocbc.com/soa/emf/creditscore/aggregates"
+	 version="2.0.0"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>These complex/simple aggregate comprises of content belonging to CreditScore Elements related messages sets, should not be used for any mapping or content use. Unless approved by SCC team</xs:documentation>
+	</xs:annotation>
+	<xs:import namespace="http://schemas.ocbc.com/soa/emf/creditscore/elments"  schemaLocation="CreditScoreElements.xsd"/>
+	<xs:element name="CreditScoreRq">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:Scoring" minOccurs="0"/>
+				<xs:element ref="creditscore-elements:CP" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute name="CP_No_Str" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreditScoreRs">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:ScoringInfo" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-elements:ScoreModelReturnInfo" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-elements:Checklist_Result" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-elements:Loan" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-elements:PathHistory" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="CP_No_Str" type="xs:string"/>
+			<xs:attribute name="Overall_Grade" type="xs:double"/>
+			<xs:attribute name="Info1" type="xs:double"/>
+			<xs:attribute name="Info2" type="xs:double"/>
+			<xs:attribute name="Info3" type="xs:double"/>
+			<xs:attribute name="Info4" type="xs:double"/>
+			<xs:attribute name="Info5" type="xs:double"/>
+			<xs:attribute name="Info6" type="xs:double"/>
+			<xs:attribute name="Info7" type="xs:double"/>
+			<xs:attribute name="Info8" type="xs:double"/>
+			<xs:attribute name="Info9" type="xs:double"/>
+			<xs:attribute name="Info10" type="xs:double"/>
+			<xs:attribute name="Info11" type="xs:double"/>
+			<xs:attribute name="Info12" type="xs:double"/>
+			<xs:attribute name="Info13" type="xs:double"/>
+			<xs:attribute name="Info14" type="xs:double"/>
+			<xs:attribute name="Info15" type="xs:double"/>
+			<xs:attribute name="Info16" type="xs:double"/>
+			<xs:attribute name="Info17" type="xs:double"/>
+			<xs:attribute name="Info18" type="xs:double"/>
+			<xs:attribute name="Info19" type="xs:double"/>
+			<xs:attribute name="Info20" type="xs:double"/>
+			<xs:attribute name="Info21" type="xs:double"/>
+			<xs:attribute name="Info22" type="xs:double"/>
+			<xs:attribute name="Info23" type="xs:double"/>
+			<xs:attribute name="Info24" type="xs:double"/>
+			<xs:attribute name="Info25" type="xs:double"/>
+			<xs:attribute name="Info26" type="xs:double"/>
+			<xs:attribute name="Info27" type="xs:double"/>
+			<xs:attribute name="Info28" type="xs:double"/>
+			<xs:attribute name="Info29" type="xs:double"/>
+			<xs:attribute name="Info30" type="xs:double"/>
+			<xs:attribute name="Info31" type="xs:double"/>
+			<xs:attribute name="Basic_Chk_Result" type="xs:string"/>
+			<xs:attribute name="Business_Chk_Result" type="xs:string"/>
+			<xs:attribute name="Product_Mandatory_Chk_Result" type="xs:string"/>
+			<xs:attribute name="Product_NonMandatory_Chk_Result" type="xs:string"/>
+			<xs:attribute name="Product_Chk_Result" type="xs:string"/>
+			<xs:attribute name="STP_Chk_Result" type="xs:string"/>
+			<xs:attribute name="DIR_DSR_Chk_Result" type="xs:string"/>
+			<xs:attribute name="DIR_DSR_Chk_Pct" type="xs:double"/>
+			<xs:attribute name="Coverage_Chk_Result" type="xs:string"/>
+			<xs:attribute name="Coverage_Chk_Pct" type="xs:double"/>
+			<xs:attribute name="DSR_Coverage_Chk_Result" type="xs:string"/>
+			<xs:attribute name="Supplier_Chk_Result" type="xs:string"/>
+			<xs:attribute name="Scorecard_Decision_Result" type="xs:string"/>
+			<xs:attribute name="Recommend_Decision_Result" type="xs:string"/>
+			<xs:attribute name="TT_Proposed_Lmt_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="TT_Proposed_Lmt_Amt" type="xs:double"/>
+			<xs:attribute name="Recommend_Quantum_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Recommend_Quantum_Amt" type="xs:double"/>
+			<xs:attribute name="Min_Quantum_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Min_Quantum_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_Amt" type="xs:double"/>
+			<xs:attribute name="Min_Quantum_BTL_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Min_Quantum_BTL_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_BTL_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_BTL_Amt" type="xs:double"/>
+			<xs:attribute name="Min_Quantum_BCPlus_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Min_Quantum_BCPlus_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_BCPlus_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_BCPlus_Amt" type="xs:double"/>
+			<xs:attribute name="Min_Quantum_ML_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Min_Quantum_ML_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_ML_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_ML_Amt" type="xs:double"/>
+			<xs:attribute name="Min_Quantum_BridgeLoan_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Min_Quantum_BridgeLoan_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_BridgeLoan_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_BridgeLoan_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_DSR_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_DSR_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_Coverage_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_DSR_Coverage_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_DSR_Coverage_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_Multiplier_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_Turnover_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_Turnover_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_Grade_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_Grade_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_Grade_Remarks" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_Biz_Loan1_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_Biz_Loan1_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_Biz_Loan2_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_Biz_Loan2_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_Biz_Loan3_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_Biz_Loan3_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_Biz_Loan4_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_Biz_Loan4_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_Biz_Loan5_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_Biz_Loan5_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Quantum_FX_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Quantum_FX_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Unsecured_Allowed_Ccy_Code" type="xs:string"/>
+			<xs:attribute name="Max_Unsecured_Allowed_Amt" type="xs:double"/>
+			<xs:attribute name="Max_Collateral_Multiplier_Value" type="xs:double"/>
+			<xs:attribute name="Max_Sales_Turnover_Pct" type="xs:double"/>
+			<xs:attribute name="Dummy_Variable_Name_1" type="xs:string"/>
+			<xs:attribute name="Dummy_Variable_Value_1" type="xs:string"/>
+			<xs:attribute name="Dummy_Variable_Name_2" type="xs:string"/>
+			<xs:attribute name="Dummy_Variable_Value_2" type="xs:string"/>
+			<xs:attribute name="Dummy_Variable_Name_3" type="xs:string"/>
+			<xs:attribute name="Dummy_Variable_Value_3" type="xs:string"/>
+			<xs:attribute name="Dummy_Variable_Name_4" type="xs:string"/>
+			<xs:attribute name="Dummy_Variable_Value_4" type="xs:string"/>
+			<xs:attribute name="Dummy_Variable_Name_5" type="xs:string"/>
+			<xs:attribute name="Dummy_Variable_Value_5" type="xs:string"/>
+			<xs:attribute name="DSR_Pct" type="xs:double"/>
+			<xs:attribute name="Coverage_Ratio" type="xs:double"/>
+			<xs:attribute name="Avg_Bal_Coverage" type="xs:double"/>
+			<xs:attribute name="Requires_Financial_Ind" type="xs:string"/>
+			<xs:attribute name="Constitution_Code" type="xs:string"/>
+			<xs:attribute name="A_Score" type="xs:double"/>
+			<xs:attribute name="Max_QOF" type="xs:double"/>
+			<xs:attribute name="Avg_Bal_OD_Acc" type="xs:double"/>
+			<xs:attribute name="Avg_Bal_Curr_Acc" type="xs:double"/>
+			<xs:attribute name="DSR_Coverage_Quantum" type="xs:double"/>
+			<xs:attribute name="Floor_Quantum" type="xs:double"/>
+			<xs:attribute name="Ceiling_Quantum" type="xs:double"/>
+			<xs:attribute name="Trade_Multiplier" type="xs:double"/>
+			<xs:attribute name="CDE_Strategy_ID" type="xs:string"/>
+			<xs:attribute name="Grade_Quantum_Max" type="xs:double"/>
+			<xs:attribute name="DSR_Incoming" type="xs:double"/>
+			<xs:attribute name="DSR_Outgoing" type="xs:double"/>
+			<xs:attribute name="QOF" type="xs:double"/>
+			<xs:attribute name="Trade_Max_Limit_Under_Grade" type="xs:double"/>
+			<xs:attribute name="Max_Unsecured_Exposure" type="xs:double"/>
+			<xs:attribute name="CDE_Error_Reason" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Requested By: Foong Fook Won(02 June 2010) For Blaze Project  -->
+	<xs:element name="Application">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-aggregates:ApplicationRecord" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:ApplicationSupDoc" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:FacilityMAS" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:FacilityRecord" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:Applicant" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:ProductPolicy" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:SystemSetting" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Branch_Manager_Recommendation" type="xs:string"/>
+			<xs:attribute name="Force_Review_Flag" type="xs:string"/>
+			<xs:attribute name="Status" type="xs:string"/>
+			<xs:attribute name="Employment_Check" type="xs:string"/>
+			<xs:attribute name="Mailing_Address_Type" type="xs:string"/>
+			<xs:attribute name="Application_Status" type="xs:string"/>
+			<xs:attribute name="Status_Date" type="xs:dateTime"/>
+			<xs:attribute name="Processor_Name" type="xs:string"/>
+			<xs:attribute name="Is_IPA" type="xs:string"/>
+			<xs:attribute name="Is_Appeal" type="xs:string"/>
+			<xs:attribute name="App_Facility_Count" type="xs:integer"/>
+			<xs:attribute name="MAS_635_Outcome" type="xs:string"/>
+			<xs:attribute name="App_Source_1" type="xs:string"/>
+			<xs:attribute name="App_Source_2" type="xs:string"/>
+			<xs:attribute name="Id" type="xs:string"/>
+			<xs:attribute name="Application_Module_Code" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+			<xs:attribute name="Address_Matched" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicationRecord">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Existing_App_Status" type="xs:string"/>
+			<xs:attribute name="Existing_App_Status_Name" type="xs:string"/>
+			<xs:attribute name="Existing_App_Age" type="xs:integer"/>
+			<xs:attribute name="Existing_App_Processor_Name" type="xs:string"/>
+			<xs:attribute name="Existing_App_Status_Date" type="xs:dateTime"/>
+			<xs:attribute name="Existing_Facility" type="xs:string"/>
+			<xs:attribute name="Existing_App_Ref_No" type="xs:string"/>
+			<xs:attribute name="Is_Existing_App_Exists" type="xs:string"/>
+			<xs:attribute name="Id" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicationSupDoc">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Sup_Doc" type="xs:string"/>
+			<xs:attribute name="Sup_Doc_Period" type="xs:string"/>
+			<xs:attribute name="Sup_Doc_Waive" type="xs:string"/>
+			<xs:attribute name="Sup_Doc_Type" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="FacilityMAS">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="MAS_Limit" type="xs:double"/>
+			<xs:attribute name="Original_MAS_Limit" type="xs:double"/>
+			<xs:attribute name="Original_MAS_Limit_Exists" type="xs:string"/>
+			<xs:attribute name="Bank_Unsecured_Limit" type="xs:double"/>
+			<xs:attribute name="DSA_Limit" type="xs:double"/>
+			<xs:attribute name="Requested_Loan_Amount" type="xs:double"/>
+			<xs:attribute name="Score_Weighted_Limit" type="xs:double"/>
+			<xs:attribute name="Product_Limit" type="xs:double"/>
+			<xs:attribute name="Loan_Amount" type="xs:double"/>
+			<xs:attribute name="Installment" type="xs:double"/>
+			<xs:attribute name="Net_Repayment_Ability" type="xs:double"/>
+			<xs:attribute name="Total_Gross_Mth_Income" type="xs:double"/>
+			<xs:attribute name="Total_Gross_Mth_Income_MAS" type="xs:double"/>
+			<xs:attribute name="Purpose_of_Loan" type="xs:string"/>
+			<xs:attribute name="Facility_Type" type="xs:string"/>
+			<xs:attribute name="Facility" type="xs:string"/>
+			<xs:attribute name="Facility_Category" type="xs:string"/>
+			<xs:attribute name="Requested_Tenor" type="xs:integer"/>
+			<xs:attribute name="Final_Loan_Tenor" type="xs:integer"/>
+			<xs:attribute name="Debt_Servicing_Ability_Ratio" type="xs:double"/>
+			<xs:attribute name="Date_of_Facility_Approved" type="xs:dateTime"/>
+			<xs:attribute name="System_Decision_Guarantor_Requirement" type="xs:string"/>
+			<xs:attribute name="User_Decision_Guarantor_Requirement" type="xs:string"/>
+			<xs:attribute name="Customer_Indicated_DDA_Account_No" type="xs:string"/>
+			<xs:attribute name="User_Confirmed_DDA_Account_No" type="xs:string"/>
+			<xs:attribute name="Customer_to_DDA_Account_is_borrower_to_Loan" type="xs:string"/>
+			<xs:attribute name="Score_Result" type="xs:string"/>
+			<xs:attribute name="Strategy_Code_1" type="xs:string"/>
+			<xs:attribute name="Strategy_Code_2" type="xs:string"/>
+			<xs:attribute name="Strategy_Code_3" type="xs:string"/>
+			<xs:attribute name="Strategy_Code_4" type="xs:string"/>
+			<xs:attribute name="Processor_Amount" type="xs:double"/>
+			<xs:attribute name="Signer1_Amount" type="xs:double"/>
+			<xs:attribute name="Signer2_Amount" type="xs:double"/>
+			<xs:attribute name="Signer3_Amount" type="xs:double"/>
+			<xs:attribute name="Amount_Sys_Final" type="xs:double"/>
+			<xs:attribute name="Guarantor_Provided" type="xs:string"/>
+			<xs:attribute name="Youngest_Applicant_Age" type="xs:integer"/>
+			<xs:attribute name="Sum_Guarantor_Gross_Mth_Income" type="xs:double"/>
+			<xs:attribute name="All_Customer_2_DDA_Acct_Is_Borrower_2_Loan" type="xs:string"/>
+			<xs:attribute name="All_Customer_Addr_Is_Unstructure" type="xs:string"/>
+			<xs:attribute name="User_Recom_Amount" type="xs:double"/>
+			<xs:attribute name="Is_User_Recom_Amount_Exists" type="xs:string"/>
+			<xs:attribute name="Contractor_Status_Code" type="xs:string"/>
+			<xs:attribute name="Contractor_Name" type="xs:string"/>
+			<xs:attribute name="Contractor_Bizregno" type="xs:string"/>
+			<xs:attribute name="EROC_Result_Code" type="xs:string"/>
+			<xs:attribute name="Contractor_Blacklist_Code" type="xs:string"/>
+			<xs:attribute name="Range_Dt_Trigger_And_Dt_Expiry_ROC" type="xs:string"/>
+			<xs:attribute name="ROC_Dt_Expiry" type="xs:dateTime"/>
+			<xs:attribute name="Is_Supp_Card_Req" type="xs:string"/>
+			<xs:attribute name="All_Aplnt_Not_Meet_MAS_Income" type="xs:string"/>
+			<xs:attribute name="Any_Aplnt_Meet_MAS_Income" type="xs:string"/>
+			<xs:attribute name="Self_Employed_Loan_Amount" type="xs:double"/>
+			<xs:attribute name="Not_Self_Employed_Loan_Amount" type="xs:double"/>
+			<xs:attribute name="Applicant_Count" type="xs:integer"/>
+			<xs:attribute name="Secondary_Final_Sys_Amt" type="xs:double"/>
+			<xs:attribute name="Secondary_User_Recom_Amount" type="xs:double"/>
+			<xs:attribute name="Membership" type="xs:string"/>
+			<xs:attribute name="Id" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="FacilityRecord">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Same_Applicant_Combination" type="xs:string"/>
+			<xs:attribute name="Days_Approved_Rpt_Chk" type="xs:integer"/>
+			<xs:attribute name="Days_Reject_Rpt_Chk" type="xs:integer"/>
+			<xs:attribute name="Days_Availed_Rpt_Chk" type="xs:integer"/>
+			<xs:attribute name="Times_Attempt_Rpt_Chk" type="xs:integer"/>
+			<xs:attribute name="Days_Attempt_Rpt_Chk" type="xs:integer"/>
+			<xs:attribute name="No_Attempt" type="xs:integer"/>
+			<xs:attribute name="Days_Allowable_Attempt" type="xs:integer"/>
+			<xs:attribute name="Id" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Applicant">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-aggregates:ApplicantExp" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:ApplicantRecord" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:ApplicantSupDoc" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:ApplicantWatchList" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:ApplicantCreditBureau" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:ApplicantCreditBureauAcct" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:ApplicantCreditBureauOccupation" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:ApplicantCreditBureauBadDebt" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:ApplicantCreditBureauBankruptcy" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:ApplicantCreditCheck" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Name" type="xs:string"/>
+			<xs:attribute name="Id_No" type="xs:string"/>
+			<xs:attribute name="Nationality" type="xs:string"/>
+			<xs:attribute name="Relationship_to_Main" type="xs:string"/>
+			<xs:attribute name="Years_of_Banking_Relationship" type="xs:double"/>
+			<xs:attribute name="Business_Nature_High_Risk" type="xs:string"/>
+			<xs:attribute name="Business_Nature" type="xs:string"/>
+			<xs:attribute name="Age" type="xs:integer"/>
+			<xs:attribute name="Existing_Customer_Flag" type="xs:string"/>
+			<xs:attribute name="No_This_User_In_SIBS" type="xs:string"/>
+			<xs:attribute name="Residential_Status" type="xs:string"/>
+			<xs:attribute name="AQI" type="xs:double"/>
+			<xs:attribute name="AMI" type="xs:double"/>
+			<xs:attribute name="Employment_Type" type="xs:string"/>
+			<xs:attribute name="Current_Years_of_Service" type="xs:double"/>
+			<xs:attribute name="Current_Years_of_Service_Dscp" type="xs:string"/>
+			<xs:attribute name="Marital_Status" type="xs:string"/>
+			<xs:attribute name="Occupation" type="xs:string"/>
+			<xs:attribute name="Occupation_High_Risk" type="xs:string"/>
+			<xs:attribute name="Gender" type="xs:string"/>
+			<xs:attribute name="Staff_Flag" type="xs:string"/>
+			<xs:attribute name="Academic_Qualification" type="xs:string"/>
+			<xs:attribute name="Acceptable_Mth_Income" type="xs:double"/>
+			<xs:attribute name="Employer_Bizregno" type="xs:string"/>
+			<xs:attribute name="Company_Category" type="xs:string"/>
+			<xs:attribute name="Applicant_Type" type="xs:string"/>
+			<xs:attribute name="Any_Borrowing_Facility" type="xs:string"/>
+			<xs:attribute name="Any_Borrowing_Facility_With_Bank" type="xs:string"/>
+			<xs:attribute name="Basic_Income" type="xs:double"/>
+			<xs:attribute name="Basic_Income_Factor" type="xs:double"/>
+			<xs:attribute name="Fixed_Allowance_Income" type="xs:double"/>
+			<xs:attribute name="Fixed_Allowance_Factor" type="xs:double"/>
+			<xs:attribute name="Commission_Income" type="xs:double"/>
+			<xs:attribute name="Commission_Income_Factor" type="xs:double"/>
+			<xs:attribute name="Rental_Income" type="xs:double"/>
+			<xs:attribute name="Home_Tel_No" type="xs:string"/>
+			<xs:attribute name="Corr_Address_Format" type="xs:string"/>
+			<xs:attribute name="Corr_Address_Block_No" type="xs:string"/>
+			<xs:attribute name="Corr_Address_Street_Name" type="xs:string"/>
+			<xs:attribute name="Corr_Address_Postal_Code" type="xs:string"/>
+			<xs:attribute name="Corr_Address_Line_1" type="xs:string"/>
+			<xs:attribute name="Corr_Address_Line_2" type="xs:string"/>
+			<xs:attribute name="Corr_Address_Line_3" type="xs:string"/>
+			<xs:attribute name="Corr_Address_Line_4" type="xs:string"/>
+			<xs:attribute name="Domicile_Address_Format" type="xs:string"/>
+			<xs:attribute name="Domicile_Address_Block_No" type="xs:string"/>
+			<xs:attribute name="Domicile_Address_Street_Name" type="xs:string"/>
+			<xs:attribute name="Domicile_Address_Postal_Code" type="xs:string"/>
+			<xs:attribute name="Domicile_Address_Line_1" type="xs:string"/>
+			<xs:attribute name="Domicile_Address_Line_2" type="xs:string"/>
+			<xs:attribute name="Domicile_Address_Line_3" type="xs:string"/>
+			<xs:attribute name="Domicile_Address_Line_4" type="xs:string"/>
+			<xs:attribute name="Domicile_Tel_No" type="xs:string"/>
+			<xs:attribute name="Company_Main_Line" type="xs:string"/>
+			<xs:attribute name="Office_Tel_No" type="xs:string"/>
+			<xs:attribute name="Caution_Type" type="xs:string"/>
+			<xs:attribute name="Caution_Desc" type="xs:string"/>
+			<xs:attribute name="ILied_Bankruptcy_Outcome" type="xs:string"/>
+			<xs:attribute name="Bankruptcy_Discharge_Date" type="xs:dateTime"/>
+			<xs:attribute name="Blacklist_Code" type="xs:string"/>
+			<xs:attribute name="ILIT_Result_Code" type="xs:string"/>
+			<xs:attribute name="CLIT_Result_Code" type="xs:string"/>
+			<xs:attribute name="EROC_Result_Code" type="xs:string"/>
+			<xs:attribute name="Final_Suit_Cat_Code" type="xs:string"/>
+			<xs:attribute name="Dt_Trigger_External_ROC" type="xs:dateTime"/>
+			<xs:attribute name="Litigation_Check_Outcome" type="xs:string"/>
+			<xs:attribute name="Range_Dt_Trigger_And_Dt_Expiry_ROC" type="xs:string"/>
+			<xs:attribute name="ROC_Dt_Expiry" type="xs:dateTime"/>
+			<xs:attribute name="DSA_Income_Derive_Loan_Amount" type="xs:string"/>
+			<xs:attribute name="MAS_Income_Derive_Loan_Amount" type="xs:string"/>
+			<xs:attribute name="Min_Income_Limit" type="xs:double"/>
+			<xs:attribute name="MAS_Min_Income_Limit" type="xs:double"/>
+			<xs:attribute name="Is_Main_Applicant" type="xs:string"/>
+			<xs:attribute name="Is_Joint_Applicant" type="xs:string"/>
+			<xs:attribute name="Is_Supplementary" type="xs:string"/>
+			<xs:attribute name="Is_Guarantor" type="xs:string"/>
+			<xs:attribute name="CDE_Outcome_Code" type="xs:string"/>
+			<xs:attribute name="Is_Bank_Relationship_Downloaded" type="xs:string"/>
+			<xs:attribute name="Any_Bad_Ac_Conduct_Code" type="xs:string"/>
+			<xs:attribute name="Internal_Exposure_Count" type="xs:integer"/>
+			<xs:attribute name="AML" type="xs:string"/>
+			<xs:attribute name="ID_Issuing_Country" type="xs:string"/>
+			<xs:attribute name="Cif_Id" type="xs:string"/>
+			<xs:attribute name="Id" type="xs:string"/>
+			<xs:attribute name="Caution_Worst_Date" type="xs:dateTime"/>
+			<xs:attribute name="Bankruptcy_Filing_Date" type="xs:dateTime"/>
+			<xs:attribute name="Liti_Filing_Date" type="xs:dateTime"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicantExp">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Account_No" type="xs:string"/>
+			<xs:attribute name="Account_Type" type="xs:string"/>
+			<xs:attribute name="Account_Status" type="xs:string"/>
+			<xs:attribute name="Product_Type" type="xs:string"/>
+			<xs:attribute name="Currency_Code" type="xs:string"/>
+			<xs:attribute name="Excess_Times_Last_6_Mth" type="xs:double"/>
+			<xs:attribute name="Excess_Days_Last_6_Mth" type="xs:double"/>
+			<xs:attribute name="Returned_Cheques" type="xs:integer"/>
+			<xs:attribute name="Average_Utilisation" type="xs:double"/>
+			<xs:attribute name="X_Days_Past_Due" type="xs:double"/>
+			<xs:attribute name="X_30_Days_Past_Due" type="xs:double"/>
+			<xs:attribute name="X_60_Days_Past_Due" type="xs:double"/>
+			<xs:attribute name="X_90_Days_Past_Due" type="xs:double"/>
+			<xs:attribute name="X_120_Days_Past_Due" type="xs:double"/>
+			<xs:attribute name="X_150_Days_Past_Due" type="xs:double"/>
+			<xs:attribute name="X_180_Days_Past_Due" type="xs:double"/>
+			<xs:attribute name="X_210_Days_Past_Due" type="xs:double"/>
+			<xs:attribute name="Current_Days_Past_Due" type="xs:double"/>
+			<xs:attribute name="Current_Excess_Days" type="xs:double"/>
+			<xs:attribute name="Max_Excess_Days" type="xs:integer"/>
+			<xs:attribute name="Avg_Payment_Last_6_Mth" type="xs:double"/>
+			<xs:attribute name="Late_Payments_Times_Last_6_Mth" type="xs:double"/>
+			<xs:attribute name="Max_Amt_Excess_Last_6_mth" type="xs:double"/>
+			<xs:attribute name="Cash_Advance_Amt" type="xs:double"/>
+			<xs:attribute name="Behavior_Score" type="xs:double"/>
+			<xs:attribute name="Conduct_Code" type="xs:string"/>
+			<xs:attribute name="Facility_Type" type="xs:string"/>
+			<xs:attribute name="Ln_Cif_Id" type="xs:string"/>
+			<xs:attribute name="Id" type="xs:string"/>
+			<xs:attribute name="Exp_Type" type="xs:string"/>
+			<xs:attribute name="Bank_Name" type="xs:string"/>
+			<xs:attribute name="External_Loan_Type" type="xs:string"/>
+			<xs:attribute name="Card_Stop_Code" type="xs:string"/>
+			<xs:attribute name="Stop_Reason_Code" type="xs:string"/>
+			<xs:attribute name="Stop_Action_Code" type="xs:string"/>
+			<xs:attribute name="Account_Opening_Date" type="xs:dateTime"/>
+			<xs:attribute name="Current_Balance" type="xs:double"/>
+			<xs:attribute name="CC_Agreement_Status" type="xs:string"/>
+			<xs:attribute name="EC_Hold_Code" type="xs:string"/>
+			<xs:attribute name="EC_Hold_Desc" type="xs:string"/>
+			<xs:attribute name="OS_Principal" type="xs:double"/>
+			<xs:attribute name="CAR_Code" type="xs:string"/>
+			<xs:attribute name="Account_Status_Date" type="xs:dateTime"/>
+			<xs:attribute name="Agreement_Status_Date" type="xs:dateTime"/>
+			<xs:attribute name="Outstanding_Amt" type="xs:double"/>
+			<xs:attribute name="Credit_Limit" type="xs:double"/>
+			<xs:attribute name="Available_Balance" type="xs:double"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicantRecord">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Ln_Cif_Id" type="xs:string"/>
+			<xs:attribute name="Existing_App_Status" type="xs:string"/>
+			<xs:attribute name="Existing_App_Status_Name" type="xs:string"/>
+			<xs:attribute name="Is_Existing_App_Exists" type="xs:string"/>
+			<xs:attribute name="Existing_App_Processor_Name" type="xs:string"/>
+			<xs:attribute name="Existing_App_Status_Date" type="xs:dateTime"/>
+			<xs:attribute name="Existing_Facility" type="xs:string"/>
+			<xs:attribute name="Existing_App_Ref_No" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicantSupDoc">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Sup_Doc" type="xs:string"/>
+			<xs:attribute name="Sup_Doc_Period" type="xs:string"/>
+			<xs:attribute name="Sup_Doc_Waive" type="xs:string"/>
+			<xs:attribute name="Sup_Doc_Type" type="xs:string"/>
+			<xs:attribute name="Cif_Id" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicantWatchList">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Source_Type" type="xs:string"/>
+			<xs:attribute name="Reason" type="xs:string"/>
+			<xs:attribute name="Outcome" type="xs:string"/>
+			<xs:attribute name="Cif_Id" type="xs:string"/>
+			<xs:attribute name="Last_Maintenance_Date" type="xs:dateTime"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicantCreditBureau">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="AccountType" type="xs:string"/>
+			<xs:attribute name="B2bEnquiryNumber" type="xs:string"/>
+			<xs:attribute name="CBSReportDate" type="xs:date"/>
+			<xs:attribute name="EnquiryNumber" type="xs:string"/>
+			<xs:attribute name="EnquiryType" type="xs:string"/>
+			<xs:attribute name="ProductType" type="xs:string"/>
+			<xs:attribute name="RspEnquiryRef" type="xs:string"/>
+			<xs:attribute name="ApplicantType" type="xs:string"/>
+			<xs:attribute name="DateOfBirth" type="xs:date"/>
+			<xs:attribute name="GenderCode" type="xs:string"/>
+			<xs:attribute name="MaritalCode" type="xs:string"/>
+			<xs:attribute name="NationalityCode" type="xs:string"/>
+			<xs:attribute name="vDervAccountOpenMonthCount" type="xs:string"/>
+			<xs:attribute name="vDervCashAdvanceL123M" type="xs:string"/>
+			<xs:attribute name="vDervCBStatusFlag" type="xs:string"/>
+			<xs:attribute name="vDervCCWorstStatusL6" type="xs:string"/>
+			<xs:attribute name="vDervFullPaymentL123M" type="xs:string"/>
+			<xs:attribute name="vDervNoOfAllEnquiries6" type="xs:string"/>
+			<xs:attribute name="vDervNoOfAllNAEnquiries6" type="xs:string"/>
+			<xs:attribute name="vDervNTotalCount3" type="xs:string"/>
+			<xs:attribute name="vDervOpenCCCount" type="xs:string"/>
+			<xs:attribute name="vDervTimes30dpd12" type="xs:string"/>
+			<xs:attribute name="vDervTimes30dpd6" type="xs:string"/>
+			<xs:attribute name="vDervTotalNoOfCCCashAdvanceZero" type="xs:string"/>
+			<xs:attribute name="vDervWorstStatusL1M" type="xs:string"/>
+			<xs:attribute name="vDervCCWorstStatusL6M" type="xs:string"/>
+			<xs:attribute name="NoAdverse" type="xs:string"/>
+			<xs:attribute name="Pres" type="xs:string"/>
+			<xs:attribute name="SumAcc" type="xs:string"/>
+			<xs:attribute name="Rfk" type="xs:string"/>
+			<xs:attribute name="Ln_Cif_Id" type="xs:string"/>
+			<xs:attribute name="Id" type="xs:string"/>
+			<xs:attribute name="Avg_Dep_Bank_Last_3_Mths" type="xs:string"/>
+			<xs:attribute name="CB_Postal_Code" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicantCreditBureauAcct">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="AccBankName" type="xs:string"/>
+			<xs:attribute name="AccCashAdvanceSummary" type="xs:string"/>
+			<xs:attribute name="AccClosedDate" type="xs:date"/>
+			<xs:attribute name="AccFullPaymentSummary" type="xs:string"/>
+			<xs:attribute name="AccLoadDate" type="xs:date"/>
+			<xs:attribute name="AccOpenedDate" type="xs:date"/>
+			<xs:attribute name="AccProductType" type="xs:string"/>
+			<xs:attribute name="AccOverdueBalance" type="xs:string"/>
+			<xs:attribute name="AccStatusSummary" type="xs:string"/>
+			<xs:attribute name="AccTypeCode" type="xs:string"/>
+			<xs:attribute name="Count12Cycle" type="xs:string"/>
+			<xs:attribute name="Count6Cycle" type="xs:string"/>
+			<xs:attribute name="Sum12Cycle" type="xs:string"/>
+			<xs:attribute name="Sum6Cycle" type="xs:string"/>
+			<xs:attribute name="Ln_App_Cdt_Check_CB_Id" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicantCreditBureauOccupation">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="OccEmployer" type="xs:string"/>
+			<xs:attribute name="OccLoadDate" type="xs:date"/>
+			<xs:attribute name="OccOccupation" type="xs:string"/>
+			<xs:attribute name="Ln_App_Cdt_Check_CB_Id" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicantCreditBureauBadDebt">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="BdAmount" type="xs:string"/>
+			<xs:attribute name="BdBankName" type="xs:string"/>
+			<xs:attribute name="BdLbal" type="xs:string"/>
+			<xs:attribute name="BdLoadDate" type="xs:date"/>
+			<xs:attribute name="BdProductType" type="xs:string"/>
+			<xs:attribute name="BdSettleDate" type="xs:date"/>
+			<xs:attribute name="BdSts" type="xs:string"/>
+			<xs:attribute name="Ln_App_Cdt_Check_CB_Id" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicantCreditBureauBankruptcy">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="BrGazDate" type="xs:date"/>
+			<xs:attribute name="BrNumber" type="xs:string"/>
+			<xs:attribute name="BrOrderDate" type="xs:date"/>
+			<xs:attribute name="BrOrderNature" type="xs:string"/>
+			<xs:attribute name="BrOrigOrderDate" type="xs:date"/>
+			<xs:attribute name="BrPetitionDate" type="xs:date"/>
+			<xs:attribute name="Ln_App_Cdt_Check_CB_Id" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicantCreditCheck">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Cdt_Cd" type="xs:string"/>
+			<xs:attribute name="Cdt_Type" type="xs:string"/>
+			<xs:attribute name="Cdt_Nm" type="xs:string"/>
+			<xs:attribute name="Cdt_Outcome" type="xs:string"/>
+			<xs:attribute name="Cdt_Reason" type="xs:string"/>
+			<xs:attribute name="Cdt_Condition" type="xs:string"/>
+			<xs:attribute name="Cdt_Others_1" type="xs:string"/>
+			<xs:attribute name="Cdt_Others_2" type="xs:string"/>
+			<xs:attribute name="Cdt_Others_3" type="xs:string"/>
+			<xs:attribute name="Cdt_Others_4" type="xs:string"/>
+			<xs:attribute name="Cdt_Others_5" type="xs:string"/>
+			<xs:attribute name="Cif_Id" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ProductPolicy">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="MAS_Min_Main_Income" type="xs:double"/>
+			<xs:attribute name="MAS_Min_Joint_Income" type="xs:double"/>
+			<xs:attribute name="MAS_Min_Spouse_Income" type="xs:double"/>
+			<xs:attribute name="Lower_Min_Income" type="xs:double"/>
+			<xs:attribute name="Min_Main_Income" type="xs:double"/>
+			<xs:attribute name="Min_Joint_Income" type="xs:double"/>
+			<xs:attribute name="Min_Spouse_Income" type="xs:double"/>
+			<xs:attribute name="Foreigner_Lower_Min_Income" type="xs:double"/>
+			<xs:attribute name="Retiree_Lower_Min_Income" type="xs:double"/>
+			<xs:attribute name="Contract_Lower_Min_Income" type="xs:double"/>
+			<xs:attribute name="Self_Employed_Lower_Min_Income" type="xs:double"/>
+			<xs:attribute name="Lower_Self_Employed_Years" type="xs:double"/>
+			<xs:attribute name="Lower_Self_Employed_Yrs" type="xs:string"/>
+			<xs:attribute name="Lower_Self_Employed_Mths" type="xs:string"/>
+			<xs:attribute name="Lower_Self_Employed_Dscp" type="xs:string"/>
+			<xs:attribute name="Min_Self_Employed_Years" type="xs:double"/>
+			<xs:attribute name="Min_Self_Employed_Yrs" type="xs:string"/>
+			<xs:attribute name="Min_Self_Employed_Mths" type="xs:string"/>
+			<xs:attribute name="Min_Self_Employed_Dscp" type="xs:string"/>
+			<xs:attribute name="Min_Self_Employed_Income" type="xs:double"/>
+			<xs:attribute name="Mas_Product_Factor" type="xs:double"/>
+			<xs:attribute name="Lower_Min_Product_Limit" type="xs:double"/>
+			<xs:attribute name="Min_Product_Limit" type="xs:double"/>
+			<xs:attribute name="Max_Product_Limit" type="xs:double"/>
+			<xs:attribute name="Lower_Product_Limit" type="xs:double"/>
+			<xs:attribute name="Upper_Product_Limit" type="xs:double"/>
+			<xs:attribute name="Spouse_Flag" type="xs:string"/>
+			<xs:attribute name="Min_Banking_Relationship" type="xs:string"/>
+			<xs:attribute name="Min_Banking_Relationship_Yrs" type="xs:string"/>
+			<xs:attribute name="Min_Banking_Relationship_Mths" type="xs:string"/>
+			<xs:attribute name="Min_Banking_Relationship_Dscp" type="xs:string"/>
+			<xs:attribute name="Branch_Manager_Recommendation_Required" type="xs:string"/>
+			<xs:attribute name="Lower_Age_Limit" type="xs:integer"/>
+			<xs:attribute name="Min_Age_Limit" type="xs:integer"/>
+			<xs:attribute name="Upper_Age_Limit" type="xs:integer"/>
+			<xs:attribute name="Max_Age_Limit" type="xs:integer"/>
+			<xs:attribute name="Min_Joint_Age_Limit" type="xs:integer"/>
+			<xs:attribute name="Lower_Joint_Age_Limit" type="xs:integer"/>
+			<xs:attribute name="End_of_Tenor_Age_Limit" type="xs:integer"/>
+			<xs:attribute name="Min_Tenor" type="xs:integer"/>
+			<xs:attribute name="Min_Buffer_Period_From_Application_Approved_Date" type="xs:integer"/>
+			<xs:attribute name="Min_Buffer_Period_From_Prev_Increase_In_Line_Approval_Date" type="xs:integer"/>
+			<xs:attribute name="Cut_Off_Score" type="xs:integer"/>
+			<xs:attribute name="Borderline_Cut_Off_Score" type="xs:integer"/>
+			<xs:attribute name="Guarantor_Min_Age" type="xs:integer"/>
+			<xs:attribute name="Guarantor_Max_Age" type="xs:integer"/>
+			<xs:attribute name="Guarantor_Min_Income_Limit" type="xs:double"/>
+			<xs:attribute name="Min_Guarantor_Income_Factor" type="xs:double"/>
+			<xs:attribute name="Min_Guarantor_Self_Employed_Years" type="xs:double"/>
+			<xs:attribute name="Min_Guarantor_Self_Employed_Dscp" type="xs:string"/>
+			<xs:attribute name="Lower_Guarantor_Self_Employed_Years" type="xs:double"/>
+			<xs:attribute name="Lower_Guarantor_Self_Employed_Dscp" type="xs:string"/>
+			<xs:attribute name="Min_Guarantor_Self_Employed_Income" type="xs:double"/>
+			<xs:attribute name="Lower_Guarantor_Self_Employed_Income" type="xs:double"/>
+			<xs:attribute name="Max_Debt_Servicing_Ability_Ratio" type="xs:double"/>
+			<xs:attribute name="Admin_Fee" type="xs:double"/>
+			<xs:attribute name="Alt_Prod_Factor" type="xs:double"/>
+			<xs:attribute name="Bank_Mt_Commitment_Compute_Mtd_Cd" type="xs:string"/>
+			<xs:attribute name="Cancel_Fee" type="xs:double"/>
+			<xs:attribute name="Cd" type="xs:string"/>
+			<xs:attribute name="Commitment_Factor" type="xs:double"/>
+			<xs:attribute name="Debt_Servicing_Ratio" type="xs:double"/>
+			<xs:attribute name="Dscp" type="xs:string"/>
+			<xs:attribute name="Early_Settlement" type="xs:double"/>
+			<xs:attribute name="Guarantor_Min_Comb_Income" type="xs:double"/>
+			<xs:attribute name="Guarantor_Multiplier" type="xs:double"/>
+			<xs:attribute name="Id" type="xs:string"/>
+			<xs:attribute name="Insurance_Fee" type="xs:double"/>
+			<xs:attribute name="Is_Alt_Interest_Rate" type="xs:string"/>
+			<xs:attribute name="Is_Alt_Prod_Factor" type="xs:string"/>
+			<xs:attribute name="Is_Bank_Exposure" type="xs:string"/>
+			<xs:attribute name="Is_Bank_OD" type="xs:string"/>
+			<xs:attribute name="Is_Deactivated" type="xs:string"/>
+			<xs:attribute name="Is_Debt_Servicing_Ability_Calc" type="xs:string"/>
+			<xs:attribute name="Is_Default" type="xs:string"/>
+			<xs:attribute name="Is_Guarantor" type="xs:string"/>
+			<xs:attribute name="Is_Guarantor_Feature" type="xs:string"/>
+			<xs:attribute name="Is_Mas_Abs_Prod_Limit" type="xs:string"/>
+			<xs:attribute name="Is_Mas_Exposure" type="xs:string"/>
+			<xs:attribute name="Is_Min_Pymt_Req" type="xs:string"/>
+			<xs:attribute name="Is_Other" type="xs:string"/>
+			<xs:attribute name="Is_Override_Income" type="xs:string"/>
+			<xs:attribute name="Is_Prime" type="xs:string"/>
+			<xs:attribute name="Is_Single_Commitment_Multiplier_Req" type="xs:string"/>
+			<xs:attribute name="Mas_Abs_Prod_Limit" type="xs:double"/>
+			<xs:attribute name="Max_Bank_Exposure" type="xs:double"/>
+			<xs:attribute name="Max_Bank_OD_Exposure" type="xs:double"/>
+			<xs:attribute name="Max_Guarantor" type="xs:integer"/>
+			<xs:attribute name="Min_Annual_Income" type="xs:double"/>
+			<xs:attribute name="Min_Applicant" type="xs:integer"/>
+			<xs:attribute name="Min_Bank_Rel" type="xs:string"/>
+			<xs:attribute name="Min_Cdt_Lmt" type="xs:double"/>
+			<xs:attribute name="Min_Curr_Emp_Duration" type="xs:string"/>
+			<xs:attribute name="Min_Disb_Allow" type="xs:double"/>
+			<xs:attribute name="Min_Emp_Age" type="xs:integer"/>
+			<xs:attribute name="Min_Emp_Yrs" type="xs:string"/>
+			<xs:attribute name="Min_Prev_Emp_Duration" type="xs:string"/>
+			<xs:attribute name="Min_Self_Emp_Income" type="xs:double"/>
+			<xs:attribute name="Min_Self_Emp_Yrs" type="xs:string"/>
+			<xs:attribute name="Mt_Commitment_Compute_Mtd_Cd" type="xs:string"/>
+			<xs:attribute name="Mt_Interest_Type_Cd" type="xs:string"/>
+			<xs:attribute name="Mt_Rate_Type_Cd" type="xs:string"/>
+			<xs:attribute name="Prepymt" type="xs:double"/>
+			<xs:attribute name="Process_Fee" type="xs:double"/>
+			<xs:attribute name="Regross_Factor" type="xs:double"/>
+			<xs:attribute name="Sec_Mt_Fac_Type_Cd" type="xs:string"/>
+			<xs:attribute name="Single_Commitment_Multiplier" type="xs:double"/>
+			<xs:attribute name="Src_1" type="xs:string"/>
+			<xs:attribute name="Src_2" type="xs:string"/>
+			<xs:attribute name="Src_3" type="xs:string"/>
+			<xs:attribute name="Src_4" type="xs:string"/>
+			<xs:attribute name="Src_5" type="xs:string"/>
+			<xs:attribute name="Src_6" type="xs:string"/>
+			<xs:attribute name="Src_7" type="xs:string"/>
+			<xs:attribute name="Src_8" type="xs:string"/>
+			<xs:attribute name="Src_9" type="xs:string"/>
+			<xs:attribute name="Src_10" type="xs:string"/>
+			<xs:attribute name="Upper_Income_Limit" type="xs:string"/>
+			<xs:attribute name="Max_Tenor" type="xs:integer"/>
+			<xs:attribute name="Max_Applicant" type="xs:integer"/>
+			<xs:attribute name="Is_Spouse_Joint_Applicant" type="xs:string"/>
+			<xs:attribute name="Score_Weighted_Limit" type="xs:double"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="SystemSetting">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Min_Basic_Income_Factor" type="xs:double"/>
+			<xs:attribute name="Short_Current_Employment" type="xs:integer"/>
+			<xs:attribute name="Deemed_Self_Employed_Commission_Factor" type="xs:double"/>
+			<xs:attribute name="Max_Neg_DSA_Limit" type="xs:double"/>
+			<xs:attribute name="Contingency_Expenses_Factor" type="xs:double"/>
+			<xs:attribute name="Min_Contingency_Expenses" type="xs:double"/>
+			<xs:attribute name="Max_Contingency_Expenses" type="xs:double"/>
+			<xs:attribute name="CPF_Contribution_Factor" type="xs:double"/>
+			<xs:attribute name="Max_CAP_CPF" type="xs:double"/>
+			<xs:attribute name="Loan_Amount_Maintained_By_CCMD" type="xs:double"/>
+			<xs:attribute name="High_Income_Amount" type="xs:double"/>
+			<xs:attribute name="High_DSA_Factor" type="xs:double"/>
+			<xs:attribute name="Long_Service_Years" type="xs:integer"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Date_01" type="xs:date"/>
+			<xs:attribute name="Date_02" type="xs:date"/>
+			<xs:attribute name="Date_03" type="xs:date"/>
+			<xs:attribute name="Date_04" type="xs:date"/>
+			<xs:attribute name="Date_05" type="xs:date"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CDE">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-aggregates:Level1" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:OverrideReason" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:CreditCheck" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Total_Level" type="xs:integer"/>
+			<xs:attribute name="Cde_Recommended_Limit" type="xs:double"/>
+			<xs:attribute name="User_Recommended_Limit" type="xs:double"/>
+			<xs:attribute name="Cdt_Summary_Worst_612_Cycles" type="xs:string"/>
+			<xs:attribute name="String_01" type="xs:string"/>
+			<xs:attribute name="String_02" type="xs:string"/>
+			<xs:attribute name="String_03" type="xs:string"/>
+			<xs:attribute name="String_04" type="xs:string"/>
+			<xs:attribute name="String_05" type="xs:string"/>
+			<xs:attribute name="String_06" type="xs:string"/>
+			<xs:attribute name="String_07" type="xs:string"/>
+			<xs:attribute name="String_08" type="xs:string"/>
+			<xs:attribute name="String_09" type="xs:string"/>
+			<xs:attribute name="String_10" type="xs:string"/>
+			<xs:attribute name="Numeric_01" type="xs:double"/>
+			<xs:attribute name="Numeric_02" type="xs:double"/>
+			<xs:attribute name="Numeric_03" type="xs:double"/>
+			<xs:attribute name="Numeric_04" type="xs:double"/>
+			<xs:attribute name="Numeric_05" type="xs:double"/>
+			<xs:attribute name="Numeric_06" type="xs:double"/>
+			<xs:attribute name="Numeric_07" type="xs:double"/>
+			<xs:attribute name="Numeric_08" type="xs:double"/>
+			<xs:attribute name="Numeric_09" type="xs:double"/>
+			<xs:attribute name="Numeric_10" type="xs:double"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Level1">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-aggregates:Level2" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Idx" type="xs:integer"/>
+			<xs:attribute name="Parent_Idx" type="xs:integer"/>
+			<xs:attribute name="Cde_Rules_Cd" type="xs:string"/>
+			<xs:attribute name="Cde_Outcome_Cd" type="xs:string"/>
+			<xs:attribute name="Cde_Override_Cd" type="xs:string"/>
+			<xs:attribute name="Is_Condition_Met" type="xs:string"/>
+			<xs:attribute name="PathName" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Level2">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-aggregates:Level3" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Idx" type="xs:integer"/>
+			<xs:attribute name="Parent_Idx" type="xs:integer"/>
+			<xs:attribute name="Cde_Rules_Cd" type="xs:string"/>
+			<xs:attribute name="Cde_Rules_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Outcome_Cd" type="xs:string"/>
+			<xs:attribute name="Cde_Override_Cd" type="xs:string"/>
+			<xs:attribute name="Is_Condition_Met" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Level3">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-aggregates:Level4" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Idx" type="xs:integer"/>
+			<xs:attribute name="Parent_Idx" type="xs:integer"/>
+			<xs:attribute name="Cde_Rules_Cd" type="xs:string"/>
+			<xs:attribute name="Cde_Rules_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Outcome_Cd" type="xs:string"/>
+			<xs:attribute name="Cde_Override_Cd" type="xs:string"/>
+			<xs:attribute name="Is_Condition_Met" type="xs:string"/>
+			<xs:attribute name="Cde_Override_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Reason_Cd" type="xs:string"/>
+			<xs:attribute name="Is_Reject_Reason" type="xs:string"/>
+			<xs:attribute name="Is_Approve_Reason" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Level4">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Idx" type="xs:integer"/>
+			<xs:attribute name="Parent_Idx" type="xs:integer"/>
+			<xs:attribute name="Cde_Rules_Cd" type="xs:string"/>
+			<xs:attribute name="Cde_Reason_Cd" type="xs:string"/>
+			<xs:attribute name="Cde_Outcome_Cd" type="xs:string"/>
+			<xs:attribute name="Is_Reject_Reason" type="xs:string"/>
+			<xs:attribute name="Is_Approve_Reason" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields1_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields1_Value" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields2_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields2_Value" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields3_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields3_Value" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields4_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields4_Value" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields5_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields5_Value" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreditCheckApplicant">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Cdt_Cd" type="xs:string"/>
+			<xs:attribute name="Cdt_Reason" type="xs:string"/>
+			<xs:attribute name="Cdt_Outcome" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields1_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields1_Value" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields2_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields2_Value" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields3_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields3_Value" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields4_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields4_Value" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields5_Nm" type="xs:string"/>
+			<xs:attribute name="Cde_Other_Fields5_Value" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="OverrideReason">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Cde_Override_Reason_Cd" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreditCheck">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-aggregates:CreditCheckApplicant" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-elements:UserDefinedField" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Cdt_Cd" type="xs:string"/>
+			<xs:attribute name="Cdt_Outcome" type="xs:string"/>
+			<xs:attribute name="Cdt_Reason" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="MessageList">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-aggregates:Message" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="StatusCode" type="xs:integer"/>
+			<xs:attribute name="StatusDescription" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Message">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Description" type="xs:string" minOccurs="0"/>
+				<xs:element name="DetailedDescription" type="xs:string" minOccurs="0"/>
+				<xs:element name="Resolution" type="xs:string" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute name="MessageNumber" type="xs:integer"/>
+			<xs:attribute name="SeverityCode" type="xs:integer"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ProcessingHistory">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-aggregates:PathHistory" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:DerivedVariableHistory" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PathHistory">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-aggregates:PathStepHistory" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="PathName" type="xs:string"/>
+			<xs:attribute name="RandomNumber" type="xs:integer"/>
+			<xs:attribute name="StartTimestamp" type="xs:dateTime"/>
+			<xs:attribute name="StopTimestamp" type="xs:dateTime"/>
+			<xs:attribute name="ElapsedMillis" type="xs:integer"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PathStepHistory">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-aggregates:FunctionHistory" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="creditscore-aggregates:RulesetHistory" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="StepIndex" type="xs:integer"/>
+			<xs:attribute name="ImplementationType" type="xs:string"/>
+			<xs:attribute name="ImplementationName" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="FunctionHistory">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:LocalVariableOutput" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="FunctionName" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RulesetHistory">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:RuleHistory" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="RulesetName" type="xs:string"/>
+			<xs:attribute name="RulesetResult" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="DerivedVariableHistory">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:PropertyHistory" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="PathName" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ApplicationScoring">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="creditscore-elements:ScoreModelReturnInfo" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

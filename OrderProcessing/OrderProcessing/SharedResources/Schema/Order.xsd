@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	 xmlns="http://example.com/order"
+	 targetNamespace="http://example.com/order"
+	 elementFormDefault="qualified"
+	 attributeFormDefault="unqualified">
+
+	<!-- Root Element -->
+	<xs:element name="OrderRequest" type="OrderRequestType"/>
+
+	<!-- ========================= -->
+	<!-- Main Order Request Type -->
+	<!-- ========================= -->
+	<xs:complexType name="OrderRequestType">
+		<xs:sequence>
+
+			<!-- Order Metadata -->
+			<xs:element name="OrderHeader" type="OrderHeaderType"/>
+
+			<!-- Customer Information -->
+			<xs:element name="Customer" type="CustomerType"/>
+
+			<!-- Billing Information -->
+			<xs:element name="BillingAddress" type="AddressType"/>
+
+			<!-- Shipping Information -->
+			<xs:element name="ShippingAddress" type="AddressType"/>
+
+			<!-- Payment Information -->
+			<xs:element name="Payment" type="PaymentType"/>
+
+			<!-- Ordered Items -->
+			<xs:element name="OrderItems" type="OrderItemsType"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- ========================= -->
+	<!-- Order Header -->
+	<!-- ========================= -->
+	<xs:complexType name="OrderHeaderType">
+		<xs:sequence>
+			<xs:element name="OrderDate" type="xs:dateTime"/>
+			<xs:element name="OrderChannel" type="OrderChannelType"/>
+			<xs:element name="CurrencyCode" type="xs:string"/>
+			<xs:element name="CustomerReference" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- ========================= -->
+	<!-- Customer -->
+	<!-- ========================= -->
+	<xs:complexType name="CustomerType">
+		<xs:sequence>
+			<xs:element name="CustomerId" type="xs:string" minOccurs="0"/>
+			<xs:element name="FirstName" type="xs:string"/>
+			<xs:element name="LastName" type="xs:string"/>
+			<xs:element name="Email" type="xs:string"/>
+			<xs:element name="Phone" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- ========================= -->
+	<!-- Address -->
+	<!-- ========================= -->
+	<xs:complexType name="AddressType">
+		<xs:sequence>
+			<xs:element name="AddressLine1" type="xs:string"/>
+			<xs:element name="AddressLine2" type="xs:string" minOccurs="0"/>
+			<xs:element name="City" type="xs:string"/>
+			<xs:element name="StateProvince" type="xs:string"/>
+			<xs:element name="PostalCode" type="xs:string"/>
+			<xs:element name="Country" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- ========================= -->
+	<!-- Payment -->
+	<!-- ========================= -->
+	<xs:complexType name="PaymentType">
+		<xs:sequence>
+			<xs:element name="PaymentMethod" type="PaymentMethodType"/>
+			<xs:element name="PaymentToken" type="xs:string"/>
+			<xs:element name="BillingEmail" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- ========================= -->
+	<!-- Order Items -->
+	<!-- ========================= -->
+	<xs:complexType name="OrderItemsType">
+		<xs:sequence>
+			<xs:element name="OrderItem" type="OrderItemType" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- ========================= -->
+	<!-- Individual Order Item -->
+	<!-- ========================= -->
+	<xs:complexType name="OrderItemType">
+		<xs:sequence>
+			<xs:element name="LineNumber" type="xs:int"/>
+			<xs:element name="ProductId" type="xs:string"/>
+			<xs:element name="SKU" type="xs:string" minOccurs="0"/>
+			<xs:element name="ProductName" type="xs:string"/>
+			<xs:element name="Quantity" type="xs:decimal"/>
+			<xs:element name="UnitPrice" type="xs:decimal"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- ========================= -->
+	<!-- Enumerations -->
+	<!-- ========================= -->
+	<xs:simpleType name="OrderChannelType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="WEB"/>
+			<xs:enumeration value="MOBILE"/>
+			<xs:enumeration value="PHONE"/>
+			<xs:enumeration value="EMAIL"/>
+			<xs:enumeration value="MARKETPLACE"/>
+			<xs:enumeration value="IN_STORE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PaymentMethodType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CREDIT_CARD"/>
+			<xs:enumeration value="DEBIT_CARD"/>
+			<xs:enumeration value="PAYPAL"/>
+			<xs:enumeration value="BANK_TRANSFER"/>
+			<xs:enumeration value="APPLE_PAY"/>
+			<xs:enumeration value="GOOGLE_PAY"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>
